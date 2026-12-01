@@ -36,7 +36,10 @@ extension L {
     }
 
     private var ultraBurstEffect: String {
-        let species = t("네크로즈마", "Necrozma", "ネクロズマ", "Necrozma", "Necrozma", "Necrozma", "Necrozma", "Некрозма")
+        let species = t("황혼의 갈기·새벽의 날개 네크로즈마", "Dusk Mane or Dawn Wings Necrozma", "日食ネクロズマ・月食ネクロズマ",
+                        "Necrozma Melena Crepuscular o Alas del Alba", "Necrozma Crinière du Couchant ou Ailes de l'Aurore",
+                        "Necrozma Juba do Crepúsculo ou Asas da Alvorada", "Abendmähne- oder Morgenschwingen-Necrozma",
+                        "Некрозма Закатная Грива или Рассветные Крылья")
         return t("\(species)만 쓸 수 있어요. 배틀을 시작하면 울트라버스트해요. 메가진화와 합쳐 한 배틀에 한 마리만 변하고, 앞선 포켓몬이 먼저 해요.",
                  "Only \(species) can use it. It Ultra Bursts when a battle starts. It shares the one-per-battle limit with Mega Evolution, and an earlier Pokémon goes first.",
                  "使えるのは\(species)だけ。バトル開始時にウルトラバーストします。メガシンカと合わせて1バトルに1匹だけで、先に出たポケモンが優先です。",

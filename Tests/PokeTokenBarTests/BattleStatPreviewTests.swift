@@ -154,7 +154,6 @@ final class BattleStatPreviewTests: XCTestCase {
         let rows: [(Int, ItemKind, BattleStatLine.Form, [Int])] = [
             (382, .blueOrb, .primal, [100, 150, 90, 180, 160, 90]),
             (383, .redOrb, .primal, [100, 180, 160, 150, 90, 90]),
-            (800, .ultranecroziumZ, .ultra, [97, 167, 97, 167, 97, 129]),
         ]
         for (species, item, form, stats) in rows {
             let lines = try await storeLines(species: species, heldItem: item.rawValue)
@@ -164,6 +163,17 @@ final class BattleStatPreviewTests: XCTestCase {
         }
         let wrong = try await storeLines(species: 383, heldItem: ItemKind.blueOrb.rawValue)
         XCTAssertEqual(wrong.map(\.form), [.normal])
+        let baseNecrozma = try await storeLines(species: 800, heldItem: ItemKind.ultranecroziumZ.rawValue)
+        XCTAssertEqual(baseNecrozma.map(\.form), [.normal], "only Dusk Mane and Dawn Wings Ultra Burst")
+    }
+
+    func testUltraNecrozmaLineUsesUltraBaseStats() throws {
+        let ultra = try XCTUnwrap(HeldItemForm.of(.ultranecroziumZ, speciesID: 800, pokemonID: 10155))
+        let member = PartyMember(pokemonID: 800, level: 40, shiny: false, ivs: ivs)
+        let lines = BattleStatPreview.lines(member: member, details: try SpeciesFacts.details(800), held: ultra,
+                                            mega: nil, tera: nil)
+        XCTAssertEqual(lines.map(\.form), [.normal, .ultra])
+        XCTAssertEqual(lines.last?.stats.map(\.base), [97, 167, 97, 167, 97, 129])
     }
 
     func testPlatesDrivesAndMemoriesKeepTheSpeciesStats() async throws {

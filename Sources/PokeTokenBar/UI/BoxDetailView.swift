@@ -528,8 +528,9 @@ struct HeldItemSlot: View {
             caption(kind.isHeldItem ? l.heldItemEffect(kind) : l.itemAppNote(kind), color: .secondary)
         } else if case .stone(let stone) = held {
             let matches = stone.speciesID == speciesID
-            caption(matches ? l.megaStoneEffect : l.megaStoneWrongHolder(l.megaStoneName(stone), speciesName),
-                    color: matches ? .secondary : .orange)
+            let needs = matches ? l.megaStoneNeedsForm(stone) : nil
+            caption(needs ?? (matches ? l.megaStoneEffect : l.megaStoneWrongHolder(l.megaStoneName(stone), speciesName)),
+                    color: matches && needs == nil ? .secondary : .orange)
         } else if !hasSpare {
             caption(l.heldItemNoneOwned, color: Color(nsColor: .tertiaryLabelColor))
         }

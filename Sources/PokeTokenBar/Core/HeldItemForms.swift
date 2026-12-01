@@ -24,6 +24,9 @@ struct HeldItemForm: Equatable, Sendable {
         .griseousCore: 10007, .rustedSword: 10188, .rustedShield: 10189,
     ]
 
+    /// Showdown Ultra Bursts only Dusk Mane and Dawn Wings Necrozma (`args.holders` in `data/battle/items.json`).
+    static let ultraBurstHolderIDs: Set<Int> = [10155, 10156]
+
     static var animatedSpriteIDs: Set<Int> { Set(varietyIDs.values) }
 
     /// Primal Reversion and Ultra Burst take the side's one Mega Evolution.
@@ -32,8 +35,10 @@ struct HeldItemForm: Equatable, Sendable {
     /// The variety sprite, unless the species' catalog draws the same forme by name (Giratina's Origin Forme).
     var spriteID: Int? { form == nil ? pokemonID : nil }
 
-    static func of(_ item: ItemKind?, speciesID: Int) -> HeldItemForm? {
+    /// `pokemonID` is the holder's variety; nil for the species itself.
+    static func of(_ item: ItemKind?, speciesID: Int, pokemonID: Int? = nil) -> HeldItemForm? {
         guard let item else { return nil }
+        if item == .ultranecroziumZ, !ultraBurstHolderIDs.contains(pokemonID ?? speciesID) { return nil }
         if speciesID == arceus, let type = item.plateType {
             return HeldItemForm(kind: .plate, pokemonID: nil, form: PokemonForm(type), types: [type])
         }

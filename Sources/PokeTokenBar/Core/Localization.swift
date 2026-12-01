@@ -2343,7 +2343,35 @@ struct L {
         return "\(appNoteLabel): \(line)"
     }
 
-    func megaStoneAppNote(_ stone: MegaStone) -> String { "\(appNoteLabel): \(megaStoneEffect)" }
+    func megaStoneAppNote(_ stone: MegaStone) -> String {
+        "\(appNoteLabel): \([megaStoneNeedsForm(stone), megaStoneEffect].compactMap { $0 }.joined(separator: " "))"
+    }
+
+    /// The forme a stone needs when the species' own forme cannot Mega Evolve with it.
+    func megaStoneNeedsForm(_ stone: MegaStone) -> String? {
+        switch stone.requiredVarietyID {
+        case 10120:
+            return t("퍼펙트폼 지가르데만 이 돌로 메가진화해요.",
+                     "Only Zygarde in its Complete Forme can Mega Evolve with it.",
+                     "このいしでメガシンカできるのはパーフェクトフォルムのジガルデだけです。",
+                     "Solo Zygarde en su Forma Completa puede megaevolucionar con ella.",
+                     "Seul Zygarde en Forme Parfaite peut méga-évoluer avec elle.",
+                     "Só Zygarde na Forma Completa pode Mega Evoluir com ela.",
+                     "Nur Zygarde in seiner Optimum-Form kann damit mega-entwickeln.",
+                     "Мега-эволюционировать с ним может только Зигард в Совершенной форме.")
+        case 10061:
+            return t("영원의 꽃 플라엣테만 이 돌로 메가진화해요.",
+                     "Only Eternal Flower Floette can Mega Evolve with it.",
+                     "このいしでメガシンカできるのはえいえんのはなのフラエッテだけです。",
+                     "Solo Floette Flor Eterna puede megaevolucionar con ella.",
+                     "Seul Floette Fleur Éternelle peut méga-évoluer avec elle.",
+                     "Só Floette Flor Eterna pode Mega Evoluir com ela.",
+                     "Nur Floette mit der Ewigen Blume kann damit mega-entwickeln.",
+                     "Мега-эволюционировать с ним может только Флоэтт с Вечным цветком.")
+        default:
+            return nil
+        }
+    }
 
     private func itemAppNoteBody(_ kind: ItemKind) -> String? {
         if kind.isEvolutionStone {

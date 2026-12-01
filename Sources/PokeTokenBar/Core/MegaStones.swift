@@ -75,12 +75,36 @@ struct MegaStone: Hashable, Sendable {
         "화룡점정|Dragon Ascent|ガリョウテンセイ|Ascenso Draco|Draco-Ascension|Zenitstürmer",
         "델타스트림|Delta Stream|デルタストリーム|Ráfaga Delta|Souffle Delta|Delta-Wind")
 
+    /// Showdown's holders for the stones that are not just "the species": PokéAPI variety id → Mega id
+    /// (`args.holders` in `data/battle/items.json`). Zygarde needs its Complete forme, Floette its Eternal Flower.
+    static let varietyHolders: [String: [Int: Int]] = [
+        "meowsticite": [678: 10314, 10025: 10326],
+        "tatsugirinite": [978: 10322, 10258: 10323, 10259: 10324],
+        "magearnite": [801: 10317, 10147: 10318],
+        "floettite": [10061: 10296],
+        "zygardite": [10120: 10301],
+    ]
+
+    /// The forme a stone in `varietyHolders` needs, when the species' own forme cannot use it.
+    var requiredVarietyID: Int? {
+        guard let holders = Self.varietyHolders[slug], holders[speciesID] == nil else { return nil }
+        return holders.keys.min()
+    }
+
     /// The Mega form `speciesID` fights in, as the bot decides it: its own held stone, else Rayquaza's when
-    /// `moves` has Dragon Ascent and it holds no Mega Stone at all.
-    static func form(speciesID: Int, heldKey: String?, moves: [Int]) -> MegaStone? {
+    /// `moves` has Dragon Ascent and it holds no Mega Stone at all. `pokemonID` is the individual's variety.
+    static func form(speciesID: Int, heldKey: String?, moves: [Int], pokemonID: Int? = nil) -> MegaStone? {
         let held = heldKey.flatMap(stone(inventoryKey:))
-        if let held { return held.speciesID == speciesID ? held : nil }
+        if let held {
+            guard held.speciesID == speciesID else { return nil }
+            guard let holders = varietyHolders[held.slug] else { return held }
+            return holders[pokemonID ?? speciesID].map(held.evolving(into:))
+        }
         return speciesID == rayquaza.speciesID && moves.contains(dragonAscentMoveID) ? rayquaza : nil
+    }
+
+    private func evolving(into megaID: Int) -> MegaStone {
+        MegaStone(slug, speciesID, megaID, types, stats, names, abilityNames)
     }
 
     private static let bySlug = Dictionary(uniqueKeysWithValues: all.map { ($0.slug, $0) })
