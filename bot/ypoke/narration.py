@@ -161,7 +161,7 @@ CHANGE_TEXT = {
     "lost-electric": "⚡전기 타입 잃음", "crash": "💥크래시 데미지", "hp-cost": "💥HP 절반 소모",
     "ohko": "💀일격필살", "healed": "💚HP 회복", "binding": "🪢조여졌다", "rampage": "🔒날뛰기 시작",
     "uproar": "📢소란 시작", "rollout": "🔒구르기 시작", "fatigue": "💫지쳐서 혼란", "woke": "⏰잠에서 깼다",
-    "guard-lifted": "🛡️방어가 풀렸다", "flash-fire": "🔥불꽃 위력 상승",
+    "guard-lifted": "🛡️방어가 풀렸다", "flash-fire": "🔥불꽃 위력 상승", "autotomize": "🪶몸이 가벼워졌다",
 }
 # What an ability did, by `AbilityAct.effect` or `AbilityEntry.effect`; `{detail}` is a type, item, ability or stat.
 ABILITY_EFFECT_TEXT = {

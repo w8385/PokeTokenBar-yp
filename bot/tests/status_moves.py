@@ -32,6 +32,14 @@ def resolve(user, target, move, arena, weather=None, seed=0, turn=1):
     return battle._resolve(turn, user.side, fighters, 0, weather or arena.weather, random.Random(seed), arena)
 
 
+def act(user, target, move, arena, seed=0, turn=1):
+    """`move` as the turn loop runs it, with what acts once the move is used (Spit Up spending its Stockpile)."""
+    user.combatant = replace(user.combatant, moves=(move, *user.combatant.moves[1:]))
+    user.pp = [move.pp, *user.pp[1:]]
+    fighters = (user, target) if user.side == 0 else (target, user)
+    return battle._act(turn, user.side, fighters, 0, arena.weather, random.Random(seed), arena)
+
+
 def pair(user_moves, foe_moves=(TACKLE,), arena=None, user_types=("normal",), foe_types=("normal",), **stats):
     """Two one-member teams facing each other in `arena`."""
     arena = arena or _Arena()

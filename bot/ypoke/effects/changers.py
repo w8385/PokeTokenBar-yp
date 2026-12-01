@@ -200,6 +200,9 @@ class Ability(StatusMove):
     def targets_foe(self, move):
         return self.key not in ("role-play", "doodle")
 
+    def _aimed(self, move):
+        return True
+
     def _apply(self, move, user, foe, side, turn, arena, rng):
         after = self._after(user, foe)
         if after is None:

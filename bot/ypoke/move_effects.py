@@ -38,7 +38,7 @@ STATUS_EFFECTS = (
     "teleport", "parting-shot", "chilly-reception", "force-switch",
     "mirror-move", "copycat", "me-first", "nature-power", "mimic", "sketch",
     "stages", "growth", "stockpile", "charge", "no-retreat", "take-heart", "plus-minus", "grass-boost",
-    "venom-drench", "acupressure", "psych-up", "topsy-turvy", "stage-swap", "stat-swap",
+    "minimize", "defense-curl", "autotomize", "venom-drench", "acupressure", "psych-up", "topsy-turvy", "stage-swap", "stat-swap",
     "baton-pass", "metronome", "assist",
 )
 # Damaging moves the chooser may pick for their effect, like a status move.

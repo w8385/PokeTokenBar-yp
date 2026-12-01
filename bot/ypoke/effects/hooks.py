@@ -40,6 +40,7 @@ HOOKS = {
     "modify_stat": "item, then ability: multiplies a stat after its stage (paralysis halves Speed in between)",
     "modify_foe_stat": "ability: multiplies a stat of the foe facing its holder, last (Sword of Ruin)",
     "modify_weight": "ability, then item: multiplies its holder's weight (Heavy Metal, Float Stone)",
+    "lightens": "state: the hectograms its holder's weight loses before `modify_weight` (Autotomize)",
     "field_stat": "ability: multiplies a stat in a weather or terrain, after `modify_stat`",
     "side_stat": "state: multiplies a stat of the Pokémon on its side, last",
     "stage_factor": "ability: multiplies every stat stage change on its holder before the guards (Contrary's -1, Simple's 2)",
@@ -137,6 +138,8 @@ HOOKS = {
     "caps_effectiveness": "ability: how well a move that can hit its holder does, in place of the type chart's "
                           "(Tera Shell)",
     "sure_hit": "state: the moves of the given user hit its holder without an accuracy draw (Lock-On)",
+    "sure_hit_by": "state: this move hits its holder without an accuracy draw, though not while it hides (Minimize "
+                   "on Stomp)",
     "grounds": "state, or item for its holder only: grounds every Pokémon, so Ground moves hit Flying types and Levitate",
     "hits_airborne": "move: a Ground move that hits a Flying type or a floating Pokémon (Thousand Arrows)",
     "lifts":"state: its holder floats over Ground moves and is not grounded (Magnet Rise)",
@@ -172,7 +175,7 @@ HOOKS = {
     "modify_damage_dealt": "ability: multiplies damage its holder deals a foe, with the target's ability",
     "modify_damage": "item: multiplies damage its holder deals, last",
     "screen": "state: multiplies damage to its side; the lowest one counts, and a critical hit passes it",
-    "takes_more": "state: multiplies the damage a foe's move deals its holder, last (Glaive Rush)",
+    "takes_more": "state: multiplies the damage a foe's move deals its holder, last (Glaive Rush, Minimize on Stomp)",
     "infiltrates": "ability: its holder's moves pass screens, Safeguard and Mist",
     "resists": "item: halves the first hit and is used up",
     "takes_hit": "state, then ability: takes a hit's damage in its holder's place (Substitute, Disguise); a state "
@@ -247,6 +250,8 @@ HOOKS = {
     "tries": "move: acts as its user tries it, after PP and before it can fail or miss (Showdown's onTryMove: "
              "Echoed Voice)",
     "pays_hp": "move: its user pays HP once the move is used, hit or miss (Steel Beam); returns the change",
+    "once_used": "move: acts on its user once the move is used, hit, miss, blocked or failed, but not when the user "
+                 "could not act (Showdown's onAfterMove: Spit Up); returns the changes",
     "faints_user":"move: its user faints once it is used",
     "prevents_self_ko": "ability: a foe's self-KO move fails on its holder and does not faint its user (Damp)",
     "copies_dance": "ability: its holder repeats a dance the foe facing it just used (Dancer)",

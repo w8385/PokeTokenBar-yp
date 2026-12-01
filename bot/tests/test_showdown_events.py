@@ -15,7 +15,7 @@ EVENT_HOOKS = {
         "onDamage": {"spares"},
         "onAfterHit": {"after_hit"},
         "onAfterMoveSecondarySelf": {"after_move_secondary_self"},
-        "onAfterMove": {"after_move"},
+        "onAfterMove": {"after_move", "once_used"},
         "condition:onTryPrimaryHit": {"takes_hit"},
         "condition:onDamage": {"endures"},
         "condition:onDamagingHit": set(),

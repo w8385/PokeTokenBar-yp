@@ -7,7 +7,7 @@ from dataclasses import replace
 from ypoke import battle, battle_data, move_power
 from ypoke.effects import hooks, register
 from ypoke.effects.moves import StatusMove
-from ypoke.effects.stats import Stages, arg, guarded, shift
+from ypoke.effects.stats import Stages, arg, guarded, shift, spend_stockpile
 
 LOW_HP = 2
 LAST_RESORT = 4
@@ -118,22 +118,19 @@ class Roost(Heal):
 
 @register("moves", "swallow")
 class Swallow(Heal):
-    """Spends the Stockpile count, even at full HP: a quarter, half or all of the HP, and the Defense and Sp. Def it
+    """Spends the Stockpile count, even at full HP: a quarter, half or all of the HP, and the stages its layers
     raised."""
 
     def wanted(self, move, team, foes, side, arena, weather):
         return team.active.memory.get("stockpile", 0) > 0 and super().wanted(move, team, foes, side, arena, weather)
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
-        count = user.memory.get("stockpile", 0)
-        if not count:
+        if not user.memory.get("stockpile", 0):
             return "", ()
         healed = user.hp < user.max_hp
         if healed:
             restore(user, self._amount(move, user, foe, arena))
-        del user.memory["stockpile"]
-        return ("heal" if healed else ""), tuple(change for key in ("defense", "special_defense")
-                                                 if (change := shift(user, side, key, -count)) is not None)
+        return ("heal" if healed else ""), spend_stockpile(user, side)
 
     def _amount(self, move, user, foe, arena):
         count = user.memory.get("stockpile", 0)

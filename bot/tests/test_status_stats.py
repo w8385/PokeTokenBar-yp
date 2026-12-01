@@ -127,7 +127,7 @@ def test_the_stage_copies_swap_invert_and_copy_the_foes_stages():
     user, foe, arena = fighters()
     foe.stages.update(attack=2, evasion=1)
     assert resolve(user, foe, PSYCH_UP, arena).effect == "psych-up" and user.stages == foe.stages
-    assert resolve(user, foe, PSYCH_UP, arena).failed
+    assert resolve(user, foe, PSYCH_UP, arena).effect == "psych-up"
     user.stages = dict.fromkeys(battle.STAGES, 0)
     assert resolve(user, foe, POWER_SWAP, arena).effect == "stage-swap"
     assert user.stages["attack"] == 2 and user.stages["evasion"] == 0 and foe.stages["attack"] == 0

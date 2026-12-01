@@ -8,7 +8,7 @@ from ypoke.effects import Handler, elsewhere, hooks, register
 
 
 class StatusMove(Handler):
-    """A status move draws for accuracy, then acts; `_apply` returns what it did ("" when it failed) and the changes.
+    """A status move that lands on the foe draws for accuracy (one on its user or the field never misses), then acts; `_apply` returns what it did ("" when it failed) and the changes.
     One that lands on the foe (`hits_foe`, or Showdown's `protect` flag) meets the foe's Substitute, and as a powder
     fails on a Grass type. Showdown's flags decide the rest: `reflectable` meets the foe's Magic Coat and Magic Bounce,
     `snatch` the foe's Snatch."""
@@ -16,12 +16,13 @@ class StatusMove(Handler):
     hits_foe = False
 
     def use(self, move, user, foe, side, turn, weather, arena, rng):
-        if (move.accuracy is not None and not battle._sure_hit(user, foe) and not self.never_misses(move, user)
+        lands = self.targets_foe(move) or move.flagged("protect")
+        if (self._aimed(move) and move.accuracy is not None and not battle._sure_hit(user, foe)
+                and not self.never_misses(move, user)
                 and rng.random() * 100 >= move.accuracy * battle._accuracy_stages(user, foe)):
             return {"missed": True}
         attacker = user
         taken = ""
-        lands = self.targets_foe(move) or move.flagged("protect")
         if lands:
             shield = next(iter(battle._field(foe, "shields", move, user)), "")
             if shield:
@@ -45,6 +46,10 @@ class StatusMove(Handler):
 
     def never_misses(self, move, user):
         return False
+
+    def _aimed(self, move) -> bool:
+        """Aimed at the foe, so it draws for accuracy."""
+        return self.targets_foe(move) or move.flagged("protect")
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
         raise NotImplementedError
