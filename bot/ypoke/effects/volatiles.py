@@ -243,13 +243,14 @@ class Taunt(State):
 @register("moves", "encore")
 class Encore(State):
     """For three turns (four when the foe has moved this turn) the foe repeats the move it used last, from this turn
-    on; it ends early once that move runs out of PP. Fails when the foe used no move or that move has no PP left.
-    Picked when that move is a status move or a weak hit on the user."""
+    on; it ends early once that move runs out of PP. Fails when the foe used no move, that move has no PP left, or
+    Showdown flags it `failencore`. Picked when that move is a status move or a weak hit on the user."""
 
     turns = 3
 
     def _ready(self, move, user, foe, arena):
-        return foe.last_used is not None and foe.pp[foe.last_used] > 0
+        last = last_move(foe)
+        return last is not None and foe.pp[foe.last_used] > 0 and not last.flagged("failencore")
 
     def _worth(self, move, user, foe, team, foes, weather):
         last = last_move(foe)

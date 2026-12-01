@@ -9,6 +9,7 @@ from ypoke.battle import Action, Move, VolatileEnd
 
 ENCORE, DISABLE, DESTINY_BOND, GRUDGE = data_move(227), data_move(50), data_move(194), data_move(288)
 FORESIGHT, ODOR_SLEUTH, MIRACLE_EYE, GROWL = data_move(193), data_move(316), data_move(357), data_move(45)
+METRONOME, TRANSFORM = data_move(118), data_move(144)
 KARATE_CHOP = Move("가라테촙", "fighting", 50, physical=True, accuracy=100, pp=25)
 WEAK_HIT = Move("약한기술", "normal", 10, physical=True, accuracy=100, pp=35)
 HUGE_HIT = Move("큰기술", "normal", 250, physical=True, accuracy=100, pp=5)
@@ -30,6 +31,15 @@ def test_disable_fails_when_the_foes_last_move_has_no_pp_left():
     assert resolve(user, foe, DISABLE, arena).failed and "disable" not in foe.volatiles
     foe.pp[0] = 1
     assert resolve(user, foe, DISABLE, arena).effect == "disable"
+
+
+@pytest.mark.parametrize(("last", "works"), ((GROWL, True), (ENCORE, False), (METRONOME, False), (TRANSFORM, False)))
+def test_encore_fails_on_a_move_showdown_flags_failencore(last, works):
+    teams, arena = pair((ENCORE,), foe_moves=(last,))
+    user, foe = teams[0].active, teams[1].active
+    foe.last_used = 0
+    assert ("encore" in foe.volatiles, resolve(user, foe, ENCORE, arena).failed) == (False, not works)
+    assert ("encore" in foe.volatiles) is works
 
 
 @pytest.mark.parametrize(("user_speed", "lasts"), ((SLOW, 4), (FAST, 3)))
