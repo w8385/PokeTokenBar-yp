@@ -21,8 +21,8 @@ def squad(user_moves, foe_moves=(TACKLE,), bench=True, user_types=("grass",)):
 def act(teams, arena, index=0):
     """The user's move and, when it switches the user out, the member that came in."""
     fighters = (teams[0].active, teams[1].active)
-    used = battle._act(1, 0, fighters, index, arena.weather, random.Random(0), arena)
-    if battle._pivots(teams[0], used, index):
+    used, acting = battle._act_with(1, 0, fighters, index, arena.weather, random.Random(0), arena)
+    if battle._pivots(teams[0], used, acting):
         battle._pivot(teams, 0, 1, arena, arena.weather, random.Random(0), [])
     return used, teams[0].active
 

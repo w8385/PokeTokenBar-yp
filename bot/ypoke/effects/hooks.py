@@ -58,6 +58,8 @@ HOOKS = {
     "clears_weather": "ability: the weather does nothing while its holder is out (Air Lock)",
     "own_weather": "ability: the weather its holder's own moves act in, in place of the field's (Mega Sol)",
     "calls": "move: the move used in its place, after PP (Metronome); None when the call fails",
+    "boosts_call": "move: the called move as the caller strikes with it (Me First's power); the plain called move "
+                   "is the one the user used",
     "charges": "move: its user charges (Solar Beam) or hides (Fly) this turn and hits on the next; returns the "
                 "`effect` it shows (\"\" to hit now) and the changes, or None to hit now",
     "retypes_move": "state: the type its holder's move takes, after the weather or terrain (Electrify)",
