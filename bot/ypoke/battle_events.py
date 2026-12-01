@@ -219,7 +219,8 @@ class YawnSleep:
 @dataclass(frozen=True)
 class VolatileTick:
     """A state on one Pokémon acted at the end of a turn or as a move landed: `kind` is its key, `hp` the share left
-    (Leech Seed, Wish, a Substitute taking a hit: then the doll's), `count` a countdown it showed (Perish Song)."""
+    (Leech Seed, Wish, a Substitute taking a hit: then the doll's), `count` a countdown it showed (Perish Song),
+    `effect` what else it did (a `narration.ABILITY_EFFECT_TEXT` key: Ingrain holding its holder in)."""
 
     turn: int
     side: int
@@ -228,6 +229,7 @@ class VolatileTick:
     hp: int = 100
     fainted: bool = False
     count: int | None = None
+    effect: str = ""
 
 
 @dataclass(frozen=True)

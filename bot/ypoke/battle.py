@@ -75,6 +75,8 @@ END_OF_TURN = ("cures", "status", "weather", "terrain", "items", "abilities", "v
                "rooms", "field", "winds", "replace")
 # `_Fighter.memory` key a phazing move sets on the Pokémon it drags out once the action ends.
 DRAGGED = "dragged-out"
+EJECTED = "ejected"
+EJECT_PACK = "eject-pack"
 STRUGGLE = Move("발버둥", None, 50, physical=True, id=165)
 CONFUSION_HIT = Move("혼란", None, CONFUSION_SELF_HIT_POWER, physical=True)
 
@@ -106,18 +108,22 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
         _enter_forms(teams[side], side, 1, events)
     events.extend(_enter_battle((teams[0].active, teams[1].active), weather, rng))
     _item_triggers(1, (teams[0].active, teams[1].active), events)
+    loser = _switch_outs(teams, 1, arena, weather, rng, events)
     turn = 0
-    loser: int | None = None
     while loser is None and turn < TURN_LIMIT:
         turn += 1
         arena.turn = turn
         for team in teams:
             team.start_turn()
-        _mega_evolutions(teams, turn, weather, rng, events)
+        evolved = _mega_evolutions(teams, turn, weather, rng, events)
         choosers = fighters = (teams[0].active, teams[1].active)
         choices =(_choose(teams, 0, arena, weather.kind), _choose(teams, 1, arena, weather.kind))
         for fighter, choice in zip(fighters, choices):
             fighter.choice = choice
+        if evolved:
+            loser = _switch_outs(teams, turn, arena, weather, rng, events)
+            if loser is not None:
+                break
         trick_room = arena.trick_room > 0
         claws = _quick_claws(turn, fighters, choices, weather.kind, rng, events, trick_room)
         for side in _turn_order(fighters, choices, rng, weather.kind, claws, trick_room):
@@ -158,15 +164,23 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
 
 def _end_of_turn(turn: int, teams: tuple["_Team", "_Team"], weather: "_Weather", arena: "_Arena", rng: random.Random,
                  events: list[Event]) -> int | None:
-    """Runs the `END_OF_TURN` steps in order; the side a step leaves with nobody to send out loses there."""
+    """Runs the `END_OF_TURN` steps in order; the side a step leaves with nobody to send out loses there. Before the
+    fainted are replaced, a Pokémon the steps took from over half its HP to half or less may switch out
+    (Emergency Exit)."""
     fighters = (teams[0].active, teams[1].active)
+    residual = tuple(fighter.hp for fighter in fighters)
     for step in END_OF_TURN:
+        if step == "replace":
+            for fighter, before in zip(fighters, residual):
+                _exits_below_half(fighter, before, settle=True)
+            events.extend(arena.log)
+            arena.log.clear()
         loser = _end_of_turn_step(step, turn, teams, fighters, weather, arena, rng, events)
         events.extend(arena.log)
         arena.log.clear()
         if loser is not None:
             return loser
-    return None
+    return _switch_outs(teams, turn, arena, weather, rng, events)
 
 
 def _end_of_turn_step(step: str, turn: int, teams: tuple["_Team", "_Team"], fighters: tuple["_Fighter", "_Fighter"],
@@ -270,39 +284,55 @@ def _replace_fainted(teams: tuple["_Team", "_Team"], turn: int, arena: "_Arena",
             foe = teams[1 - side].active
             if foe.hp > 0:
                 _append(events, hooks.ability(foe, "on_foe_fainted", foe))
-        standing = tuple(side for side in entering if _send_in(teams[side], side, turn, arena, events, rng))
+        standing = {side: before for side in entering
+                    if (before := _send_in(teams[side], side, turn, arena, events, rng)) is not None}
         if standing:
-            events.extend(_enter_battle((teams[0].active, teams[1].active), weather, rng, standing))
+            events.extend(_enter_battle((teams[0].active, teams[1].active), weather, rng, tuple(standing)))
+            for side, before in standing.items():
+                _exits_below_half(teams[side].active, before)
+            events.extend(arena.log)
+            arena.log.clear()
             _item_triggers(turn, (teams[0].active, teams[1].active), events)
 
 
 def _send_in(team: "_Team", side: int, turn: int, arena: "_Arena", events: list[Event], rng: random.Random,
-             member: int | None = None) -> bool:
+             member: int | None = None) -> int | None:
     """Brings in the next member (or `member`): the hazards on its side in the order they were set, then its forms.
-    False if the hazards knocked it out."""
+    Returns its HP before the hazards, None if they knocked it out."""
     returning = team.send_next(member)
     fighter = team.active
     fighter.entered_turn = turn
+    before = fighter.hp
     events.append(SendOut(turn, side, fighter.combatant.name, team.current))
     for hazard, layers in list(arena.hazards[side].items()):
         if fighter.hp > 0:
             _append(events, hooks.key("moves", hazard, "hazard", layers, fighter, side, turn, rng))
     if fighter.hp == 0:
-        return False
+        return None
     if not returning:
         _enter_forms(team, side, turn, events)
-    return True
+    return before
 
 
 def _switch_outs(teams: tuple["_Team", "_Team"], turn: int, arena: "_Arena", weather: "_Weather",
                  rng: random.Random, events: list[Event], pivoting: int | None = None) -> int | None:
-    """Once an action is over: the Pokémon marked to be dragged out go first, then the pivot move's user of side
-    `pivoting`, unless it was dragged out. Returns the side that ran out."""
+    """Once an action, the battle's start, a Mega Evolution or the end of the turn is over: an item that waits for
+    that point acts (Eject Pack), the Pokémon marked to be dragged out go, then those leaving on their own
+    (`EJECTED`), then the pivot move's user of side `pivoting` if it is still in. A newcomer's entry may mark more,
+    which go in the same order. Returns the side that ran out."""
     user = teams[pivoting].active if pivoting is not None else None
-    loser = _drag_out(teams, turn, arena, weather, rng, events)
-    if loser is None and user is not None and teams[pivoting].active is user:
-        loser = _pivot(teams, pivoting, turn, arena, weather, rng, events)
-    return loser
+    while True:
+        for side, team in enumerate(teams):
+            _append(events, hooks.item(team.active, "switch_point", team.active, side, turn))
+        present = (teams[0].active, teams[1].active)
+        loser = _drag_out(teams, turn, arena, weather, rng, events)
+        if loser is None:
+            loser = _eject(teams, turn, arena, weather, rng, events)
+        if loser is None and user is not None and teams[pivoting].active is user:
+            loser = _pivot(teams, pivoting, turn, arena, weather, rng, events)
+        user = None
+        if loser is not None or present == (teams[0].active, teams[1].active):
+            return loser
 
 
 def _pivot(teams: tuple["_Team", "_Team"], side: int, turn: int, arena: "_Arena", weather: "_Weather",
@@ -324,6 +354,18 @@ def _drag_out(teams: tuple["_Team", "_Team"], turn: int, arena: "_Arena", weathe
     return None
 
 
+def _eject(teams: tuple["_Team", "_Team"], turn: int, arena: "_Arena", weather: "_Weather", rng: random.Random,
+           events: list[Event]) -> int | None:
+    """A Pokémon marked to leave on its own (`EJECTED`) and still standing switches out for the next healthy member
+    of its group. Returns the side that ran out."""
+    for side, team in enumerate(teams):
+        if team.active.memory.pop(EJECTED, False) and team.active.hp > 0 and team.pivot_target() is not None:
+            loser = _switch(teams, side, team.pivot_target(), turn, arena, weather, rng, events)
+            if loser is not None:
+                return loser
+    return None
+
+
 def draggable(team: "_Team") -> list[int]:
     """The members a phazing move can drag in: those waiting in the active member's group, so a gym's finale
     member never comes in before its turn."""
@@ -333,20 +375,29 @@ def draggable(team: "_Team") -> list[int]:
 def _switch(teams: tuple["_Team", "_Team"], side: int, member: int, turn: int, arena: "_Arena", weather: "_Weather",
             rng: random.Random, events: list[Event]) -> int | None:
     """The active member leaves the field healthy and `member` comes in, through the hazards, then its entry
-    ability. Returns the side that ran out when the hazards knock out its last member."""
+    ability; a hazard that took it to half its HP or less may switch it out again (Emergency Exit). Returns the side
+    that ran out when the hazards knock out its last member."""
     team = teams[side]
     team.bench_active()
     events.extend(arena.log)
     arena.log.clear()
-    if _send_in(team, side, turn, arena, events, rng, member):
-        events.extend(_enter_battle((teams[0].active, teams[1].active), weather, rng, (side,)))
-        return None
-    return _exhausted(teams, (side,))
+    before = _send_in(team, side, turn, arena, events, rng, member)
+    if before is None:
+        return _exhausted(teams, (side,))
+    events.extend(_enter_battle((teams[0].active, teams[1].active), weather, rng, (side,)))
+    _exits_below_half(team.active, before)
+    events.extend(arena.log)
+    arena.log.clear()
+    return None
 
 
 def _pivots(team: "_Team", action: Action, move: Move) -> bool:
-    """A pivot move that hit switches its user out when a healthy member of its group is waiting."""
+    """A pivot move that hit switches its user out when a healthy member of its group is waiting, unless a Red Card
+    drags the user out or a Pokémon leaving on its own (Eject Button, Emergency Exit) takes the switch."""
     if action.missed or action.failed or action.multiplier == 0 or action.attacker_fainted:
+        return False
+    user = team.active
+    if DRAGGED in user.memory or any(EJECTED in other.active.memory for other in user.arena.teams):
         return False
     return hooks.move(move, "switches_user_out", default=False) and team.pivot_target() is not None
 
@@ -466,12 +517,12 @@ def _mega_evolve(team: "_Team", side: int, turn: int, events: list[Event]) -> No
 
 
 def _mega_evolutions(teams: tuple["_Team", "_Team"], turn: int, weather: "_Weather", rng: random.Random,
-                     events: list[Event]) -> None:
+                     events: list[Event]) -> bool:
     """The start of a turn: each active member whose form is ready takes it, the faster first, and its new ability
-    acts as if it had just entered (Mega Charizard Y's Drought)."""
+    acts as if it had just entered (Mega Charizard Y's Drought). True when one did."""
     ready = tuple(side for side in (0, 1) if _mega_ready(teams[side], at_entry=False))
     if not ready:
-        return
+        return False
     order = ready
     if len(ready) == 2:
         speeds = [team.active.stat("speed") for team in teams]
@@ -480,6 +531,7 @@ def _mega_evolutions(teams: tuple["_Team", "_Team"], turn: int, weather: "_Weath
         _mega_evolve(teams[side], side, turn, events)
         events.extend(_enter_battle((teams[0].active, teams[1].active), weather, rng, (side,)))
     _item_triggers(turn, (teams[0].active, teams[1].active), events)
+    return True
 
 
 def _enter_battle(fighters: tuple[_Fighter, _Fighter], weather: _Weather, rng: random.Random,
@@ -666,8 +718,10 @@ def _act_with(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: 
         if arena is not None:
             arena.last_move, arena.last_move_turn = acting, turn
         damped = _damped(fighters[side], acting)
+        before = fighters[side].hp
         paid = hooks.move(acting, "pays_hp", fighters[side]) if (
             not action.failed or action.blocked) and not damped else None
+        _exits_below_half(fighters[side], before)
         if paid is not None:
             action = replace(action, changes=(*action.changes, paid), attacker_hp=fighters[side].hp_percent,
                              attacker_fainted=fighters[side].hp == 0)
@@ -879,19 +933,29 @@ def _strike(turn: int, side: int, attacker: _Fighter, defender: _Fighter, move: 
     if whiffed is not None:
         return whiffed
     volley = _land_hits(turn, side, attacker, defender, move, aim, weather, rng, result)
+    struck_from = defender.hp + result.total_damage
     hit = _hit(side, turn, attacker, defender, move, result, result.hits[-1] if result.landed else HitResult(),
                volley.multiplier, rng)
     changes, ability = _after_hits(turn, side, attacker, defender, move, volley)
     added = not result.sheer_forced
+    pivoting = result.landed and hooks.move(move, "switches_user_out", default=False)
+    before = attacker.hp
     recoil, drained = _recoil_or_drain(turn, side, attacker, defender, move, result.total_damage + result.absorbed)
+    _exits_below_half(attacker, before)
+    with _ability_ignored(attacker, defender, move):
+        hooks.move(move, "forces_switch", attacker, defender, result)
     after_item = _defender_item_effect(hit) if result.landed and added else ""
     defender_item = volley.endured or volley.answered or after_item or volley.berry or volley.resisted
     if result.landed and added:
         _announce(defender, hooks.ability(defender, "after_move_secondary", hit))
+        _exits_below_half(defender, struck_from, settle=True)
     with _ability_ignored(attacker, defender, move):
         changes = (*changes, *_answers(
             added and hooks.move(move, "after_move_secondary_self", attacker, defender, result)))
+    before = attacker.hp
     attacker_item = _attacker_item_effect(attacker, defender, result, drained)
+    if not pivoting or EJECTED in defender.memory:
+        _exits_below_half(attacker, before)
     if result.landed and added:
         _announce(attacker, hooks.ability(attacker, "after_move_secondary_self", attacker, defender, result))
     with _ability_ignored(attacker, defender, move):
@@ -1074,10 +1138,20 @@ def _answer_hit(hit: "Hit", volley: _Volley) -> None:
         volley.blocked_by = volley.blocked_by or blocked_by
         _announce(attacker, hooks.ability(attacker, "adds_secondary", hit))
         _announce(attacker, hooks.item(attacker, "adds_secondary", hit))
+    before = attacker.hp
     with _answering(defender):
         _damaging_hit(hit, volley)
+    if not hooks.move(move, "switches_user_out", default=False):
+        _exits_below_half(attacker, before)
     if attacker.hp > 0 and added:
         volley.changes.extend(_answers(hooks.move(move, "after_hit", attacker, defender, current)))
+
+
+def _exits_below_half(fighter: _Fighter, before: int, settle: bool = False) -> None:
+    """Showdown's EmergencyExit event, which no ability-ignoring move skips: `fighter` fell from `before` HP; `settle`
+    lets its item answer the fall first."""
+    with _answering(fighter):
+        _announce(fighter, hooks.ability(fighter, "drops_below_half", fighter, before, settle))
 
 
 @contextmanager
@@ -1228,7 +1302,9 @@ def _recoil_free(fighter: "_Fighter") -> bool:
 
 
 def _crash(attacker: _Fighter, move: Move) -> tuple[Change, ...]:
+    before = attacker.hp
     crash = hooks.move(move, "crashes", attacker)
+    _exits_below_half(attacker, before)
     return () if crash is None else (crash,)
 
 
@@ -1426,8 +1502,10 @@ def shift_stage(fighter: _Fighter, side: int, key: str, stages: int, *, guarded:
     fighter.stages[key] = max(-MAX_STAGE, min(MAX_STAGE, before + stages))
     if fighter.stages[key] == before:
         return None
-    fighter.lowered = fighter.lowered or fighter.stages[key] < before
     fighter.raised = fighter.raised or fighter.stages[key] > before
+    if fighter.stages[key] < before:
+        fighter.lowered = True
+        hooks.item(fighter, "after_drop", fighter)
     change = Change(side, fighter.combatant.name, key, fighter.stages[key] - before)
     if by_foe:
         _announce(fighter, hooks.ability(fighter, "on_stat_lowered", fighter, side))
