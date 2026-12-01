@@ -2,8 +2,9 @@
 the target, leave a state on it, or take a type from the user. The states they leave count down like the status
 moves' (`fighter.volatiles[key]` holds the turns left). `user`, `target` and `fighter` are `battle._Fighter`s."""
 
-from ypoke import battle, move_power
+from ypoke import battle, items, move_power
 from ypoke.effects import Handler, hooks, register
+from ypoke.effects.ability_damage import sheer_forced
 from ypoke.effects.changers import CANT_SUPPRESS, reshape, shielded
 from ypoke.effects.item_moves import hold, received, yields
 from ypoke.effects.secondary import afflict
@@ -21,6 +22,7 @@ THROAT_CHOP_TURNS = 2
 HEAL_BLOCK_TURNS = 2
 GRAV_APPLE_BOOST = 1.5
 LIFTING_STATES = ("magnet-rise", "telekinesis")
+STOLEN = "spectral-thief-stolen"
 
 
 @register("moves", "steal-item")
@@ -59,16 +61,16 @@ class EatBerry(Handler):
 
 @register("moves", "burn-berry")
 class BurnBerry(Handler):
-    """Incinerate burns up the target's berry."""
+    """Incinerate burns up the target's berry or gem."""
 
     by_id = True
 
     def secondary(self, move, user, target, side, rng):
-        berry = target.item
-        if not hooks.has("items", berry, "eaten") or move_power.kept(target):
+        item = target.item
+        if not (hooks.has("items", item, "eaten") or item in items.GEMS) or move_power.kept(target):
             return ()
         hold(target, None)
-        log(user).append(battle.ItemEffect(turn(user), 1 - side, target.combatant.name, berry, "burnt"))
+        log(user).append(battle.ItemEffect(turn(user), 1 - side, target.combatant.name, item, "burnt"))
         return ()
 
 
@@ -85,23 +87,27 @@ class FellStinger(Handler):
 
 @register("moves", "spectral-thief")
 class SpectralThief(Handler):
-    """Takes the target's raised stages before the damage, unless the target is immune."""
+    """Takes the target's raised stages once the move lands, before the damage. `before_hit` only notes the target,
+    as `draws` runs after the immunity and accuracy checks but is not told the target."""
 
     by_id = True
 
     def before_hit(self, move, user, target):
-        weather = user.arena.weather.kind if user.arena is not None else None
-        if battle._multiplier(move, target, weather) == 0:
+        user.memory[self.key] = target
+
+    def draws(self, move, user, rng):
+        target = user.memory.pop(self.key, None)
+        if target is None:
             return
         stolen = []
         for key, stage in target.stages.items():
             if stage > 0:
                 target.stages[key] = 0
                 stolen.append(shift(user, user.side, key, stage))
-        user.memory[self.key] = tuple(change for change in stolen if change is not None)
+        user.memory[STOLEN] = tuple(change for change in stolen if change is not None)
 
     def after_move(self, move, user, target, result):
-        return user.memory.pop(self.key, ())
+        return user.memory.pop(STOLEN, ())
 
 
 @register("moves", "clear-smog")
@@ -117,19 +123,21 @@ class ClearSmog(Handler):
 
 @register("moves", "smack-down")
 class SmackDown(Handler):
-    """Smack Down and Thousand Arrows bring a floating target down until it switches out, and one flying up (Fly)
-    down before it strikes."""
+    """Smack Down and Thousand Arrows bring an airborne target down until it switches out, and one flying up (Fly)
+    down before it strikes. A target already grounded, or floating only on an Air Balloon, gets no state."""
 
     by_id = True
 
     def secondary(self, move, user, target, side, rng):
         hiding = target.volatiles.get("semi-invulnerable")
         flying = hiding is not None and arg(hiding, "where") == "flying"
-        floating = flying or not battle._grounded(target)
+        lifted = any(state in target.volatiles for state in LIFTING_STATES)
+        if not (flying or lifted or _airborne(target)):
+            return ()
         for state in (*LIFTING_STATES, *("semi-invulnerable",) * flying):
             target.volatiles.pop(state, None)
         target.volatiles[self.key] = True
-        return (battle.Change(1 - side, target.combatant.name, "grounded"),) if floating else ()
+        return (battle.Change(1 - side, target.combatant.name, "grounded"),)
 
     def grounds(self, name):
         return True
@@ -150,7 +158,7 @@ class Countdown(Handler):
     turns = 0
 
     def secondary(self, move, user, target, side, rng):
-        if self.key in target.volatiles or not self._lands(user, target):
+        if self.key in target.volatiles or secondary_blocked(move, user, target):
             return ()
         target.volatiles[self.key] = self.turns or True
         return (battle.Change(1 - side, target.combatant.name, self.key),)
@@ -164,9 +172,6 @@ class Countdown(Handler):
                 end = battle.VolatileEnd(turn, side, fighter.combatant.name, name)
                 return end if tick is None else (tick, end)
         return tick
-
-    def _lands(self, user, target) -> bool:
-        return True
 
     def _tick(self, fighter, side, turn):
         return None
@@ -198,12 +203,26 @@ class SaltCure(Countdown):
 
 @register("moves", "syrup-bomb")
 class SyrupBomb(Countdown):
-    """The target's Speed drops one stage at each of the next three ends of turn."""
+    """The target's Speed drops one stage at each of the next three ends of turn, a drop by the user, until the user
+    leaves the field."""
 
     turns = SYRUP_TURNS
 
+    def secondary(self, move, user, target, side, rng):
+        changes = super().secondary(move, user, target, side, rng)
+        if changes:
+            user.memory[self.key] = target.memory[self.key] = object()
+        return changes
+
+    def volatile_end(self, name, fighter, side, turn, rng):
+        if not _source_in(fighter, side, self.key):
+            del fighter.volatiles[name]
+            return battle.VolatileEnd(turn, side, fighter.combatant.name, name)
+        return super().volatile_end(name, fighter, side, turn, rng)
+
     def _tick(self, fighter, side, turn):
-        shift(fighter, side, "speed", -1)
+        by = fighter.arena.foe_of(fighter) if fighter.arena is not None else None
+        shift(fighter, side, "speed", -1, guarded=battle._stats_guarded(fighter), by=by)
         return ticked(fighter, side, turn, self.key)
 
 
@@ -214,7 +233,7 @@ class PsychicNoise(Handler):
     by_id = True
 
     def secondary(self, move, user, target, side, rng):
-        if "heal-block" in target.volatiles:
+        if "heal-block" in target.volatiles or secondary_blocked(move, user, target):
             return ()
         target.volatiles["heal-block"] = HEAL_BLOCK_TURNS
         return (battle.Change(1 - side, target.combatant.name, "heal-block"),)
@@ -238,7 +257,7 @@ class EerieSpell(Handler):
     by_id = True
 
     def secondary(self, move, user, target, side, rng):
-        if target.last_used is None or target.pp[target.last_used] == 0:
+        if target.last_used is None or target.pp[target.last_used] == 0 or secondary_blocked(move, user, target):
             return ()
         target.pp[target.last_used] = max(0, target.pp[target.last_used] - EERIE_SPELL_PP)
         return (battle.Change(1 - side, target.combatant.name, "spite"),)
@@ -268,7 +287,8 @@ class IfRaised(Handler):
 
     def secondary(self, move, user, target, side, rng):
         before = target.turn_stages or {}
-        if not any(stage > before.get(key, 0) for key, stage in target.stages.items()):
+        raised = any(stage > before.get(key, 0) for key, stage in target.stages.items())
+        if not raised or secondary_blocked(move, user, target):
             return ()
         landed = afflict(arg(move, "ailment"), user, target, side, rng)
         return () if landed is None else (landed,)
@@ -293,7 +313,7 @@ class LosesType(Handler):
 @register("moves", "wakes-target")
 class WakesTarget(Handler):
     """Smelling Salts and Wake-Up Slap double their power on a target with `args.status`, then cure it; Sparkling Aria
-    (`args.power` 1) only cures a burn."""
+    (`args.power` 1) only cures a burn, which Shield Dust keeps (a secondary there, a direct effect for the others)."""
 
     by_id = True
 
@@ -301,7 +321,7 @@ class WakesTarget(Handler):
         return power * arg(move, "power", 2) if battle._status_of(scene.target) == arg(move, "status") else power
 
     def secondary(self, move, user, target, side, rng):
-        if target.status != arg(move, "status"):
+        if target.status != arg(move, "status") or secondary_blocked(move, user, target):
             return ()
         target.status, target.sleep_left = None, 0
         return (battle.Change(1 - side, target.combatant.name, "cure"),)
@@ -334,6 +354,27 @@ class GravApple(Handler):
     def base_power(self, move, power, scene):
         arena = scene.user.arena
         return power * GRAV_APPLE_BOOST if arena is not None and arena.gravity else power
+
+
+def secondary_blocked(move, user, target) -> bool:
+    """The target's Shield Dust or Covert Cloak keeps off the move's Showdown `secondaries`, not its other effects."""
+    return sheer_forced(move) and battle._chance_scale(move, user, target) == 0
+
+
+def _airborne(fighter) -> bool:
+    """A Flying type or Levitate holder that no state or item grounds (Gravity, Ingrain, Iron Ball)."""
+    floats = "flying" in fighter.combatant.types or hooks.ability(fighter, "airborne", default=False)
+    return floats and not (any(battle._field(fighter, "grounds")) or hooks.item(fighter, "grounds", default=False))
+
+
+def _source_in(fighter, side: int, key: str) -> bool:
+    """Whether the foe that left `key` on `fighter` is still in: the foe facing it carries the same token."""
+    teams = fighter.arena.teams if fighter.arena is not None else None
+    if not teams:
+        return True
+    source = teams[1 - side].active
+    token = fighter.memory.get(key)
+    return token is not None and source.hp > 0 and source.memory.get(key) is token
 
 
 def log(fighter) -> list:
