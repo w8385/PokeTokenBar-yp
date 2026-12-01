@@ -653,6 +653,30 @@ extension L {
                      "Golpes aos quais seu tipo é imune passam a atingi-lo.",
                      "Attacken, gegen die sein Typ immun ist, treffen ihn.",
                      "Атаки, к которым его тип невосприимчив, по нему попадают.")
+        case .redCard:
+            return t("공격을 맞으면 그 상대를 교체시키고 없어져요.", "When an attack hits it, the attacker is switched out, then it is used up.",
+                     "攻撃を受けると相手を交代させ、なくなります。",
+                     "Al recibir un ataque, obliga al atacante a cambiar y se consume.",
+                     "Quand une attaque le touche, l'attaquant est remplacé, puis elle est consommée.",
+                     "Ao ser atingido, força o atacante a trocar e é consumido.",
+                     "Wird er von einer Attacke getroffen, muss der Angreifer weichen, dann wird sie verbraucht.",
+                     "При попадании атаки атакующий меняется, затем карта расходуется.")
+        case .ejectButton:
+            return t("공격을 맞으면 동료와 교체되고 없어져요.", "When an attack hits it, it switches out for a teammate, then is used up.",
+                     "攻撃を受けると味方と交代し、なくなります。",
+                     "Al recibir un ataque, cambia por un compañero y se consume.",
+                     "Quand une attaque le touche, il est remplacé par un coéquipier, puis le bouton est consommé.",
+                     "Ao ser atingido, troca por um aliado e é consumido.",
+                     "Wird er von einer Attacke getroffen, wechselt er aus, dann wird der Knopf verbraucht.",
+                     "При попадании атаки покемон меняется на союзника, затем кнопка расходуется.")
+        case .ejectPack:
+            return t("능력이 떨어지면 동료와 교체되고 없어져요.", "When a stat drops, it switches out for a teammate, then is used up.",
+                     "能力が下がると味方と交代し、なくなります。",
+                     "Si baja una de sus características, cambia por un compañero y se consume.",
+                     "Si une de ses stats baisse, il est remplacé par un coéquipier, puis le sac est consommé.",
+                     "Se um atributo cai, troca por um aliado e é consumido.",
+                     "Sinkt ein Statuswert, wechselt er aus, dann wird die Tasche verbraucht.",
+                     "При понижении характеристики покемон меняется на союзника, затем рюкзак расходуется.")
         default: return nil
         }
     }
