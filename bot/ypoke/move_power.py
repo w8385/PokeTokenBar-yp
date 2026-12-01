@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 
 from ypoke import items, tera_forms
 from ypoke.effects import hooks
+from ypoke.fighter import _sheltered
 from ypoke.mega_stones import mega_form_id
 
 SOLAR_BEAM = 76
@@ -58,10 +59,10 @@ EFFECT_KEYS = frozenset({
 
 
 def typed(move, weather: str | None, user=None):
-    """Weather Ball takes the weather's type and Terrain Pulse its grounded `user`'s terrain's; any other move comes
-    back as it is. The user's ability may then change its type (Pixilate)."""
+    """Weather Ball takes the type of the weather on its `user` and Terrain Pulse its grounded `user`'s terrain's;
+    any other move comes back as it is. The user's ability may then change its type (Pixilate)."""
     if user is not None:
-        weather = hooks.ability(user, "own_weather", weather, default=weather)
+        weather = weather_on(user, user, weather)
     moved = hooks.move(move, "modify_type", weather, user, default=move)
     kind = None if user is None else hooks.ability(user, "retypes", moved)
     return moved if kind is None or kind == moved.type else replace(moved, type=kind)
@@ -70,9 +71,16 @@ def typed(move, weather: str | None, user=None):
 def power(move, user, target, weather: str | None, multiplier: float, hit: int | None = None) -> float:
     """`multiplier` is the type effectiveness on `target`; `hit` the 0-based hit of a multi-hit move, None for the
     mean hit."""
-    scene = Scene(user, target, hooks.ability(user, "own_weather", weather, default=weather), multiplier, hit,
-                  move.max_hits)
+    scene = Scene(user, target, weather_on(user, user, weather), multiplier, hit, move.max_hits)
     return hooks.move(move, "base_power", move.power, scene, default=move.power)
+
+
+def weather_on(fighter, mover, weather: str | None) -> str | None:
+    """The field's `weather` as it acts on `fighter` while `mover` moves, as Showdown's `effectiveWeather`: the
+    mover's ability may set its own (Mega Sol), else `fighter`'s item may keep sun and rain off it (Utility
+    Umbrella)."""
+    sheltered = _sheltered(fighter, weather)
+    return hooks.ability(mover, "own_weather", sheltered, default=sheltered)
 
 
 def holds_removable_item(fighter) -> bool:

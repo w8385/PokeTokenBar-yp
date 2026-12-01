@@ -45,10 +45,10 @@ def test_booster_energy_stays_in_sun_and_on_a_holder_without_a_paradox_ability()
 
 
 def test_utility_umbrella_keeps_sun_off_the_moves_that_hit_its_holder_its_stats_and_its_charge_moves():
-    _, holder, arena = holding(foe_ability="chlorophyll", foe_item="utility-umbrella")
+    user, holder, arena = holding(foe_ability="chlorophyll", foe_item="utility-umbrella")
     _, plain, _ = holding(foe_ability="chlorophyll")
-    assert battle._weather_boost(EMBER, "sun", holder) == 1.0
-    assert battle._weather_boost(EMBER, "sun", plain) == battle.WEATHER_MOVE_BOOST["sun"]["fire"]
+    assert battle._weather_boost(EMBER, "sun", user, holder) == 1.0
+    assert battle._weather_boost(EMBER, "sun", user, plain) == battle.WEATHER_MOVE_BOOST["sun"]["fire"]
     assert holder.stat("speed", "sun") == holder.stat("speed", None) < plain.stat("speed", "sun")
     arena.weather.kind = "sun"
     assert resolve(holder, arena.teams[0].active, SOLAR_BEAM, arena).effect == "charge-turn"

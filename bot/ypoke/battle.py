@@ -743,8 +743,8 @@ def _resolve_with(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], ind
     if called is None:
         return Action(turn, side, *names, move.name, failed=True, recovered=recovered, defender_hp=defender.hp_percent,
                       attacker_hp=attacker.hp_percent), move
-    effect, charged = (None if readied else hooks.move(called, "charges", attacker, side, _sheltered(
-        attacker, _move_weather(attacker, weather.kind)))) or ("", ())
+    effect, charged = (None if readied else hooks.move(called, "charges", attacker, side, move_power.weather_on(
+        attacker, attacker, weather.kind))) or ("", ())
     if effect:
         return Action(turn, side, *names, called.name, effect=effect, changes=charged, recovered=recovered,
                       defender_hp=defender.hp_percent, attacker_hp=attacker.hp_percent), called
@@ -936,11 +936,12 @@ def _held_off(turn: int, side: int, attacker: _Fighter, defender: _Fighter, move
 def _aim(attacker: _Fighter, defender: _Fighter, move: Move, weather: _Weather) -> _Aim:
     """The move's effectiveness on the defender, its accuracy and whether it rolls for it."""
     multiplier = _multiplier(move, defender, weather.kind)
+    aimed = move_power.weather_on(defender, attacker, weather.kind)
     accuracy = hooks.move(move, "own_accuracy", attacker, defender)
     if accuracy is None:
-        accuracy = _accuracy(attacker, defender, move)
+        accuracy = _accuracy(attacker, defender, move, aimed)
     attacker.primed = None
-    checks = (move.accuracy is not None and not hooks.move(move, "skips_accuracy", weather.kind, default=False)
+    checks = (move.accuracy is not None and not hooks.move(move, "skips_accuracy", aimed, default=False)
               and not _sure_hit(attacker, defender))
     return _Aim(multiplier, accuracy, checks)
 
@@ -1329,7 +1330,7 @@ def _unrolled_damage(attacker: _Fighter, defender: _Fighter, move: Move, multipl
     power = _power(attacker, defender, move, weather, multiplier, hit)
     damage = ((2 * level // 5 + 2) * power * attack / max(1, defense)) // DAMAGE_DIVISOR + 2
     return (
-        damage * _stab(attacker, move) * multiplier * _weather_boost(move, _move_weather(attacker, weather), defender)
+        damage * _stab(attacker, move) * multiplier * _weather_boost(move, weather, attacker, defender)
         * _damage_taken(attacker, defender, move, multiplier, critical) * _item_boost(attacker, move, multiplier)
         * _screen(attacker, defender, move, critical) * _exposed(attacker, defender)
     )
@@ -1615,7 +1616,9 @@ def _best_move(attacker: _Fighter, defender: _Fighter, weather: str | None) -> i
 def _surely_finishes(attacker: _Fighter, defender: _Fighter, move: Move, weather: str | None) -> bool:
     """Whether a hit with the lowest damage roll that cannot miss knocks the defender out."""
     move = move_power.typed(move, weather, attacker)
-    never_misses = move.accuracy in (None, 100) or hooks.move(move, "skips_accuracy", weather, default=False)
+    aimed = move_power.weather_on(defender, attacker, weather)
+    never_misses = (_base_accuracy(move, aimed) in (None, 100)
+                    or hooks.move(move, "skips_accuracy", aimed, default=False))
     multiplier = _multiplier(move, defender, weather)
     fixed = hooks.move(move, "fixed_damage", attacker, defender, None)
     if fixed is None:
@@ -1668,7 +1671,7 @@ def _move_score(attacker: _Fighter, defender: _Fighter, move: Move, weather: str
                 or hooks.move(move, "wasted", attacker, defender, default=False) or _sleeps_through(attacker, move)
                 or attacker.arena is not None and _doused(move, attacker.arena.weather)):
             return 0.0
-        share = hooks.move(move, "score_share", _sheltered(attacker, _move_weather(attacker, weather)), attacker,
+        share = hooks.move(move, "score_share", move_power.weather_on(attacker, attacker, weather), attacker,
                            default=1.0)
         return (_damage_score(attacker, defender, move, weather) * share
                 * _hp_kept(attacker, defender, move, weather))
@@ -1676,8 +1679,10 @@ def _move_score(attacker: _Fighter, defender: _Fighter, move: Move, weather: str
 
 def _damage_score(attacker: _Fighter, defender: _Fighter, move: Move, weather: str | None) -> float:
     attack, defense = _stats_for(attacker, defender, move, weather)
-    skips = move.accuracy is None or hooks.move(move, "skips_accuracy", weather, default=False)
-    accuracy = 100 if skips else hooks.move(move, "own_accuracy", attacker, defender, default=move.accuracy)
+    aimed = move_power.weather_on(defender, attacker, weather)
+    skips = move.accuracy is None or hooks.move(move, "skips_accuracy", aimed, default=False)
+    accuracy = 100 if skips else hooks.move(move, "own_accuracy", attacker, defender,
+                                            default=_base_accuracy(move, aimed))
     multiplier = _multiplier(move, defender, weather)
     fixed = hooks.move(move, "fixed_damage", attacker, defender, None)
     if fixed is not None:
@@ -1685,7 +1690,7 @@ def _damage_score(attacker: _Fighter, defender: _Fighter, move: Move, weather: s
     return (
         _power(attacker, defender, move, weather, multiplier) * _expected_hits(move, attacker, accuracy)
         * _expected_stab(attacker, move) * multiplier
-        * _weather_boost(move, _move_weather(attacker, weather), defender)
+        * _weather_boost(move, weather, attacker, defender)
         * _damage_taken(attacker, defender, move, multiplier, False)
         * _item_boost(attacker, move, multiplier)
         * accuracy * attack / max(1, defense) * _screen(attacker, defender, move, False) * _exposed(attacker, defender)
@@ -1741,19 +1746,16 @@ def _item_boost(attacker: _Fighter, move: Move, multiplier: float) -> float:
             * hooks.item(attacker, "streak_boost", attacker, move, default=1.0))
 
 
-def _weather_boost(move: Move, weather: str | None, defender: _Fighter) -> float:
-    """Sun and rain scale Fire and Water moves, unless the target's item keeps them off it (Utility Umbrella)."""
-    boost = WEATHER_MOVE_BOOST.get(_sheltered(defender, weather), {}).get(move.type, 1.0)
-    return hooks.move(move, "modify_weather_boost", weather, boost, default=boost)
+def _weather_boost(move: Move, weather: str | None, attacker: _Fighter, defender: _Fighter) -> float:
+    """Sun and rain scale Fire and Water moves by the weather on the target; a move that replaces that multiplier
+    reads the weather on its user (Hydro Steam)."""
+    boost = WEATHER_MOVE_BOOST.get(move_power.weather_on(defender, attacker, weather), {}).get(move.type, 1.0)
+    return hooks.move(move, "modify_weather_boost", move_power.weather_on(attacker, attacker, weather), boost,
+                      default=boost)
 
 
 def _doused(move: Move, weather: _Weather) -> bool:
     return weather.lasting and move.damaging and move.type == PRIMAL_DOUSED.get(weather.kind)
-
-
-def _move_weather(attacker: _Fighter, weather: str | None) -> str | None:
-    """The weather the attacker's own moves act in: its ability may set its own (Mega Sol)."""
-    return hooks.ability(attacker, "own_weather", weather, default=weather)
 
 
 def _power(attacker: _Fighter, defender: _Fighter, move: Move, weather: str | None, multiplier: float,
@@ -1839,14 +1841,20 @@ def _foe_field(fighter: _Fighter, hook: str, *args) -> list:
     return [answer for state in foe.volatiles if (answer := hooks.key("moves", state, hook, *args)) is not None]
 
 
-def _accuracy(attacker: _Fighter, defender: _Fighter, move: Move) -> float:
-    return ((move.accuracy or 0) * _accuracy_stages(attacker, defender, move)
+def _accuracy(attacker: _Fighter, defender: _Fighter, move: Move, weather: str | None = None) -> float:
+    """`weather` is the weather on the defender (`move_power.weather_on`)."""
+    return ((_base_accuracy(move, weather) or 0) * _accuracy_stages(attacker, defender, move)
             * (hooks.item(attacker, "accuracy_as_user", defender, default=1.0)
                * hooks.item(defender, "accuracy_as_target", default=1.0)
                * hooks.call("items", attacker.primed, "primed_accuracy", default=1.0))
             * math.prod(_field(attacker, "modify_accuracy"))
             * hooks.ability(attacker, "accuracy_as_user", move, default=1.0)
             * hooks.ability(defender, "accuracy_as_target", move, defender, default=1.0))
+
+
+def _base_accuracy(move: Move, weather: str | None) -> int | None:
+    """The move's accuracy before stages and items with `weather` on the target (Thunder's 50 in sun)."""
+    return hooks.move(move, "weather_accuracy", weather, default=None) or move.accuracy
 
 
 def _accuracy_stages(attacker: _Fighter, defender: _Fighter, move: Move | None = None) -> float:

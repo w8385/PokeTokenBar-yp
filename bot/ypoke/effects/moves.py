@@ -130,15 +130,14 @@ class WeatherMove(Handler):
 
 @register("moves", "always-hits-in")
 class AlwaysHitsIn(Handler):
-    """Never misses in its weathers; `args.accuracy_in` sets its accuracy in others (Thunder's 50 in sun)."""
+    """Never misses in its weathers; `args.accuracy_in` sets its accuracy in others (Thunder's 50 in sun). Both read
+    the weather on the target, so a target's Utility Umbrella keeps the plain accuracy."""
 
     def skips_accuracy(self, move, weather):
         return weather in move.always_hits_in
 
-    def modify_type(self, move, weather, user):
-        args = battle_data.table("moves").get(str(move.id), {}).get("args", {})
-        accuracy = args.get("accuracy_in", {}).get(weather)
-        return move if accuracy is None else replace(move, accuracy=accuracy)
+    def weather_accuracy(self, move, weather):
+        return battle_data.table("moves").get(str(move.id), {}).get("args", {}).get("accuracy_in", {}).get(weather)
 
 
 @register("moves", "always-crit")
