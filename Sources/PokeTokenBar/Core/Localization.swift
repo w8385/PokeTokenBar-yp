@@ -2249,6 +2249,16 @@ struct L {
                  "Méga-\(name)\(suffix)", "Mega-\(name)\(suffix)", "Mega-\(name)\(suffix)", "Мега-\(name)\(suffix)")
     }
     var megaAbilityLabel: String { t("특성", "Ability", "とくせい", "Habilidad", "Talent", "Habilidade", "Fähigkeit", "Способность") }
+    var megaRayquazaHint: String {
+        t("화룡점정을 배틀 기술로 고르고 메가스톤을 지니지 않으면 배틀에서 메가진화해요. 그때 박스에서는 메가 모습이고, 키우는 포켓몬·친구 포켓몬·대표 포켓몬으로 보일 때는 홈 화면, 플로팅 펫, 메뉴바에서도 메가 모습이에요.",
+          "With Dragon Ascent among its battle moves and no Mega Stone held, it Mega Evolves in battle. It then shows its Mega form in the Box, and as your raised, friend or representative Pokémon also on the home screen, floating pet and menu bar.",
+          "ガリョウテンセイをバトルのわざに選び、メガストーンを持たせていなければ、バトルでメガシンカします。そのときボックスではメガ姿で、育成中・ともだち・代表ポケモンとして表示されるときは、ホーム画面・フローティングペット・メニューバーでもメガ姿になります。",
+          "Con Ascenso Draco entre sus movimientos de combate y sin llevar Megapiedra, se megaevoluciona en combate. Entonces se ve en forma Mega en la Caja y, cuando se muestra como tu Pokémon criado, amigo o representativo, también en la pantalla de inicio, la mascota flotante y la barra de menús.",
+          "Avec Draco-Ascension parmi ses capacités de combat et sans Méga-Gemme tenue, il méga-évolue en combat. Il prend alors sa forme Méga dans la Boîte et, affiché comme Pokémon élevé, compagnon ou représentatif, aussi sur l'écran d'accueil, le compagnon flottant et la barre des menus.",
+          "Com Dragon Ascent entre seus golpes de batalha e sem Mega Pedra, ele Mega Evolui na batalha. Então aparece na forma Mega na Caixa e, quando exibido como seu Pokémon criado, amigo ou representativo, também na tela inicial, no mascote flutuante e na barra de menus.",
+          "Mit Zenitstürmer unter seinen Kampfattacken und ohne Mega-Stein mega-entwickelt es sich im Kampf. Dann zeigt es in der Box seine Mega-Form und, als aufgezogenes, Freund- oder repräsentatives Pokémon gezeigt, auch auf dem Startbildschirm, als schwebendes Pokémon und in der Menüleiste.",
+          "Если среди боевых приёмов есть Dragon Ascent, а мега-камня нет, он мега-эволюционирует в бою. Тогда он виден в мега-форме в Коробке, а когда показан как растущий, покемон-друг или основной, — и на главном экране, и у питомца на экране, и в строке меню.")
+    }
     var megaOncePerBattle: String {
         t("한 배틀에 한 마리만 메가진화해요. 앞선 포켓몬이 먼저 해요.",
           "Only one Pokémon per battle can Mega Evolve, and an earlier one goes first.",

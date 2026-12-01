@@ -15,12 +15,12 @@ struct BattleEntrySection: View {
         let lineup = BattleEntry.lineup(state: companion.state, slots: entry.slots)
         let duplicates = BattleEntry.duplicateItemHolders(state: companion.state, slots: entry.slots)
         let sameSpecies = BattleEntry.duplicateSpecies(state: companion.state, slots: entry.slots)
-        let megaLead = lineup.firstIndex { !sameSpecies.contains($0.id) && transformsInBattle($0) }
+        let megaHolder = BattleStatPreview.megaSlotHolder(in: lineup, benched: sameSpecies, store: companion)
         if lineup.isEmpty {
             rentalRow
         } else {
             ForEach(Array(lineup.enumerated()), id: \.element.id) { index, fighter in
-                entryRow(fighter: fighter, index: index, count: lineup.count, megaLead: megaLead,
+                entryRow(fighter: fighter, index: index, count: lineup.count, megaHolder: megaHolder,
                          benched: sameSpecies.contains(fighter.id))
                 if sameSpecies.contains(fighter.id) {
                     Text(l.battleSpeciesDuplicateWarning).font(.caption2).foregroundStyle(.orange)
@@ -72,30 +72,24 @@ struct BattleEntrySection: View {
         }
     }
 
-    /// A Mega Stone, the Stellar Crystal or a Primal orb on the right species; they share the once-per-battle slot.
-    private func transformsInBattle(_ fighter: BattleCandidate) -> Bool {
-        let id = speciesID(of: fighter)
-        let held = companion.heldItem(of: fighter.id)
-        return companion.megaStone(of: fighter.id, speciesID: id) != nil
-            || (held == .stellarCrystal && companion.teraForm(of: fighter.id, speciesID: id) != nil)
-            || (held.map(ItemKind.megaSlotItems.contains) == true && held?.holderSpeciesID == id)
-    }
-
     private func speciesID(of fighter: BattleCandidate) -> Int {
         BattleStatPreview.speciesID(of: fighter, in: companion)
     }
 
-    private func entryRow(fighter: BattleCandidate, index: Int, count: Int, megaLead: Int?,
+    private func entryRow(fighter: BattleCandidate, index: Int, count: Int, megaHolder: String?,
                           benched: Bool) -> some View {
         let dexEntry = companion.dexEntry(for: fighter)
         let speciesID = speciesID(of: fighter)
         let level = fighter.member.level
-        let mega = companion.megaStone(of: fighter.id, speciesID: speciesID)
-        let tera = companion.teraForm(of: fighter.id, speciesID: speciesID)
+        let slotTaken = megaHolder != nil && megaHolder != fighter.id
+        let forms = BattleStatPreview.forms(for: fighter, speciesID: speciesID, megaSlotTaken: slotTaken, in: companion)
+        let mega = forms.mega
+        let tera = forms.tera
         let megaSprite = mega?.spriteID ?? tera?.id
         let name = fighterName(fighter)
-        let statLines = BattleStatPreview.lines(for: fighter, speciesID: speciesID, in: companion)
+        let statLines = BattleStatPreview.lines(for: fighter, speciesID: speciesID, forms: forms, in: companion)
         let changesForm = mega != nil || tera?.stats != nil
+        let losesMega = slotTaken && !benched && BattleStatPreview.takesMegaSlot(fighter, in: companion)
         return VStack(alignment: .leading, spacing: 4) {
             row {
                 SpriteView(speciesID: megaSprite ?? speciesID, size: 56, animated: true, shiny: fighter.member.shiny,
@@ -121,7 +115,7 @@ struct BattleEntrySection: View {
                             Text(l.battleEntryRaising).font(.caption2).foregroundStyle(Color.accentColor)
                         }
                     }
-                    if let types = BattleStatPreview.types(for: fighter, speciesID: speciesID, in: companion) {
+                    if let types = BattleStatPreview.types(for: fighter, speciesID: speciesID, forms: forms, in: companion) {
                         TypeBadges(types: types, language: companion.language)
                     }
                 }
@@ -148,7 +142,7 @@ struct BattleEntrySection: View {
                     .buttonStyle(.borderless).font(.caption)
                     .help(l.battleTraining)                }
             }
-            if !statLines.isEmpty || changesForm {
+            if !statLines.isEmpty || changesForm || losesMega {
                 VStack(alignment: .leading, spacing: 2) {
                     ForEach(statLines, id: \.form) { line in
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -162,7 +156,7 @@ struct BattleEntrySection: View {
                     if let ability = mega?.abilityName(in: companion.language) {
                         Text("\(l.megaAbilityLabel): \(ability)")
                     }
-                    if changesForm, let megaLead, megaLead != index {
+                    if losesMega {
                         Text(l.megaOncePerBattle).foregroundStyle(.orange)
                     }
                 }

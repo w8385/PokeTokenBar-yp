@@ -71,6 +71,21 @@ struct MegaStone: Hashable, Sendable {
 
     static func stones(for speciesID: Int) -> [MegaStone] { all.filter { $0.speciesID == speciesID } }
 
+    static let dragonAscentMoveID = 620
+    /// Mega Rayquaza: no stone, so it is not in `all` and never in the shop, the bag or the Tower.
+    static let rayquaza = MegaStone(
+        "dragon-ascent", 384, 10079, ["dragon", "flying"], [105, 180, 100, 180, 100, 115],
+        "화룡점정|Dragon Ascent|ガリョウテンセイ|Ascenso Draco|Draco-Ascension|Zenitstürmer",
+        "델타스트림|Delta Stream|デルタストリーム|Ráfaga Delta|Souffle Delta|Delta-Wind")
+
+    /// The Mega form `speciesID` fights in, as the bot decides it: its own held stone, else Rayquaza's when
+    /// `moves` has Dragon Ascent and it holds no Mega Stone at all.
+    static func form(speciesID: Int, heldKey: String?, moves: [Int]) -> MegaStone? {
+        let held = heldKey.flatMap(stone(inventoryKey:))
+        if let held { return held.speciesID == speciesID ? held : nil }
+        return speciesID == rayquaza.speciesID && moves.contains(dragonAscentMoveID) ? rayquaza : nil
+    }
+
     private static let bySlug = Dictionary(uniqueKeysWithValues: all.map { ($0.slug, $0) })
 
     static let all: [MegaStone] = [
