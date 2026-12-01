@@ -276,9 +276,12 @@ HOOKS = {
     "modify_status_damage": "ability: the poison or burn damage its holder takes at the end of a turn (Heatproof)",
     "status_damage": "ability: replaces its holder's poison or burn damage at the end of a turn (Poison Heal); returns "
                      "the events, () when none shows",
-    "on_switch_out": "ability: acts as its holder leaves the field by its own move (Regenerator); returns an event",
+    "on_switch_out": "ability: acts as its holder leaves the field alive, by its own move or dragged out (Regenerator, "
+                     "Neutralizing Gas); returns an event",
     "on_foe_fainted": "ability: acts as the foe facing its holder faints, before its side sends the next one "
                       "(Soul-Heart); returns an event",
+    "on_faint": "ability: acts once its holder fainted, after the action or end-of-turn step that knocked it out "
+                "(Neutralizing Gas)",
     "on_side_state": "ability: acts as its holder's move sets a state on its side (Wind Rider on Tailwind); returns "
                      "an event",
     "idles_item": "ability: its holder's item (the argument) does nothing (Klutz)",
