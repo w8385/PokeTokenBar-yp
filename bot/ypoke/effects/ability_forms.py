@@ -8,6 +8,7 @@ from ypoke import abilities, battle, battle_data
 from ypoke.effects import Handler, elsewhere, register
 from ypoke.effects.ability_contact import _afflicted
 from ypoke.effects.changers import reshape
+from ypoke.effects.protection import own_user
 from ypoke.effects.stats import arg
 from ypoke.effects.two_turn import RELEASED
 
@@ -198,9 +199,13 @@ class HungerSwitch(Handler):
 
 @register("moves", "form-type")
 class FormType(Handler):
-    """Aura Wheel takes `args.type` while its user is in its `args.form` (Hangry Mode)."""
+    """Aura Wheel takes `args.type` while its user is in its `args.form` (Hangry Mode), and fails from any Pokémon but
+    Morpeko."""
 
     by_id = True
+
+    def fails(self, move, user, target):
+        return not own_user(move, user)
 
     def modify_type(self, move, weather, user):
         if user is None or _kind(user) != arg(move, "form"):

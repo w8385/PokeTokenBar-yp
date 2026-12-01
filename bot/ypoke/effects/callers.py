@@ -226,7 +226,7 @@ def transform(user, foe) -> None:
     reshape(user, types=foe.combatant.types, ability=foe.ability, moves=foe.combatant.moves)
     user.stats, user.stages = dict(foe.stats), dict(foe.stages)
     user.pp = [min(TRANSFORM_PP, known.pp) for known in foe.combatant.moves]
-    user.volatiles["transform"] = True
+    user.volatiles["transform"] = foe.combatant.pokemon_id
     user.locked = None
     if user.combatant.ability != had:
         for event in started(user, foe):
