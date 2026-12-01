@@ -42,6 +42,21 @@ def test_learnset_uses_the_newest_main_game_and_its_lowest_level():
     ]
 
 
+def test_a_move_reminder_move_of_the_newest_main_game_counts_as_learned_at_level_1():
+    body = {"moves": [
+        learned(532, ("scarlet-violet", "reminder", 0)),
+        learned(24, ("scarlet-violet", "reminder", 0), ("scarlet-violet", "level-up", 12)),
+        learned(904, ("scarlet-violet", "level-up", 30)),
+        learned(87, ("sword-shield", "reminder", 0)),
+        learned(88, ("legends-za", "reminder", 0)),
+    ]}
+    assert learnset_from(body) == [
+        {"move_id": 532, "level": 1, "source": "level"},
+        {"move_id": 24, "level": 12, "source": "level"},
+        {"move_id": 904, "level": 30, "source": "level"},
+    ]
+
+
 def test_learnset_falls_back_to_a_side_game_when_no_main_game_has_it():
     body = {"moves": [learned(85, ("legends-za", "level-up", 20)), learned(9, ("legends-za", "machine", 0))]}
     assert learnset_from(body) == [
