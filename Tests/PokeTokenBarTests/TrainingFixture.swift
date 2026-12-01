@@ -11,6 +11,7 @@ enum TrainingAbilities {
         642: [.init(name: "prankster", slot: 1, isHidden: false), .init(name: "defiant", slot: 3, isHidden: true)],
         645: [.init(name: "sand-force", slot: 1, isHidden: false), .init(name: "sheer-force", slot: 3, isHidden: true)],
         646: [.init(name: "pressure", slot: 1, isHidden: false)],
+        720: [.init(name: "magician", slot: 1, isHidden: false)],
         898: [.init(name: "unnerve", slot: 1, isHidden: false)],
         905: [.init(name: "cute-charm", slot: 1, isHidden: false), .init(name: "contrary", slot: 3, isHidden: true)],
     ]

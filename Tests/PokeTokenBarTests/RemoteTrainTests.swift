@@ -64,6 +64,24 @@ final class RemoteTrainTests: XCTestCase {
         XCTAssertEqual(rig.store.itemCount(.revealGlass), 1)
     }
 
+    func testAPrisonBottleFormChangeFromSlackUnbindsHoopaAndKeepsTheBottle() async throws {
+        let rig = try await rig(inventory: ["prisonBottle": 1])
+        XCTAssertEqual(apply(rig, ["action": "form", "id": "hoopa", "pokemon_id": 720, "form": "unbound",
+                                   "to_pokemon_id": 10019]), RemoteTrain.Reason.notApplicable)
+        XCTAssertNil(apply(rig, ["action": "form", "id": "hoopa", "pokemon_id": 720, "form": "unbound", "to_pokemon_id": 10086]))
+        XCTAssertEqual(rig.store.trainable(id: "hoopa")?.form, PokemonForm("unbound"))
+        XCTAssertEqual(rig.store.itemCount(.prisonBottle), 1)
+    }
+
+    func testMovesSetInSlackForUnboundHoopaReplaceTheCarriedChoice() async throws {
+        let rig = try await rig(inventory: ["prisonBottle": 1])
+        rig.battle.setMoves(MoveChoice(pokemonID: 720, moves: [593, 94]), for: "hoopa")
+        XCTAssertEqual(rig.store.changeForm(of: "hoopa", to: PokemonForm("unbound")), .changed)
+        XCTAssertEqual(apply(rig, moves("hoopa", 10086, [621, 94])), RemoteTrain.Reason.unchanged)
+        XCTAssertNil(apply(rig, moves("hoopa", 10086, [94, 621])))
+        XCTAssertEqual(rig.battle.moveChoices["hoopa"], MoveChoice(pokemonID: 10086, moves: [94, 621]))
+    }
+
     func testMovesAreSetAndAnEmptyListGoesBackToTheDefaults() async throws {
         let rig = try await rig(inventory: [MachineMove.inventoryKey(87): 1])
         XCTAssertNil(apply(rig, moves("pika", 25, [87, 85], machine: [87])))
@@ -183,7 +201,7 @@ final class RemoteTrainTests: XCTestCase {
         let battle: BattleEntryStore
     }
 
-    /// Pikachu `pika`, Onix `onix` (Rock Head), Incarnate Thundurus `thund` and Caterpie `pie` in the Box.
+    /// Pikachu `pika`, Onix `onix` (Rock Head), Incarnate Thundurus `thund`, Caterpie `pie` and Hoopa `hoopa` in the Box.
     private func rig(inventory: [String: Int] = [:], tokens: Int = 1_000_000_000, details: [Int] = []) async throws -> Rig {
         let fixture = try TrainingFixture(self)
         let dex = [
@@ -191,6 +209,7 @@ final class RemoteTrainTests: XCTestCase {
             TrainingFixture.graduate("onix", speciesID: 95, profile: TrainingFixture.profile("p-onix", ability: "rock-head")),
             TrainingFixture.graduate("thund", speciesID: 642, form: PokemonForm("incarnate")),
             TrainingFixture.graduate("pie", speciesID: 10),
+            TrainingFixture.graduate("hoopa", speciesID: 720),
         ]
         let state = TrainingFixture.state(dex: dex, inventory: inventory, tokens: tokens)
         let store = try await fixture.store(state, loadDetailsFor: details)

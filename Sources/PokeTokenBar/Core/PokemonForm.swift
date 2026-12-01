@@ -85,6 +85,7 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             648: [.init("aria", formID: 648), .init("pirouette", formID: 10074, pokemonID: 10018)],
             649: [.init("normal", formID: 649), .init("douse", formID: 10075), .init("shock", formID: 10076),
                   .init("burn", formID: 10077), .init("chill", formID: 10078)],
+            720: [.init("confined", formID: 720), .init("unbound", formID: 10188, pokemonID: 10086)],
             892: [.init("single-strike", formID: 892), .init("rapid-strike", formID: 10360, pokemonID: 10191)],
             898: [.init("normal", formID: 898), .init("ice", formID: 10362, pokemonID: 10193),
                   .init("shadow", formID: 10363, pokemonID: 10194)],

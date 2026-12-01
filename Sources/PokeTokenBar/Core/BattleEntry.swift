@@ -6,12 +6,25 @@ struct BattleEntrySlot: Codable, Equatable, Sendable {
     var instanceID: String
 }
 
-/// The moves chosen for one owned Pokémon on its Box page. They belong to `pokemonID`, so a species change drops them.
+/// The moves chosen for one owned Pokémon on its Box page. They belong to `pokemonID`, so a species or form change drops them
+/// unless `carried(to:)` maps them.
 struct MoveChoice: Codable, Equatable, Sendable {
     var pokemonID: Int
     var moves: [Int]
     /// The entries of `moves` that are TM moves; they only go to the bot while the TM is owned.
     var machine: [Int] = []
+
+    /// The varieties of one species that learn the same moves but one each, keyed by `pokemonID`: the form's own move.
+    static let formSignatureMoves: [[Int: Int]] = [[720: 593, 10086: 621]]
+
+    /// This choice for the same individual seen as `pokemonID`: itself, or, after a form change between varieties
+    /// in `formSignatureMoves`, the same list with the other form's move in its place. Nil for any other variety.
+    func carried(to pokemonID: Int) -> MoveChoice? {
+        if pokemonID == self.pokemonID { return self }
+        guard let moves = Self.formSignatureMoves.first(where: { $0[self.pokemonID] != nil && $0[pokemonID] != nil }),
+              let old = moves[self.pokemonID], let new = moves[pokemonID] else { return nil }
+        return MoveChoice(pokemonID: pokemonID, moves: self.moves.map { $0 == old ? new : $0 }, machine: machine)
+    }
 }
 
 /// An owned Pokémon that can battle. `dexEntry` is nil for the line Pokémon; `isRaised` marks the one being
@@ -201,7 +214,7 @@ enum BattleEntry {
     /// The chosen moves the bot gets for `pokemonID`: TM moves only while the TM is owned. Empty means the bot's
     /// defaults, which the app does not know offline.
     static func battleMoves(choice: MoveChoice?, pokemonID: Int, ownedMachines: Set<Int>) -> [Int] {
-        guard let choice, choice.pokemonID == pokemonID else { return [] }
+        guard let choice = choice?.carried(to: pokemonID) else { return [] }
         return choice.moves.filter { !choice.machine.contains($0) || ownedMachines.contains($0) }
     }
 }
@@ -324,8 +337,7 @@ final class BattleEntryStore {
 
     /// The moves chosen for `instanceID` as `pokemonID`; empty means the bot's defaults.
     func chosenMoves(for instanceID: String, pokemonID: Int) -> [Int] {
-        guard let choice = moveChoices[instanceID], choice.pokemonID == pokemonID else { return [] }
-        return choice.moves
+        moveChoices[instanceID]?.carried(to: pokemonID)?.moves ?? []
     }
 
     /// Puts `moveID` at move position `index` (0-based) of `instanceID`, starting from `current` (what is shown:
@@ -344,7 +356,7 @@ final class BattleEntryStore {
         } else {
             return
         }
-        var machine = (moveChoices[instanceID].flatMap { $0.pokemonID == pokemonID ? $0.machine : nil } ?? [])
+        var machine = (moveChoices[instanceID]?.carried(to: pokemonID)?.machine ?? [])
             .filter(moves.contains)
         if isMachine, !machine.contains(moveID) { machine.append(moveID) }
         moveChoices[instanceID] = MoveChoice(pokemonID: pokemonID, moves: moves, machine: machine)
@@ -362,7 +374,7 @@ final class BattleEntryStore {
         guard current.count > 1, current.indices.contains(index) else { return }
         var moves = current
         moves.remove(at: index)
-        let machine = (moveChoices[instanceID].flatMap { $0.pokemonID == pokemonID ? $0.machine : nil } ?? [])
+        let machine = (moveChoices[instanceID]?.carried(to: pokemonID)?.machine ?? [])
             .filter(moves.contains)
         moveChoices[instanceID] = MoveChoice(pokemonID: pokemonID, moves: moves, machine: machine)
     }

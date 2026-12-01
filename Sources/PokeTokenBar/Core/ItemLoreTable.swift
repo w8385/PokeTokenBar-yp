@@ -1561,6 +1561,16 @@ enum ItemLoreTable {
                 "fr": "Une courroie faite d’un tissu qui scintille à la lumière. Les humains en offraient autrefois au Seigneur des récoltes en gage de leur gratitude.",
                 "de": "Zügel gewoben aus Stoff, der leuchtet, wenn man ihn ins Licht hält. Einst schenkten die Menschen sie dem König der reichen Ernte als Zeichen ihrer Dankbarkeit.",
             ]),
+        "prison-bottle": Entry(appOriginalLanguages: [],
+            names: ["ko": "굴레의항아리", "en": "Prison Bottle", "ja": "いましめのツボ", "es": "Vasija Castigo", "fr": "Vase Scellé", "de": "Banngefäß"],
+            texts: [
+                "ko": "먼 옛날 어떤 포켓몬의 힘을 봉인했다고 여겨지는 항아리.",
+                "en": "A bottle believed to have been used to seal away the power of a certain Pokémon long, long ago.",
+                "ja": "大昔にとあるポケモンの力を封じ込めたとされるツボ。",
+                "es": "Vasija en la que se halla confinado el poder de cierto Pokémon desde hace muchísimo tiempo.",
+                "fr": "Un récipient utilisé il y a fort longtemps pour sceller le pouvoir d’un certain Pokémon.",
+                "de": "Ein Gefäß, mit dem vor langer, langer Zeit die Macht eines gewissen Pokémon versiegelt wurde.",
+            ]),
         "mirror-herb": Entry(appOriginalLanguages: ["ko", "en", "ja", "es", "fr", "pt", "de", "ru"],
             names: ["ko": "흉내허브", "en": "Mirror Herb", "ja": "ものまねハーブ", "es": "Hierba Copia", "fr": "Feuille Copieuse", "de": "Kopierkraut"],
             texts: [
