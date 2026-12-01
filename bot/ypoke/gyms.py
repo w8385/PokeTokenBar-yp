@@ -294,12 +294,13 @@ def _armed(opponent: Opponent) -> Opponent:
     return replace(opponent, moves=moves, items=tuple(held))
 
 
-def holder(species_id: int, move_ids: tuple[int, ...]) -> foe_items.Holder:
+def holder(species_id: int, move_ids: tuple[int, ...], ace: Ace | None = None) -> foe_items.Holder:
     """Status and weather moves are not in `foe_moves`; a weather move still lets a weather rock fire."""
     data = foe_moves.species(species_id)
     moves = tuple(move for move in map(foe_moves.move, move_ids) if move is not None)
     weathers = tuple(WEATHER_MOVES[move_id] for move_id in move_ids if move_id in WEATHER_MOVES)
-    return foe_items.Holder(species_id, data.types, data.stats, moves, can_evolve(species_id), weathers)
+    return foe_items.Holder(species_id, data.types, data.stats, moves, can_evolve(species_id), weathers,
+                            ace.form if ace else None, ace.ability if ace else None)
 
 
 def can_evolve(species_id: int) -> bool:
