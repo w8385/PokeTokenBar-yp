@@ -198,7 +198,7 @@ def edible(fighter) -> bool:
 def forced_eat(fighter, side: int, turn: int):
     berry = fighter.item
     idle = any(battle._field(fighter, "suppresses_items")) or hooks.call("abilities", fighter.ability, "idles_item",
-                                                                        default=False)
+                                                                        berry, default=False)
     if not idle:
         return hooks.call("items", berry, "eaten", fighter, side, turn)
     battle.use_berry(fighter)
