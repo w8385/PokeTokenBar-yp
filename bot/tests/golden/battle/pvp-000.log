@@ -4040,50 +4040,106 @@ turn 12 🔵 P966 › 정신차리기 → P384 63%
 turn 12 🔴 P384 › 드래곤테일 → P966 💥
 ## pvp-000 35
 Action turn=1 side=0 attacker='P342' defender='P29' move='근원의파동' multiplier=2.0 defender_hp=63 move_id=618
-Action turn=1 side=1 attacker='P29' defender='P342' move='지오컨트롤' changes=(Change(side=1, pokemon='P29', kind='special_attack', stages=2), Change(side=1, pokemon='P29', kind='special_defense', stages=2), Change(side=1, pokemon='P29', kind='speed', stages=2)) attacker_hp=63 effect='stages' move_id=601
+Action turn=1 side=1 attacker='P29' defender='P342' move='지오컨트롤' attacker_hp=63 effect='charge-turn' move_id=601
 AbilityAct turn=1 side=1 pokemon='P29' ability='moody' changes=(Change(side=1, pokemon='P29', kind='defense', stages=2), Change(side=1, pokemon='P29', kind='special_defense', stages=-1))
-Action turn=2 side=1 attacker='P29' defender='P342' move='태권당수' multiplier=2.0 defender_hp=55 attacker_hp=63 move_id=2
-Action turn=2 side=0 attacker='P342' defender='P29' move='근원의파동' multiplier=2.0 defender_hp=38 attacker_hp=55 move_id=618
-AbilityAct turn=2 side=1 pokemon='P29' ability='moody' changes=(Change(side=1, pokemon='P29', kind='special_attack', stages=2), Change(side=1, pokemon='P29', kind='attack', stages=-1))
-Action turn=3 side=1 attacker='P29' defender='P342' move='번개' defender_hp=0 knockout=True attacker_hp=38 move_id=87
-AbilityAct turn=3 side=1 pokemon='P29' ability='moody' changes=(Change(side=1, pokemon='P29', kind='attack', stages=2), Change(side=1, pokemon='P29', kind='speed', stages=-1))
-SendOut turn=3 side=0 pokemon='P130' member=1
-AbilityTransform side=0 pokemon='P130' ability='imposter' into='P29' form_id=29 own_form_id=130
-MegaEvolution turn=4 side=0 pokemon='P130' ability='심술꾸러기' form_id=10041
-Action turn=4 side=1 attacker='P29' defender='P130' move='번개' critical=True changes=(Change(side=0, pokemon='P130', kind='paralysis', stages=0),) defender_hp=1 attacker_hp=38 move_id=87
-Action turn=4 side=0 attacker='P130' defender='P29' move='' defender_hp=38 blocked='paralysis' attacker_hp=1
-AbilityAct turn=4 side=1 pokemon='P29' ability='moody' changes=(Change(side=1, pokemon='P29', kind='special_attack', stages=2), Change(side=1, pokemon='P29', kind='attack', stages=-1))
-Action turn=5 side=1 attacker='P29' defender='P130' move='번개' defender_hp=0 knockout=True attacker_hp=38 move_id=87
-AbilityAct turn=5 side=1 pokemon='P29' ability='moody' changes=(Change(side=1, pokemon='P29', kind='speed', stages=2), Change(side=1, pokemon='P29', kind='special_attack', stages=-1))
-SendOut turn=5 side=0 pokemon='P779' member=2
-Action turn=6 side=1 attacker='P29' defender='P779' move='번개' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=38 move_id=87
-result winner=1 turns=6 remaining=((0, 0, 0), (38, None, None, None, None, None)) statuses=((None, 'paralysis', None), (None, None, None, None, None, None))
-header 🏆 B 승 · 3:6 · 6턴
+Action turn=2 side=0 attacker='P342' defender='P29' move='근원의파동' multiplier=2.0 defender_hp=12 move_id=618
+Action turn=2 side=1 attacker='P29' defender='P342' move='지오컨트롤' changes=(Change(side=1, pokemon='P29', kind='special_attack', stages=2), Change(side=1, pokemon='P29', kind='special_defense', stages=2), Change(side=1, pokemon='P29', kind='speed', stages=2)) attacker_hp=12 effect='stages' move_id=601
+AbilityAct turn=2 side=1 pokemon='P29' ability='moody' changes=(Change(side=1, pokemon='P29', kind='speed', stages=2), Change(side=1, pokemon='P29', kind='special_attack', stages=-1))
+Action turn=3 side=1 attacker='P29' defender='P342' move='태권당수' multiplier=2.0 defender_hp=54 attacker_hp=12 move_id=2
+Action turn=3 side=0 attacker='P342' defender='P29' move='근원의파동' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=54 move_id=618
+SendOut turn=3 side=1 pokemon='P668' member=1
+MegaEvolution turn=4 side=1 pokemon='P668' ability=None form_id=10295
+Action turn=4 side=0 attacker='P342' defender='P668' move='뿔드릴' changes=(Change(side=1, pokemon='P668', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=54 move_id=32
+SendOut turn=4 side=1 pokemon='P90' member=2
+AbilityTrigger side=1 pokemon='P90' ability='orichalcum-pulse' weather='sun'
+Action turn=5 side=0 attacker='P342' defender='P90' move='크로스썬더' defender_hp=53 attacker_hp=54 move_id=559
+Action turn=5 side=1 attacker='P90' defender='P342' move='싱크로노이즈' defender_hp=32 attacker_hp=53 move_id=485
+Action turn=6 side=0 attacker='P342' defender='P90' move='크로스썬더' defender_hp=5 attacker_hp=32 move_id=559
+ItemEffect turn=6 side=1 pokemon='P90' item='starf-berry' effect='eaten' changes=(Change(side=1, pokemon='P90', kind='defense', stages=2),)
+Action turn=6 side=1 attacker='P90' defender='P342' move='싱크로노이즈' defender_hp=10 attacker_hp=5 move_id=485
+Action turn=7 side=0 attacker='P342' defender='P90' move='크로스썬더' defender_hp=0 knockout=True attacker_hp=10 move_id=559
+SendOut turn=7 side=1 pokemon='P557' member=3
+Action turn=8 side=0 attacker='P342' defender='P557' move='뿔드릴' missed=True attacker_hp=10 move_id=32
+Action turn=8 side=1 attacker='P557' defender='P342' move='전격부리' defender_hp=0 knockout=True move_id=754
+SendOut turn=8 side=0 pokemon='P130' member=1
+AbilityTransform side=0 pokemon='P130' ability='imposter' into='P557' form_id=557 own_form_id=130
+MegaEvolution turn=9 side=0 pokemon='P130' ability='심술꾸러기' form_id=10041
+Action turn=9 side=1 attacker='P557' defender='P130' move='단단해지기' changes=(Change(side=1, pokemon='P557', kind='defense', stages=1),) effect='stages' move_id=106
+Action turn=9 side=0 attacker='P130' defender='P557' move='메탈클로' missed=True multiplier=2.0 move_id=232
+WeatherEnd turn=9 weather='sun'
+Action turn=10 side=1 attacker='P557' defender='P130' move='전격부리' defender_hp=42 move_id=754
+Action turn=10 side=0 attacker='P130' defender='P557' move='메탈클로' multiplier=2.0 defender_hp=70 attacker_hp=42 move_id=232
+Action turn=11 side=1 attacker='P557' defender='P130' move='전격부리' defender_hp=0 knockout=True attacker_hp=70 move_id=754
+SendOut turn=11 side=0 pokemon='P779' member=2
+Action turn=12 side=0 attacker='P779' defender='P557' move='마룻바닥세워막기' defender_hp=70 effect='mat-block' move_id=561
+Action turn=12 side=1 attacker='P557' defender='P779' move='전격부리' failed=True blocked='mat-block' attacker_hp=70 move_id=754
+Action turn=13 side=0 attacker='P779' defender='P557' move='애시드봄' multiplier=2.0 changes=(Change(side=1, pokemon='P557', kind='special_defense', stages=-2),) defender_hp=44 move_id=491
+Action turn=13 side=1 attacker='P557' defender='P779' move='전격부리' multiplier=2.0 defender_hp=22 attacker_hp=32 ability='iron-barbs' move_id=754
+Action turn=14 side=0 attacker='P779' defender='P557' move='애시드봄' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=22 move_id=491
+SendOut turn=14 side=1 pokemon='P668' member=4
+Action turn=15 side=0 attacker='P779' defender='P668' move='번개엄니' multiplier=2.0 changes=(Change(side=1, pokemon='P668', kind='paralysis', stages=0),) defender_hp=74 attacker_hp=22 move_id=422
+Action turn=15 side=1 attacker='P668' defender='P779' move='' defender_hp=22 blocked='paralysis' attacker_hp=74
+Action turn=16 side=0 attacker='P779' defender='P668' move='번개엄니' multiplier=2.0 defender_hp=49 attacker_hp=22 move_id=422
+Action turn=16 side=1 attacker='P668' defender='P779' move='와일드볼트' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=30 ability='iron-barbs' move_id=528
+result winner=1 turns=16 remaining=((0, 0, 0), (0, 0, 0, 0, 30, None)) statuses=((None, None, None), (None, None, None, None, 'paralysis', None))
+header 🏆 B 승 · 3:6 · 16턴
 column '🔵 *A*\nP342 @푸른하늘플레이트 💥\nP130(메가) 💥\nP779 @눈덩이 💥'
-column '🔴 *B*\nP29 @물방울플레이트 ▰▰▰▰▱▱▱▱▱▱ 38%\nP668 대기\nP90 Lv42 @스타열매 대기\nP557 @강철주얼 대기\nP668 대기\nP384 대기'
-card title='🏆 B 승' detail='3:6 · 6턴' highlights=('💥 결정타 P29 번개',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png', 'P29')
+column '🔴 *B*\nP29 @물방울플레이트 💥\nP668(메가) 💥\nP90 Lv42 @스타열매 💥\nP557 @강철주얼 💥\nP668(메가) ▰▰▰▱▱▱▱▱▱▱ 30%\nP384 대기'
+card title='🏆 B 승' detail='3:6 · 16턴' highlights=('💥 결정타 P668 와일드볼트',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10295.png', 'P668')
 card log Matchup(left=Portrait(form_id=342, shiny=False, name='P342'), right=Portrait(form_id=29, shiny=False, name='P29')) = turn 1
 card log None = turn 2
 card log None = turn 3
-card log Matchup(left=Portrait(form_id=10041, shiny=False, name='P130'), right=Portrait(form_id=29, shiny=False, name='P29')) = turn 4
-card log None = turn 5
-card log Matchup(left=Portrait(form_id=779, shiny=False, name='P779'), right=Portrait(form_id=29, shiny=False, name='P29')) = turn 6
+card log Matchup(left=Portrait(form_id=342, shiny=False, name='P342'), right=Portrait(form_id=10295, shiny=False, name='P668')) = turn 4
+card log Matchup(left=Portrait(form_id=342, shiny=False, name='P342'), right=Portrait(form_id=90, shiny=False, name='P90')) = turn 5
+card log None = turn 6
+card log None = turn 7
+card log Matchup(left=Portrait(form_id=342, shiny=False, name='P342'), right=Portrait(form_id=557, shiny=False, name='P557')) = turn 8
+card log Matchup(left=Portrait(form_id=10041, shiny=False, name='P130'), right=Portrait(form_id=557, shiny=False, name='P557')) = turn 9
+card log None = turn 10
+card log None = turn 11
+card log Matchup(left=Portrait(form_id=779, shiny=False, name='P779'), right=Portrait(form_id=557, shiny=False, name='P557')) = turn 12
+card log None = turn 13
+card log None = turn 14
+card log Matchup(left=Portrait(form_id=779, shiny=False, name='P779'), right=Portrait(form_id=668, shiny=False, name='P668')) = turn 15
+card log None = turn 16
 turn 1 🔵 P342 › 근원의파동 → P29 63% 효과 굉장
-turn 1 🔴 P29 › 지오컨트롤 → 자신 특공↑↑ 자신 특방↑↑ 자신 스피드↑↑
+turn 1 🔴 P29 › 지오컨트롤 ⏳힘을 모으는 중
 turn 1 🔴 P29 [변덕쟁이] 방어↑↑ 특방↓
-turn 2 🔴 P29 › 태권당수 → P342 55% 효과 굉장
-turn 2 🔵 P342 › 근원의파동 → P29 38% 효과 굉장
-turn 2 🔴 P29 [변덕쟁이] 특공↑↑ 공격↓
-turn 3 🔴 P29 › 번개 → P342 💥
-turn 3 🔴 P29 [변덕쟁이] 공격↑↑ 스피드↓
-turn 3 ↪ 🔵 P130 등장 [괴짜] P29(으)로 변신 메가진화 [심술꾸러기]
-turn 4 🔴 P29 › 번개 → P130 1% 급소 ⚡마비
-turn 4 🔵 P130 ⚡몸이 저려 못 움직임
-turn 4 🔴 P29 [변덕쟁이] 특공↑↑ 공격↓
-turn 5 🔴 P29 › 번개 → P130 💥
-turn 5 🔴 P29 [변덕쟁이] 스피드↑↑ 특공↓
-turn 5 ↪ 🔵 P779 등장
-turn 6 🔴 P29 › 번개 → P779 💥 효과 굉장
+turn 2 🔵 P342 › 근원의파동 → P29 12% 효과 굉장
+turn 2 🔴 P29 › 지오컨트롤 → 자신 특공↑↑ 자신 특방↑↑ 자신 스피드↑↑
+turn 2 🔴 P29 [변덕쟁이] 스피드↑↑ 특공↓
+turn 3 🔴 P29 › 태권당수 → P342 54% 효과 굉장
+turn 3 🔵 P342 › 근원의파동 → P29 💥 효과 굉장
+turn 3 ↪ 🔴 P668 등장 메가진화
+turn 4 🔵 P342 › 뿔드릴 → P668 💥 💀일격필살
+turn 4 ↪ 🔴 P90 등장 [진홍빛고동] ☀️
+turn 5 🔵 P342 › 크로스썬더 → P90 53%
+turn 5 🔴 P90 › 싱크로노이즈 → P342 32%
+turn 6 🔵 P342 › 크로스썬더 → P90 5%
+turn 6 🔴 P90 @스타열매 먹음 방어↑↑
+turn 6 🔴 P90 › 싱크로노이즈 → P342 10%
+turn 7 🔵 P342 › 크로스썬더 → P90 💥
+turn 7 ↪ 🔴 P557 등장
+turn 8 🔵 P342 › 뿔드릴 → 빗나감
+turn 8 🔴 P557 › 전격부리 → P342 💥
+turn 8 ↪ 🔵 P130 등장 [괴짜] P557(으)로 변신 메가진화 [심술꾸러기]
+turn 9 🔴 P557 › 단단해지기 → 자신 방어↑
+turn 9 🔵 P130 › 메탈클로 → 빗나감
+turn 9 ☀️끝
+turn 10 🔴 P557 › 전격부리 → P130 42%
+turn 10 🔵 P130 › 메탈클로 → P557 70% 효과 굉장
+turn 11 🔴 P557 › 전격부리 → P130 💥
+turn 11 ↪ 🔵 P779 등장
+turn 12 🔵 P779 › 마룻바닥세워막기 🛡️방어 태세
+turn 12 🔴 P557 › 전격부리 → 🛡️마룻바닥세워막기에 막힘
+turn 13 🔵 P779 › 애시드봄 → P557 44% 효과 굉장 특방↓↓
+turn 13 🔴 P557 › 전격부리 → P779 22% 효과 굉장 [철가시]
+turn 14 🔵 P779 › 애시드봄 → P557 💥 효과 굉장
+turn 14 ↪ 🔴 P668 등장
+turn 15 🔵 P779 › 번개엄니 → P668 74% 효과 굉장 ⚡마비
+turn 15 🔴 P668 ⚡몸이 저려 못 움직임
+turn 16 🔵 P779 › 번개엄니 → P668 49% 효과 굉장
+turn 16 🔴 P668 › 와일드볼트 → P779 💥 효과 굉장 [철가시]
 ## pvp-000 36
 Action turn=1 side=0 attacker='P620' defender='P528' move='섬뜩한주문' multiplier=2.0 defender_hp=53 move_id=826
 Action turn=1 side=1 attacker='P528' defender='P620' move='도둑질' critical=True defender_hp=64 attacker_hp=53 move_id=168

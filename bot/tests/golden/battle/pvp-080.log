@@ -1105,76 +1105,74 @@ Action turn=2 side=1 attacker='P573' defender='P94' move='성스러운칼' multi
 SendOut turn=2 side=0 pokemon='P837' member=1
 Action turn=3 side=1 attacker='P573' defender='P837' move='용의분노' defender_hp=66 move_id=82
 Action turn=3 side=0 attacker='P837' defender='P573' move='소울비트' changes=(Change(side=0, pokemon='P837', kind='attack', stages=1), Change(side=0, pokemon='P837', kind='defense', stages=1), Change(side=0, pokemon='P837', kind='special_attack', stages=1), Change(side=0, pokemon='P837', kind='special_defense', stages=1), Change(side=0, pokemon='P837', kind='speed', stages=1)) attacker_hp=33 effect='stages' move_id=775
-Action turn=4 side=0 attacker='P837' defender='P573' move='폭포오르기' defender_hp=71 attacker_hp=33 move_id=127
+Action turn=4 side=0 attacker='P837' defender='P573' move='폭포오르기' defender_hp=74 attacker_hp=33 move_id=127
 AbilityAct turn=4 side=1 pokemon='P573' ability='gooey' changes=(Change(side=0, pokemon='P837', kind='speed', stages=-1),)
-Action turn=4 side=1 attacker='P573' defender='P837' move='' defender_hp=33 blocked='flinch' attacker_hp=71
-Action turn=5 side=1 attacker='P573' defender='P837' move='용의분노' defender_hp=0 knockout=True attacker_hp=71 move_id=82
-SendOut turn=5 side=0 pokemon='P384' member=2
-Action turn=6 side=1 attacker='P573' defender='P384' move='성스러운칼' defender_hp=22 attacker_hp=71 move_id=533
-Action turn=6 side=0 attacker='P384' defender='P573' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=43 attacker_hp=22 move_id=620
-AbilityAct turn=6 side=1 pokemon='P573' ability='gooey' changes=(Change(side=0, pokemon='P384', kind='speed', stages=-1),)
-Action turn=7 side=1 attacker='P573' defender='P384' move='성스러운칼' defender_hp=0 knockout=True attacker_hp=43 move_id=533
-SendOut turn=7 side=0 pokemon='P426' member=3
-Action turn=8 side=1 attacker='P573' defender='P426' move='성스러운칼' multiplier=2.0 defender_hp=62 attacker_hp=43 move_id=533
-Action turn=8 side=0 attacker='P426' defender='P573' move='공격지령' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=62 move_id=454
-AbilityAct turn=8 side=0 pokemon='P426' ability='eelevate' changes=(Change(side=0, pokemon='P426', kind='defense', stages=1),)
-SendOut turn=8 side=1 pokemon='P780' member=1
-MegaEvolution turn=9 side=1 pokemon='P780' ability='분노의껍질' form_id=10302
-Action turn=9 side=0 attacker='P426' defender='P780' move='셸암즈' defender_hp=61 attacker_hp=62 move_id=801
-Action turn=9 side=1 attacker='P780' defender='P426' move='꽁꽁프로스트' defender_hp=48 attacker_hp=61 move_id=739
-Action turn=10 side=0 attacker='P426' defender='P780' move='셸암즈' defender_hp=24 attacker_hp=48 move_id=801
-AbilityAct turn=10 side=1 pokemon='P780' ability='anger-shell' changes=(Change(side=1, pokemon='P780', kind='attack', stages=1), Change(side=1, pokemon='P780', kind='special_attack', stages=1), Change(side=1, pokemon='P780', kind='speed', stages=1), Change(side=1, pokemon='P780', kind='defense', stages=-1), Change(side=1, pokemon='P780', kind='special_defense', stages=-1))
-Action turn=10 side=1 attacker='P780' defender='P426' move='꽁꽁프로스트' defender_hp=27 attacker_hp=24 move_id=739
-Action turn=11 side=1 attacker='P780' defender='P426' move='꽁꽁프로스트' defender_hp=8 attacker_hp=24 move_id=739
-Action turn=11 side=0 attacker='P426' defender='P780' move='셸암즈' defender_hp=0 knockout=True attacker_hp=8 move_id=801
-AbilityAct turn=11 side=0 pokemon='P426' ability='eelevate' changes=(Change(side=0, pokemon='P426', kind='defense', stages=1),)
-SendOut turn=11 side=1 pokemon='P558' member=2
-Action turn=12 side=0 attacker='P426' defender='P558' move='셸암즈' defender_hp=66 attacker_hp=8 move_id=801
-Action turn=12 side=1 attacker='P558' defender='P426' move='발꿈치찍기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=66 move_id=853
-SendOut turn=12 side=0 pokemon='P1024' member=4
-FormShift turn=12 side=0 pokemon='P1024' kind='terastal' form_id=10276
-Action turn=13 side=0 attacker='P1024' defender='P558' move='만나자마자' defender_hp=38 move_id=660
-Action turn=13 side=1 attacker='P558' defender='P1024' move='발꿈치찍기' missed=True multiplier=0.5 changes=(Change(side=1, pokemon='P558', kind='crash', stages=0),) attacker_fainted=True attacker_hp=0 move_id=853
-SendOut turn=13 side=1 pokemon='P663' member=3
-Action turn=14 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=81 move_id=809
-Action turn=14 side=1 attacker='P663' defender='P1024' move='마룻바닥세워막기' failed=True attacker_hp=81 move_id=561
-Action turn=15 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=60 move_id=809
-Action turn=15 side=1 attacker='P663' defender='P1024' move='은혜갚기' multiplier=0.5 defender_hp=90 attacker_hp=60 ability='tera-shell' move_id=216
-Action turn=16 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=40 attacker_hp=90 move_id=809
-Action turn=16 side=1 attacker='P663' defender='P1024' move='은혜갚기' multiplier=0.5 defender_hp=80 attacker_hp=40 move_id=216
-Action turn=17 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=19 attacker_hp=80 move_id=809
-Action turn=17 side=1 attacker='P663' defender='P1024' move='은혜갚기' multiplier=0.5 defender_hp=69 attacker_hp=19 move_id=216
-Action turn=18 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=69 move_id=809
-SendOut turn=18 side=1 pokemon='P436' member=4
+Action turn=4 side=1 attacker='P573' defender='P837' move='용의분노' defender_hp=0 knockout=True attacker_hp=74 move_id=82
+SendOut turn=4 side=0 pokemon='P384' member=2
+Action turn=5 side=1 attacker='P573' defender='P384' move='성스러운칼' defender_hp=22 attacker_hp=74 move_id=533
+Action turn=5 side=0 attacker='P384' defender='P573' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=46 attacker_hp=22 move_id=620
+AbilityAct turn=5 side=1 pokemon='P573' ability='gooey' changes=(Change(side=0, pokemon='P384', kind='speed', stages=-1),)
+Action turn=6 side=1 attacker='P573' defender='P384' move='성스러운칼' defender_hp=0 knockout=True attacker_hp=46 move_id=533
+SendOut turn=6 side=0 pokemon='P426' member=3
+Action turn=7 side=1 attacker='P573' defender='P426' move='성스러운칼' multiplier=2.0 defender_hp=62 attacker_hp=46 move_id=533
+Action turn=7 side=0 attacker='P426' defender='P573' move='공격지령' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=62 move_id=454
+AbilityAct turn=7 side=0 pokemon='P426' ability='eelevate' changes=(Change(side=0, pokemon='P426', kind='defense', stages=1),)
+SendOut turn=7 side=1 pokemon='P780' member=1
+MegaEvolution turn=8 side=1 pokemon='P780' ability='분노의껍질' form_id=10302
+Action turn=8 side=0 attacker='P426' defender='P780' move='셸암즈' defender_hp=61 attacker_hp=62 move_id=801
+Action turn=8 side=1 attacker='P780' defender='P426' move='꽁꽁프로스트' defender_hp=48 attacker_hp=61 move_id=739
+Action turn=9 side=0 attacker='P426' defender='P780' move='셸암즈' defender_hp=24 attacker_hp=48 move_id=801
+AbilityAct turn=9 side=1 pokemon='P780' ability='anger-shell' changes=(Change(side=1, pokemon='P780', kind='attack', stages=1), Change(side=1, pokemon='P780', kind='special_attack', stages=1), Change(side=1, pokemon='P780', kind='speed', stages=1), Change(side=1, pokemon='P780', kind='defense', stages=-1), Change(side=1, pokemon='P780', kind='special_defense', stages=-1))
+Action turn=9 side=1 attacker='P780' defender='P426' move='꽁꽁프로스트' defender_hp=27 attacker_hp=24 move_id=739
+Action turn=10 side=1 attacker='P780' defender='P426' move='꽁꽁프로스트' defender_hp=8 attacker_hp=24 move_id=739
+Action turn=10 side=0 attacker='P426' defender='P780' move='셸암즈' defender_hp=0 knockout=True attacker_hp=8 move_id=801
+AbilityAct turn=10 side=0 pokemon='P426' ability='eelevate' changes=(Change(side=0, pokemon='P426', kind='defense', stages=1),)
+SendOut turn=10 side=1 pokemon='P558' member=2
+Action turn=11 side=0 attacker='P426' defender='P558' move='셸암즈' defender_hp=66 attacker_hp=8 move_id=801
+Action turn=11 side=1 attacker='P558' defender='P426' move='발꿈치찍기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=66 move_id=853
+SendOut turn=11 side=0 pokemon='P1024' member=4
+FormShift turn=11 side=0 pokemon='P1024' kind='terastal' form_id=10276
+Action turn=12 side=0 attacker='P1024' defender='P558' move='만나자마자' defender_hp=38 move_id=660
+Action turn=12 side=1 attacker='P558' defender='P1024' move='발꿈치찍기' missed=True multiplier=0.5 changes=(Change(side=1, pokemon='P558', kind='crash', stages=0),) attacker_fainted=True attacker_hp=0 move_id=853
+SendOut turn=12 side=1 pokemon='P663' member=3
+Action turn=13 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=81 move_id=809
+Action turn=13 side=1 attacker='P663' defender='P1024' move='마룻바닥세워막기' failed=True attacker_hp=81 move_id=561
+Action turn=14 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=60 move_id=809
+Action turn=14 side=1 attacker='P663' defender='P1024' move='은혜갚기' multiplier=0.5 defender_hp=90 attacker_hp=60 ability='tera-shell' move_id=216
+Action turn=15 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=40 attacker_hp=90 move_id=809
+Action turn=15 side=1 attacker='P663' defender='P1024' move='은혜갚기' multiplier=0.5 defender_hp=80 attacker_hp=40 move_id=216
+Action turn=16 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=19 attacker_hp=80 move_id=809
+Action turn=16 side=1 attacker='P663' defender='P1024' move='은혜갚기' multiplier=0.5 defender_hp=69 attacker_hp=19 move_id=216
+Action turn=17 side=0 attacker='P1024' defender='P663' move='폴터가이스트' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=69 move_id=809
+SendOut turn=17 side=1 pokemon='P436' member=4
 AbilityEntry side=1 pokemon='P436' ability='intrepid-sword' changes=(Change(side=1, pokemon='P436', kind='attack', stages=1),)
-Action turn=19 side=0 attacker='P1024' defender='P436' move='불태우기' multiplier=2.0 defender_hp=35 attacker_hp=69 move_id=510
-Action turn=19 side=1 attacker='P436' defender='P1024' move='하이드로스팀' defender_hp=50 attacker_hp=35 move_id=876
-Action turn=20 side=0 attacker='P1024' defender='P436' move='불태우기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=50 move_id=510
-result winner=0 turns=20 remaining=((0, 0, 0, 0, 50, None), (0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None))
-header 🏆 A 승 · 6:5 · 20턴
+Action turn=18 side=0 attacker='P1024' defender='P436' move='불태우기' multiplier=2.0 defender_hp=35 attacker_hp=69 move_id=510
+Action turn=18 side=1 attacker='P436' defender='P1024' move='하이드로스팀' defender_hp=50 attacker_hp=35 move_id=876
+Action turn=19 side=0 attacker='P1024' defender='P436' move='불태우기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=50 move_id=510
+result winner=0 turns=19 remaining=((0, 0, 0, 0, 50, None), (0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None))
+header 🏆 A 승 · 6:5 · 19턴
 column '🔵 *A*\nP94(메가) Lv45 💥\nP837 @번개카세트 💥\nP384 Lv44 @슈캐열매 💥\nP426 @실크스카프 💥\nP1024 Lv45 @별빛 결정 ▰▰▰▰▰▱▱▱▱▱ 50%\nP137 Lv49 @자뭉열매 대기'
 column '🔴 *B*\nP573 @푸른하늘플레이트 💥\nP780(메가) Lv41 💥\nP558 @눈덩이 💥\nP663 @부드러운모래 💥\nP436 Lv42 💥'
-card title='🏆 A 승' detail='6:5 · 20턴' highlights=('💥 결정타 P1024 불태우기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10276.png', 'P1024')
+card title='🏆 A 승' detail='6:5 · 19턴' highlights=('💥 결정타 P1024 불태우기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10276.png', 'P1024')
 card log Matchup(left=Portrait(form_id=10038, shiny=False, name='P94'), right=Portrait(form_id=573, shiny=False, name='P573')) = turn 1
 card log None = turn 2
 card log Matchup(left=Portrait(form_id=837, shiny=False, name='P837'), right=Portrait(form_id=573, shiny=False, name='P573')) = turn 3
 card log None = turn 4
-card log None = turn 5
-card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Portrait(form_id=573, shiny=False, name='P573')) = turn 6
-card log None = turn 7
-card log Matchup(left=Portrait(form_id=426, shiny=False, name='P426'), right=Portrait(form_id=573, shiny=False, name='P573')) = turn 8
-card log Matchup(left=Portrait(form_id=426, shiny=False, name='P426'), right=Portrait(form_id=10302, shiny=False, name='P780')) = turn 9
+card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Portrait(form_id=573, shiny=False, name='P573')) = turn 5
+card log None = turn 6
+card log Matchup(left=Portrait(form_id=426, shiny=False, name='P426'), right=Portrait(form_id=573, shiny=False, name='P573')) = turn 7
+card log Matchup(left=Portrait(form_id=426, shiny=False, name='P426'), right=Portrait(form_id=10302, shiny=False, name='P780')) = turn 8
+card log None = turn 9
 card log None = turn 10
-card log None = turn 11
-card log Matchup(left=Portrait(form_id=426, shiny=False, name='P426'), right=Portrait(form_id=558, shiny=False, name='P558')) = turn 12
-card log Matchup(left=Portrait(form_id=10276, shiny=False, name='P1024'), right=Portrait(form_id=558, shiny=False, name='P558')) = turn 13
-card log Matchup(left=Portrait(form_id=10276, shiny=False, name='P1024'), right=Portrait(form_id=663, shiny=False, name='P663')) = turn 14
+card log Matchup(left=Portrait(form_id=426, shiny=False, name='P426'), right=Portrait(form_id=558, shiny=False, name='P558')) = turn 11
+card log Matchup(left=Portrait(form_id=10276, shiny=False, name='P1024'), right=Portrait(form_id=558, shiny=False, name='P558')) = turn 12
+card log Matchup(left=Portrait(form_id=10276, shiny=False, name='P1024'), right=Portrait(form_id=663, shiny=False, name='P663')) = turn 13
+card log None = turn 14
 card log None = turn 15
 card log None = turn 16
 card log None = turn 17
-card log None = turn 18
-card log Matchup(left=Portrait(form_id=10276, shiny=False, name='P1024'), right=Portrait(form_id=436, shiny=False, name='P436')) = turn 19
-card log None = turn 20
+card log Matchup(left=Portrait(form_id=10276, shiny=False, name='P1024'), right=Portrait(form_id=436, shiny=False, name='P436')) = turn 18
+card log None = turn 19
 turn 1 🔵 P94 메가진화 [절대안깸]
 turn 1 🔴 P573 › 성스러운칼 → P94 17% 효과 굉장
 turn 1 🔵 P94 › 기합구슬 → 빗나감
@@ -1182,50 +1180,49 @@ turn 2 🔴 P573 › 성스러운칼 → P94 💥 효과 굉장
 turn 2 ↪ 🔵 P837 등장
 turn 3 🔴 P573 › 용의분노 → P837 66%
 turn 3 🔵 P837 › 소울비트 → 자신 공격↑ 자신 방어↑ 자신 특공↑ 자신 특방↑ 자신 스피드↑
-turn 4 🔵 P837 › 폭포오르기 → P573 71%
+turn 4 🔵 P837 › 폭포오르기 → P573 74%
 turn 4 🔴 P573 [미끈미끈] → P837 스피드↓
-turn 4 🔴 P573 😖풀죽어서 못 움직임
-turn 5 🔴 P573 › 용의분노 → P837 💥
-turn 5 ↪ 🔵 P384 등장
-turn 6 🔴 P573 › 성스러운칼 → P384 22%
-turn 6 🔵 P384 › 화룡점정 → P573 43% 자신 방어↓ 자신 특방↓
-turn 6 🔴 P573 [미끈미끈] → P384 스피드↓
-turn 7 🔴 P573 › 성스러운칼 → P384 💥
-turn 7 ↪ 🔵 P426 등장
-turn 8 🔴 P573 › 성스러운칼 → P426 62% 효과 굉장
-turn 8 🔵 P426 › 공격지령 → P573 💥 급소 효과 굉장
-turn 8 🔵 P426 [천정부지] 방어↑
-turn 8 ↪ 🔴 P780 등장 메가진화 [분노의껍질]
-turn 9 🔵 P426 › 셸암즈 → P780 61%
-turn 9 🔴 P780 › 꽁꽁프로스트 → P426 48%
-turn 10 🔵 P426 › 셸암즈 → P780 24%
-turn 10 🔴 P780 [분노의껍질] 공격↑ 특공↑ 스피드↑ 방어↓ 특방↓
-turn 10 🔴 P780 › 꽁꽁프로스트 → P426 27%
-turn 11 🔴 P780 › 꽁꽁프로스트 → P426 8%
-turn 11 🔵 P426 › 셸암즈 → P780 💥
-turn 11 🔵 P426 [천정부지] 방어↑
-turn 11 ↪ 🔴 P558 등장
-turn 12 🔵 P426 › 셸암즈 → P558 66%
-turn 12 🔴 P558 › 발꿈치찍기 → P426 💥 효과 굉장
-turn 12 ↪ 🔵 P1024 등장
-turn 12 🔵 P1024은(는) 테라스탈폼이 되었다!
-turn 13 🔵 P1024 › 만나자마자 → P558 38%
-turn 13 🔴 P558 › 발꿈치찍기 → 빗나감 자신 💥크래시 데미지
-turn 13 💥 P558 쓰러짐
-turn 13 ↪ 🔴 P663 등장
-turn 14 🔵 P1024 › 폴터가이스트 → P663 81% 효과 별로
-turn 14 🔴 P663 › 마룻바닥세워막기 → 실패
-turn 15 🔵 P1024 › 폴터가이스트 → P663 60% 효과 별로
-turn 15 🔴 P663 › 은혜갚기 → P1024 90% 효과 별로 [테라셸]
-turn 16 🔵 P1024 › 폴터가이스트 → P663 40% 효과 별로
-turn 16 🔴 P663 › 은혜갚기 → P1024 80% 효과 별로
-turn 17 🔵 P1024 › 폴터가이스트 → P663 19% 효과 별로
-turn 17 🔴 P663 › 은혜갚기 → P1024 69% 효과 별로
-turn 18 🔵 P1024 › 폴터가이스트 → P663 💥 효과 별로
-turn 18 ↪ 🔴 P436 등장 [불요의검] 공격↑
-turn 19 🔵 P1024 › 불태우기 → P436 35% 효과 굉장
-turn 19 🔴 P436 › 하이드로스팀 → P1024 50%
-turn 20 🔵 P1024 › 불태우기 → P436 💥 효과 굉장
+turn 4 🔴 P573 › 용의분노 → P837 💥
+turn 4 ↪ 🔵 P384 등장
+turn 5 🔴 P573 › 성스러운칼 → P384 22%
+turn 5 🔵 P384 › 화룡점정 → P573 46% 자신 방어↓ 자신 특방↓
+turn 5 🔴 P573 [미끈미끈] → P384 스피드↓
+turn 6 🔴 P573 › 성스러운칼 → P384 💥
+turn 6 ↪ 🔵 P426 등장
+turn 7 🔴 P573 › 성스러운칼 → P426 62% 효과 굉장
+turn 7 🔵 P426 › 공격지령 → P573 💥 급소 효과 굉장
+turn 7 🔵 P426 [천정부지] 방어↑
+turn 7 ↪ 🔴 P780 등장 메가진화 [분노의껍질]
+turn 8 🔵 P426 › 셸암즈 → P780 61%
+turn 8 🔴 P780 › 꽁꽁프로스트 → P426 48%
+turn 9 🔵 P426 › 셸암즈 → P780 24%
+turn 9 🔴 P780 [분노의껍질] 공격↑ 특공↑ 스피드↑ 방어↓ 특방↓
+turn 9 🔴 P780 › 꽁꽁프로스트 → P426 27%
+turn 10 🔴 P780 › 꽁꽁프로스트 → P426 8%
+turn 10 🔵 P426 › 셸암즈 → P780 💥
+turn 10 🔵 P426 [천정부지] 방어↑
+turn 10 ↪ 🔴 P558 등장
+turn 11 🔵 P426 › 셸암즈 → P558 66%
+turn 11 🔴 P558 › 발꿈치찍기 → P426 💥 효과 굉장
+turn 11 ↪ 🔵 P1024 등장
+turn 11 🔵 P1024은(는) 테라스탈폼이 되었다!
+turn 12 🔵 P1024 › 만나자마자 → P558 38%
+turn 12 🔴 P558 › 발꿈치찍기 → 빗나감 자신 💥크래시 데미지
+turn 12 💥 P558 쓰러짐
+turn 12 ↪ 🔴 P663 등장
+turn 13 🔵 P1024 › 폴터가이스트 → P663 81% 효과 별로
+turn 13 🔴 P663 › 마룻바닥세워막기 → 실패
+turn 14 🔵 P1024 › 폴터가이스트 → P663 60% 효과 별로
+turn 14 🔴 P663 › 은혜갚기 → P1024 90% 효과 별로 [테라셸]
+turn 15 🔵 P1024 › 폴터가이스트 → P663 40% 효과 별로
+turn 15 🔴 P663 › 은혜갚기 → P1024 80% 효과 별로
+turn 16 🔵 P1024 › 폴터가이스트 → P663 19% 효과 별로
+turn 16 🔴 P663 › 은혜갚기 → P1024 69% 효과 별로
+turn 17 🔵 P1024 › 폴터가이스트 → P663 💥 효과 별로
+turn 17 ↪ 🔴 P436 등장 [불요의검] 공격↑
+turn 18 🔵 P1024 › 불태우기 → P436 35% 효과 굉장
+turn 18 🔴 P436 › 하이드로스팀 → P1024 50%
+turn 19 🔵 P1024 › 불태우기 → P436 💥 효과 굉장
 ## pvp-080 13
 MegaEvolution turn=1 side=1 pokemon='P609' ability='달마모드' form_id=10291
 Action turn=1 side=1 attacker='P609' defender='P1007' move='불대문자' missed=True multiplier=0.5 move_id=126

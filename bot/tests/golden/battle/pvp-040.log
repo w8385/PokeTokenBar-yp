@@ -821,17 +821,17 @@ Action turn=4 side=1 attacker='P997' defender='P987' move='소울비트' defende
 Action turn=5 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=0 knockout=True attacker_hp=73 move_id=776
 SendOut turn=5 side=1 pokemon='P1014' member=2
 Action turn=6 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=30 attacker_hp=86 move_id=344
-Action turn=6 side=0 attacker='P987' defender='P1014' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P987', kind='defense', stages=-1), Change(side=0, pokemon='P987', kind='special_defense', stages=-1)) defender_hp=44 attacker_hp=30 move_id=620
-Action turn=7 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=0 knockout=True attacker_hp=34 move_id=344
+Action turn=6 side=0 attacker='P987' defender='P1014' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P987', kind='defense', stages=-1), Change(side=0, pokemon='P987', kind='special_defense', stages=-1)) defender_hp=45 attacker_hp=30 move_id=620
+Action turn=7 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=0 knockout=True attacker_hp=35 move_id=344
 SendOut turn=7 side=0 pokemon='P112' member=1
 AbilityTrigger side=0 pokemon='P112' ability='drizzle' weather='rain'
-Action turn=8 side=1 attacker='P1014' defender='P112' move='고스트다이브' attacker_hp=34 effect='vanished' move_id=566
-Action turn=8 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=34 move_id=413
-Action turn=9 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=20 attacker_hp=34 move_id=566
-Action turn=9 side=0 attacker='P112' defender='P1014' move='암석포' multiplier=0.5 defender_hp=26 attacker_hp=20 move_id=439
-Action turn=10 side=1 attacker='P1014' defender='P112' move='고스트다이브' defender_hp=20 attacker_hp=26 effect='vanished' move_id=566
-Action turn=10 side=0 attacker='P112' defender='P1014' move='' defender_hp=26 blocked='recharge' attacker_hp=20
-Action turn=11 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=26 move_id=566
+Action turn=8 side=1 attacker='P1014' defender='P112' move='고스트다이브' attacker_hp=35 effect='vanished' move_id=566
+Action turn=8 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=35 move_id=413
+Action turn=9 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=20 attacker_hp=35 move_id=566
+Action turn=9 side=0 attacker='P112' defender='P1014' move='암석포' multiplier=0.5 defender_hp=27 attacker_hp=20 move_id=439
+Action turn=10 side=1 attacker='P1014' defender='P112' move='고스트다이브' defender_hp=20 attacker_hp=27 effect='vanished' move_id=566
+Action turn=10 side=0 attacker='P112' defender='P1014' move='' defender_hp=27 blocked='recharge' attacker_hp=20
+Action turn=11 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=27 move_id=566
 SendOut turn=11 side=0 pokemon='P802' member=2
 AbilityField side=0 pokemon='P802' ability='electric-surge' terrain='electric-terrain'
 Action turn=12 side=0 attacker='P802' defender='P1014' move='신통력' multiplier=2.0 defender_hp=0 knockout=True move_id=326
@@ -871,13 +871,13 @@ turn 4 🔴 P997 › 소울비트 → 실패
 turn 5 🔵 P987 › 바디프레스 → P997 💥
 turn 5 ↪ 🔴 P1014 등장
 turn 6 🔴 P1014 › 볼트태클 → P987 30% 반동
-turn 6 🔵 P987 › 화룡점정 → P1014 44% 효과 굉장 자신 방어↓
+turn 6 🔵 P987 › 화룡점정 → P1014 45% 효과 굉장 자신 방어↓
 turn 7 🔴 P1014 › 볼트태클 → P987 💥 반동
 turn 7 ↪ 🔵 P112 등장 [잔비] ☔
 turn 8 🔴 P1014 › 고스트다이브 👻모습을 감췄다
 turn 8 🔵 P112 › 브레이브버드 → 빗나감
 turn 9 🔴 P1014 › 고스트다이브 → P112 20% 효과 굉장
-turn 9 🔵 P112 › 암석포 → P1014 26% 효과 별로
+turn 9 🔵 P112 › 암석포 → P1014 27% 효과 별로
 turn 10 🔴 P1014 › 고스트다이브 👻모습을 감췄다
 turn 10 🔵 P112 😮‍💨반동으로 못 움직임
 turn 11 🔴 P1014 › 고스트다이브 → P112 💥 효과 굉장
@@ -4214,51 +4214,57 @@ turn 18 🔵 P1017 😮‍💨반동으로 못 움직임
 turn 19 🔴 P625 › 파괴광선 → 빗나감
 turn 19 🔵 P1017 › 암석포 → P625 💥
 ## pvp-040 39
-Action turn=1 side=0 attacker='P701' defender='P88' move='지오컨트롤' changes=(Change(side=0, pokemon='P701', kind='special_attack', stages=2), Change(side=0, pokemon='P701', kind='special_defense', stages=2), Change(side=0, pokemon='P701', kind='speed', stages=2)) effect='stages' move_id=601
+Action turn=1 side=0 attacker='P701' defender='P88' move='지오컨트롤' effect='charge-turn' move_id=601
 Action turn=1 side=1 attacker='P88' defender='P701' move='포톤가이저' defender_hp=73 move_id=722
-Action turn=2 side=0 attacker='P701' defender='P88' move='불대문자' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=73 move_id=126
-SendOut turn=2 side=1 pokemon='P524' member=1
+Action turn=2 side=0 attacker='P701' defender='P88' move='지오컨트롤' changes=(Change(side=0, pokemon='P701', kind='special_attack', stages=2), Change(side=0, pokemon='P701', kind='special_defense', stages=2), Change(side=0, pokemon='P701', kind='speed', stages=2)) attacker_hp=73 effect='stages' move_id=601
+Action turn=2 side=1 attacker='P88' defender='P701' move='포톤가이저' defender_hp=44 move_id=722
+Action turn=3 side=0 attacker='P701' defender='P88' move='불대문자' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=44 move_id=126
+SendOut turn=3 side=1 pokemon='P524' member=1
 AbilityField side=1 pokemon='P524' ability='misty-surge' terrain='misty-terrain'
-Action turn=3 side=0 attacker='P701' defender='P524' move='번개' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=73 move_id=87
-SendOut turn=3 side=1 pokemon='P386' member=2
-Action turn=4 side=0 attacker='P701' defender='P386' move='불대문자' multiplier=2.0 defender_hp=6 attacker_hp=73 move_id=126
-Action turn=4 side=1 attacker='P386' defender='P701' move='매혹의보이스' multiplier=2.0 defender_hp=42 attacker_hp=6 move_id=914
-Action turn=5 side=0 attacker='P701' defender='P386' move='불대문자' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=42 move_id=126
+Action turn=4 side=0 attacker='P701' defender='P524' move='번개' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=44 move_id=87
+SendOut turn=4 side=1 pokemon='P386' member=2
+Action turn=5 side=0 attacker='P701' defender='P386' move='불대문자' multiplier=2.0 defender_hp=4 attacker_hp=44 move_id=126
+Action turn=5 side=1 attacker='P386' defender='P701' move='미스트버스트' multiplier=2.0 defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 move_id=802
+SendOut turn=5 side=0 pokemon='P384' member=1
 SendOut turn=5 side=1 pokemon='P692' member=3
-Action turn=6 side=0 attacker='P701' defender='P692' move='불대문자' multiplier=2.0 defender_hp=15 attacker_hp=42 move_id=126
-Action turn=6 side=1 attacker='P692' defender='P701' move='플래시' changes=(Change(side=0, pokemon='P701', kind='accuracy', stages=-1),) defender_hp=42 attacker_hp=15 effect='stages' move_id=148
-Action turn=7 side=0 attacker='P701' defender='P692' move='불대문자' missed=True multiplier=2.0 defender_hp=15 attacker_hp=42 move_id=126
-Action turn=7 side=1 attacker='P692' defender='P701' move='플래시' changes=(Change(side=0, pokemon='P701', kind='accuracy', stages=-1),) defender_hp=42 attacker_hp=15 effect='stages' move_id=148
-FieldEnd turn=7 kind='misty-terrain'
-Action turn=8 side=1 attacker='P692' defender='P701' move='액셀록' defender_hp=29 attacker_hp=15 move_id=709
-Action turn=8 side=0 attacker='P701' defender='P692' move='따라가때리기' defender_hp=0 knockout=True attacker_hp=29 move_id=228
-result winner=0 turns=8 remaining=((29, None, None, None, None), (0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None))
+MegaEvolution turn=6 side=0 pokemon='P384' ability='메탈프로텍트' form_id=10079
+Action turn=6 side=0 attacker='P384' defender='P692' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=58 move_id=620
+Action turn=6 side=1 attacker='P692' defender='P384' move='플래시' failed=True attacker_hp=58 move_id=148
+AbilityAct turn=6 side=0 pokemon='P384' ability='full-metal-body' effect='guard'
+Action turn=7 side=0 attacker='P384' defender='P692' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=15 move_id=620
+Action turn=7 side=1 attacker='P692' defender='P384' move='플래시' failed=True attacker_hp=15 move_id=148
+AbilityAct turn=7 side=0 pokemon='P384' ability='full-metal-body' effect='guard'
+Action turn=8 side=0 attacker='P384' defender='P692' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=620
+result winner=0 turns=8 remaining=((0, 100, None, None, None), (0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None))
 header 🏆 A 승 · 5:4 · 8턴
-column '🔵 *A*\nP701 @카리열매 ▰▰▰▱▱▱▱▱▱▱ 29%\nP384 @프리즈카세트 대기\nP581 Lv44 @구애머리띠 대기\nP763 Lv41 @구애스카프 대기\nP998 대기'
+column '🔵 *A*\nP701 @카리열매 💥\nP384(메가) @프리즈카세트 ▰▰▰▰▰▰▰▰▰▰ 100%\nP581 Lv44 @구애머리띠 대기\nP763 Lv41 @구애스카프 대기\nP998 대기'
 column '🔴 *B*\nP88 Lv42 @클리어참 💥\nP524 @바코열매 💥\nP386 @마코열매 💥\nP692 💥'
-card title='🏆 A 승' detail='5:4 · 8턴' highlights=('💥 결정타 P701 따라가때리기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/701.png', 'P701')
+card title='🏆 A 승' detail='5:4 · 8턴' highlights=('💥 결정타 P384 화룡점정',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10079.png', 'P384')
 card log Matchup(left=Portrait(form_id=701, shiny=False, name='P701'), right=Portrait(form_id=88, shiny=False, name='P88')) = turn 1
 card log None = turn 2
-card log Matchup(left=Portrait(form_id=701, shiny=False, name='P701'), right=Portrait(form_id=524, shiny=False, name='P524')) = turn 3
-card log Matchup(left=Portrait(form_id=701, shiny=False, name='P701'), right=Portrait(form_id=386, shiny=False, name='P386')) = turn 4
-card log None = turn 5
-card log Matchup(left=Portrait(form_id=701, shiny=False, name='P701'), right=Portrait(form_id=692, shiny=False, name='P692')) = turn 6
+card log None = turn 3
+card log Matchup(left=Portrait(form_id=701, shiny=False, name='P701'), right=Portrait(form_id=524, shiny=False, name='P524')) = turn 4
+card log Matchup(left=Portrait(form_id=701, shiny=False, name='P701'), right=Portrait(form_id=386, shiny=False, name='P386')) = turn 5
+card log Matchup(left=Portrait(form_id=10079, shiny=False, name='P384'), right=Portrait(form_id=692, shiny=False, name='P692')) = turn 6
 card log None = turn 7
 card log None = turn 8
-turn 1 🔵 P701 › 지오컨트롤 → 자신 특공↑↑ 자신 특방↑↑ 자신 스피드↑↑
+turn 1 🔵 P701 › 지오컨트롤 ⏳힘을 모으는 중
 turn 1 🔴 P88 › 포톤가이저 → P701 73%
-turn 2 🔵 P701 › 불대문자 → P88 💥 효과 굉장
-turn 2 ↪ 🔴 P524 등장 [미스트메이커] 🌫️미스트필드
-turn 3 🔵 P701 › 번개 → P524 💥 효과 굉장
-turn 3 ↪ 🔴 P386 등장
-turn 4 🔵 P701 › 불대문자 → P386 6% 효과 굉장
-turn 4 🔴 P386 › 매혹의보이스 → P701 42% 효과 굉장
-turn 5 🔵 P701 › 불대문자 → P386 💥 효과 굉장
+turn 2 🔵 P701 › 지오컨트롤 → 자신 특공↑↑ 자신 특방↑↑ 자신 스피드↑↑
+turn 2 🔴 P88 › 포톤가이저 → P701 44%
+turn 3 🔵 P701 › 불대문자 → P88 💥 효과 굉장
+turn 3 ↪ 🔴 P524 등장 [미스트메이커] 🌫️미스트필드
+turn 4 🔵 P701 › 번개 → P524 💥 효과 굉장
+turn 4 ↪ 🔴 P386 등장
+turn 5 🔵 P701 › 불대문자 → P386 4% 효과 굉장
+turn 5 🔴 P386 › 미스트버스트 → P701 💥 효과 굉장
+turn 5 💥 P386 쓰러짐
+turn 5 ↪ 🔵 P384 등장 메가진화 [메탈프로텍트]
 turn 5 ↪ 🔴 P692 등장
-turn 6 🔵 P701 › 불대문자 → P692 15% 효과 굉장
-turn 6 🔴 P692 › 플래시 → 명중↓
-turn 7 🔵 P701 › 불대문자 → 빗나감
-turn 7 🔴 P692 › 플래시 → 명중↓
-turn 7 🌫️미스트필드 끝
-turn 8 🔴 P692 › 액셀록 → P701 29%
-turn 8 🔵 P701 › 따라가때리기 → P692 💥
+turn 6 🔵 P384 › 화룡점정 → P692 58% 자신 방어↓ 자신 특방↓
+turn 6 🔴 P692 › 플래시 → 실패
+turn 6 🔵 P384 [메탈프로텍트] 능력이 떨어지지 않는다
+turn 7 🔵 P384 › 화룡점정 → P692 15% 자신 방어↓ 자신 특방↓
+turn 7 🔴 P692 › 플래시 → 실패
+turn 7 🔵 P384 [메탈프로텍트] 능력이 떨어지지 않는다
+turn 8 🔵 P384 › 화룡점정 → P692 💥 자신 방어↓ 자신 특방↓
