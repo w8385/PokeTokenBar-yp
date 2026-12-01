@@ -4,7 +4,7 @@ and `user` are `battle._Fighter`s; a `hit` is a `battle.Hit`."""
 
 from ypoke import abilities, battle
 from ypoke.effects import Handler, hooks, register
-from ypoke.effects.changers import CANT_SUPPRESS, FAIL_SKILL_SWAP, reshape, shielded, swap_abilities
+from ypoke.effects.changers import CANT_SUPPRESS, FAIL_SKILL_SWAP, shielded, swap_abilities, take_ability
 from ypoke.effects.item_moves import hold, yields
 from ypoke.effects.secondary import meta
 from ypoke.effects.volatiles import PERISH_COUNT, Disable
@@ -90,7 +90,7 @@ class AbilitySpread(Handler):
         if (hit.on_substitute or not hit.contact or user.hp == 0 or user.combatant.ability == name
                 or user.combatant.ability in CANT_SUPPRESS or shielded(user)):
             return None
-        reshape(user, ability=name)
+        take_ability(user, name, hit.target)
         return _act(name, hit.target, effect="spread", foe=user.combatant.name)
 
 
@@ -105,8 +105,9 @@ class WanderingSpirit(Handler):
             return None
         if shielded(user) or shielded(holder):
             return None
-        swap_abilities(user, holder, hit.side)
-        return _act(name, holder, effect="swap", foe=user.combatant.name)
+        battle._announce(holder, _act(name, holder, effect="swap", foe=user.combatant.name))
+        swap_abilities(user, holder)
+        return None
 
 
 @register("abilities", "pickpocket")

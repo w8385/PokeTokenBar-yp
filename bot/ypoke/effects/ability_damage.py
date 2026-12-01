@@ -168,9 +168,15 @@ class Defeatist(Handler):
 
 @register("abilities", "slow-start")
 class SlowStart(Handler):
+    """Attack and Speed halve for the turns after the holder enters or gets the ability."""
+
+    def on_entry(self, name, fighter, foe, side, weather):
+        if fighter.arena is not None:
+            fighter.memory[name] = fighter.arena.turn
+
     def modify_stat(self, name, stat, weather, fighter):
         slow = (stat in ("attack", "speed") and fighter.arena is not None
-                and fighter.arena.turn - fighter.entered_turn < abilities.SLOW_START_TURNS)
+                and fighter.arena.turn - fighter.memory.get(name, fighter.entered_turn) < abilities.SLOW_START_TURNS)
         return 0.5 if slow else 1.0
 
 

@@ -2634,6 +2634,7 @@ Action turn=20 side=0 attacker='P408' defender='P198' move='치근거리기' mis
 Action turn=20 side=1 attacker='P198' defender='P408' move='도둑질' defender_hp=69 attacker_hp=20 move_id=168
 Action turn=21 side=0 attacker='P408' defender='P198' move='치근거리기' defender_hp=0 knockout=True attacker_hp=69 move_id=583
 SendOut turn=21 side=1 pokemon='P361' member=3
+AbilityEntry side=0 pokemon='P408' ability='trace' effect='trace' detail='aerilate'
 Action turn=22 side=0 attacker='P408' defender='P361' move='치근거리기' multiplier=0.5 defender_hp=90 attacker_hp=69 move_id=583
 Action turn=22 side=1 attacker='P361' defender='P408' move='뿌리박기' defender_hp=69 attacker_hp=90 effect='ingrain' move_id=275
 VolatileTick turn=22 side=1 pokemon='P361' kind='ingrain' hp=97
@@ -2729,6 +2730,7 @@ turn 20 🔵 P408 › 치근거리기 → 빗나감
 turn 20 🔴 P198 › 도둑질 → P408 69%
 turn 21 🔵 P408 › 치근거리기 → P198 💥
 turn 21 ↪ 🔴 P361 등장
+turn 21 🔵 P408 [트레이스] 스카이스킨 복사
 turn 22 🔵 P408 › 치근거리기 → P361 90% 효과 별로
 turn 22 🔴 P361 › 뿌리박기 🌱뿌리를 박았다
 turn 22 🔴 P361 🌱뿌리박기 97%

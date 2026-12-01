@@ -3,8 +3,8 @@ off (Neutralizing Gas) or copying the foe's (Trace). `fighter` and `foe` are
 `battle._Fighter`s."""
 
 from ypoke import battle
-from ypoke.effects import Handler, hooks, register
-from ypoke.effects.changers import CANT_SUPPRESS, FAIL_ROLE_PLAY, reshape, shielded
+from ypoke.effects import Handler, register
+from ypoke.effects.changers import CANT_SUPPRESS, FAIL_ROLE_PLAY, reshape, shielded, started
 
 # Showdown's `notrace` list is its `failroleplay` list without Wonder Guard.
 UNTRACEABLE = FAIL_ROLE_PLAY - {"wonder-guard"} | CANT_SUPPRESS
@@ -34,12 +34,20 @@ class NeutralizingGas(Handler):
 
 @register("abilities", "trace")
 class Trace(Handler):
-    """Entering copies the foe's ability, which then acts as if it had just entered (a traced Intimidate)."""
+    """Copies the foe's ability, which then starts (a traced Intimidate). One that finds nothing to copy keeps looking,
+    and copies the next foe that comes in, unless an Ability Shield stopped it when it started."""
 
     def on_entry(self, name, fighter, foe, side, weather):
-        copied = foe.ability
-        if foe.hp == 0 or copied is None or copied in UNTRACEABLE or shielded(fighter):
-            return None
-        reshape(fighter, ability=copied)
-        battle._announce(fighter, hooks.ability(fighter, "on_entry", fighter, foe, side, weather))
-        return battle.AbilityEntry(side, fighter.combatant.name, name, effect="trace", detail=copied)
+        fighter.memory[name] = not shielded(fighter)
+        return _traced(name, fighter, foe, side)
+
+    def on_update(self, name, fighter, side, turn):
+        return _traced(name, fighter, fighter.arena.foe_of(fighter) if fighter.arena is not None else None, side)
+
+
+def _traced(name, fighter, foe, side):
+    if not fighter.memory.get(name) or foe is None or foe.hp == 0 or foe.ability in (None, *UNTRACEABLE):
+        return None
+    copied = foe.ability
+    reshape(fighter, ability=copied)
+    return battle.AbilityEntry(side, fighter.combatant.name, name, effect="trace", detail=copied), *started(fighter, foe)
