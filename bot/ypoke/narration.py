@@ -172,7 +172,7 @@ ABILITY_EFFECT_TEXT = {
     "trace": "{detail} 복사", "retype": "{detail} 타입이 되었다", "retype-back": "원래 타입으로 돌아왔다",
     "zero": "날씨와 필드가 사라졌다", "disguise": "탈이 대신 맞았다", "spit": "삼킨 것을 뱉었다",
     "paradox": "{detail} 강화", "harvest": "{detail} 수확", "chew": "{detail} 되새김",
-    "clears-weather": "날씨 효과 없음", "anchored": "교체되지 않는다",
+    "clears-weather": "날씨 효과 없음", "anchored": "교체되지 않는다", "exits": "체력이 줄어 물러난다",
 }
 # Text after the ability name when it stopped a move, in place of "에 막힘".
 ABILITY_BLOCKED_TEXT = {
@@ -626,6 +626,8 @@ def _event_lines(event: Event) -> list[str]:
         tags = [_change_tag(change, -1) for change in event.changes]
         return [" ".join([f"{marker} {event.pokemon} @{ITEM_NAMES[event.item]} {ITEM_EFFECT_TEXT[event.effect]}",
                           *tags])]
+    if isinstance(event, VolatileTick) and event.effect:
+        return [f"{marker} {event.pokemon} {VOLATILE_LABEL[event.kind]} {ABILITY_EFFECT_TEXT[event.effect]}"]
     if isinstance(event, VolatileTick):
         shown = f"{event.count}" if event.count is not None else f"{event.hp}%"
         return [f"{marker} {event.pokemon} {VOLATILE_LABEL[event.kind]} {shown}",

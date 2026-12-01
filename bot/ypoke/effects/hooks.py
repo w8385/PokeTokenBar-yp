@@ -257,6 +257,13 @@ HOOKS = {
     "copies_dance": "ability: its holder repeats a dance the foe facing it just used (Dancer)",
     "switches_user_out": "move: its user switches out after a hit",
     "anchors": "ability: a foe's phazing move (Roar, Dragon Tail) does not drag its holder out (Suction Cups)",
+    "forces_switch": "move: once its hits are over, before the target's answers, marks the target to be dragged out "
+                     "(Dragon Tail)",
+    "after_drop": "item: one of its holder's stat stages fell (Eject Pack)",
+    "switch_point": "item: acts once an action, the battle's start, a Mega Evolution or the end of a turn is over, "
+                    "before anyone switches out (Eject Pack); returns an event",
+    "drops_below_half": "ability: its holder fell from `before` HP, by a hit, its own recoil or item, a hazard or the "
+                        "end of a turn (Showdown's onEmergencyExit: Emergency Exit); returns an event",
     "remember": "move: the team notes an effect move that worked, so it is not picked again",
     "blocks_weather_chip": "ability, then item, then state: weather does not chip its holder (Overcoat, Safety "
                            "Goggles, Dig)",

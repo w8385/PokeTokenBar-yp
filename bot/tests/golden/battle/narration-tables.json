@@ -113,6 +113,10 @@
   [
    "anchored",
    "교체되지 않는다"
+  ],
+  [
+   "exits",
+   "체력이 줄어 물러난다"
   ]
  ],
  "ABILITY_FORMS": [
@@ -852,6 +856,10 @@
   [
    "embody-aspect",
    "초상투영"
+  ],
+  [
+   "emergency-exit",
+   "위기회피"
   ],
   [
    "fairy-aura",
@@ -1724,6 +1732,10 @@
   [
    "white-smoke",
    "하얀연기"
+  ],
+  [
+   "wimp-out",
+   "도망태세"
   ],
   [
    "wind-power",
@@ -2940,6 +2952,14 @@
    "대지플레이트"
   ],
   [
+   "eject-button",
+   "탈출버튼"
+  ],
+  [
+   "eject-pack",
+   "탈출팩"
+  ],
+  [
    "electric-gem",
    "전기주얼"
   ],
@@ -3394,6 +3414,10 @@
   [
    "razor-fang",
    "예리한이빨"
+  ],
+  [
+   "red-card",
+   "레드카드"
   ],
   [
    "red-orb",

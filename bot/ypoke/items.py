@@ -47,7 +47,7 @@ EFFECT_KEYS = frozenset({
     "booster-energy", "utility-umbrella", "safety-goggles", "covert-cloak", "clear-amulet", "ability-shield",
     "speed-halver", "iron-ball", "moves-last", "species-stat", "species-crit", "incense",
     "zoom-lens", "metronome", "loaded-dice", "flinch-item", "grip-claw", "binding-band", "sticky-barb", "float-stone",
-    "ring-target", "drive", "memory",
+    "ring-target", "drive", "memory", "red-card", "eject-button", "eject-pack",
 })
 
 TYPE_ORDER = ("fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug",
