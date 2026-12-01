@@ -118,13 +118,10 @@ class Uproar(Handler):
 
 @register("moves", "rollout")
 class Rollout(Lock):
-    """Five turns, doubling its power with each hit in a row. One hit a turn even with Parental Bond."""
+    """Five turns, doubling its power with each hit in a row."""
 
     def _uses(self, rng):
         return ROLLOUT_USES
-
-    def hit_count(self, move, user):
-        return 1
 
     def base_power(self, move, power, scene):
         memory = scene.user.memory.get(self.key)

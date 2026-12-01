@@ -55,16 +55,12 @@ class HalfHP(Handler):
 
 @register("moves", "endeavor")
 class Endeavor(Handler):
-    """Endeavor: brings the target's HP down to the user's; fails when the target has no more HP than the user. It hits
-    once even with Parental Bond."""
+    """Endeavor: brings the target's HP down to the user's; fails when the target has no more HP than the user."""
 
     by_id = True
 
     def fails(self, move, user, target):
         return target.hp <= user.hp
-
-    def hit_count(self, move, user):
-        return 1
 
     def fixed_damage(self, move, user, target, rng):
         return max(0, target.hp - user.hp)
@@ -72,12 +68,9 @@ class Endeavor(Handler):
 
 @register("moves", "final-gambit")
 class FinalGambit(Handler):
-    """Final Gambit: the user's HP, and the user faints once it hits. It hits once even with Parental Bond."""
+    """Final Gambit: the user's HP, and the user faints once it hits."""
 
     by_id = True
-
-    def hit_count(self, move, user):
-        return 1
 
     def fixed_damage(self, move, user, target, rng):
         return user.hp

@@ -11,6 +11,7 @@ SHOWDOWN_MOVES = json.loads((battle_data.DATA_DIR / "showdown-events.json").read
 SHOWDOWN_SECONDARIES = frozenset(int(move_id) for move_id, found in SHOWDOWN_MOVES.items() if found["secondaries"])
 SHEER_FORCE_BOOSTED = frozenset(int(move_id) for move_id, found in SHOWDOWN_MOVES.items()
                                 if found.get("sheer_force_boost"))
+NO_SECOND_HIT = ("charge", "futuremove", "noparentalbond")
 
 
 @register("abilities", "flag-power")
@@ -254,8 +255,8 @@ class Ruin(Handler):
 
 @register("abilities", "parental-bond")
 class ParentalBond(Handler):
-    """A single-hit attack hits twice; the second hit has a quarter of the power. Showdown's `charge` and `futuremove`
-    moves (Solar Beam, Fly, Future Sight) hit once."""
+    """A single-hit attack hits twice; the second hit has a quarter of the power. Showdown's `charge`, `futuremove`
+    and `noparentalbond` moves (Solar Beam, Future Sight, Explosion, Rollout) hit once."""
 
     def hit_count(self, name, move):
         return 2 if _doubled(move) else None
@@ -268,8 +269,7 @@ class ParentalBond(Handler):
 
 
 def _doubled(move) -> bool:
-    return (move.damaging and move.max_hits <= 1
-            and not move.flagged("charge") and not move.flagged("futuremove"))
+    return move.damaging and move.max_hits <= 1 and not any(map(move.flagged, NO_SECOND_HIT))
 
 
 @register("abilities", "skill-link")
