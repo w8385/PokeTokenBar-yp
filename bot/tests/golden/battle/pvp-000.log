@@ -3610,9 +3610,9 @@ Action turn=2 side=0 attacker='P178' defender='P749' move='오로라빔' multipl
 Action turn=2 side=1 attacker='P749' defender='P178' move='3연화살' defender_hp=50 attacker_hp=70 move_id=843
 Action turn=3 side=0 attacker='P178' defender='P749' move='오로라빔' multiplier=2.0 defender_hp=38 attacker_hp=50 move_id=62
 Action turn=3 side=1 attacker='P749' defender='P178' move='3연화살' changes=(Change(side=0, pokemon='P178', kind='defense', stages=-1),) defender_hp=27 attacker_hp=38 move_id=843
-Action turn=4 side=0 attacker='P178' defender='P749' move='HP회복' defender_hp=38 attacker_hp=76 effect='heal' move_id=105
-Action turn=4 side=1 attacker='P749' defender='P178' move='3연화살' changes=(Change(side=0, pokemon='P178', kind='defense', stages=-1),) defender_hp=40 attacker_hp=38 move_id=843
-Action turn=5 side=0 attacker='P178' defender='P749' move='오로라빔' multiplier=2.0 defender_hp=8 attacker_hp=40 move_id=62
+Action turn=4 side=0 attacker='P178' defender='P749' move='HP회복' defender_hp=38 attacker_hp=77 effect='heal' move_id=105
+Action turn=4 side=1 attacker='P749' defender='P178' move='3연화살' changes=(Change(side=0, pokemon='P178', kind='defense', stages=-1),) defender_hp=41 attacker_hp=38 move_id=843
+Action turn=5 side=0 attacker='P178' defender='P749' move='오로라빔' multiplier=2.0 defender_hp=8 attacker_hp=41 move_id=62
 Action turn=5 side=1 attacker='P749' defender='P178' move='3연화살' defender_hp=0 knockout=True attacker_hp=8 move_id=843
 SendOut turn=5 side=0 pokemon='P595' member=1
 Action turn=6 side=0 attacker='P595' defender='P749' move='칠성탈혼퇴' defender_hp=0 knockout=True move_id=699
@@ -3762,8 +3762,8 @@ turn 2 🔵 P178 › 오로라빔 → P749 70% 효과 굉장
 turn 2 🔴 P749 › 3연화살 → P178 50%
 turn 3 🔵 P178 › 오로라빔 → P749 38% 효과 굉장
 turn 3 🔴 P749 › 3연화살 → P178 27% 방어↓
-turn 4 🔵 P178 › HP회복 💚76%
-turn 4 🔴 P749 › 3연화살 → P178 40% 방어↓
+turn 4 🔵 P178 › HP회복 💚77%
+turn 4 🔴 P749 › 3연화살 → P178 41% 방어↓
 turn 5 🔵 P178 › 오로라빔 → P749 8% 효과 굉장
 turn 5 🔴 P749 › 3연화살 → P178 💥
 turn 5 ↪ 🔵 P595 등장

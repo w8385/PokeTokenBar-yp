@@ -5,6 +5,7 @@ from test_battle import TACKLE, mon
 
 from ypoke import battle, narration
 from ypoke.battle import Carry, Change, Move, _Arena, _Team
+from ypoke.effects.healing import modify
 
 RECOVER, LIFE_DEW, JUNGLE_HEALING, MORNING_SUN = data_move(105), data_move(791), data_move(816), data_move(234)
 SHORE_UP, ROOST, SWALLOW, WISH = data_move(659), data_move(355), data_move(256), data_move(273)
@@ -36,7 +37,7 @@ def test_recover_heals_half_and_fails_at_full_hp():
     user, foe, arena = fighters()
     before = hurt(user)
     assert resolve(user, foe, RECOVER, arena).effect == "heal"
-    assert user.hp == before + user.max_hp // 2
+    assert user.max_hp % 2 and user.hp == before + (user.max_hp + 1) // 2
     user.hp = user.max_hp
     assert resolve(user, foe, RECOVER, arena).failed
 
@@ -44,7 +45,7 @@ def test_recover_heals_half_and_fails_at_full_hp():
 def test_a_quarter_heal_that_cures_still_works_at_full_hp():
     user, foe, arena = fighters()
     before = hurt(user, 2)
-    assert resolve(user, foe, LIFE_DEW, arena).changes == () and user.hp == before + user.max_hp // 4
+    assert resolve(user, foe, LIFE_DEW, arena).changes == () and user.hp == before + round(user.max_hp / 4)
     user.hp, user.status = user.max_hp, "burn"
     used = resolve(user, foe, JUNGLE_HEALING, arena)
     assert not used.failed and used.changes == (Change(0, "사용자", "cure"),) and user.status is None
@@ -52,12 +53,12 @@ def test_a_quarter_heal_that_cures_still_works_at_full_hp():
 
 def test_weather_heals_two_thirds_in_their_weather_and_a_quarter_in_another():
     user, foe, arena = fighters()
-    for kind, move, share in ((None, MORNING_SUN, (1, 2)), ("sun", MORNING_SUN, (2, 3)), ("rain", MORNING_SUN, (1, 4)),
-                              ("sandstorm", SHORE_UP, (2, 3)), ("rain", SHORE_UP, (1, 2))):
+    for kind, move, share in ((None, MORNING_SUN, 0.5), ("sun", MORNING_SUN, 0.667), ("rain", MORNING_SUN, 0.25),
+                              ("sandstorm", SHORE_UP, 0.667), ("rain", SHORE_UP, 0.5)):
         arena.weather = weather(kind) if kind else battle._Weather()
         user.hp = 1
         resolve(user, foe, move, arena)
-        assert user.hp == 1 + user.max_hp * share[0] // share[1], (kind, move.name)
+        assert user.hp == 1 + modify(user.max_hp, share), (kind, move.name)
 
 
 def test_roost_lands_a_flying_user_until_the_end_of_the_turn():
@@ -84,19 +85,25 @@ def test_wish_heals_half_at_the_end_of_the_next_turn_and_not_twice():
     before = hurt(user)
     assert resolve(user, foe, WISH, arena).effect == "wish"
     assert resolve(user, foe, WISH, arena).failed
-    assert upkeep(user, foe, 1) == [] and user.hp == before
-    tick = upkeep(user, foe, 2)
-    assert user.hp == before + user.max_hp // 2 and tick[0].kind == "wish" and "wish" not in user.volatiles
+    assert field_upkeep(user, foe, 1) == [] and user.hp == before
+    tick = field_upkeep(user, foe, 2)
+    assert user.hp == before + user.max_hp // 2 and tick[0].kind == "wish" and "wish" not in arena.pending[0]
+
+
+def field_upkeep(user, foe, turn=1):
+    events = []
+    battle._terrain_upkeep(turn, (user, foe), events, random.Random(0))
+    return events
 
 
 def test_heal_pulse_heals_the_foe_more_in_grassy_terrain_and_is_never_picked():
     user, foe, arena = fighters()
     foe.hp = 1
     resolve(user, foe, HEAL_PULSE, arena)
-    assert foe.hp == 1 + foe.max_hp // 2
+    assert foe.max_hp % 2 and foe.hp == 1 + (foe.max_hp + 1) // 2
     foe.hp, arena.terrain = 1, "grassy-terrain"
     resolve(user, foe, FLORAL_HEALING, arena)
-    assert foe.hp == 1 + foe.max_hp * 2 // 3
+    assert foe.hp == 1 + modify(foe.max_hp, 0.667)
     teams, arena = pair((HEAL_PULSE, TACKLE))
     teams[1].active.hp = 1
     assert choose(teams, arena) == 1

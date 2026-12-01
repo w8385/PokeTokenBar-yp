@@ -4257,59 +4257,61 @@ Action turn=2 side=1 attacker='P303' defender='P538' move='소금물' defender_h
 Action turn=3 side=0 attacker='P538' defender='P303' move='골드러시' multiplier=2.0 changes=(Change(side=0, pokemon='P538', kind='special_attack', stages=-1),) defender_hp=0 knockout=True attacker_hp=29 move_id=874
 SendOut turn=3 side=1 pokemon='P545' member=1
 Action turn=4 side=1 attacker='P545' defender='P538' move='저주' changes=(Change(side=1, pokemon='P545', kind='speed', stages=-1), Change(side=1, pokemon='P545', kind='attack', stages=1), Change(side=1, pokemon='P545', kind='defense', stages=1)) defender_hp=29 effect='stages' move_id=174
-Action turn=4 side=0 attacker='P538' defender='P545' move='HP회복' attacker_hp=79 effect='heal' move_id=105
+Action turn=4 side=0 attacker='P538' defender='P545' move='HP회복' attacker_hp=80 effect='heal' move_id=105
 Action turn=5 side=1 attacker='P545' defender='P538' move='야습' defender_hp=65 move_id=425
 Action turn=5 side=0 attacker='P538' defender='P545' move='골드러시' changes=(Change(side=0, pokemon='P538', kind='special_attack', stages=-1),) defender_hp=83 attacker_hp=65 move_id=874
 Action turn=6 side=1 attacker='P545' defender='P538' move='야습' defender_hp=50 attacker_hp=83 move_id=425
 Action turn=6 side=0 attacker='P538' defender='P545' move='골드러시' changes=(Change(side=0, pokemon='P538', kind='special_attack', stages=-1),) defender_hp=68 attacker_hp=50 move_id=874
 Action turn=7 side=1 attacker='P545' defender='P538' move='야습' defender_hp=35 attacker_hp=68 move_id=425
-Action turn=7 side=0 attacker='P538' defender='P545' move='HP회복' defender_hp=68 attacker_hp=84 effect='heal' move_id=105
-Action turn=8 side=1 attacker='P545' defender='P538' move='야습' critical=True defender_hp=65 attacker_hp=68 move_id=425
-Action turn=8 side=0 attacker='P538' defender='P545' move='골드러시' changes=(Change(side=0, pokemon='P538', kind='special_attack', stages=-1),) defender_hp=55 attacker_hp=65 move_id=874
-Action turn=9 side=1 attacker='P545' defender='P538' move='야습' defender_hp=52 attacker_hp=55 move_id=425
-Action turn=9 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=50 attacker_hp=52 move_id=789
-Action turn=10 side=1 attacker='P545' defender='P538' move='야습' defender_hp=38 attacker_hp=50 move_id=425
-Action turn=10 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=45 attacker_hp=38 move_id=789
-Action turn=11 side=1 attacker='P545' defender='P538' move='야습' defender_hp=24 attacker_hp=45 move_id=425
-Action turn=11 side=0 attacker='P538' defender='P545' move='HP회복' defender_hp=45 attacker_hp=74 effect='heal' move_id=105
-Action turn=12 side=1 attacker='P545' defender='P538' move='야습' defender_hp=60 attacker_hp=45 move_id=425
-Action turn=12 side=0 attacker='P538' defender='P545' move='소울크래시' critical=True changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=37 attacker_hp=60 move_id=789
-Action turn=13 side=1 attacker='P545' defender='P538' move='야습' defender_hp=47 attacker_hp=37 move_id=425
-Action turn=13 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=31 attacker_hp=47 move_id=789
-Action turn=14 side=1 attacker='P545' defender='P538' move='야습' defender_hp=32 attacker_hp=31 move_id=425
-Action turn=14 side=0 attacker='P538' defender='P545' move='HP회복' defender_hp=31 attacker_hp=81 effect='heal' move_id=105
-Action turn=15 side=1 attacker='P545' defender='P538' move='야습' defender_hp=68 attacker_hp=31 move_id=425
-Action turn=15 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=26 attacker_hp=68 move_id=789
-Action turn=16 side=1 attacker='P545' defender='P538' move='야습' defender_hp=53 attacker_hp=26 move_id=425
-Action turn=16 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=21 attacker_hp=53 move_id=789
-Action turn=17 side=1 attacker='P545' defender='P538' move='야습' defender_hp=38 attacker_hp=21 move_id=425
-Action turn=17 side=0 attacker='P538' defender='P545' move='소울크래시' defender_hp=16 attacker_hp=38 move_id=789
-Action turn=18 side=1 attacker='P545' defender='P538' move='야습' defender_hp=23 attacker_hp=16 move_id=425
-Action turn=18 side=0 attacker='P538' defender='P545' move='HP회복' defender_hp=16 attacker_hp=73 effect='heal' move_id=105
-Action turn=19 side=1 attacker='P545' defender='P538' move='야습' defender_hp=59 attacker_hp=16 move_id=425
-Action turn=19 side=0 attacker='P538' defender='P545' move='소울크래시' defender_hp=11 attacker_hp=59 move_id=789
-Action turn=20 side=1 attacker='P545' defender='P538' move='야습' defender_hp=46 attacker_hp=11 move_id=425
-Action turn=20 side=0 attacker='P538' defender='P545' move='소울크래시' defender_hp=5 attacker_hp=46 move_id=789
-Action turn=21 side=1 attacker='P545' defender='P538' move='야습' defender_hp=32 attacker_hp=5 move_id=425
-Action turn=21 side=0 attacker='P538' defender='P545' move='소울크래시' defender_hp=1 attacker_hp=32 move_id=789
-Action turn=22 side=1 attacker='P545' defender='P538' move='야습' defender_hp=17 attacker_hp=1 move_id=425
-Action turn=22 side=0 attacker='P538' defender='P545' move='소울크래시' critical=True defender_hp=0 knockout=True attacker_hp=17 move_id=789
-SendOut turn=22 side=1 pokemon='P595' member=2
-Action turn=23 side=0 attacker='P538' defender='P595' move='소울크래시' multiplier=0.5 changes=(Change(side=1, pokemon='P595', kind='special_attack', stages=-1),) defender_hp=97 attacker_hp=5 ability='rough-skin' move_id=789
-Action turn=23 side=1 attacker='P595' defender='P538' move='겁나는얼굴' changes=(Change(side=0, pokemon='P538', kind='speed', stages=-2),) defender_hp=5 attacker_hp=97 effect='stages' move_id=184
-Action turn=24 side=1 attacker='P595' defender='P538' move='세차게휘두르기' defender_hp=0 knockout=True attacker_hp=97 move_id=693
+Action turn=7 side=0 attacker='P538' defender='P545' move='골드러시' critical=True changes=(Change(side=0, pokemon='P538', kind='special_attack', stages=-1),) defender_hp=51 attacker_hp=35 move_id=874
+Action turn=8 side=1 attacker='P545' defender='P538' move='야습' defender_hp=21 attacker_hp=51 move_id=425
+Action turn=8 side=0 attacker='P538' defender='P545' move='HP회복' defender_hp=51 attacker_hp=71 effect='heal' move_id=105
+Action turn=9 side=1 attacker='P545' defender='P538' move='야습' defender_hp=58 attacker_hp=51 move_id=425
+Action turn=9 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=46 attacker_hp=58 move_id=789
+Action turn=10 side=1 attacker='P545' defender='P538' move='야습' defender_hp=44 attacker_hp=46 move_id=425
+Action turn=10 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=40 attacker_hp=44 move_id=789
+Action turn=11 side=1 attacker='P545' defender='P538' move='야습' defender_hp=30 attacker_hp=40 move_id=425
+Action turn=11 side=0 attacker='P538' defender='P545' move='HP회복' defender_hp=40 attacker_hp=80 effect='heal' move_id=105
+Action turn=12 side=1 attacker='P545' defender='P538' move='야습' defender_hp=67 attacker_hp=40 move_id=425
+Action turn=12 side=0 attacker='P538' defender='P545' move='소울크래시' critical=True changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=32 attacker_hp=67 move_id=789
+Action turn=13 side=1 attacker='P545' defender='P538' move='야습' defender_hp=53 attacker_hp=32 move_id=425
+Action turn=13 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=27 attacker_hp=53 move_id=789
+Action turn=14 side=1 attacker='P545' defender='P538' move='야습' defender_hp=38 attacker_hp=27 move_id=425
+Action turn=14 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=22 attacker_hp=38 move_id=789
+Action turn=15 side=1 attacker='P545' defender='P538' move='야습' defender_hp=24 attacker_hp=22 move_id=425
+Action turn=15 side=0 attacker='P538' defender='P545' move='HP회복' defender_hp=22 attacker_hp=74 effect='heal' move_id=105
+Action turn=16 side=1 attacker='P545' defender='P538' move='야습' defender_hp=59 attacker_hp=22 move_id=425
+Action turn=16 side=0 attacker='P538' defender='P545' move='소울크래시' changes=(Change(side=1, pokemon='P545', kind='special_attack', stages=-1),) defender_hp=17 attacker_hp=59 move_id=789
+Action turn=17 side=1 attacker='P545' defender='P538' move='야습' defender_hp=44 attacker_hp=17 move_id=425
+Action turn=17 side=0 attacker='P538' defender='P545' move='소울크래시' defender_hp=12 attacker_hp=44 move_id=789
+Action turn=18 side=1 attacker='P545' defender='P538' move='야습' defender_hp=30 attacker_hp=12 move_id=425
+Action turn=18 side=0 attacker='P538' defender='P545' move='HP회복' defender_hp=12 attacker_hp=80 effect='heal' move_id=105
+Action turn=19 side=1 attacker='P545' defender='P538' move='야습' defender_hp=67 attacker_hp=12 move_id=425
+Action turn=19 side=0 attacker='P538' defender='P545' move='소울크래시' defender_hp=7 attacker_hp=67 move_id=789
+Action turn=20 side=1 attacker='P545' defender='P538' move='야습' defender_hp=53 attacker_hp=7 move_id=425
+Action turn=20 side=0 attacker='P538' defender='P545' move='소울크래시' defender_hp=1 attacker_hp=53 move_id=789
+Action turn=21 side=1 attacker='P545' defender='P538' move='야습' defender_hp=40 attacker_hp=1 move_id=425
+Action turn=21 side=0 attacker='P538' defender='P545' move='소울크래시' defender_hp=0 knockout=True attacker_hp=40 move_id=789
+SendOut turn=21 side=1 pokemon='P595' member=2
+Action turn=22 side=0 attacker='P538' defender='P595' move='소울크래시' multiplier=0.5 changes=(Change(side=1, pokemon='P595', kind='special_attack', stages=-1),) defender_hp=96 attacker_hp=28 ability='rough-skin' move_id=789
+Action turn=22 side=1 attacker='P595' defender='P538' move='겁나는얼굴' changes=(Change(side=0, pokemon='P538', kind='speed', stages=-2),) defender_hp=28 attacker_hp=96 effect='stages' move_id=184
+Action turn=23 side=1 attacker='P595' defender='P538' move='세차게휘두르기' defender_hp=19 attacker_hp=96 move_id=693
+Action turn=23 side=0 attacker='P538' defender='P595' move='소울크래시' multiplier=0.5 changes=(Change(side=1, pokemon='P595', kind='special_attack', stages=-1),) defender_hp=93 attacker_hp=7 ability='rough-skin' move_id=789
+Action turn=24 side=1 attacker='P595' defender='P538' move='세차게휘두르기' critical=True defender_hp=0 knockout=True attacker_hp=93 move_id=693
 SendOut turn=24 side=0 pokemon='P225' member=1
-Action turn=25 side=1 attacker='P595' defender='P225' move='겁나는얼굴' changes=(Change(side=0, pokemon='P225', kind='speed', stages=-2),) attacker_hp=97 effect='stages' move_id=184
-Action turn=25 side=0 attacker='P225' defender='P595' move='배리어' changes=(Change(side=0, pokemon='P225', kind='defense', stages=2),) defender_hp=97 effect='stages' move_id=112
-Action turn=26 side=1 attacker='P595' defender='P225' move='액셀록' multiplier=2.0 defender_hp=91 attacker_hp=97 move_id=709
-Action turn=26 side=0 attacker='P225' defender='P595' move='에어로블라스트' defender_hp=46 attacker_hp=91 move_id=177
-Action turn=27 side=1 attacker='P595' defender='P225' move='액셀록' multiplier=2.0 critical=True defender_hp=76 attacker_hp=46 move_id=709
-Action turn=27 side=0 attacker='P225' defender='P595' move='에어로블라스트' critical=True defender_hp=0 knockout=True attacker_hp=76 move_id=177
-result winner=0 turns=27 remaining=((0, 76, None), (0, 0, 0)) statuses=((None, None, None), (None, None, None))
-header 🏆 A 승 · 3:3 · 27턴
-column '🔵 *A*\nP538 @조임밴드 💥\nP225 Lv49 @검은띠 ▰▰▰▰▰▰▰▰▱▱ 76%\nP119 @검은안경 대기'
+Action turn=25 side=1 attacker='P595' defender='P225' move='겁나는얼굴' changes=(Change(side=0, pokemon='P225', kind='speed', stages=-2),) attacker_hp=93 effect='stages' move_id=184
+Action turn=25 side=0 attacker='P225' defender='P595' move='배리어' changes=(Change(side=0, pokemon='P225', kind='defense', stages=2),) defender_hp=93 effect='stages' move_id=112
+Action turn=26 side=1 attacker='P595' defender='P225' move='액셀록' multiplier=2.0 defender_hp=91 attacker_hp=93 move_id=709
+Action turn=26 side=0 attacker='P225' defender='P595' move='에어로블라스트' defender_hp=42 attacker_hp=91 move_id=177
+Action turn=27 side=1 attacker='P595' defender='P225' move='액셀록' multiplier=2.0 defender_hp=82 attacker_hp=42 move_id=709
+Action turn=27 side=0 attacker='P225' defender='P595' move='에어로블라스트' missed=True defender_hp=42 attacker_hp=82 move_id=177
+Action turn=28 side=1 attacker='P595' defender='P225' move='액셀록' multiplier=2.0 defender_hp=72 attacker_hp=42 move_id=709
+Action turn=28 side=0 attacker='P225' defender='P595' move='에어로블라스트' defender_hp=0 knockout=True attacker_hp=72 move_id=177
+result winner=0 turns=28 remaining=((0, 72, None), (0, 0, 0)) statuses=((None, None, None), (None, None, None))
+header 🏆 A 승 · 3:3 · 28턴
+column '🔵 *A*\nP538 @조임밴드 💥\nP225 Lv49 @검은띠 ▰▰▰▰▰▰▰▱▱▱ 72%\nP119 @검은안경 대기'
 column '🔴 *B*\nP303(메가) 💥\nP545 💥\nP595 @벌레주얼 💥'
-card title='🏆 A 승' detail='3:3 · 27턴' highlights=('💥 결정타 P225 에어로블라스트',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/225.png', 'P225')
+card title='🏆 A 승' detail='3:3 · 28턴' highlights=('💥 결정타 P225 에어로블라스트',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/225.png', 'P225')
 card log Matchup(left=Portrait(form_id=538, shiny=False, name='P538'), right=Portrait(form_id=10052, shiny=False, name='P303')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -4331,12 +4333,13 @@ card log None = turn 18
 card log None = turn 19
 card log None = turn 20
 card log None = turn 21
-card log None = turn 22
-card log Matchup(left=Portrait(form_id=538, shiny=False, name='P538'), right=Portrait(form_id=595, shiny=False, name='P595')) = turn 23
+card log Matchup(left=Portrait(form_id=538, shiny=False, name='P538'), right=Portrait(form_id=595, shiny=False, name='P595')) = turn 22
+card log None = turn 23
 card log None = turn 24
 card log Matchup(left=Portrait(form_id=225, shiny=False, name='P225'), right=Portrait(form_id=595, shiny=False, name='P595')) = turn 25
 card log None = turn 26
 card log None = turn 27
+card log None = turn 28
 turn 1 🔴 P303 메가진화 [풀모피]
 turn 1 🔵 P538 › 단단해지기 → 자신 방어↑
 turn 1 🔴 P303 › 소금물 → P538 65%
@@ -4345,54 +4348,56 @@ turn 2 🔴 P303 › 소금물 → P538 29%
 turn 3 🔵 P538 › 골드러시 → P303 💥 효과 굉장 자신 특공↓
 turn 3 ↪ 🔴 P545 등장
 turn 4 🔴 P545 › 저주 → 자신 스피드↓ 자신 공격↑ 자신 방어↑
-turn 4 🔵 P538 › HP회복 💚79%
+turn 4 🔵 P538 › HP회복 💚80%
 turn 5 🔴 P545 › 야습 → P538 65%
 turn 5 🔵 P538 › 골드러시 → P545 83% 자신 특공↓
 turn 6 🔴 P545 › 야습 → P538 50%
 turn 6 🔵 P538 › 골드러시 → P545 68% 자신 특공↓
 turn 7 🔴 P545 › 야습 → P538 35%
-turn 7 🔵 P538 › HP회복 💚84%
-turn 8 🔴 P545 › 야습 → P538 65% 급소
-turn 8 🔵 P538 › 골드러시 → P545 55% 자신 특공↓
-turn 9 🔴 P545 › 야습 → P538 52%
-turn 9 🔵 P538 › 소울크래시 → P545 50% 특공↓
-turn 10 🔴 P545 › 야습 → P538 38%
-turn 10 🔵 P538 › 소울크래시 → P545 45% 특공↓
-turn 11 🔴 P545 › 야습 → P538 24%
-turn 11 🔵 P538 › HP회복 💚74%
-turn 12 🔴 P545 › 야습 → P538 60%
-turn 12 🔵 P538 › 소울크래시 → P545 37% 급소 특공↓
-turn 13 🔴 P545 › 야습 → P538 47%
-turn 13 🔵 P538 › 소울크래시 → P545 31% 특공↓
-turn 14 🔴 P545 › 야습 → P538 32%
-turn 14 🔵 P538 › HP회복 💚81%
-turn 15 🔴 P545 › 야습 → P538 68%
-turn 15 🔵 P538 › 소울크래시 → P545 26% 특공↓
-turn 16 🔴 P545 › 야습 → P538 53%
-turn 16 🔵 P538 › 소울크래시 → P545 21% 특공↓
-turn 17 🔴 P545 › 야습 → P538 38%
-turn 17 🔵 P538 › 소울크래시 → P545 16%
-turn 18 🔴 P545 › 야습 → P538 23%
-turn 18 🔵 P538 › HP회복 💚73%
-turn 19 🔴 P545 › 야습 → P538 59%
-turn 19 🔵 P538 › 소울크래시 → P545 11%
-turn 20 🔴 P545 › 야습 → P538 46%
-turn 20 🔵 P538 › 소울크래시 → P545 5%
-turn 21 🔴 P545 › 야습 → P538 32%
-turn 21 🔵 P538 › 소울크래시 → P545 1%
-turn 22 🔴 P545 › 야습 → P538 17%
-turn 22 🔵 P538 › 소울크래시 → P545 💥 급소
-turn 22 ↪ 🔴 P595 등장
-turn 23 🔵 P538 › 소울크래시 → P595 97% 효과 별로 [까칠한피부]
-turn 23 🔴 P595 › 겁나는얼굴 → 스피드↓↓
-turn 24 🔴 P595 › 세차게휘두르기 → P538 💥
+turn 7 🔵 P538 › 골드러시 → P545 51% 급소 자신 특공↓
+turn 8 🔴 P545 › 야습 → P538 21%
+turn 8 🔵 P538 › HP회복 💚71%
+turn 9 🔴 P545 › 야습 → P538 58%
+turn 9 🔵 P538 › 소울크래시 → P545 46% 특공↓
+turn 10 🔴 P545 › 야습 → P538 44%
+turn 10 🔵 P538 › 소울크래시 → P545 40% 특공↓
+turn 11 🔴 P545 › 야습 → P538 30%
+turn 11 🔵 P538 › HP회복 💚80%
+turn 12 🔴 P545 › 야습 → P538 67%
+turn 12 🔵 P538 › 소울크래시 → P545 32% 급소 특공↓
+turn 13 🔴 P545 › 야습 → P538 53%
+turn 13 🔵 P538 › 소울크래시 → P545 27% 특공↓
+turn 14 🔴 P545 › 야습 → P538 38%
+turn 14 🔵 P538 › 소울크래시 → P545 22% 특공↓
+turn 15 🔴 P545 › 야습 → P538 24%
+turn 15 🔵 P538 › HP회복 💚74%
+turn 16 🔴 P545 › 야습 → P538 59%
+turn 16 🔵 P538 › 소울크래시 → P545 17% 특공↓
+turn 17 🔴 P545 › 야습 → P538 44%
+turn 17 🔵 P538 › 소울크래시 → P545 12%
+turn 18 🔴 P545 › 야습 → P538 30%
+turn 18 🔵 P538 › HP회복 💚80%
+turn 19 🔴 P545 › 야습 → P538 67%
+turn 19 🔵 P538 › 소울크래시 → P545 7%
+turn 20 🔴 P545 › 야습 → P538 53%
+turn 20 🔵 P538 › 소울크래시 → P545 1%
+turn 21 🔴 P545 › 야습 → P538 40%
+turn 21 🔵 P538 › 소울크래시 → P545 💥
+turn 21 ↪ 🔴 P595 등장
+turn 22 🔵 P538 › 소울크래시 → P595 96% 효과 별로 [까칠한피부]
+turn 22 🔴 P595 › 겁나는얼굴 → 스피드↓↓
+turn 23 🔴 P595 › 세차게휘두르기 → P538 19%
+turn 23 🔵 P538 › 소울크래시 → P595 93% 효과 별로 [까칠한피부]
+turn 24 🔴 P595 › 세차게휘두르기 → P538 💥 급소
 turn 24 ↪ 🔵 P225 등장
 turn 25 🔴 P595 › 겁나는얼굴 → 스피드↓↓
 turn 25 🔵 P225 › 배리어 → 자신 방어↑↑
 turn 26 🔴 P595 › 액셀록 → P225 91% 효과 굉장
-turn 26 🔵 P225 › 에어로블라스트 → P595 46%
-turn 27 🔴 P595 › 액셀록 → P225 76% 급소 효과 굉장
-turn 27 🔵 P225 › 에어로블라스트 → P595 💥 급소
+turn 26 🔵 P225 › 에어로블라스트 → P595 42%
+turn 27 🔴 P595 › 액셀록 → P225 82% 효과 굉장
+turn 27 🔵 P225 › 에어로블라스트 → 빗나감
+turn 28 🔴 P595 › 액셀록 → P225 72% 효과 굉장
+turn 28 🔵 P225 › 에어로블라스트 → P595 💥
 ## pvp-080 37
 Action turn=1 side=1 attacker='P249' defender='P483' move='태권당수' multiplier=2.0 defender_hp=41 move_id=2
 Action turn=1 side=0 attacker='P483' defender='P249' move='우드해머' recoil=True defender_hp=70 attacker_hp=34 move_id=452

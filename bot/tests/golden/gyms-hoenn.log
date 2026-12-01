@@ -44,29 +44,29 @@ StatusDamage turn=5 side=1 pokemon='P288' hp=54 fainted=False
 Action turn=6 side=1 attacker='P288' defender='P65' move='이판사판태클' recoil=True defender_hp=11 attacker_hp=45 move_id=38
 Action turn=6 side=0 attacker='P65' defender='P288' move='우유마시기' defender_hp=45 attacker_hp=61 effect='heal' move_id=208
 StatusDamage turn=6 side=1 pokemon='P288' hp=39 fainted=False
-Action turn=7 side=1 attacker='P288' defender='P65' move='이판사판태클' recoil=True defender_hp=26 attacker_hp=29 move_id=38
-Action turn=7 side=0 attacker='P65' defender='P288' move='파워젬' defender_hp=18 attacker_hp=26 move_id=408
+Action turn=7 side=1 attacker='P288' defender='P65' move='이판사판태클' recoil=True defender_hp=27 attacker_hp=29 move_id=38
+Action turn=7 side=0 attacker='P65' defender='P288' move='파워젬' defender_hp=18 attacker_hp=27 move_id=408
 StatusDamage turn=7 side=1 pokemon='P288' hp=12 fainted=False
-Action turn=8 side=1 attacker='P288' defender='P65' move='역린' changes=(Change(side=1, pokemon='P288', kind='rampage', stages=0),) defender_hp=3 attacker_hp=12 move_id=200
-Action turn=8 side=0 attacker='P65' defender='P288' move='우유마시기' defender_hp=12 attacker_hp=53 effect='heal' move_id=208
+Action turn=8 side=1 attacker='P288' defender='P65' move='역린' changes=(Change(side=1, pokemon='P288', kind='rampage', stages=0),) defender_hp=4 attacker_hp=12 move_id=200
+Action turn=8 side=0 attacker='P65' defender='P288' move='우유마시기' defender_hp=12 attacker_hp=54 effect='heal' move_id=208
 StatusDamage turn=8 side=1 pokemon='P288' hp=6 fainted=False
-Action turn=9 side=1 attacker='P288' defender='P65' move='역린' defender_hp=30 attacker_hp=6 move_id=200
-Action turn=9 side=0 attacker='P65' defender='P288' move='파워젬' defender_hp=0 knockout=True attacker_hp=30 move_id=408
+Action turn=9 side=1 attacker='P288' defender='P65' move='역린' defender_hp=31 attacker_hp=6 move_id=200
+Action turn=9 side=0 attacker='P65' defender='P288' move='파워젬' defender_hp=0 knockout=True attacker_hp=31 move_id=408
 SendOut turn=9 side=1 pokemon='P352' member=2
-Action turn=10 side=0 attacker='P65' defender='P352' move='우유마시기' attacker_hp=80 effect='heal' move_id=208
-Action turn=10 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=40 move_id=492
-Action turn=11 side=0 attacker='P65' defender='P352' move='우유마시기' attacker_hp=90 effect='heal' move_id=208
-Action turn=11 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=49 move_id=492
-Action turn=12 side=0 attacker='P65' defender='P352' move='우유마시기' attacker_hp=99 effect='heal' move_id=208
-Action turn=12 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=58 move_id=492
-Action turn=13 side=0 attacker='P65' defender='P352' move='파워젬' multiplier=2.0 defender_hp=51 attacker_hp=58 move_id=408
-Action turn=13 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=20 attacker_hp=51 move_id=492
-Action turn=14 side=0 attacker='P65' defender='P352' move='파워젬' multiplier=2.0 defender_hp=3 attacker_hp=20 move_id=408
-Action turn=14 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=0 knockout=True attacker_hp=3 move_id=492
+Action turn=10 side=0 attacker='P65' defender='P352' move='우유마시기' attacker_hp=82 effect='heal' move_id=208
+Action turn=10 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=42 move_id=492
+Action turn=11 side=0 attacker='P65' defender='P352' move='우유마시기' attacker_hp=92 effect='heal' move_id=208
+Action turn=11 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=52 move_id=492
+Action turn=12 side=0 attacker='P65' defender='P352' move='파워젬' multiplier=2.0 defender_hp=49 attacker_hp=52 move_id=408
+Action turn=12 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=13 attacker_hp=49 move_id=492
+Action turn=13 side=0 attacker='P65' defender='P352' move='우유마시기' defender_hp=49 attacker_hp=63 effect='heal' move_id=208
+Action turn=13 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=25 attacker_hp=49 move_id=492
+Action turn=14 side=0 attacker='P65' defender='P352' move='파워젬' multiplier=2.0 defender_hp=1 attacker_hp=25 move_id=408
+Action turn=14 side=1 attacker='P352' defender='P65' move='속임수' defender_hp=0 knockout=True attacker_hp=1 move_id=492
 SendOut turn=14 side=0 pokemon='P197' member=2
 Action turn=15 side=0 attacker='P197' defender='P352' move='에너지볼' multiplier=0.5 defender_hp=0 knockout=True move_id=412
 result winner=0 turns=15 remaining=((0, 0, 100, None, None, None), (0, 0, 0)) statuses=((None, None, None, None, None, None), (None, 'burn', None))
-won=True carry=null body=377d984f067d456017d82638f7bb2b09b018e469aed9c1e340bc33d8bf3d203d
+won=True carry=null body=9b45b4c1796a450853ce3a187a6448849663c870cfbeac72e9c7574c598b1473
 ## hoenn-3 party 0 carried null
 Action turn=1 side=0 attacker='P403' defender='P375' move='트라이어택' defender_hp=81 move_id=267 via='자연의힘'
 Action turn=1 side=1 attacker='P375' defender='P403' move='지진' multiplier=4.0 defender_hp=12 attacker_hp=81 move_id=89
@@ -115,9 +115,9 @@ Action turn=4 side=0 attacker='P65' defender='P286' move='파워젬' multiplier=
 Action turn=4 side=1 attacker='P286' defender='P65' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P286', kind='defense', stages=-1), Change(side=1, pokemon='P286', kind='special_defense', stages=-1), Change(side=1, pokemon='P286', kind='burn', stages=0)) defender_hp=12 attacker_hp=36 ability='flame-body' move_id=370
 StatusDamage turn=4 side=1 pokemon='P286' hp=30 fainted=False
 Action turn=5 side=0 attacker='P65' defender='P286' move='우유마시기' defender_hp=30 attacker_hp=62 effect='heal' move_id=208
-Action turn=5 side=1 attacker='P286' defender='P65' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P286', kind='defense', stages=-1), Change(side=1, pokemon='P286', kind='special_defense', stages=-1)) defender_hp=40 attacker_hp=30 move_id=370
+Action turn=5 side=1 attacker='P286' defender='P65' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P286', kind='defense', stages=-1), Change(side=1, pokemon='P286', kind='special_defense', stages=-1)) defender_hp=41 attacker_hp=30 move_id=370
 StatusDamage turn=5 side=1 pokemon='P286' hp=23 fainted=False
-Action turn=6 side=0 attacker='P65' defender='P286' move='파워젬' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=40 move_id=408
+Action turn=6 side=0 attacker='P65' defender='P286' move='파워젬' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=41 move_id=408
 SendOut turn=6 side=1 pokemon='P357' member=1
 Action turn=7 side=1 attacker='P357' defender='P65' move='역린' changes=(Change(side=1, pokemon='P357', kind='rampage', stages=0),) defender_hp=0 knockout=True move_id=200
 SendOut turn=7 side=0 pokemon='P197' member=2
@@ -138,7 +138,7 @@ StatusDamage turn=12 side=0 pokemon='P197' hp=11 fainted=False kind='poison'
 Action turn=13 side=1 attacker='P275' defender='P197' move='속임수' multiplier=0.5 defender_hp=2 attacker_hp=25 move_id=492
 Action turn=13 side=0 attacker='P197' defender='P275' move='신비의칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=2 move_id=548
 result winner=0 turns=13 remaining=((0, 0, 2, None, None, None), (0, 0, 0, 0)) statuses=((None, None, 'poison', None, None, None), ('burn', None, None, None))
-won=True carry=null body=c65b11ebd50897fbaadc783a3533abb9d424d55501bc8662d0587891afb98102
+won=True carry=null body=da1c923090fdd0319bbfab49cf7cf5c51fe511844853daf2b852a4cf179295f9
 ## hoenn-5 party 0 carried null
 Action turn=1 side=1 attacker='P319' defender='P403' move='지진' multiplier=4.0 defender_hp=0 knockout=True move_id=89
 SendOut turn=1 side=0 pokemon='P65' member=1

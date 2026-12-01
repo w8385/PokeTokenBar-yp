@@ -219,8 +219,8 @@ SendOut turn=18 side=0 pokemon='P384' member=4
 MegaEvolution turn=19 side=0 pokemon='P384' ability='철가시' form_id=10079
 Action turn=19 side=0 attacker='P384' defender='P442' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=2 move_id=620
 ItemEffect turn=19 side=1 pokemon='P442' item='lansat-berry' effect='focus'
-Action turn=19 side=1 attacker='P442' defender='P384' move='게으름피우기' attacker_hp=51 effect='heal' move_id=303
-Action turn=20 side=0 attacker='P384' defender='P442' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=17 move_id=620
+Action turn=19 side=1 attacker='P442' defender='P384' move='게으름피우기' attacker_hp=52 effect='heal' move_id=303
+Action turn=20 side=0 attacker='P384' defender='P442' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=18 move_id=620
 Action turn=20 side=1 attacker='P442' defender='P384' move='헤비봄버' multiplier=2.0 critical=True defender_hp=76 attacker_hp=5 ability='iron-barbs' move_id=484
 Action turn=21 side=0 attacker='P384' defender='P442' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=76 move_id=620
 result winner=0 turns=21 remaining=((0, 0, 0, 0, 76), (0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None))
@@ -485,65 +485,65 @@ Action turn=6 side=1 attacker='P475' defender='P788' move='사이코부스트' m
 Action turn=7 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=90 attacker_hp=71 move_id=450
 Action turn=7 side=1 attacker='P475' defender='P788' move='사이코부스트' changes=(Change(side=1, pokemon='P475', kind='special_attack', stages=-2),) defender_hp=44 attacker_hp=90 move_id=354
 Action turn=8 side=0 attacker='P788' defender='P475' move='우유마시기' defender_hp=90 attacker_hp=94 effect='heal' move_id=208
-Action turn=8 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=80 attacker_hp=90 move_id=146
-Action turn=9 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=87 attacker_hp=80 move_id=450
-Action turn=9 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=66 attacker_hp=87 move_id=146
-Action turn=10 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=83 attacker_hp=66 move_id=450
-Action turn=10 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=52 attacker_hp=83 move_id=146
-Action turn=11 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=79 attacker_hp=52 move_id=450
+Action turn=8 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=81 attacker_hp=90 move_id=146
+Action turn=9 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=87 attacker_hp=81 move_id=450
+Action turn=9 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=67 attacker_hp=87 move_id=146
+Action turn=10 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=83 attacker_hp=67 move_id=450
+Action turn=10 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=53 attacker_hp=83 move_id=146
+Action turn=11 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=79 attacker_hp=53 move_id=450
 Action turn=11 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=39 attacker_hp=79 move_id=146
-Action turn=12 side=0 attacker='P788' defender='P475' move='우유마시기' defender_hp=79 attacker_hp=88 effect='heal' move_id=208
-Action turn=12 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=75 attacker_hp=79 move_id=146
-Action turn=13 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=76 attacker_hp=75 move_id=450
-Action turn=13 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=61 attacker_hp=76 move_id=146
-Action turn=14 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=73 attacker_hp=61 move_id=450
-Action turn=14 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=47 attacker_hp=73 move_id=146
-Action turn=15 side=0 attacker='P788' defender='P475' move='우유마시기' defender_hp=73 attacker_hp=97 effect='heal' move_id=208
-Action turn=15 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=82 attacker_hp=73 move_id=146
-Action turn=16 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=69 attacker_hp=82 move_id=450
-Action turn=16 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=68 attacker_hp=69 move_id=146
-Action turn=17 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=65 attacker_hp=68 move_id=450
-Action turn=17 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=55 attacker_hp=65 move_id=146
-Action turn=18 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=62 attacker_hp=55 move_id=450
-Action turn=18 side=1 attacker='P475' defender='P788' move='사이코부스트' changes=(Change(side=1, pokemon='P475', kind='special_attack', stages=-2),) defender_hp=41 attacker_hp=62 move_id=354
-Action turn=19 side=0 attacker='P788' defender='P475' move='우유마시기' defender_hp=62 attacker_hp=91 effect='heal' move_id=208
-Action turn=19 side=1 attacker='P475' defender='P788' move='사이코부스트' changes=(Change(side=1, pokemon='P475', kind='special_attack', stages=-2),) defender_hp=81 attacker_hp=62 move_id=354
-Action turn=20 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=59 attacker_hp=81 move_id=450
-Action turn=20 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=69 attacker_hp=59 move_id=279
-Action turn=21 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=55 attacker_hp=69 move_id=450
-Action turn=21 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=57 attacker_hp=55 move_id=279
-Action turn=22 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=52 attacker_hp=57 move_id=450
-Action turn=22 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=46 attacker_hp=52 move_id=279
-Action turn=23 side=0 attacker='P788' defender='P475' move='우유마시기' defender_hp=52 attacker_hp=96 effect='heal' move_id=208
-Action turn=23 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=89 attacker_hp=52 move_id=279
-Action turn=24 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=49 attacker_hp=89 move_id=450
-Action turn=24 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=79 attacker_hp=49 move_id=279
-Action turn=25 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=45 attacker_hp=79 move_id=450
-Action turn=25 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=68 attacker_hp=45 move_id=279
-Action turn=26 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=42 attacker_hp=68 move_id=778
-Action turn=26 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=58 attacker_hp=42 move_id=279
-Action turn=27 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=39 attacker_hp=58 move_id=778
-Action turn=27 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=46 attacker_hp=39 move_id=279
-Action turn=28 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=35 attacker_hp=46 move_id=778
-Action turn=28 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=35 attacker_hp=35 move_id=279
-Action turn=29 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=32 attacker_hp=35 move_id=778
-Action turn=29 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=23 attacker_hp=32 move_id=279
-Action turn=30 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=30 attacker_hp=23 move_id=778
-Action turn=30 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=23 failed=True attacker_hp=30 move_id=278
-Action turn=31 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=26 attacker_hp=23 move_id=778
-Action turn=31 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=23 failed=True attacker_hp=26 move_id=278
-Action turn=32 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 defender_hp=23 attacker_hp=23 move_id=778
-Action turn=32 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=23 failed=True attacker_hp=23 move_id=278
-Action turn=33 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 defender_hp=20 attacker_hp=23 move_id=778
-Action turn=33 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=23 failed=True attacker_hp=20 move_id=278
-Action turn=34 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 defender_hp=17 attacker_hp=23 move_id=778
-Action turn=34 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=23 failed=True attacker_hp=17 move_id=278
-Action turn=35 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 defender_hp=14 attacker_hp=23 move_id=778
-Action turn=35 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=23 failed=True attacker_hp=14 move_id=278
-Action turn=36 side=0 attacker='P788' defender='P475' move='뽐내기' changes=(Change(side=1, pokemon='P475', kind='confusion', stages=0), Change(side=1, pokemon='P475', kind='attack', stages=2)) defender_hp=14 attacker_hp=23 effect='swagger' move_id=207
-Action turn=36 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=23 failed=True attacker_hp=14 move_id=278
-Action turn=37 side=0 attacker='P788' defender='P475' move='뽐내기' changes=(Change(side=1, pokemon='P475', kind='attack', stages=2),) defender_hp=14 attacker_hp=23 effect='swagger' move_id=207
-Action turn=37 side=1 attacker='P475' defender='P788' move='' defender_hp=23 attacker_fainted=True blocked='confusion' attacker_hp=0
+Action turn=12 side=0 attacker='P788' defender='P475' move='우유마시기' defender_hp=79 attacker_hp=89 effect='heal' move_id=208
+Action turn=12 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=76 attacker_hp=79 move_id=146
+Action turn=13 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=76 attacker_hp=76 move_id=450
+Action turn=13 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=62 attacker_hp=76 move_id=146
+Action turn=14 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=73 attacker_hp=62 move_id=450
+Action turn=14 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=48 attacker_hp=73 move_id=146
+Action turn=15 side=0 attacker='P788' defender='P475' move='우유마시기' defender_hp=73 attacker_hp=98 effect='heal' move_id=208
+Action turn=15 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=84 attacker_hp=73 move_id=146
+Action turn=16 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=69 attacker_hp=84 move_id=450
+Action turn=16 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=70 attacker_hp=69 move_id=146
+Action turn=17 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=65 attacker_hp=70 move_id=450
+Action turn=17 side=1 attacker='P475' defender='P788' move='잼잼펀치' defender_hp=57 attacker_hp=65 move_id=146
+Action turn=18 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=62 attacker_hp=57 move_id=450
+Action turn=18 side=1 attacker='P475' defender='P788' move='사이코부스트' changes=(Change(side=1, pokemon='P475', kind='special_attack', stages=-2),) defender_hp=43 attacker_hp=62 move_id=354
+Action turn=19 side=0 attacker='P788' defender='P475' move='우유마시기' defender_hp=62 attacker_hp=93 effect='heal' move_id=208
+Action turn=19 side=1 attacker='P475' defender='P788' move='사이코부스트' changes=(Change(side=1, pokemon='P475', kind='special_attack', stages=-2),) defender_hp=83 attacker_hp=62 move_id=354
+Action turn=20 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=59 attacker_hp=83 move_id=450
+Action turn=20 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=71 attacker_hp=59 move_id=279
+Action turn=21 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=55 attacker_hp=71 move_id=450
+Action turn=21 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=59 attacker_hp=55 move_id=279
+Action turn=22 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=52 attacker_hp=59 move_id=450
+Action turn=22 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=48 attacker_hp=52 move_id=279
+Action turn=23 side=0 attacker='P788' defender='P475' move='우유마시기' defender_hp=52 attacker_hp=98 effect='heal' move_id=208
+Action turn=23 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=92 attacker_hp=52 move_id=279
+Action turn=24 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=49 attacker_hp=92 move_id=450
+Action turn=24 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=81 attacker_hp=49 move_id=279
+Action turn=25 side=0 attacker='P788' defender='P475' move='벌레먹기' multiplier=0.25 defender_hp=45 attacker_hp=81 move_id=450
+Action turn=25 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=71 attacker_hp=45 move_id=279
+Action turn=26 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=42 attacker_hp=71 move_id=778
+Action turn=26 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=60 attacker_hp=42 move_id=279
+Action turn=27 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=39 attacker_hp=60 move_id=778
+Action turn=27 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=49 attacker_hp=39 move_id=279
+Action turn=28 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=35 attacker_hp=49 move_id=778
+Action turn=28 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=38 attacker_hp=35 move_id=279
+Action turn=29 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=32 attacker_hp=38 move_id=778
+Action turn=29 side=1 attacker='P475' defender='P788' move='리벤지' multiplier=0.5 defender_hp=26 attacker_hp=32 move_id=279
+Action turn=30 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=30 attacker_hp=26 move_id=778
+Action turn=30 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=26 failed=True attacker_hp=30 move_id=278
+Action turn=31 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 changes=(Change(side=1, pokemon='P475', kind='speed', stages=-1),) defender_hp=26 attacker_hp=26 move_id=778
+Action turn=31 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=26 failed=True attacker_hp=26 move_id=278
+Action turn=32 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 defender_hp=23 attacker_hp=26 move_id=778
+Action turn=32 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=26 failed=True attacker_hp=23 move_id=278
+Action turn=33 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 defender_hp=20 attacker_hp=26 move_id=778
+Action turn=33 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=26 failed=True attacker_hp=20 move_id=278
+Action turn=34 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 defender_hp=17 attacker_hp=26 move_id=778
+Action turn=34 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=26 failed=True attacker_hp=17 move_id=278
+Action turn=35 side=0 attacker='P788' defender='P475' move='드럼어택' multiplier=0.25 defender_hp=14 attacker_hp=26 move_id=778
+Action turn=35 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=26 failed=True attacker_hp=14 move_id=278
+Action turn=36 side=0 attacker='P788' defender='P475' move='뽐내기' changes=(Change(side=1, pokemon='P475', kind='confusion', stages=0), Change(side=1, pokemon='P475', kind='attack', stages=2)) defender_hp=14 attacker_hp=26 effect='swagger' move_id=207
+Action turn=36 side=1 attacker='P475' defender='P788' move='리사이클' defender_hp=26 failed=True attacker_hp=14 move_id=278
+Action turn=37 side=0 attacker='P788' defender='P475' move='뽐내기' changes=(Change(side=1, pokemon='P475', kind='attack', stages=2),) defender_hp=14 attacker_hp=26 effect='swagger' move_id=207
+Action turn=37 side=1 attacker='P475' defender='P788' move='' defender_hp=26 attacker_fainted=True blocked='confusion' attacker_hp=0
 SendOut turn=37 side=1 pokemon='P640' member=2
 Action turn=38 side=1 attacker='P640' defender='P788' move='오리진즈슈퍼노바' defender_hp=0 knockout=True move_id=703
 SendOut turn=38 side=0 pokemon='P939' member=1
@@ -1250,7 +1250,6 @@ Action turn=5 side=0 attacker='P943' defender='P269' move='' defender_hp=48 bloc
 Action turn=6 side=1 attacker='P269' defender='P943' move='참방참방서핑' missed=True defender_hp=4 attacker_hp=48 move_id=730
 Action turn=6 side=0 attacker='P943' defender='P269' move='초승달춤' defender_hp=48 attacker_fainted=True attacker_hp=0 effect='healing-wish' move_id=461
 SendOut turn=6 side=0 pokemon='P742' member=1
-VolatileTick turn=6 side=0 pokemon='P742' kind='healing-wish'
 Action turn=7 side=0 attacker='P742' defender='P269' move='지옥찌르기' multiplier=0.5 changes=(Change(side=1, pokemon='P269', kind='throat-chop', stages=0),) defender_hp=34 move_id=675
 Action turn=7 side=1 attacker='P269' defender='P742' move='하트스탬프' defender_hp=80 attacker_hp=34 move_id=531
 ItemHeal turn=7 side=0 pokemon='P742' item='leftovers' hp=86
@@ -2195,9 +2194,9 @@ Action turn=9 side=0 attacker='P705' defender='P913' move='물거품아리아' m
 Action turn=9 side=1 attacker='P913' defender='P705' move='리벤지' defender_hp=0 knockout=True attacker_hp=34 move_id=279
 SendOut turn=9 side=0 pokemon='P659' member=2
 Action turn=10 side=0 attacker='P659' defender='P913' move='아이스스피너' multiplier=2.0 defender_hp=5 move_id=861
-Action turn=10 side=1 attacker='P913' defender='P659' move='HP회복' attacker_hp=54 effect='heal' move_id=105
-Action turn=11 side=1 attacker='P913' defender='P659' move='니트로차지' multiplier=2.0 changes=(Change(side=1, pokemon='P913', kind='speed', stages=1),) defender_hp=61 recovered=('confusion',) attacker_hp=54 move_id=488
-Action turn=11 side=0 attacker='P659' defender='P913' move='아이스스피너' multiplier=2.0 defender_hp=26 attacker_hp=61 move_id=861
+Action turn=10 side=1 attacker='P913' defender='P659' move='HP회복' attacker_hp=55 effect='heal' move_id=105
+Action turn=11 side=1 attacker='P913' defender='P659' move='니트로차지' multiplier=2.0 changes=(Change(side=1, pokemon='P913', kind='speed', stages=1),) defender_hp=61 recovered=('confusion',) attacker_hp=55 move_id=488
+Action turn=11 side=0 attacker='P659' defender='P913' move='아이스스피너' multiplier=2.0 defender_hp=27 attacker_hp=61 move_id=861
 Action turn=12 side=0 attacker='P659' defender='P913' move='아이스스피너' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=61 move_id=861
 SendOut turn=12 side=1 pokemon='P432' member=1
 Action turn=13 side=1 attacker='P432' defender='P659' move='배리어' changes=(Change(side=1, pokemon='P432', kind='defense', stages=2),) defender_hp=61 effect='stages' move_id=112
