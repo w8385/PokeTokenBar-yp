@@ -238,12 +238,13 @@ class _Team:
 
     def start_turn(self) -> None:
         """Clears the active member's this-turn state and tells it how many teammates have fainted so far and
-        whether one fainted during the last turn. A stat raised as it entered still counts on turn 1."""
+        whether one fainted during the last turn. A stat raised or lowered as it entered still counts on turn 1."""
         fallen = sum(fighter.hp == 0 for fighter in self.fighters.values())
         fighter = self.active
-        fighter.acted = fighter.hit_by_foe = fighter.lowered = False
+        fighter.acted = fighter.hit_by_foe = False
         fighter.hurt = None
-        fighter.raised = fighter.raised and self.arena is not None and self.arena.turn == 1
+        entry = self.arena is not None and self.arena.turn == 1
+        fighter.raised, fighter.lowered = fighter.raised and entry, fighter.lowered and entry
         fighter.flopped_last, fighter.flopped = fighter.flopped, False
         fighter.fallen_allies = fallen
         fighter.ally_fell_last_turn = fallen > self.fallen_before

@@ -14,7 +14,7 @@ from ypoke.battle import _Arena, _Team
 THROAT_CHOP, PSYCHIC_NOISE, SALT_CURE, SYRUP_BOMB = attack(675), attack(917), attack(864), attack(903)
 EERIE_SPELL, SPARKLING_ARIA, BURNING_JEALOUSY, ALLURING_VOICE = attack(826), attack(664), attack(807), attack(914)
 SMELLING_SALTS, WAKE_UP_SLAP, INCINERATE, SMACK_DOWN = attack(265), attack(358), attack(510), attack(479)
-THOUSAND_ARROWS, SPECTRAL_THIEF = attack(614), attack(712)
+THOUSAND_ARROWS, SPECTRAL_THIEF, LASH_OUT = attack(614), attack(712), attack(808)
 MAGNET_RISE, PSYCH_UP, OCTOLOCK = data_move(393), data_move(244), data_move(753)
 RAISED = {"burning-jealousy": (BURNING_JEALOUSY, lambda foe: foe.status == "burn"),
           "alluring-voice": (ALLURING_VOICE, lambda foe: foe.confusion_left > 0)}
@@ -192,6 +192,22 @@ def test_a_raise_made_on_entry_still_counts_on_turn_1_but_not_on_later_turns(tur
     foe.arena.turn = turn
     teams[1].start_turn()
     assert foe.raised is kept
+
+
+@pytest.mark.parametrize("turn, doubled", [(1, True), (2, False)])
+def test_lash_out_counts_a_drop_made_on_entry_on_turn_1_but_not_on_later_turns(turn, doubled):
+    lost = {}
+    for dropped in (False, True):
+        teams, user, foe = _teams()
+        if dropped:
+            battle.shift_stage(user, 0, "defense", -1, by=foe)
+        user.arena.turn = turn
+        teams[0].start_turn()
+        foe.max_hp = 10_000
+        hit(user, foe, LASH_OUT, user.arena)
+        lost[dropped] = foe.max_hp - foe.hp
+    assert (lost[True] > lost[False] * 1.5) is doubled
+    assert (lost[True] == lost[False]) is not doubled
 
 
 def test_a_raise_does_not_follow_a_pokemon_that_switches_out():
