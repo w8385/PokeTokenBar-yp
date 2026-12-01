@@ -4,10 +4,10 @@ off (Neutralizing Gas) or copying the foe's (Trace). `fighter` and `foe` are
 
 from ypoke import battle
 from ypoke.effects import Handler, hooks, register
-from ypoke.effects.changers import FIXED_ABILITIES, reshape
+from ypoke.effects.changers import CANT_SUPPRESS, FAIL_ROLE_PLAY, reshape, shielded
 
-# Trace copies Wonder Guard, the one fixed ability Skill Swap leaves alone that it can take.
-UNTRACEABLE = FIXED_ABILITIES - {"wonder-guard"}
+# Showdown's `notrace` list is its `failroleplay` list without Wonder Guard.
+UNTRACEABLE = FAIL_ROLE_PLAY - {"wonder-guard"} | CANT_SUPPRESS
 
 
 @register("abilities", "mold-breaker")
@@ -38,7 +38,7 @@ class Trace(Handler):
 
     def on_entry(self, name, fighter, foe, side, weather):
         copied = foe.ability
-        if foe.hp == 0 or copied is None or copied in UNTRACEABLE:
+        if foe.hp == 0 or copied is None or copied in UNTRACEABLE or shielded(fighter):
             return None
         reshape(fighter, ability=copied)
         battle._announce(fighter, hooks.ability(fighter, "on_entry", fighter, foe, side, weather))

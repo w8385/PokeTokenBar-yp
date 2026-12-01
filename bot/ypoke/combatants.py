@@ -6,12 +6,11 @@ from ypoke import abilities, battle_data, items, tera_forms
 from ypoke.battle import BATTLE_LEVEL, BaseStats, Combatant, MegaForm, Move
 from ypoke.mega_stones import PRIMAL_ORBS, ULTRA_BURSTS, mega_form_id, move_mega_form_id
 from ypoke.moves import battle_moves
-from ypoke.move_effects import IVY_CUDGEL, JUDGMENT, wants_status_moves
+from ypoke.move_effects import IVY_CUDGEL, wants_status_moves
 from ypoke.pokeapi import PokeAPIService, base_stats
 from ypoke.upload_server import IV_KEYS
 
 DEFAULT_IV = 15
-ITEM_TYPES = battle_data.args("moves", "item-type", "types")
 MOVE_FORMS = {int(species): kinds for entry in battle_data.table("moves").values()
               for species, kinds in entry.get("args", {}).get("forms", {}).items()}
 
@@ -26,12 +25,10 @@ def combatant(pokeapi: PokeAPIService, member: dict) -> Combatant:
                                         **({"status": True} if wants_status_moves(chosen) else {}),
                                         **({"egg": True} if member.get("mirror_herb") else {}))
     ivs = {key: member["ivs"].get(key, DEFAULT_IV) for key in IV_KEYS}
-    moves = tuple(_item_typed(move, item) for move in battle_moves(learnable, member.get("moves")))
+    moves = battle_moves(learnable, member.get("moves"))
     types = tuple(data["types"])
-    plate = items.PLATES.get(item) if pokemon_id == tera_forms.ARCEUS else None
-    if plate is not None:
-        types = (plate,)
-        moves = _retyped(moves, JUDGMENT, plate)
+    if pokemon_id == tera_forms.ARCEUS and item in items.PLATES:
+        types = (items.PLATES[item],)
     if pokemon_id == tera_forms.OGERPON and len(types) > 1:
         moves = _retyped(moves, IVY_CUDGEL, types[1])
     ability = data.get("ability_id") if data.get("ability_id") in abilities.NAMES else member.get("ability")
@@ -65,12 +62,6 @@ def _ability_forms(pokeapi: PokeAPIService, pokemon_id: int, ability: str | None
         form = data if form_id is None else pokeapi.pokemon(form_id)
         forms.append(MegaForm(types=tuple(form["types"]), base=base_stats(form), form_id=form_id, kind=kind))
     return tuple(forms)
-
-
-def _item_typed(move: Move, item: str | None) -> Move:
-    """Techno Blast takes its drive's type and Multi-Attack its memory's, on any holder."""
-    kind = ITEM_TYPES.get(move.id, {}).get(item)
-    return move if kind is None else replace(move, type=kind)
 
 
 def _retyped(moves: tuple[Move, ...], move_id: int, kind: str) -> tuple[Move, ...]:

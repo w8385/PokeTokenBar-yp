@@ -4,7 +4,7 @@ and `user` are `battle._Fighter`s; a `hit` is a `battle.Hit`."""
 
 from ypoke import abilities, battle
 from ypoke.effects import Handler, hooks, register
-from ypoke.effects.changers import FIXED_ABILITIES, reshape, shielded
+from ypoke.effects.changers import CANT_SUPPRESS, FAIL_SKILL_SWAP, reshape, shielded
 from ypoke.effects.item_moves import hold, yields
 from ypoke.effects.secondary import meta
 from ypoke.effects.volatiles import PERISH_COUNT, Disable
@@ -88,7 +88,7 @@ class AbilitySpread(Handler):
     def damaging_hit(self, name, hit):
         user = hit.user
         if (hit.on_substitute or not hit.contact or user.hp == 0 or user.combatant.ability == name
-                or user.combatant.ability in FIXED_ABILITIES or shielded(user)):
+                or user.combatant.ability in CANT_SUPPRESS or shielded(user)):
             return None
         reshape(user, ability=name)
         return _act(name, hit.target, effect="spread", foe=user.combatant.name)
@@ -101,7 +101,7 @@ class WanderingSpirit(Handler):
     def damaging_hit(self, name, hit):
         user, holder = hit.user, hit.target
         theirs = user.combatant.ability
-        if hit.on_substitute or not hit.contact or 0 in (user.hp, holder.hp) or theirs == name or theirs in FIXED_ABILITIES:
+        if hit.on_substitute or not hit.contact or 0 in (user.hp, holder.hp) or theirs == name or theirs in FAIL_SKILL_SWAP:
             return None
         if shielded(user) or shielded(holder):
             return None

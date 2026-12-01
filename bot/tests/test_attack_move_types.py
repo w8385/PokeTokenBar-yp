@@ -1,9 +1,10 @@
 from attacks import attack, duel
+from status_moves import put
 from test_attack_two_turn import act, armed
 from test_champion_items import FakePokeAPI, move_dict
 
 from ypoke import battle, move_power
-from ypoke.battle import Change
+from ypoke.battle import Change, _Arena
 from ypoke.combatants import combatant
 
 TECHNO_BLAST, MULTI_ATTACK, REVELATION_DANCE, RAGING_BULL = 546, 718, attack(686), attack(873)
@@ -11,11 +12,15 @@ FLYING_PRESS, FREEZE_DRY, SPARKLING_ARIA = attack(560), attack(573), attack(664)
 
 
 def test_techno_blast_and_multi_attack_take_the_type_of_their_own_held_item_only():
-    assert [move.type for move in build(649, "burn-drive", moves=[TECHNO_BLAST, MULTI_ATTACK, 33]).moves] == [
-        "fire", "normal", "normal"]
-    assert [move.type for move in build(773, "dragon-memory", moves=[MULTI_ATTACK, TECHNO_BLAST]).moves] == [
-        "dragon", "normal"]
-    assert build(25, None, moves=[MULTI_ATTACK]).moves[0].type == "normal"
+    assert used_types(649, "burn-drive", [TECHNO_BLAST, MULTI_ATTACK, 33]) == ["fire", "normal", "normal"]
+    assert used_types(773, "dragon-memory", [MULTI_ATTACK, TECHNO_BLAST]) == ["dragon", "normal"]
+    assert used_types(25, None, [MULTI_ATTACK]) == ["normal"]
+
+
+def used_types(pokemon_id, item, moves):
+    built = build(pokemon_id, item, moves=moves)
+    user = put(built, _Arena(), item=built.item)
+    return [move_power.typed(move, None, user).type for move in built.moves]
 
 
 def test_revelation_dance_takes_the_users_first_type_and_raging_bull_its_last():

@@ -4,7 +4,8 @@ Multi-Attack), or that hit some types harder than the type chart says (Freeze-Dr
 
 from dataclasses import replace
 
-from ypoke.effects import Handler, elsewhere, register
+from ypoke import items
+from ypoke.effects import Handler, hooks, register
 from ypoke.effects.stats import arg
 from ypoke.type_chart import effectiveness
 
@@ -45,4 +46,14 @@ class SuperVs(Handler):
         return SUPER_EFFECTIVE / effectiveness(move.type, (weak,)) if weak in types else 1.0
 
 
-elsewhere("moves", "combatants: the move takes the type its user's held item gives (`args.types`)", "item-type")
+@register("moves", "item-type", "judgment")
+class ItemType(Handler):
+    """Techno Blast takes the type of its user's drive, Multi-Attack its memory's and Judgment its plate's, read at
+    each use: an idle item leaves it Normal."""
+
+    by_id = True
+
+    def modify_type(self, move, weather, user):
+        held = None if user is None else hooks.held(user)
+        kind = items.PLATES.get(held) if self.key == "judgment" else arg(move, "types", {}).get(held)
+        return move if kind is None else replace(move, type=kind)

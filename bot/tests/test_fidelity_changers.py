@@ -5,10 +5,13 @@ import random
 from dataclasses import replace
 
 import pytest
+from attacks import attack, duel, hit
 from status_moves import choose, data_move, pair, put, resolve
+from test_ability_contact import MISSES, struck
+from test_ability_damage import facing
 from test_battle import TACKLE, mon
 
-from ypoke import battle
+from ypoke import battle, move_power
 from ypoke.battle import Move, _Arena
 
 CONVERSION, CONVERSION_2, CAMOUFLAGE, REFLECT_TYPE = data_move(160), data_move(176), data_move(293), data_move(513)
@@ -18,6 +21,8 @@ WORRY_SEED, GASTRO_ACID, DOODLE = data_move(388), data_move(380), data_move(867)
 EMBER = Move("불꽃세례", "fire", 40, physical=False, accuracy=100)
 WATER_GUN = Move("물대포", "water", 40, physical=False, accuracy=100)
 GUST = Move("바람일으키기", "flying", 40, physical=False, accuracy=100)
+TECHNO_BLAST, MULTI_ATTACK, CORE_ENFORCER, CONTACT = attack(546), attack(718), attack(687), attack(33)
+ITEM_MOVES = [(TECHNO_BLAST, "burn-drive"), (MULTI_ATTACK, "fire-memory"), (attack(449), "flame-plate")]
 ARCEUS, SILVALLY, SNORLAX = 493, 773, 143
 EMBER_RESISTERS = {("fire",), ("water",), ("rock",), ("dragon",)}
 
@@ -181,3 +186,65 @@ def test_the_chooser_takes_conversion_2_only_when_every_type_it_may_pick_helps()
     teams, arena = pair((CONVERSION_2, TACKLE), foe_moves=(EMBER, WATER_GUN))
     teams[1].active.last_used = 0
     assert choose(teams, arena) == 1
+
+
+@pytest.mark.parametrize("move, item", ITEM_MOVES)
+def test_techno_blast_and_multi_attack_take_the_type_of_the_item_held_at_each_use(move, item):
+    user, _, _ = fighters()
+    user.item = item
+    assert move_power.typed(move, None, user).type == "fire"
+    user.item = None
+    assert move_power.typed(move, None, user).type == "normal"
+
+
+@pytest.mark.parametrize("idle", ["magic-room", "embargo", "klutz"])
+@pytest.mark.parametrize("move, item", ITEM_MOVES)
+def test_techno_blast_and_multi_attack_are_normal_while_the_held_item_is_idle(move, item, idle):
+    user, _, arena = fighters("klutz" if idle == "klutz" else None)
+    user.item = item
+    if idle == "magic-room":
+        arena.rooms[idle] = 3
+    if idle == "embargo":
+        user.volatiles[idle] = 5
+    assert move_power.typed(move, None, user).type == "normal"
+
+
+@pytest.mark.parametrize("holder", ["mummy", "lingering-aroma"])
+@pytest.mark.parametrize("ability, after", [("wonder-guard", None), ("trace", None), ("blaze", None),
+                                            ("disguise", "disguise")])
+def test_mummy_and_lingering_aroma_spread_to_every_ability_but_cantsuppress_ones(holder, ability, after):
+    _, user, _ = struck(CONTACT, holder, ability, MISSES)
+    assert user.combatant.ability == (after or holder)
+
+
+@pytest.mark.parametrize("ability, swapped", [("forecast", True), ("power-of-alchemy", True), ("blaze", True),
+                                              ("wonder-guard", False), ("embody-aspect", False)])
+def test_wandering_spirit_swaps_unless_the_attacker_has_a_failskillswap_ability(ability, swapped):
+    _, user, foe = struck(CONTACT, "wandering-spirit", ability, MISSES)
+    expected = ("wandering-spirit", ability) if swapped else (ability, "wandering-spirit")
+    assert (user.combatant.ability, foe.combatant.ability) == expected
+
+
+@pytest.mark.parametrize("ability, lost", [("trace", True), ("forecast", True), ("disguise", False)])
+def test_core_enforcer_takes_every_ability_but_cantsuppress_ones(ability, lost):
+    user, foe, arena = duel()
+    foe.combatant = replace(foe.combatant, ability=ability)
+    foe.acted = True
+    hit(user, foe, CORE_ENFORCER, arena)
+    assert foe.ability == (None if lost else ability)
+
+
+@pytest.mark.parametrize("ability, copied", [("wonder-guard", True), ("levitate", True), ("embody-aspect", False),
+                                             ("gulp-missile", False), ("neutralizing-gas", False)])
+def test_trace_copies_every_ability_but_notrace_and_cantsuppress_ones(ability, copied):
+    tracer, foe, arena = facing("trace", ability)
+    battle._enter_battle((tracer, foe), arena.weather, random.Random(0), entering=(0,))
+    assert tracer.combatant.ability == (ability if copied else "trace")
+
+
+def test_trace_copies_nothing_while_its_holder_has_an_ability_shield():
+    for item, copied in ((None, "levitate"), ("ability-shield", "trace")):
+        tracer, foe, arena = facing("trace", "levitate")
+        tracer.item = item
+        battle._enter_battle((tracer, foe), arena.weather, random.Random(0), entering=(0,))
+        assert tracer.combatant.ability == copied
