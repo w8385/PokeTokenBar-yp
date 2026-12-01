@@ -129,25 +129,25 @@ Action turn=16 side=0 attacker='P379' defender='P899' move='울음소리' change
 Action turn=16 side=1 attacker='P899' defender='P379' move='지진' multiplier=2.0 defender_hp=68 recovered=('sleep',) move_id=89
 Action turn=17 side=0 attacker='P379' defender='P899' move='노래하기' changes=(Change(side=1, pokemon='P899', kind='sleep', stages=0),) attacker_hp=68 effect='inflict' move_id=47
 Action turn=17 side=1 attacker='P899' defender='P379' move='' defender_hp=68 blocked='sleep'
-Action turn=18 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=82 drained=True attacker_hp=80 move_id=532
-Action turn=18 side=1 attacker='P899' defender='P379' move='지진' multiplier=2.0 defender_hp=48 recovered=('sleep',) attacker_hp=82 move_id=89
-Action turn=19 side=0 attacker='P379' defender='P899' move='노래하기' changes=(Change(side=1, pokemon='P899', kind='sleep', stages=0),) defender_hp=82 attacker_hp=48 effect='inflict' move_id=47
-Action turn=19 side=1 attacker='P899' defender='P379' move='' defender_hp=48 blocked='sleep' attacker_hp=82
+Action turn=18 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=82 drained=True attacker_hp=81 move_id=532
+Action turn=18 side=1 attacker='P899' defender='P379' move='지진' multiplier=2.0 defender_hp=49 recovered=('sleep',) attacker_hp=82 move_id=89
+Action turn=19 side=0 attacker='P379' defender='P899' move='노래하기' changes=(Change(side=1, pokemon='P899', kind='sleep', stages=0),) defender_hp=82 attacker_hp=49 effect='inflict' move_id=47
+Action turn=19 side=1 attacker='P899' defender='P379' move='' defender_hp=49 blocked='sleep' attacker_hp=82
 Action turn=20 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=64 drained=True attacker_hp=61 move_id=532
-Action turn=20 side=1 attacker='P899' defender='P379' move='지진' multiplier=2.0 defender_hp=32 recovered=('sleep',) attacker_hp=64 move_id=89
-Action turn=21 side=0 attacker='P379' defender='P899' move='노래하기' changes=(Change(side=1, pokemon='P899', kind='sleep', stages=0),) defender_hp=64 attacker_hp=32 effect='inflict' move_id=47
-Action turn=21 side=1 attacker='P899' defender='P379' move='' defender_hp=32 blocked='sleep' attacker_hp=64
-Action turn=22 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=45 drained=True attacker_hp=45 move_id=532
-Action turn=22 side=1 attacker='P899' defender='P379' move='' defender_hp=45 blocked='sleep' attacker_hp=45
-Action turn=23 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=28 drained=True attacker_hp=56 move_id=532
-Action turn=23 side=1 attacker='P899' defender='P379' move='지진' multiplier=2.0 defender_hp=23 recovered=('sleep',) attacker_hp=28 move_id=89
-Action turn=24 side=0 attacker='P379' defender='P899' move='노래하기' changes=(Change(side=1, pokemon='P899', kind='sleep', stages=0),) defender_hp=28 attacker_hp=23 effect='inflict' move_id=47
-Action turn=24 side=1 attacker='P899' defender='P379' move='' defender_hp=23 blocked='sleep' attacker_hp=28
-Action turn=25 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=10 drained=True attacker_hp=36 move_id=532
-Action turn=25 side=1 attacker='P899' defender='P379' move='' defender_hp=36 blocked='sleep' attacker_hp=10
-Action turn=26 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=0 knockout=True drained=True attacker_hp=42 move_id=532
-result winner=0 turns=26 remaining=((0, 0, 0, 42, None, None), (0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, 'paralysis', 'sleep', 'sleep'))
-won=True carry=null body=12d2978e2295fe645911909f85d231348f3513499f90a7bf1658cc5594735355
+Action turn=20 side=1 attacker='P899' defender='P379' move='지진' multiplier=2.0 defender_hp=33 recovered=('sleep',) attacker_hp=64 move_id=89
+Action turn=21 side=0 attacker='P379' defender='P899' move='노래하기' changes=(Change(side=1, pokemon='P899', kind='sleep', stages=0),) defender_hp=64 attacker_hp=33 effect='inflict' move_id=47
+Action turn=21 side=1 attacker='P899' defender='P379' move='' defender_hp=33 blocked='sleep' attacker_hp=64
+Action turn=22 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=45 drained=True attacker_hp=46 move_id=532
+Action turn=22 side=1 attacker='P899' defender='P379' move='' defender_hp=46 blocked='sleep' attacker_hp=45
+Action turn=23 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=28 drained=True attacker_hp=59 move_id=532
+Action turn=23 side=1 attacker='P899' defender='P379' move='지진' multiplier=2.0 defender_hp=25 recovered=('sleep',) attacker_hp=28 move_id=89
+Action turn=24 side=0 attacker='P379' defender='P899' move='노래하기' changes=(Change(side=1, pokemon='P899', kind='sleep', stages=0),) defender_hp=28 attacker_hp=25 effect='inflict' move_id=47
+Action turn=24 side=1 attacker='P899' defender='P379' move='' defender_hp=25 blocked='sleep' attacker_hp=28
+Action turn=25 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=10 drained=True attacker_hp=38 move_id=532
+Action turn=25 side=1 attacker='P899' defender='P379' move='' defender_hp=38 blocked='sleep' attacker_hp=10
+Action turn=26 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=0 knockout=True drained=True attacker_hp=45 move_id=532
+result winner=0 turns=26 remaining=((0, 0, 0, 45, None, None), (0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, 'paralysis', 'sleep', 'sleep'))
+won=True carry=null body=c4fe58993bdd03e0c900a9dbb9a0439a52f441975cbfb10423728793993db0b3
 ## galar-5 party 0 carried null
 MegaEvolution turn=1 side=0 pokemon='P36' ability='발끈' form_id=10278
 Action turn=1 side=1 attacker='P877' defender='P36' move='오라휠' changes=(Change(side=1, pokemon='P877', kind='speed', stages=1),) defender_hp=72 move_id=783
@@ -419,9 +419,9 @@ StatusDamage turn=10 side=1 pokemon='P899' hp=32 fainted=False
 Action turn=11 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=16 drained=True attacker_hp=71 move_id=532
 Action turn=11 side=1 attacker='P899' defender='P379' move='지진' multiplier=2.0 defender_hp=55 attacker_hp=16 move_id=89
 StatusDamage turn=11 side=1 pokemon='P899' hp=10 fainted=False
-Action turn=12 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=0 knockout=True drained=True attacker_hp=62 move_id=532
+Action turn=12 side=0 attacker='P379' defender='P899' move='우드혼' multiplier=0.5 defender_hp=0 knockout=True drained=True attacker_hp=63 move_id=532
 SendOut turn=12 side=1 pokemon='P812' member=4
-Action turn=13 side=0 attacker='P379' defender='P812' move='노래하기' missed=True attacker_hp=62 move_id=47
+Action turn=13 side=0 attacker='P379' defender='P812' move='노래하기' missed=True attacker_hp=63 move_id=47
 Action turn=13 side=1 attacker='P812' defender='P379' move='유턴' defender_hp=41 pivoted=True move_id=369
 SendOut turn=13 side=1 pokemon='P901' member=5
 Action turn=14 side=0 attacker='P379' defender='P901' move='노래하기' changes=(Change(side=1, pokemon='P901', kind='sleep', stages=0),) attacker_hp=41 effect='inflict' move_id=47
@@ -452,7 +452,7 @@ WeatherDamage turn=23 side=0 pokemon='P706' hp=57 fainted=False weather='sandsto
 WeatherDamage turn=23 side=1 pokemon='P812' hp=5 fainted=False weather='sandstorm'
 Action turn=24 side=0 attacker='P706' defender='P812' move='아쿠아스텝' multiplier=0.5 changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=57 move_id=872
 result winner=0 turns=24 remaining=((0, 0, 0, 0, 0, 57), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, 'burn', None, None))
-won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 57, "status": null}] body=ccfadb71005661bc09b643ebf788c5c405c6f9256323e50ad61f618343c315c1
+won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 57, "status": null}] body=1503da22b32c1af8a4ad336c89119898f054f71210d22a479be120b63ced138f
 ## galar-elite-2 party 0 carried [{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 57, "status": null}]
 Action turn=1 side=1 attacker='P900' defender='P706' move='더블윙' multiplier=2.0 defender_hp=10 hits=2 move_id=814
 AbilityTrigger side=0 pokemon='P706' ability='sand-spit' weather='sandstorm'
@@ -698,62 +698,63 @@ Action turn=10 side=0 attacker='P379' defender='P820' move='울음소리' change
 Action turn=10 side=1 attacker='P820' defender='P379' move='' defender_hp=59 blocked='sleep'
 Action turn=11 side=0 attacker='P379' defender='P820' move='울음소리' changes=(Change(side=1, pokemon='P820', kind='attack', stages=-1),) attacker_hp=59 effect='stages' move_id=45
 Action turn=11 side=1 attacker='P820' defender='P379' move='' defender_hp=59 blocked='sleep'
-Action turn=12 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=87 drained=True attacker_hp=67 move_id=532
-Action turn=12 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=45 recovered=('sleep',) attacker_hp=87 move_id=89
-Action turn=13 side=0 attacker='P379' defender='P820' move='노래하기' missed=True defender_hp=87 attacker_hp=45 move_id=47
-Action turn=13 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=21 attacker_hp=87 move_id=89
-Action turn=14 side=0 attacker='P379' defender='P820' move='노래하기' changes=(Change(side=1, pokemon='P820', kind='sleep', stages=0),) defender_hp=87 attacker_hp=21 effect='inflict' move_id=47
-Action turn=14 side=1 attacker='P820' defender='P379' move='' defender_hp=21 blocked='sleep' attacker_hp=87
-Action turn=15 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=73 drained=True attacker_hp=30 move_id=532
-Action turn=15 side=1 attacker='P820' defender='P379' move='' defender_hp=30 blocked='sleep' attacker_hp=73
-Action turn=16 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=60 drained=True attacker_hp=38 move_id=532
-Action turn=16 side=1 attacker='P820' defender='P379' move='' defender_hp=38 blocked='sleep' attacker_hp=60
-Action turn=17 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=46 drained=True attacker_hp=46 move_id=532
-Action turn=17 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=24 recovered=('sleep',) attacker_hp=46 move_id=89
-Action turn=18 side=0 attacker='P379' defender='P820' move='노래하기' missed=True defender_hp=46 attacker_hp=24 move_id=47
-Action turn=18 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=1 attacker_hp=46 move_id=89
-Action turn=19 side=0 attacker='P379' defender='P820' move='노래하기' changes=(Change(side=1, pokemon='P820', kind='sleep', stages=0),) defender_hp=46 attacker_hp=1 effect='inflict' move_id=47
-Action turn=19 side=1 attacker='P820' defender='P379' move='' defender_hp=1 blocked='sleep' attacker_hp=46
-Action turn=20 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 critical=True defender_hp=25 drained=True attacker_hp=14 move_id=532
-Action turn=20 side=1 attacker='P820' defender='P379' move='' defender_hp=14 blocked='sleep' attacker_hp=25
-Action turn=21 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=12 drained=True attacker_hp=21 move_id=532
-Action turn=21 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=0 knockout=True recovered=('sleep',) attacker_hp=12 move_id=89
-SendOut turn=21 side=0 pokemon='P486' member=4
-Action turn=22 side=1 attacker='P820' defender='P486' move='지진' defender_hp=76 attacker_hp=12 move_id=89
-Action turn=22 side=0 attacker='P486' defender='P820' move='DD래리어트' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=76 move_id=663
+Action turn=12 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=87 drained=True attacker_hp=68 move_id=532
+Action turn=12 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=46 recovered=('sleep',) attacker_hp=87 move_id=89
+Action turn=13 side=0 attacker='P379' defender='P820' move='노래하기' missed=True defender_hp=87 attacker_hp=46 move_id=47
+Action turn=13 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=22 attacker_hp=87 move_id=89
+Action turn=14 side=0 attacker='P379' defender='P820' move='노래하기' changes=(Change(side=1, pokemon='P820', kind='sleep', stages=0),) defender_hp=87 attacker_hp=22 effect='inflict' move_id=47
+Action turn=14 side=1 attacker='P820' defender='P379' move='' defender_hp=22 blocked='sleep' attacker_hp=87
+Action turn=15 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=73 drained=True attacker_hp=31 move_id=532
+Action turn=15 side=1 attacker='P820' defender='P379' move='' defender_hp=31 blocked='sleep' attacker_hp=73
+Action turn=16 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=60 drained=True attacker_hp=39 move_id=532
+Action turn=16 side=1 attacker='P820' defender='P379' move='' defender_hp=39 blocked='sleep' attacker_hp=60
+Action turn=17 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=46 drained=True attacker_hp=48 move_id=532
+Action turn=17 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=26 recovered=('sleep',) attacker_hp=46 move_id=89
+Action turn=18 side=0 attacker='P379' defender='P820' move='노래하기' missed=True defender_hp=46 attacker_hp=26 move_id=47
+Action turn=18 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=3 attacker_hp=46 move_id=89
+Action turn=19 side=0 attacker='P379' defender='P820' move='노래하기' changes=(Change(side=1, pokemon='P820', kind='sleep', stages=0),) defender_hp=46 attacker_hp=3 effect='inflict' move_id=47
+Action turn=19 side=1 attacker='P820' defender='P379' move='' defender_hp=3 blocked='sleep' attacker_hp=46
+Action turn=20 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 critical=True defender_hp=25 drained=True attacker_hp=16 move_id=532
+Action turn=20 side=1 attacker='P820' defender='P379' move='' defender_hp=16 blocked='sleep' attacker_hp=25
+Action turn=21 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=12 drained=True attacker_hp=24 move_id=532
+Action turn=21 side=1 attacker='P820' defender='P379' move='지진' multiplier=2.0 defender_hp=3 recovered=('sleep',) attacker_hp=12 move_id=89
+Action turn=22 side=0 attacker='P379' defender='P820' move='우드혼' multiplier=0.5 defender_hp=0 knockout=True drained=True attacker_hp=11 move_id=532
 SendOut turn=22 side=1 pokemon='P830' member=3
-Action turn=23 side=0 attacker='P486' defender='P830' move='심판의뭉치' defender_hp=85 attacker_hp=76 move_id=449
-Action turn=23 side=1 attacker='P830' defender='P486' move='리프스톰' changes=(Change(side=1, pokemon='P830', kind='special_attack', stages=-2),) defender_hp=0 knockout=True attacker_hp=85 move_id=437
-SendOut turn=23 side=0 pokemon='P706' member=5
-Action turn=24 side=0 attacker='P706' defender='P830' move='배수의진' changes=(Change(side=0, pokemon='P706', kind='attack', stages=1), Change(side=0, pokemon='P706', kind='defense', stages=1), Change(side=0, pokemon='P706', kind='special_attack', stages=1), Change(side=0, pokemon='P706', kind='special_defense', stages=1), Change(side=0, pokemon='P706', kind='speed', stages=1)) defender_hp=85 effect='stages' move_id=748
-Action turn=24 side=1 attacker='P830' defender='P706' move='꽃가루경단' defender_hp=91 attacker_hp=85 move_id=676
+Action turn=23 side=0 attacker='P379' defender='P830' move='노래하기' missed=True attacker_hp=11 move_id=47
+Action turn=23 side=1 attacker='P830' defender='P379' move='꽃가루경단' defender_hp=0 knockout=True move_id=676
+SendOut turn=23 side=0 pokemon='P486' member=4
+Action turn=24 side=0 attacker='P486' defender='P830' move='심판의뭉치' defender_hp=83 move_id=449
+Action turn=24 side=1 attacker='P830' defender='P486' move='리프스톰' changes=(Change(side=1, pokemon='P830', kind='special_attack', stages=-2),) defender_hp=0 knockout=True attacker_hp=83 move_id=437
+SendOut turn=24 side=0 pokemon='P706' member=5
+Action turn=25 side=0 attacker='P706' defender='P830' move='배수의진' changes=(Change(side=0, pokemon='P706', kind='attack', stages=1), Change(side=0, pokemon='P706', kind='defense', stages=1), Change(side=0, pokemon='P706', kind='special_attack', stages=1), Change(side=0, pokemon='P706', kind='special_defense', stages=1), Change(side=0, pokemon='P706', kind='speed', stages=1)) defender_hp=83 effect='stages' move_id=748
+Action turn=25 side=1 attacker='P830' defender='P706' move='꽃가루경단' defender_hp=91 attacker_hp=83 move_id=676
 AbilityTrigger side=0 pokemon='P706' ability='sand-spit' weather='sandstorm'
-WeatherDamage turn=24 side=0 pokemon='P706' hp=85 fainted=False weather='sandstorm'
-WeatherDamage turn=24 side=1 pokemon='P830' hp=79 fainted=False weather='sandstorm'
-Action turn=25 side=0 attacker='P706' defender='P830' move='오리진즈슈퍼노바' defender_hp=0 knockout=True attacker_hp=85 move_id=703
-WeatherDamage turn=25 side=0 pokemon='P706' hp=79 fainted=False weather='sandstorm'
-SendOut turn=25 side=1 pokemon='P867' member=4
-Action turn=26 side=0 attacker='P706' defender='P867' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=17 attacker_hp=79 move_id=872
-Action turn=26 side=1 attacker='P867' defender='P706' move='섀도클로' multiplier=2.0 defender_hp=59 attacker_hp=17 move_id=421
-WeatherDamage turn=26 side=0 pokemon='P706' hp=53 fainted=False weather='sandstorm'
-WeatherDamage turn=26 side=1 pokemon='P867' hp=11 fainted=False weather='sandstorm'
-Action turn=27 side=0 attacker='P706' defender='P867' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=53 move_id=872
-WeatherDamage turn=27 side=0 pokemon='P706' hp=47 fainted=False weather='sandstorm'
-SendOut turn=27 side=1 pokemon='P879' member=5
-Action turn=28 side=0 attacker='P706' defender='P879' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=59 attacker_hp=47 move_id=872
-Action turn=28 side=1 attacker='P879' defender='P706' move='아이언헤드' defender_hp=32 attacker_hp=59 move_id=442
-WeatherDamage turn=28 side=0 pokemon='P706' hp=26 fainted=False weather='sandstorm'
-WeatherDamage turn=28 side=1 pokemon='P879' hp=53 fainted=False weather='sandstorm'
-WeatherEnd turn=28 weather='sandstorm'
-Action turn=29 side=0 attacker='P706' defender='P879' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=7 attacker_hp=26 move_id=872
-Action turn=29 side=1 attacker='P879' defender='P706' move='아이언헤드' defender_hp=12 attacker_hp=7 move_id=442
+WeatherDamage turn=25 side=0 pokemon='P706' hp=85 fainted=False weather='sandstorm'
+WeatherDamage turn=25 side=1 pokemon='P830' hp=77 fainted=False weather='sandstorm'
+Action turn=26 side=0 attacker='P706' defender='P830' move='오리진즈슈퍼노바' defender_hp=0 knockout=True attacker_hp=85 move_id=703
+WeatherDamage turn=26 side=0 pokemon='P706' hp=79 fainted=False weather='sandstorm'
+SendOut turn=26 side=1 pokemon='P867' member=4
+Action turn=27 side=0 attacker='P706' defender='P867' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=17 attacker_hp=79 move_id=872
+Action turn=27 side=1 attacker='P867' defender='P706' move='섀도클로' multiplier=2.0 defender_hp=59 attacker_hp=17 move_id=421
+WeatherDamage turn=27 side=0 pokemon='P706' hp=53 fainted=False weather='sandstorm'
+WeatherDamage turn=27 side=1 pokemon='P867' hp=11 fainted=False weather='sandstorm'
+Action turn=28 side=0 attacker='P706' defender='P867' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=53 move_id=872
+WeatherDamage turn=28 side=0 pokemon='P706' hp=47 fainted=False weather='sandstorm'
+SendOut turn=28 side=1 pokemon='P879' member=5
+Action turn=29 side=0 attacker='P706' defender='P879' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=59 attacker_hp=47 move_id=872
+Action turn=29 side=1 attacker='P879' defender='P706' move='아이언헤드' defender_hp=32 attacker_hp=59 move_id=442
+WeatherDamage turn=29 side=0 pokemon='P706' hp=26 fainted=False weather='sandstorm'
+WeatherDamage turn=29 side=1 pokemon='P879' hp=53 fainted=False weather='sandstorm'
+WeatherEnd turn=29 weather='sandstorm'
+Action turn=30 side=0 attacker='P706' defender='P879' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=7 attacker_hp=26 move_id=872
+Action turn=30 side=1 attacker='P879' defender='P706' move='아이언헤드' defender_hp=12 attacker_hp=7 move_id=442
 AbilityTrigger side=0 pokemon='P706' ability='sand-spit' weather='sandstorm'
-WeatherDamage turn=29 side=0 pokemon='P706' hp=6 fainted=False weather='sandstorm'
-WeatherDamage turn=29 side=1 pokemon='P879' hp=1 fainted=False weather='sandstorm'
-ItemEffect turn=30 side=0 pokemon='P706' item='custap-berry' effect='first'
-Action turn=30 side=0 attacker='P706' defender='P879' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=6 move_id=872
-result winner=0 turns=30 remaining=((0, 0, 0, 0, 0, 6), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
-won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 6, "status": null}] body=b9f74bdfc1a1d3f265291a448d5eed4d9377975ed2519eceacf46a5be12a459e
+WeatherDamage turn=30 side=0 pokemon='P706' hp=6 fainted=False weather='sandstorm'
+WeatherDamage turn=30 side=1 pokemon='P879' hp=1 fainted=False weather='sandstorm'
+ItemEffect turn=31 side=0 pokemon='P706' item='custap-berry' effect='first'
+Action turn=31 side=0 attacker='P706' defender='P879' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=6 move_id=872
+result winner=0 turns=31 remaining=((0, 0, 0, 0, 0, 6), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
+won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 6, "status": null}] body=aa9bb1a9726d106e263f4dca8b899f8dce363db3c29e5a11a89e8ec61497502f
 ## galar-hideout-3 party 0 carried [{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 6, "status": null}]
 ItemEffect turn=1 side=0 pokemon='P706' item='custap-berry' effect='first'
 Action turn=1 side=0 attacker='P706' defender='P863' move='오리진즈슈퍼노바' defender_hp=36 attacker_hp=6 move_id=703
@@ -1617,12 +1618,12 @@ SendOut turn=14 side=1 pokemon='P851' member=3
 Action turn=15 side=0 attacker='P955' defender='P851' move='사과산' multiplier=2.0 changes=(Change(side=1, pokemon='P851', kind='special_defense', stages=-1),) defender_hp=38 attacker_hp=36 move_id=787
 Action turn=15 side=1 attacker='P851' defender='P955' move='열탕' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=29 attacker_item='life-orb' move_id=503
 SendOut turn=15 side=0 pokemon='P807' member=5
-Action turn=16 side=1 attacker='P851' defender='P807' move='흡혈' multiplier=2.0 changes=(Change(side=1, pokemon='P851', kind='poison', stages=0),) defender_hp=10 drained=True attacker_hp=83 ability='poison-point' attacker_item='life-orb' move_id=141
-Action turn=16 side=0 attacker='P807' defender='P851' move='노래하기' missed=True defender_hp=83 attacker_hp=10 move_id=47
-StatusDamage turn=16 side=1 pokemon='P851' hp=71 fainted=False kind='poison'
-Action turn=17 side=1 attacker='P851' defender='P807' move='흡혈' multiplier=2.0 defender_hp=0 knockout=True drained=True attacker_hp=69 attacker_item='life-orb' move_id=141
-result winner=1 turns=17 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 69, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, 'poison', None, None))
-won=False carry=null body=e660f468a7404508893e8ef3c8883ac3910e4839a179ba8080e409e1ae0c4633
+Action turn=16 side=1 attacker='P851' defender='P807' move='흡혈' multiplier=2.0 changes=(Change(side=1, pokemon='P851', kind='poison', stages=0),) defender_hp=10 drained=True attacker_hp=84 ability='poison-point' attacker_item='life-orb' move_id=141
+Action turn=16 side=0 attacker='P807' defender='P851' move='노래하기' missed=True defender_hp=84 attacker_hp=10 move_id=47
+StatusDamage turn=16 side=1 pokemon='P851' hp=72 fainted=False kind='poison'
+Action turn=17 side=1 attacker='P851' defender='P807' move='흡혈' multiplier=2.0 defender_hp=0 knockout=True drained=True attacker_hp=70 attacker_item='life-orb' move_id=141
+result winner=1 turns=17 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 70, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, 'poison', None, None))
+won=False carry=null body=4b6ad77171272225f8ac1ab2ecf9622b10d0730cef5c00266c6e0449f93767b0
 ## galar-hidden party 1 carried null
 Action turn=1 side=0 attacker='P93' defender='P815' move='껍질깨기' changes=(Change(side=0, pokemon='P93', kind='defense', stages=-1), Change(side=0, pokemon='P93', kind='special_defense', stages=-1), Change(side=0, pokemon='P93', kind='attack', stages=2), Change(side=0, pokemon='P93', kind='special_attack', stages=2), Change(side=0, pokemon='P93', kind='speed', stages=2)) effect='stages' move_id=504
 Action turn=1 side=1 attacker='P815' defender='P93' move='유턴' defender_hp=76 pivoted=True move_id=369

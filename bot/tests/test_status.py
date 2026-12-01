@@ -4,7 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from ypoke.battle import Action, Change, Move, StatusDamage, _act, _best_move, _Fighter, _hit_count, _Weather, simulate
+from ypoke.battle import (
+    Action, Change, Move, StatusDamage, _act, _best_move, _Fighter, _hit_count, _recoil_or_drain, _Weather, simulate,
+)
 from ypoke.moves import battle_moves
 from test_battle import FLAMETHROWER, TACKLE, actions, mon
 
@@ -197,7 +199,16 @@ def test_giga_drain_heals_half_the_damage_dealt():
     action = act_once(fighters)
     dealt = before - fighters[1].hp
     assert dealt > 20 and action.drained
-    assert fighters[0].hp == 10 + dealt // 2
+    assert fighters[0].hp == 10 + (dealt + 1) // 2
+
+
+@pytest.mark.parametrize(("drain", "dealt", "healed"), [(50, 101, 51), (50, 100, 50), (75, 2, 2), (75, 1, 1)])
+def test_a_drain_rounds_its_share_of_the_damage_half_up(drain, dealt, healed):
+    move = Move("흡수", "grass", 75, physical=False, accuracy=100, drain=drain)
+    user, foe = duel(mon("A", ["grass"], **TANK), mon("B", ["normal"], **TANK))
+    user.hp = 10
+    _recoil_or_drain(1, 0, user, foe, move, dealt)
+    assert user.hp == 10 + healed
 
 
 def test_drain_never_heals_past_full_hp():

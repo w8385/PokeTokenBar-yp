@@ -308,14 +308,14 @@ Action turn=9 side=0 attacker='P940' defender='P384' move='괴전파' changes=(C
 Action turn=10 side=1 attacker='P384' defender='P940' move='흡혈' defender_hp=0 knockout=True drained=True attacker_hp=75 move_id=141
 SendOut turn=10 side=0 pokemon='P568' member=4
 Action turn=11 side=0 attacker='P568' defender='P384' move='초롱초롱눈동자' changes=(Change(side=1, pokemon='P384', kind='attack', stages=-1),) defender_hp=75 effect='stages' move_id=608
-Action turn=11 side=1 attacker='P384' defender='P568' move='흡혈' defender_hp=69 drained=True attacker_hp=84 move_id=141
-Action turn=12 side=0 attacker='P568' defender='P384' move='초롱초롱눈동자' changes=(Change(side=1, pokemon='P384', kind='attack', stages=-1),) defender_hp=84 attacker_hp=69 effect='stages' move_id=608
-Action turn=12 side=1 attacker='P384' defender='P568' move='흡혈' defender_hp=47 drained=True attacker_hp=91 move_id=141
-Action turn=13 side=0 attacker='P568' defender='P384' move='레이디얼에지스톰' defender_hp=21 attacker_hp=47 move_id=727
-Action turn=13 side=1 attacker='P384' defender='P568' move='흡혈' defender_hp=21 drained=True attacker_hp=28 move_id=141
+Action turn=11 side=1 attacker='P384' defender='P568' move='흡혈' defender_hp=69 drained=True attacker_hp=85 move_id=141
+Action turn=12 side=0 attacker='P568' defender='P384' move='초롱초롱눈동자' changes=(Change(side=1, pokemon='P384', kind='attack', stages=-1),) defender_hp=85 attacker_hp=69 effect='stages' move_id=608
+Action turn=12 side=1 attacker='P384' defender='P568' move='흡혈' defender_hp=47 drained=True attacker_hp=92 move_id=141
+Action turn=13 side=0 attacker='P568' defender='P384' move='레이디얼에지스톰' defender_hp=22 attacker_hp=47 move_id=727
+Action turn=13 side=1 attacker='P384' defender='P568' move='흡혈' defender_hp=21 drained=True attacker_hp=30 move_id=141
 FieldEnd turn=13 kind='psychic-terrain'
-Action turn=14 side=0 attacker='P568' defender='P384' move='엉겨붙기' changes=(Change(side=1, pokemon='P384', kind='binding', stages=0),) defender_hp=22 attacker_hp=9 ability='iron-barbs' move_id=611
-Action turn=14 side=1 attacker='P384' defender='P568' move='흡혈' defender_hp=0 knockout=True drained=True attacker_hp=25 move_id=141
+Action turn=14 side=0 attacker='P568' defender='P384' move='엉겨붙기' changes=(Change(side=1, pokemon='P384', kind='binding', stages=0),) defender_hp=24 attacker_hp=9 ability='iron-barbs' move_id=611
+Action turn=14 side=1 attacker='P384' defender='P568' move='흡혈' defender_hp=0 knockout=True drained=True attacker_hp=27 move_id=141
 VolatileEnd turn=14 side=1 pokemon='P384' kind='binding'
 SendOut turn=14 side=0 pokemon='P1017' member=5
 FormShift turn=14 side=0 pokemon='P1017' kind='mask' change=Change(side=0, pokemon='P1017', kind='speed', stages=1)
@@ -395,10 +395,10 @@ turn 11 🔵 P568 › 초롱초롱눈동자 → 공격↓
 turn 11 🔴 P384 › 흡혈 → P568 69% 흡수
 turn 12 🔵 P568 › 초롱초롱눈동자 → 공격↓
 turn 12 🔴 P384 › 흡혈 → P568 47% 흡수
-turn 13 🔵 P568 › 레이디얼에지스톰 → P384 21%
+turn 13 🔵 P568 › 레이디얼에지스톰 → P384 22%
 turn 13 🔴 P384 › 흡혈 → P568 21% 흡수
 turn 13 🔮사이코필드 끝
-turn 14 🔵 P568 › 엉겨붙기 → P384 22% [철가시] 🪢조여졌다
+turn 14 🔵 P568 › 엉겨붙기 → P384 24% [철가시] 🪢조여졌다
 turn 14 🔴 P384 › 흡혈 → P568 💥 흡수
 turn 14 🔴 P384 🪢조이기 풀려났다
 turn 14 ↪ 🔵 P1017 등장
@@ -789,7 +789,7 @@ StatusDamage turn=8 side=0 pokemon='P87' hp=16 fainted=False
 Action turn=9 side=0 attacker='P87' defender='P362' move='분노의앞니' defender_hp=25 attacker_hp=16 move_id=162
 Action turn=9 side=1 attacker='P362' defender='P87' move='열탕' defender_hp=0 knockout=True attacker_hp=25 move_id=503
 SendOut turn=9 side=0 pokemon='P329' member=2
-Action turn=10 side=1 attacker='P362' defender='P329' move='원념의칼' defender_hp=85 drained=True attacker_hp=38 move_id=891
+Action turn=10 side=1 attacker='P362' defender='P329' move='원념의칼' defender_hp=85 drained=True attacker_hp=39 move_id=891
 Action turn=10 side=0 attacker='P329' defender='P362' move='철제광선' changes=(Change(side=0, pokemon='P329', kind='hp-cost', stages=0),) defender_hp=0 knockout=True attacker_hp=35 move_id=796
 SendOut turn=10 side=1 pokemon='P733' member=3
 Action turn=11 side=1 attacker='P733' defender='P329' move='쪼아대기' defender_hp=20 move_id=365
@@ -1398,10 +1398,10 @@ Action turn=11 side=1 attacker='P708' defender='P531' move='아이스스피너' 
 Action turn=12 side=0 attacker='P531' defender='P708' move='제비반환' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=11 move_id=332
 SendOut turn=12 side=1 pokemon='P837' member=3
 Action turn=13 side=0 attacker='P531' defender='P837' move='공간절단' defender_hp=39 attacker_hp=11 move_id=460
-Action turn=13 side=1 attacker='P837' defender='P531' move='드레인펀치' defender_hp=0 knockout=True drained=True attacker_hp=46 move_id=409
+Action turn=13 side=1 attacker='P837' defender='P531' move='드레인펀치' defender_hp=0 knockout=True drained=True attacker_hp=47 move_id=409
 SendOut turn=13 side=0 pokemon='P588' member=2
-Action turn=14 side=0 attacker='P588' defender='P837' move='대검돌격' defender_hp=3 move_id=862
-Action turn=14 side=1 attacker='P837' defender='P588' move='근원의파동' multiplier=2.0 defender_hp=54 attacker_hp=3 move_id=618
+Action turn=14 side=0 attacker='P588' defender='P837' move='대검돌격' defender_hp=4 move_id=862
+Action turn=14 side=1 attacker='P837' defender='P588' move='근원의파동' multiplier=2.0 defender_hp=54 attacker_hp=4 move_id=618
 AbilityAct turn=14 side=0 pokemon='P588' ability='seed-sower' effect='terrain' detail='grassy-terrain'
 TerrainHeal turn=14 side=0 pokemon='P588' hp=60
 Action turn=15 side=0 attacker='P588' defender='P837' move='대검돌격' defender_hp=0 knockout=True attacker_hp=60 move_id=862
@@ -1478,7 +1478,7 @@ turn 12 ↪ 🔴 P837 등장
 turn 13 🔵 P531 › 공간절단 → P837 39%
 turn 13 🔴 P837 › 드레인펀치 → P531 💥 흡수
 turn 13 ↪ 🔵 P588 등장
-turn 14 🔵 P588 › 대검돌격 → P837 3%
+turn 14 🔵 P588 › 대검돌격 → P837 4%
 turn 14 🔴 P837 › 근원의파동 → P588 54% 효과 굉장
 turn 14 🔵 P588 [넘치는씨] 🌿그래스필드
 turn 14 🔵 P588 🌿그래스필드 60%
@@ -1543,21 +1543,21 @@ Action turn=19 side=1 attacker='P418' defender='P900' move='깨물어부수기' 
 SendOut turn=19 side=0 pokemon='P520' member=2
 Action turn=20 side=1 attacker='P418' defender='P520' move='깨물어부수기' critical=True defender_hp=68 move_id=242
 AbilityAct turn=20 side=0 pokemon='P520' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
-Action turn=20 side=0 attacker='P520' defender='P418' move='원념의칼' multiplier=2.0 defender_hp=73 drained=True attacker_hp=83 move_id=891
-Action turn=21 side=1 attacker='P418' defender='P520' move='깨물어부수기' defender_hp=61 attacker_hp=73 move_id=242
+Action turn=20 side=0 attacker='P520' defender='P418' move='원념의칼' multiplier=2.0 defender_hp=73 drained=True attacker_hp=84 move_id=891
+Action turn=21 side=1 attacker='P418' defender='P520' move='깨물어부수기' defender_hp=62 attacker_hp=73 move_id=242
 AbilityAct turn=21 side=0 pokemon='P520' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
-Action turn=21 side=0 attacker='P520' defender='P418' move='원념의칼' multiplier=2.0 defender_hp=46 drained=True attacker_hp=77 move_id=891
-Action turn=22 side=1 attacker='P418' defender='P520' move='깨물어부수기' defender_hp=56 attacker_hp=46 move_id=242
-Action turn=22 side=0 attacker='P520' defender='P418' move='원념의칼' multiplier=2.0 defender_hp=20 drained=True attacker_hp=71 move_id=891
-Action turn=23 side=1 attacker='P418' defender='P520' move='깨물어부수기' defender_hp=47 attacker_hp=20 move_id=242
-Action turn=23 side=0 attacker='P520' defender='P418' move='원념의칼' multiplier=2.0 defender_hp=0 knockout=True drained=True attacker_hp=59 move_id=891
+Action turn=21 side=0 attacker='P520' defender='P418' move='원념의칼' multiplier=2.0 defender_hp=46 drained=True attacker_hp=78 move_id=891
+Action turn=22 side=1 attacker='P418' defender='P520' move='깨물어부수기' defender_hp=57 attacker_hp=46 move_id=242
+Action turn=22 side=0 attacker='P520' defender='P418' move='원념의칼' multiplier=2.0 defender_hp=20 drained=True attacker_hp=73 move_id=891
+Action turn=23 side=1 attacker='P418' defender='P520' move='깨물어부수기' defender_hp=49 attacker_hp=20 move_id=242
+Action turn=23 side=0 attacker='P520' defender='P418' move='원념의칼' multiplier=2.0 defender_hp=0 knockout=True drained=True attacker_hp=61 move_id=891
 SendOut turn=23 side=1 pokemon='P901' member=2
 HazardHit turn=23 side=1 pokemon='P901' hazard='toxic-spikes' change=Change(side=1, pokemon='P901', kind='toxic', stages=0)
-Action turn=24 side=1 attacker='P901' defender='P520' move='똬리틀기' changes=(Change(side=1, pokemon='P901', kind='attack', stages=1), Change(side=1, pokemon='P901', kind='defense', stages=1), Change(side=1, pokemon='P901', kind='accuracy', stages=1)) defender_hp=59 effect='stages' move_id=489
-Action turn=24 side=0 attacker='P520' defender='P901' move='악의파동' multiplier=2.0 defender_hp=78 attacker_hp=59 move_id=399
+Action turn=24 side=1 attacker='P901' defender='P520' move='똬리틀기' changes=(Change(side=1, pokemon='P901', kind='attack', stages=1), Change(side=1, pokemon='P901', kind='defense', stages=1), Change(side=1, pokemon='P901', kind='accuracy', stages=1)) defender_hp=61 effect='stages' move_id=489
+Action turn=24 side=0 attacker='P520' defender='P901' move='악의파동' multiplier=2.0 defender_hp=78 attacker_hp=61 move_id=399
 StatusDamage turn=24 side=1 pokemon='P901' hp=72 fainted=False kind='toxic'
-Action turn=25 side=1 attacker='P901' defender='P520' move='질투의불꽃' multiplier=2.0 defender_hp=8 attacker_hp=72 move_id=807
-Action turn=25 side=0 attacker='P520' defender='P901' move='악의파동' multiplier=2.0 defender_hp=50 attacker_hp=8 move_id=399
+Action turn=25 side=1 attacker='P901' defender='P520' move='질투의불꽃' multiplier=2.0 defender_hp=9 attacker_hp=72 move_id=807
+Action turn=25 side=0 attacker='P520' defender='P901' move='악의파동' multiplier=2.0 defender_hp=50 attacker_hp=9 move_id=399
 StatusDamage turn=25 side=1 pokemon='P901' hp=38 fainted=False kind='toxic'
 Action turn=26 side=1 attacker='P901' defender='P520' move='질투의불꽃' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=38 move_id=807
 StatusDamage turn=26 side=1 pokemon='P901' hp=19 fainted=False kind='toxic'
@@ -1689,19 +1689,19 @@ turn 19 ↪ 🔵 P520 등장
 turn 20 🔴 P418 › 깨물어부수기 → P520 68% 급소
 turn 20 🔵 P520 [독치장] 상대 쪽에 ☠️독압정 깔림
 turn 20 🔵 P520 › 원념의칼 → P418 73% 효과 굉장 흡수
-turn 21 🔴 P418 › 깨물어부수기 → P520 61%
+turn 21 🔴 P418 › 깨물어부수기 → P520 62%
 turn 21 🔵 P520 [독치장] 상대 쪽에 ☠️독압정 깔림
 turn 21 🔵 P520 › 원념의칼 → P418 46% 효과 굉장 흡수
-turn 22 🔴 P418 › 깨물어부수기 → P520 56%
+turn 22 🔴 P418 › 깨물어부수기 → P520 57%
 turn 22 🔵 P520 › 원념의칼 → P418 20% 효과 굉장 흡수
-turn 23 🔴 P418 › 깨물어부수기 → P520 47%
+turn 23 🔴 P418 › 깨물어부수기 → P520 49%
 turn 23 🔵 P520 › 원념의칼 → P418 💥 효과 굉장 흡수
 turn 23 ↪ 🔴 P901 등장
 turn 23 🔴 P901 ☠️독압정 ☠️맹독
 turn 24 🔴 P901 › 똬리틀기 → 자신 공격↑ 자신 방어↑ 자신 명중↑
 turn 24 🔵 P520 › 악의파동 → P901 78% 효과 굉장
 turn 24 🔴 P901 ☠️ 72%
-turn 25 🔴 P901 › 질투의불꽃 → P520 8% 효과 굉장
+turn 25 🔴 P901 › 질투의불꽃 → P520 9% 효과 굉장
 turn 25 🔵 P520 › 악의파동 → P901 50% 효과 굉장
 turn 25 🔴 P901 ☠️ 38%
 turn 26 🔴 P901 › 질투의불꽃 → P520 💥 효과 굉장
@@ -2306,7 +2306,7 @@ Action turn=4 side=0 attacker='P309' defender='P556' move='파라볼라차지' d
 Action turn=5 side=1 attacker='P556' defender='P309' move='아이스스피너' defender_hp=25 attacker_hp=64 move_id=861
 Action turn=5 side=0 attacker='P309' defender='P556' move='파라볼라차지' defender_hp=46 drained=True attacker_hp=38 move_id=570
 Action turn=6 side=1 attacker='P556' defender='P309' move='아이스스피너' defender_hp=5 attacker_hp=46 move_id=861
-Action turn=6 side=0 attacker='P309' defender='P556' move='파라볼라차지' defender_hp=28 drained=True attacker_hp=17 move_id=570
+Action turn=6 side=0 attacker='P309' defender='P556' move='파라볼라차지' defender_hp=28 drained=True attacker_hp=19 move_id=570
 Action turn=7 side=1 attacker='P556' defender='P309' move='아이스스피너' defender_hp=0 knockout=True attacker_hp=28 move_id=861
 SendOut turn=7 side=0 pokemon='P313' member=1
 Action turn=8 side=1 attacker='P556' defender='P313' move='불꽃세례' multiplier=2.0 defender_hp=70 attacker_hp=28 move_id=52
@@ -4537,15 +4537,15 @@ Action turn=32 side=1 attacker='P800' defender='P19' move='문포스' multiplier
 Action turn=32 side=0 attacker='P19' defender='P800' move='데스윙' defender_hp=8 drained=True attacker_hp=56 move_id=613
 VolatileTick turn=32 side=0 pokemon='P19' kind='ingrain' hp=62
 Action turn=33 side=1 attacker='P800' defender='P19' move='문포스' multiplier=0.5 defender_hp=44 attacker_hp=8 move_id=585
-Action turn=33 side=0 attacker='P19' defender='P800' move='데스윙' defender_hp=2 drained=True attacker_hp=50 move_id=613
-VolatileTick turn=33 side=0 pokemon='P19' kind='ingrain' hp=56
-Action turn=34 side=1 attacker='P800' defender='P19' move='문포스' multiplier=0.5 defender_hp=38 attacker_hp=2 move_id=585
-Action turn=34 side=0 attacker='P19' defender='P800' move='데스윙' defender_hp=0 knockout=True drained=True attacker_hp=40 move_id=613
-VolatileTick turn=34 side=0 pokemon='P19' kind='ingrain' hp=46
+Action turn=33 side=0 attacker='P19' defender='P800' move='데스윙' defender_hp=2 drained=True attacker_hp=51 move_id=613
+VolatileTick turn=33 side=0 pokemon='P19' kind='ingrain' hp=57
+Action turn=34 side=1 attacker='P800' defender='P19' move='문포스' multiplier=0.5 defender_hp=39 attacker_hp=2 move_id=585
+Action turn=34 side=0 attacker='P19' defender='P800' move='데스윙' defender_hp=0 knockout=True drained=True attacker_hp=41 move_id=613
+VolatileTick turn=34 side=0 pokemon='P19' kind='ingrain' hp=47
 SendOut turn=34 side=1 pokemon='P121' member=3
-Action turn=35 side=1 attacker='P121' defender='P19' move='아쿠아제트' multiplier=2.0 critical=True defender_hp=8 move_id=453
-Action turn=35 side=0 attacker='P19' defender='P121' move='하드프레스' defender_hp=76 attacker_hp=8 move_id=912
-VolatileTick turn=35 side=0 pokemon='P19' kind='ingrain' hp=13
+Action turn=35 side=1 attacker='P121' defender='P19' move='아쿠아제트' multiplier=2.0 critical=True defender_hp=9 move_id=453
+Action turn=35 side=0 attacker='P19' defender='P121' move='하드프레스' defender_hp=76 attacker_hp=9 move_id=912
+VolatileTick turn=35 side=0 pokemon='P19' kind='ingrain' hp=14
 Action turn=36 side=1 attacker='P121' defender='P19' move='아쿠아제트' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=76 move_id=453
 result winner=1 turns=36 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 76, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
 header 🏆 B 승 · 6:6 · 36턴
@@ -4665,14 +4665,14 @@ turn 32 🔵 P19 › 데스윙 → P800 8% 흡수
 turn 32 🔵 P19 🌱뿌리박기 62%
 turn 33 🔴 P800 › 문포스 → P19 44% 효과 별로
 turn 33 🔵 P19 › 데스윙 → P800 2% 흡수
-turn 33 🔵 P19 🌱뿌리박기 56%
-turn 34 🔴 P800 › 문포스 → P19 38% 효과 별로
+turn 33 🔵 P19 🌱뿌리박기 57%
+turn 34 🔴 P800 › 문포스 → P19 39% 효과 별로
 turn 34 🔵 P19 › 데스윙 → P800 💥 흡수
-turn 34 🔵 P19 🌱뿌리박기 46%
+turn 34 🔵 P19 🌱뿌리박기 47%
 turn 34 ↪ 🔴 P121 등장
-turn 35 🔴 P121 › 아쿠아제트 → P19 8% 급소 효과 굉장
+turn 35 🔴 P121 › 아쿠아제트 → P19 9% 급소 효과 굉장
 turn 35 🔵 P19 › 하드프레스 → P121 76%
-turn 35 🔵 P19 🌱뿌리박기 13%
+turn 35 🔵 P19 🌱뿌리박기 14%
 turn 36 🔴 P121 › 아쿠아제트 → P19 💥 효과 굉장
 ## pvp-080 38
 Action turn=1 side=1 attacker='P438' defender='P313' move='나쁜음모' changes=(Change(side=1, pokemon='P438', kind='special_attack', stages=2),) effect='stages' move_id=417
