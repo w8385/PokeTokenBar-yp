@@ -819,6 +819,37 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
     }
 
+    func testDrawHeldItemFormReadmeImage() async throws {
+        guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
+            throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")
+        }
+        let dir = URL(fileURLWithPath: output)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let suite = "readme-held-item-form-\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        _ = await SpriteLoader.image(speciesID: 382, form: PokemonForm("primal"))
+        for name in ItemKind.allCases.compactMap(\.spriteName) { _ = await SpriteLoader.itemImage(name: name) }
+        for (language, suffix) in languages {
+            let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: { state in
+                var profile = PokemonProfile.generate(seed: 382, instanceID: "kyogre")
+                profile.level = 70
+                state.dex.append(DexEntry(
+                    id: "kyogre", baseID: 382, finalID: 382, chainOrder: [382], rarity: .legendary,
+                    caughtAt: Date(timeIntervalSince1970: 1_700_000_700), nature: .timid, profile: profile,
+                    names: [382: ["en": "Kyogre", "ko": "가이오가", "ja": "カイオーガ"]]))
+                state.heldItems["kyogre"] = ItemKind.blueOrb.rawValue
+            }, defaults: defaults, provider: ReadmeAbilityProvider(), clock: { Self.pinnedNow })
+            defer { cleanup() }
+            await store.loadPokemonDetails(speciesID: 382)
+            let kyogre = try XCTUnwrap(store.boxIndividual(id: "kyogre"))
+            let page = BoxDetailView(store: store, individual: kyogre, navigation: PopoverNavigation(), onBack: {})
+                .environment(store)
+                .padding(PopoverMetrics.padding)
+            try await shot(page, "screenshot-held-item-forms\(suffix)", in: dir, height: 690)
+        }
+    }
+
     func testDrawUsageRecapImages() async throws {
         guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
             throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")

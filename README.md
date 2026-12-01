@@ -251,6 +251,13 @@ The <b>Gracidea</b> turns Shaymin to its Sky Forme by day and back to Land at an
 </tr>
 <tr>
 <td width="55%" valign="middle">
+<h3>🧿 Held items that change a Pokémon's forme</h3>
+A Pokémon that holds a <b>Primal Orb</b>, an <b>Origin</b> item, the <b>Rusted Sword</b> or <b>Shield</b>, <b>Ultranecrozium Z</b>, a <b>plate</b>, a <b>drive</b> or a <b>memory</b> now shows that forme's sprite, types and stats on Home, in the Box and in battle. Mega Zygarde draws its own sprite.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-held-item-forms.png" width="300" alt="A Box page for Kyogre holding the Blue Orb, drawn as Primal Kyogre with its stats"></td>
+</tr>
+<tr>
+<td width="55%" valign="middle">
 <h3>🌱 Egg moves with the Mirror Herb</h3>
 The move picker now lists a Pokémon's attacking <b>egg moves</b> after its TMs. They stay locked until you use a <b>Mirror Herb</b> on that Pokémon. One herb unlocks them for good, along with the egg moves of what it evolved from. Press <b>Use Mirror Herb</b> in the picker, or use one from the Bag. With none in the Bag, the confirm buys one and uses it.
 </td>
