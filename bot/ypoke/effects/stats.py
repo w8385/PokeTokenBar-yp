@@ -2,7 +2,7 @@
 `target` ("user" or "foe") and `cost`, the share of its max HP the user pays (2: half). `user`, `foe` and `fighter`
 are `battle._Fighter`s."""
 
-from ypoke import battle, battle_data
+from ypoke import battle, battle_data, move_power
 from ypoke.battle import shift_stage as shift
 from ypoke.effects import hooks, register
 from ypoke.effects.moves import StatusMove
@@ -117,10 +117,10 @@ def shift_all(fighter, side: int, changes, *, guarded: bool = False, by=None) ->
 
 @register("moves", "growth")
 class Growth(Stages):
-    """Twice the stages in sun."""
+    """Twice the stages in sun on the user."""
 
     def _changes(self, move, user, arena):
-        doubled = arena.weather.kind in SUNS
+        doubled = move_power.weather_on(user, user, arena.weather.kind) in SUNS
         return [(key, stages * 2 if doubled else stages) for key, stages in arg(move, "changes")]
 
 

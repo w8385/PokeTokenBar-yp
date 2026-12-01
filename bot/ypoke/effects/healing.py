@@ -85,10 +85,11 @@ register("moves", "heal")(Heal)
 
 @register("moves", "weather-heal")
 class WeatherHeal(Heal):
-    """Half, two thirds in its `strong` weather, a quarter in any other weather unless `weak` is false."""
+    """Half, two thirds in its `strong` weather, a quarter in any other weather unless `weak` is false, by the weather
+    on the user (Utility Umbrella keeps sun and rain off it)."""
 
     def _amount(self, move, user, foe, arena):
-        kind = arena.weather.kind
+        kind = move_power.weather_on(user, user, arena.weather.kind)
         if kind == arg(move, "strong"):
             return modify(user.max_hp, TWO_THIRDS)
         if kind and kind != battle.STRONG_WINDS and arg(move, "weak", True):

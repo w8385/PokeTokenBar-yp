@@ -103,8 +103,8 @@ def test_smack_down_knocks_a_flying_user_out_of_the_sky():
 
 
 def test_thunder_drops_to_half_accuracy_in_sun():
-    assert battle.move_power.typed(THUNDER, "sun").accuracy == 50
-    assert battle.move_power.typed(THUNDER, None).accuracy == THUNDER.accuracy
+    assert battle._base_accuracy(THUNDER, "sun") == 50
+    assert battle._base_accuracy(THUNDER, None) == THUNDER.accuracy
 
 
 def test_hyper_beam_needs_a_turn_of_rest_after_a_hit_but_not_after_a_miss():

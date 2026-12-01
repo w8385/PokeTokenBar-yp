@@ -29,8 +29,7 @@ HOOKS = {
     "craves":"item: eating the berry now would help its holder",
     "burdens": "item: the item only hurts or hinders the given holder, so a move chooser hands it over",
     "bars_status_moves": "item: its holder only picks damaging moves",
-    "modify_type": "move: the move as this weather, terrain or user changes it: its type, or its accuracy (Thunder in "
-                   "sun)",
+    "modify_type": "move: the move as the weather on its user, the terrain or the user changes its type",
     "retypes": "ability: the type its holder's move takes after `modify_type` (Pixilate), None to keep it",
     "modify_priority": "ability, move: added to the move's priority",
     "moves_last": "ability, then item: its holder moves last in its priority bracket with this move (Stall, Lagging Tail)",
@@ -94,7 +93,9 @@ HOOKS = {
                "returns the change",
     "own_accuracy": "move: its accuracy against this target, in place of the data's and unmoved by stages and items "
                     "(OHKO moves)",
-    "skips_accuracy":"move: hits without an accuracy draw",
+    "skips_accuracy":"move: hits without an accuracy draw in the weather on its target",
+    "weather_accuracy": "move: its accuracy in the weather on its target, in place of the data's and still moved by "
+                        "stages and items (Thunder's 50 in sun); None keeps the data's",
     "ignores_stages": "move: the target's Defense, Special Defense and evasion stages do nothing to it (Sacred Sword)",
     "hit_count": "move, then ability, then item: how many times it hits this time, in place of the data's hit range "
                  "(Beat Up, Skill Link, Loaded Dice)",
