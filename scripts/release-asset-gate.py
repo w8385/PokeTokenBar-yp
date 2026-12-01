@@ -47,7 +47,7 @@ SCREENS = (
     ("MiracleTradeControls.swift", ("screenshot-miracle-trade",)),
     ("PokemonDetailParts.swift", ("screenshot-pokemon-profile", "screenshot-nature-picker")),
     ("NaturePicker.swift", ("screenshot-nature-picker",)),
-    ("BoxTrainingControls.swift", ("screenshot-nature-picker",)),
+    ("BoxTrainingControls.swift", ("screenshot-nature-picker", "screenshot-form-items")),
     ("MoveTrainingSection.swift", ("screenshot-pokemon-profile", "screenshot-move-order", "screenshot-status-moves",
                                    "screenshot-egg-moves", "screenshot-forget-moves")),
     ("ExpShareSlot.swift", ("screenshot-exp-share",)),
