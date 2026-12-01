@@ -3,7 +3,7 @@ what it came in with). `user` and `foe` are `battle._Fighter`s."""
 
 from dataclasses import replace
 
-from ypoke import battle_data, tera_forms
+from ypoke import battle, battle_data, tera_forms
 from ypoke import field_states as fs
 from ypoke.effects import hooks, loaded, register
 from ypoke.effects.conditions import reaches
@@ -89,6 +89,18 @@ def exposure(types: tuple[str, ...], foe) -> float:
     """How hard the foe's best-typed attack hits `types`."""
     return max((effectiveness(known.type, types) for known, pp in zip(foe.combatant.moves, foe.pp)
                 if known.damaging and known.type and pp > 0), default=1.0)
+
+
+def swap_abilities(source, target, side: int) -> None:
+    """Skill Swap and Wandering Spirit: both abilities change first, then a Trace either one got starts and copies
+    the other's new ability, the target's first. `side` is the source's."""
+    theirs = target.combatant.ability
+    reshape(target, ability=source.combatant.ability)
+    reshape(source, ability=theirs)
+    for gainer, foe, gainer_side in ((target, source, 1 - side), (source, target, side)):
+        if gainer.combatant.ability == "trace":
+            weather = gainer.arena.weather if gainer.arena is not None else None
+            battle._announce(gainer, hooks.ability(gainer, "on_entry", gainer, foe, gainer_side, weather))
 
 
 def reshape(fighter, **fields) -> None:
@@ -178,6 +190,9 @@ class Ability(StatusMove):
         after = self._after(user, foe)
         if after is None:
             return "", ()
+        if self.key == "skill-swap":
+            swap_abilities(user, foe, side)
+            return self.key, ()
         mine, theirs = after
         if mine != user.ability:
             reshape(user, ability=mine)

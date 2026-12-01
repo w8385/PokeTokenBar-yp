@@ -43,7 +43,7 @@ def second_slot(user, foe, first, move, arena, seed=0):
 
 
 @pytest.mark.parametrize("ability", ["forecast", "flower-gift", "gulp-missile", "imposter", "power-of-alchemy",
-                                     "receiver", "trace", "blaze"])
+                                     "receiver", "blaze"])
 def test_skill_swap_swaps_every_ability_showdown_does_not_flag_and_an_equal_one(ability):
     user, foe, arena = fighters("blaze", ability)
     assert resolve(user, foe, SKILL_SWAP, arena).effect == "skill-swap"

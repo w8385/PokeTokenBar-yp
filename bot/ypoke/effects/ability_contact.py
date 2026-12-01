@@ -4,7 +4,7 @@ and `user` are `battle._Fighter`s; a `hit` is a `battle.Hit`."""
 
 from ypoke import abilities, battle
 from ypoke.effects import Handler, hooks, register
-from ypoke.effects.changers import CANT_SUPPRESS, FAIL_SKILL_SWAP, reshape, shielded
+from ypoke.effects.changers import CANT_SUPPRESS, FAIL_SKILL_SWAP, reshape, shielded, swap_abilities
 from ypoke.effects.item_moves import hold, yields
 from ypoke.effects.secondary import meta
 from ypoke.effects.volatiles import PERISH_COUNT, Disable
@@ -105,8 +105,7 @@ class WanderingSpirit(Handler):
             return None
         if shielded(user) or shielded(holder):
             return None
-        reshape(user, ability=name)
-        reshape(holder, ability=theirs)
+        swap_abilities(user, holder, hit.side)
         return _act(name, holder, effect="swap", foe=user.combatant.name)
 
 

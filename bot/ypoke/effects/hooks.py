@@ -266,7 +266,7 @@ HOOKS = {
                       "(Soul-Heart); returns an event",
     "on_side_state": "ability: acts as its holder's move sets a state on its side (Wind Rider on Tailwind); returns "
                      "an event",
-    "idles_item": "ability: its holder's item does nothing (Klutz)",
+    "idles_item": "ability: its holder's item (the argument) does nothing (Klutz)",
     "keeps_item": "ability: no other Pokémon can take, eat or destroy its holder's item (Sticky Hold)",
     "berry_factor": "ability: multiplies what its holder's berries heal or resist (Ripen)",
     "pinch_fraction": "ability: its holder eats the berries meant for a quarter of its HP at this share instead "
@@ -296,7 +296,7 @@ def held(fighter) -> str | None:
     from ypoke import battle
 
     if fighter.item is None or any(battle._field(fighter, "suppresses_items")) or call(
-            "abilities", fighter.ability, "idles_item", default=False):
+            "abilities", fighter.ability, "idles_item", fighter.item, default=False):
         return None
     return fighter.item
 
