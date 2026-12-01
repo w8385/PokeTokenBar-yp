@@ -1193,7 +1193,7 @@ struct FloatingPetView: View {
                         animated: animated) { mega in
             SpriteView(speciesID: mega ?? subject.speciesID, size: size, animated: animated,
                        shiny: subject.isShiny,
-                       minFrameDelay: minFrameDelay, spriteStore: spriteStore, form: mega == nil ? subject.form : nil,
+                       minFrameDelay: minFrameDelay, spriteStore: spriteStore, form: mega == nil ? subject.heldForm ?? subject.form : nil,
                        back: companion.facesBack, female: mega == nil && subject.isFemale, reportsVisibleTop: true)
         }
             .crowdMember(crowd, slot: 0, size: size)

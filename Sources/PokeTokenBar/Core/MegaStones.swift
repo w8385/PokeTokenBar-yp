@@ -8,8 +8,6 @@ import Foundation
 struct MegaStone: Hashable, Sendable {
     static let price = PokemonBalance.Price.megaStone
     static let keyPrefix = "mega-stone:"
-    /// The PokéAPI sprites repo has no image for these Mega forms; they keep the base sprite.
-    static let missingSpriteIDs: Set<Int> = [10301]
     /// Mega forms with a Showdown GIF (front, shiny and back). The other Megas, the Legends Z-A ones,
     /// only have static PNGs and show those on every surface instead of the base species' GIF.
     static let animatedSpriteIDs: Set<Int> = Set(10033...10060).union(10062...10076).union(10087...10090)
@@ -36,7 +34,6 @@ struct MegaStone: Hashable, Sendable {
     }
 
     var inventoryKey: String { Self.keyPrefix + slug }
-    var spriteID: Int? { Self.missingSpriteIDs.contains(megaID) ? nil : megaID }
 
     /// "X" / "Y" / "Z" for the stones of a species with more than one Mega form.
     var variantSuffix: String? {

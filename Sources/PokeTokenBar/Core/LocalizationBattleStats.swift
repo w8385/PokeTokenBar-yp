@@ -12,6 +12,8 @@ extension L {
         switch form {
         case .normal: t("평소", "Normal", "通常", "Normal", "Normal", "Normal", "Normal", "Обычно")
         case .mega: t("메가", "Mega", "メガ", "Mega", "Méga", "Mega", "Mega", "Мега")
+        case .primal: t("원시", "Primal", "ゲンシ", "Primigenio", "Primo", "Primitivo", "Proto", "Первичная")
+        case .ultra: t("울트라", "Ultra", "ウルトラ", "Ultra", "Ultra", "Ultra", "Ultra", "Ультра")
         case .stellar: t("스텔라", "Stellar", "ステラ", "Astral", "Stellaire", "Estelar", "Stellar", "Звёздная")
         }
     }

@@ -232,6 +232,7 @@ struct BoxCell: View {
     private var entry: DexEntry { individual.entry }
     private var held: HeldItemRef? { store.heldItemRef(of: individual.id) }
     private var megaStone: MegaStone? { store.megaForm(of: individual.id, speciesID: individual.speciesID) }
+    private var heldForm: PokemonForm? { store.heldItemForm(of: individual.id, speciesID: individual.speciesID)?.form }
 
     private var displayName: String {
         let name = store.dexEntryName(entry)
@@ -243,7 +244,7 @@ struct BoxCell: View {
         Button(action: onTap) {
             VStack(spacing: 1) {
                 SpriteView(speciesID: mega ?? individual.speciesID, size: Self.thumb, shiny: entry.isShiny,
-                           form: mega == nil ? entry.form : nil,
+                           form: mega == nil ? heldForm ?? entry.form : nil,
                            female: mega == nil && entry.profile?.gender == .female)
                     .frame(width: Self.thumb, height: Self.thumb)
                     .overlay(alignment: .bottomTrailing) {

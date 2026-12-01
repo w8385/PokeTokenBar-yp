@@ -172,15 +172,15 @@ final class MegaStoneTests: XCTestCase {
         XCTAssertEqual(store.representativeSubject.spriteSpeciesID, 6)
     }
 
-    func testAMegaFormWithoutASpriteKeepsTheBaseSprite() throws {
+    func testMegaZygardeShowsItsOwnSprite() throws {
         let zygardite = MegaStone.stone(slug: "zygardite")!
         let store = try store(state(inventory: [zygardite.inventoryKey: 1]))
         store.setRepresentativeSpeciesID(718)
 
         store.equip(zygardite, to: "zygarde")
 
-        XCTAssertNil(store.representativeSubject.megaSpriteID)
-        XCTAssertEqual(store.representativeSubject.spriteSpeciesID, 718)
+        XCTAssertEqual(store.representativeSubject.megaSpriteID, 10301)
+        XCTAssertEqual(store.representativeSubject.spriteSpeciesID, 10301)
     }
 
     func testTheRaisedPokemonShowsTheMegaFormAtHome() throws {

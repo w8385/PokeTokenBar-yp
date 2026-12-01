@@ -238,12 +238,12 @@ final class MegaEvolveEventTests: XCTestCase {
         let event = try XCTUnwrap(store.megaEvolveEvent)
         XCTAssertEqual(event.kind, .equip)
         XCTAssertEqual(event.instanceID, "zard")
-        XCTAssertEqual(event.megaSpriteID, charizardX.spriteID)
+        XCTAssertEqual(event.megaSpriteID, charizardX.megaID)
     }
 
     func testAHolderLoadedWithItsStoneAlreadyOnAnnouncesNothing() throws {
         let store = try store(held: ["zard": charizardX.inventoryKey])
-        XCTAssertEqual(store.megaSpriteID(instanceID: "zard", speciesID: 6), charizardX.spriteID)
+        XCTAssertEqual(store.megaSpriteID(instanceID: "zard", speciesID: 6), charizardX.megaID)
         XCTAssertNil(store.megaEvolveEvent, "a relaunch must not replay the effect")
     }
 
@@ -270,7 +270,7 @@ final class MegaEvolveEventTests: XCTestCase {
 
         let event = try XCTUnwrap(store.megaEvolveEvent)
         XCTAssertEqual(event.kind, .unequip)
-        XCTAssertEqual(event.megaSpriteID, charizardX.spriteID)
+        XCTAssertEqual(event.megaSpriteID, charizardX.megaID)
         XCTAssertGreaterThan(event.id, equip.id)
     }
 
@@ -280,6 +280,6 @@ final class MegaEvolveEventTests: XCTestCase {
         store.equip(charizardY, to: "zard")
         let event = try XCTUnwrap(store.megaEvolveEvent)
         XCTAssertEqual(event.kind, .equip)
-        XCTAssertEqual(event.megaSpriteID, charizardY.spriteID)
+        XCTAssertEqual(event.megaSpriteID, charizardY.megaID)
     }
 }

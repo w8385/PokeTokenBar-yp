@@ -85,15 +85,15 @@ struct BattleEntrySection: View {
         let forms = BattleStatPreview.forms(for: fighter, speciesID: speciesID, megaSlotTaken: slotTaken, in: companion)
         let mega = forms.mega
         let tera = forms.tera
-        let megaSprite = mega?.spriteID ?? tera?.id
+        let megaSprite = mega?.megaID ?? tera?.id ?? forms.held?.spriteID
         let name = fighterName(fighter)
         let statLines = BattleStatPreview.lines(for: fighter, speciesID: speciesID, forms: forms, in: companion)
-        let changesForm = mega != nil || tera?.stats != nil
+        let changesForm = mega != nil || tera?.stats != nil || forms.held?.takesMegaSlot == true
         let losesMega = slotTaken && !benched && BattleStatPreview.takesMegaSlot(fighter, in: companion)
         return VStack(alignment: .leading, spacing: 4) {
             row {
                 SpriteView(speciesID: megaSprite ?? speciesID, size: 56, animated: true, shiny: fighter.member.shiny,
-                           form: megaSprite == nil ? dexEntry?.form : nil,
+                           form: megaSprite == nil ? forms.held?.form ?? dexEntry?.form : nil,
                            female: megaSprite == nil && dexEntry?.profile?.gender == .female)
                     .frame(width: 56, height: 56)
                     .opacity(benched ? 0.4 : 1)
