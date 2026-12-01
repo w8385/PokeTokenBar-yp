@@ -297,9 +297,11 @@ final class CompanionStore {
         var isFemale = false
         /// Mega form sprite shown while the matching Mega Stone is held; species and form stay the base ones.
         var megaSpriteID: Int? = nil
+        /// A held plate, drive, memory or Griseous Core's forme, drawn instead of `form`.
+        var heldForm: PokemonForm? = nil
 
         var spriteSpeciesID: Int? { megaSpriteID ?? speciesID }
-        var spriteForm: PokemonForm? { megaSpriteID == nil ? form : nil }
+        var spriteForm: PokemonForm? { megaSpriteID == nil ? heldForm ?? form : nil }
         var spriteIsFemale: Bool { megaSpriteID == nil && isFemale }
     }
 
@@ -319,7 +321,7 @@ final class CompanionStore {
         } else {
             next = RepresentativeSubject(speciesID: currentSpeciesID, isShiny: currentIsShiny,
                                          form: currentForm, isFemale: currentIsFemale,
-                                         megaSpriteID: currentMegaSpriteID)
+                                         megaSpriteID: currentMegaSpriteID, heldForm: currentHeldForm)
         }
         if representativeSubject != next { representativeSubject = next }
     }

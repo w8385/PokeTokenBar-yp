@@ -175,13 +175,12 @@ final class GymReplayTests: XCTestCase {
         XCTAssertEqual(back.spriteID(side: 1, member: 0, roster: foes), 10034)
     }
 
-    func testAMegaWithNoSpriteKeepsTheBaseSprite() throws {
-        let missing = try XCTUnwrap(MegaStone.missingSpriteIDs.first)
-        let events = GymFixtures.replayEvents.prefix(2) + [GymFixtures.form(1, side: 1, member: 0, id: missing)]
+    func testMegaZygardeDrawsItsOwnSprite() throws {
+        let events = GymFixtures.replayEvents.prefix(2) + [GymFixtures.form(1, side: 1, member: 0, id: 10301)]
         let replay = try replay(events: Array(events))
 
         XCTAssertEqual(replay.events.count, 3)
-        XCTAssertEqual(replay.last.spriteID(side: 1, member: 0, roster: try outcome().foeTeam), 1)
+        XCTAssertEqual(replay.last.spriteID(side: 1, member: 0, roster: try outcome().foeTeam), 10301)
     }
 
     private func total(_ replay: GymReplay) -> Double {

@@ -125,7 +125,7 @@ final class MegaSpriteSurfaceTests: XCTestCase {
     func testEveryMegaSpriteIsItsOwnFileAndOnlyTheGifBackedOnesAnimate() {
         var animated = 0
         for stone in MegaStone.all {
-            guard let id = stone.spriteID else { continue }
+            let id = stone.megaID
             let still = SpriteStore.spriteURL(speciesID: id, animated: false, shiny: false)
             XCTAssertEqual(still.lastPathComponent, "\(id).png", stone.slug)
             XCTAssertEqual(SpriteStore.cacheKey(speciesID: id, animated: false, shiny: false), "\(id)-s")

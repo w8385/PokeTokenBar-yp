@@ -2,7 +2,7 @@ import Foundation
 
 /// One line of a battle row's stats: what the bot fights with in that form.
 struct BattleStatLine: Equatable, Sendable {
-    enum Form: Hashable, Sendable { case normal, mega, stellar }
+    enum Form: Hashable, Sendable { case normal, mega, primal, ultra, stellar }
     enum Mark: String, Sendable { case raised = "↑", lowered = "↓" }
 
     let form: Form
@@ -22,6 +22,7 @@ enum BattleStatPreview {
     struct Forms: Equatable {
         let mega: MegaStone?
         let tera: TeraForm.Sprite?
+        var held: HeldItemForm? = nil
     }
 
     /// `megaSlotTaken`: an earlier fighter already takes the side's one Mega Evolution, so this one stays base.
@@ -29,10 +30,12 @@ enum BattleStatPreview {
     static func forms(for fighter: BattleCandidate, speciesID: Int, megaSlotTaken: Bool,
                       in store: CompanionStore) -> Forms {
         let tera = store.teraForm(of: fighter.id, speciesID: speciesID)
+        let held = store.heldItemForm(of: fighter.id, speciesID: speciesID)
         guard !megaSlotTaken else {
-            return Forms(mega: nil, tera: store.heldItem(of: fighter.id) == .stellarCrystal ? nil : tera)
+            return Forms(mega: nil, tera: store.heldItem(of: fighter.id) == .stellarCrystal ? nil : tera,
+                         held: held?.takesMegaSlot == true ? nil : held)
         }
-        return Forms(mega: store.megaForm(of: fighter.id, speciesID: speciesID), tera: tera)
+        return Forms(mega: store.megaForm(of: fighter.id, speciesID: speciesID), tera: tera, held: held)
     }
 
     /// A Mega form, the Stellar Crystal or a Primal orb or Ultranecrozium Z on the right species: they share the
@@ -63,7 +66,7 @@ enum BattleStatPreview {
     @MainActor
     static func lines(for fighter: BattleCandidate, speciesID: Int, forms: Forms, in store: CompanionStore) -> [BattleStatLine] {
         lines(member: fighter.member, details: details(for: fighter, speciesID: speciesID, in: store),
-              heldItem: store.heldItem(of: fighter.id), mega: forms.mega, tera: forms.tera)
+              held: forms.held, mega: forms.mega, tera: forms.tera)
     }
 
     /// The species id of the row; the raised line's candidate carries its form's variety id instead.
@@ -81,7 +84,7 @@ enum BattleStatPreview {
 
     @MainActor
     static func types(for fighter: BattleCandidate, speciesID: Int, forms: Forms, in store: CompanionStore) -> [String]? {
-        if let types = forms.mega?.types ?? forms.tera?.types {
+        if let types = forms.mega?.types ?? forms.held?.types ?? forms.tera?.types {
             return types
         }
         return (details(for: fighter, speciesID: speciesID, in: store) ?? store.pokemonDetailsByID[speciesID])?.types
@@ -98,9 +101,9 @@ enum BattleStatPreview {
         return store.pokemonDetails(speciesID: speciesID, form: form, gender: gender)
     }
 
-    /// `details` must be the default form the member fights in; a row whose starting form the app has no base
-    /// stats for (Terapagos' Terastal form, an Origin or Crowned item) gets no normal line.
-    static func lines(member: PartyMember, details: PokemonDetails?, heldItem: ItemKind?,
+    /// `details` must be the default form the member fights in; an Origin or Crowned item replaces it, and
+    /// Terapagos gets no normal line because the app has no base stats for its Terastal form.
+    static func lines(member: PartyMember, details: PokemonDetails?, held: HeldItemForm?,
                       mega: MegaStone?, tera: TeraForm.Sprite?) -> [BattleStatLine] {
         guard let ivs = member.ivs else { return [] }
         let level = min(member.level, BattleEntry.battleLevel)
@@ -116,21 +119,21 @@ enum BattleStatPreview {
             Dictionary(uniqueKeysWithValues: zip(PokemonStatCalculator.order, stats))
         }
 
+        let heldStats = held?.battleData?.baseStats, heldID = held?.pokemonID ?? 0
+        let heldTakesSlot = held?.takesMegaSlot == true
         var lines: [BattleStatLine] = []
-        if let details, startsInOwnForm(speciesID: details.speciesID, heldItem: heldItem) {
+        if let heldStats, !heldTakesSlot {
+            lines.append(line(.normal, heldStats, speciesID: heldID))
+        } else if let details, details.speciesID != TeraForm.terapagos {
             lines.append(line(.normal, details.baseStats, speciesID: details.speciesID))
         }
         if let mega {
             lines.append(line(.mega, ordered(mega.stats), speciesID: mega.megaID))
+        } else if let heldStats, heldTakesSlot {
+            lines.append(line(held?.kind == .primal ? .primal : .ultra, heldStats, speciesID: heldID))
         } else if let stats = tera?.stats {
             lines.append(line(.stellar, ordered(stats), speciesID: tera?.id ?? 0))
         }
         return lines
-    }
-
-    static func startsInOwnForm(speciesID: Int, heldItem: ItemKind?) -> Bool {
-        if speciesID == TeraForm.terapagos { return false }
-        guard let heldItem, (ItemKind.originItems + ItemKind.crownedItems).contains(heldItem) else { return true }
-        return heldItem.holderSpeciesID != speciesID
     }
 }

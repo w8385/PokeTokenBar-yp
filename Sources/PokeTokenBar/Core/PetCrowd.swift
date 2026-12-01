@@ -10,19 +10,22 @@ struct FriendSubject: Equatable, Identifiable, Sendable {
     let isFemale: Bool
     /// Mega form drawn while this friend holds its matching Mega Stone; species and form stay the base ones.
     let megaSpriteID: Int?
+    /// A held plate, drive, memory or Griseous Core's forme, drawn instead of `form`.
+    let heldForm: PokemonForm?
     var id: String { entryID }
 
     var spriteSpeciesID: Int { megaSpriteID ?? speciesID }
-    var spriteForm: PokemonForm? { megaSpriteID == nil ? form : nil }
+    var spriteForm: PokemonForm? { megaSpriteID == nil ? heldForm ?? form : nil }
     var spriteIsFemale: Bool { megaSpriteID == nil && isFemale }
 
-    init(_ entry: DexEntry, megaSpriteID: Int? = nil) {
+    init(_ entry: DexEntry, megaSpriteID: Int? = nil, heldForm: PokemonForm? = nil) {
         entryID = entry.id
         speciesID = entry.finalID
         isShiny = entry.isShiny
         form = PokemonForm.resolved(speciesID: entry.finalID, form: entry.form)
         isFemale = entry.profile?.gender == .female
         self.megaSpriteID = megaSpriteID
+        self.heldForm = heldForm
     }
 }
 

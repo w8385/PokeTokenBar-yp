@@ -92,10 +92,11 @@ struct BoxDetailView: View {
         let mega = store.boxMegaSpriteID(individual)
         let stone = store.megaForm(of: individual.id, speciesID: individual.speciesID)
         let tera = store.teraForm(of: individual.id, speciesID: individual.speciesID)
+        let held = store.heldItemForm(of: individual.id, speciesID: individual.speciesID)
         return HStack(spacing: 14) {
             MegaEvolveStage(megaSpriteID: mega, size: 104, event: store.megaEvolveEvent) { shown in
                 SpriteView(speciesID: shown ?? individual.speciesID, size: 104, animated: true, shiny: entry.isShiny,
-                           form: shown == nil ? entry.form : nil,
+                           form: shown == nil ? held?.form ?? entry.form : nil,
                            female: shown == nil && entry.profile?.gender == .female)
             }
             .frame(width: 104, height: 104)
@@ -107,7 +108,7 @@ struct BoxDetailView: View {
                     Spacer(minLength: 8)
                     Text(l.rarityLabel(entry.rarity)).font(.callout.weight(.semibold)).foregroundStyle(.secondary)
                 }
-                if let types = stone?.types ?? tera?.types {
+                if let types = stone?.types ?? tera?.types ?? held?.types {
                     TypeBadges(types: types, language: store.language, size: 11,
                                horizontalPadding: 7, verticalPadding: 2)
                 } else if let details = store.pokemonDetails(speciesID: individual.speciesID, form: entry.form,

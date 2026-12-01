@@ -34,7 +34,7 @@ final class BattleStatPreviewTests: XCTestCase {
     func testNumbersMatchTheBotFormulaAtTheCappedLevel() throws {
         let member = PartyMember(pokemonID: 149, level: 62, shiny: false, ivs: ivs, nature: PokemonNature.adamant.rawValue)
         let line = try XCTUnwrap(BattleStatPreview.lines(member: member, details: try SpeciesFacts.details(149),
-                                                         heldItem: nil, mega: nil, tera: nil).first)
+                                                         held: nil, mega: nil, tera: nil).first)
 
         let base = try SpeciesFacts.fact(149).stats
         let ivList = [31, 20, 7, 13, 0, 25]
@@ -47,7 +47,7 @@ final class BattleStatPreviewTests: XCTestCase {
         let details = try SpeciesFacts.details(149)
         func marks(_ nature: PokemonNature) throws -> [BattleStatLine.Mark?] {
             let member = PartyMember(pokemonID: 149, level: 40, shiny: false, ivs: ivs, nature: nature.rawValue)
-            let line = try XCTUnwrap(BattleStatPreview.lines(member: member, details: details, heldItem: nil,
+            let line = try XCTUnwrap(BattleStatPreview.lines(member: member, details: details, held: nil,
                                                              mega: nil, tera: nil).first)
             return line.stats.map { line.mark(of: $0.name) }
         }
@@ -133,17 +133,51 @@ final class BattleStatPreviewTests: XCTestCase {
         XCTAssertEqual(lines.map(\.form), [.stellar])
     }
 
-    func testRowWithAFormItemGetsNoNormalLine() {
-        XCTAssertFalse(BattleStatPreview.startsInOwnForm(speciesID: 487, heldItem: .griseousCore))
-        XCTAssertFalse(BattleStatPreview.startsInOwnForm(speciesID: 888, heldItem: .rustedSword))
-        XCTAssertTrue(BattleStatPreview.startsInOwnForm(speciesID: 487, heldItem: .rustedSword))
-        XCTAssertTrue(BattleStatPreview.startsInOwnForm(speciesID: 149, heldItem: nil))
+    func testOriginAndCrownedItemsMakeTheFormeTheNormalLine() async throws {
+        let rows: [(Int, ItemKind, [Int])] = [
+            (487, .griseousCore, [150, 120, 100, 120, 100, 90]),
+            (483, .adamantCrystal, [100, 100, 120, 150, 120, 90]),
+            (484, .lustrousGlobe, [90, 100, 100, 150, 120, 120]),
+            (888, .rustedSword, [92, 150, 115, 80, 115, 148]),
+            (889, .rustedShield, [92, 120, 140, 80, 140, 128]),
+        ]
+        for (species, item, stats) in rows {
+            let lines = try await storeLines(species: species, heldItem: item.rawValue)
+            XCTAssertEqual(lines.map(\.form), [.normal], item.rawValue)
+            XCTAssertEqual(lines.first?.stats.map(\.base), stats, item.rawValue)
+        }
+        let wrong = try await storeLines(species: 888, heldItem: ItemKind.rustedShield.rawValue)
+        XCTAssertEqual(wrong.first?.stats.map(\.base), try SpeciesFacts.fact(888).stats)
+    }
+
+    func testPrimalOrbAndUltranecroziumZAddTheirFormeLine() async throws {
+        let rows: [(Int, ItemKind, BattleStatLine.Form, [Int])] = [
+            (382, .blueOrb, .primal, [100, 150, 90, 180, 160, 90]),
+            (383, .redOrb, .primal, [100, 180, 160, 150, 90, 90]),
+            (800, .ultranecroziumZ, .ultra, [97, 167, 97, 167, 97, 129]),
+        ]
+        for (species, item, form, stats) in rows {
+            let lines = try await storeLines(species: species, heldItem: item.rawValue)
+            XCTAssertEqual(lines.map(\.form), [.normal, form], item.rawValue)
+            XCTAssertEqual(lines.first?.stats.map(\.base), try SpeciesFacts.fact(species).stats, item.rawValue)
+            XCTAssertEqual(lines.last?.stats.map(\.base), stats, item.rawValue)
+        }
+        let wrong = try await storeLines(species: 383, heldItem: ItemKind.blueOrb.rawValue)
+        XCTAssertEqual(wrong.map(\.form), [.normal])
+    }
+
+    func testPlatesDrivesAndMemoriesKeepTheSpeciesStats() async throws {
+        for (species, item) in [(493, ItemKind.flamePlate), (649, .douseDrive), (773, .fireMemory)] {
+            let lines = try await storeLines(species: species, heldItem: item.rawValue)
+            XCTAssertEqual(lines.map(\.form), [.normal], item.rawValue)
+            XCTAssertEqual(lines.first?.stats.map(\.base), try SpeciesFacts.fact(species).stats, item.rawValue)
+        }
     }
 
     func testMemberWithoutIVsShowsNoLine() throws {
         let member = PartyMember(pokemonID: 149, level: 40, shiny: false, ivs: nil)
 
-        XCTAssertEqual(BattleStatPreview.lines(member: member, details: try SpeciesFacts.details(149), heldItem: nil,
+        XCTAssertEqual(BattleStatPreview.lines(member: member, details: try SpeciesFacts.details(149), held: nil,
                                                mega: nil, tera: nil), [])
     }
 

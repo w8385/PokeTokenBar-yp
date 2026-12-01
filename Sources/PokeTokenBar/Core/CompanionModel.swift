@@ -723,7 +723,8 @@ enum PokemonAssets {
 
     static func hasAnimatedSprite(speciesID: Int) -> Bool {
         isSupported(speciesID: speciesID) && !missingShowdownIDs.contains(speciesID)
-            || MegaStone.animatedSpriteIDs.contains(speciesID)
+            || MegaStone.animatedSpriteIDs.contains(speciesID) || speciesID == MegaStone.rayquaza.megaID
+            || HeldItemForm.animatedSpriteIDs.contains(speciesID)
             || GenderVariety.species(ofPokemonID: speciesID) != nil
     }
 

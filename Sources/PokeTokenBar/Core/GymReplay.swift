@@ -65,7 +65,7 @@ struct GymReplay: Equatable, Sendable {
             case GymBattleEvent.finale:
                 frame.finale = true
             case GymBattleEvent.form:
-                if let id = event.pokemonId, !MegaStone.missingSpriteIDs.contains(id) {
+                if let id = event.pokemonId {
                     frame.form[event.side][event.member] = id
                 }
             case "switch":

@@ -185,8 +185,9 @@ final class FormDisplayTests: XCTestCase {
         LayoutMeasure.size(view.frame(width: PopoverMetrics.contentWidth), width: PopoverMetrics.contentWidth).height
     }
 
-    func testEveryVarietyWithBattleDataIsReachableFromTheFormCatalogOrAGender() {
-        XCTAssertEqual(Set(Self.formCases.map(\.pokemonID)).union(GenderVariety.femalePokemonIDs.values),
+    func testEveryVarietyWithBattleDataIsReachableFromTheFormCatalogAGenderOrAHeldItem() {
+        XCTAssertEqual(Set(Self.formCases.map(\.pokemonID)).union(GenderVariety.femalePokemonIDs.values)
+                        .union(HeldItemForm.varietyIDs.values),
                        Set(FormBattleData.byPokemonID.keys))
     }
 

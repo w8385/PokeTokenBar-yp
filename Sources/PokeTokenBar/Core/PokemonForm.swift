@@ -126,6 +126,7 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
     /// The appearance of an individual at one species: its own form when that species has it,
     /// otherwise the species default. Nil for species without forms.
     static func resolved(speciesID: Int, form: PokemonForm?) -> PokemonForm? {
+        if let form, HeldItemForm.isUncataloguedForm(speciesID: speciesID, form: form) { return form }
         let forms = forms(speciesID: speciesID)
         guard let first = forms.first else { return nil }
         return form.flatMap { forms.contains($0) ? $0 : nil } ?? first

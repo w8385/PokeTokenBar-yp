@@ -115,7 +115,8 @@ extension CompanionStore {
     func refreshFriendSubjects() {
         let next = state.friendEntryIDs.compactMap { key in
             friendEntry(forKey: key).map {
-                FriendSubject($0, megaSpriteID: megaSpriteID(instanceID: $0.id, speciesID: $0.finalID))
+                FriendSubject($0, megaSpriteID: megaSpriteID(instanceID: $0.id, speciesID: $0.finalID),
+                              heldForm: heldItemForm(of: $0.id, speciesID: $0.finalID)?.form)
             }
         }
         if friendSubjects != next { friendSubjects = next }

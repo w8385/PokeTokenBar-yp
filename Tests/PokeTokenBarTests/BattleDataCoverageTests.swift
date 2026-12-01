@@ -103,7 +103,7 @@ enum BattleData {
         return errors
     }
 
-    private static func url(_ name: String) -> URL {
+    static func url(_ name: String) -> URL {
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("data/battle/\(name)")

@@ -88,7 +88,7 @@ struct FriendSprite: View {
     var body: some View {
         MegaEvolveStage(megaSpriteID: friend.megaSpriteID, size: size, event: megaEvent, animated: animated) { mega in
             SpriteView(speciesID: mega ?? friend.speciesID, size: size, animated: animated, shiny: friend.isShiny,
-                       minFrameDelay: minFrameDelay, spriteStore: spriteStore, form: mega == nil ? friend.form : nil,
+                       minFrameDelay: minFrameDelay, spriteStore: spriteStore, form: mega == nil ? friend.heldForm ?? friend.form : nil,
                        female: mega == nil && friend.isFemale, reportsVisibleTop: reportsVisibleTop)
         }
         .frame(width: size, height: size)

@@ -161,9 +161,15 @@ extension CompanionStore {
     /// 홈·플로팅 펫·메뉴바가 그릴 메가 스프라이트 id. 표시만 바꾼다 — 종·레벨·저장 데이터는 그대로다.
     func megaSpriteID(instanceID: String?, speciesID: Int?) -> Int? {
         guard let instanceID, let speciesID else { return nil }
-        return megaForm(of: instanceID, speciesID: speciesID)?.spriteID
+        return megaForm(of: instanceID, speciesID: speciesID)?.megaID
             ?? teraForm(of: instanceID, speciesID: speciesID)?.id
+            ?? heldItemForm(of: instanceID, speciesID: speciesID)?.spriteID
             ?? ResoluteKeldeo.pokemonID(speciesID: speciesID, moves: battleMoves(of: instanceID, speciesID: speciesID))
+    }
+
+    /// The forme this individual's held item gives it in battle.
+    func heldItemForm(of instanceID: String, speciesID: Int) -> HeldItemForm? {
+        HeldItemForm.of(heldItem(of: instanceID), speciesID: speciesID)
     }
 
     private func battleMoves(of instanceID: String, speciesID: Int) -> [Int] {
@@ -199,6 +205,13 @@ extension CompanionStore {
     /// 지금 키우는 개체가 메가진화 중으로 보일 때의 스프라이트 id.
     var currentMegaSpriteID: Int? {
         megaSpriteID(instanceID: raisedGraduate?.id ?? state.active?.profile?.instanceID, speciesID: currentSpeciesID)
+    }
+
+    /// The plate, drive, memory or Griseous Core forme the raised Pokémon is drawn in instead of its own form.
+    var currentHeldForm: PokemonForm? {
+        guard let instanceID = raisedGraduate?.id ?? state.active?.profile?.instanceID,
+              let speciesID = currentSpeciesID else { return nil }
+        return heldItemForm(of: instanceID, speciesID: speciesID)?.form
     }
 
     @discardableResult
