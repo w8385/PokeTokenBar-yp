@@ -8,29 +8,34 @@ from ypoke.effects.stats import arg, shift_all
 
 TWO_TURN_SHARE = 0.5
 RECHARGE_TURNS = 2
+RELEASED = "released"
 
 
 @register("moves", "charge-turn")
 class ChargeTurn(Handler):
     """Charges for a turn, then hits on the next one. A weather in `args.skips_in` lets it hit at once (Solar Beam in
-    sun); `args.raise` lifts the user's stats as it charges (Skull Bash), in that weather too (Electro Shot)."""
+    sun); `args.raise` lifts the user's stats as it charges (Skull Bash), in that weather too (Electro Shot). The
+    user's ability acts on the move as the charge starts (Protean, Gulp Missile on Dive), not again on the hit."""
 
     by_id = True
 
     def charges(self, move, user, side, weather):
+        user.memory.pop(RELEASED, None)
         raised = shift_all(user, side, arg(move, "raise", ()))
         if weather in arg(move, "skips_in", ()):
             return "", raised
+        turn = user.arena.turn if user.arena else 0
         if hooks.item(user, "skips_charge", default=False):
             herb, user.item = user.item, None
-            battle._announce(user, battle.ItemEffect(user.arena.turn if user.arena else 0, side, user.combatant.name,
-                                                     herb, "charged"))
+            battle._announce(user, battle.ItemEffect(turn, side, user.combatant.name, herb, "charged"))
             return "", raised
         user.volatiles[self.key] = move
+        battle._announce(user, hooks.ability(user, "before_move", move, user, side, turn))
         return self._shown(move), raised
 
     def readied(self, name, fighter):
-        return fighter.volatiles.pop(name)
+        fighter.memory[RELEASED] = fighter.volatiles.pop(name)
+        return fighter.memory[RELEASED]
 
     def forces_move(self, name, attacker):
         return attacker.last_used

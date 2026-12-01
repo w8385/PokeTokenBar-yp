@@ -8,6 +8,7 @@ from ypoke import abilities, battle, battle_data
 from ypoke.effects import Handler, elsewhere, register
 from ypoke.effects.ability_contact import _afflicted
 from ypoke.effects.changers import reshape
+from ypoke.effects.two_turn import RELEASED
 
 FORM = "form"
 BASE = "base"
@@ -139,10 +140,14 @@ class IceFace(Handler):
 
 @register("abilities", "gulp-missile")
 class GulpMissile(Handler):
-    """Surf or Dive catches prey, an Arrokuda above half HP and a Pikachu at half or less; the next hit on the holder
-    spits it at the user for a quarter of the user's max HP, lowering its Defense or paralyzing it."""
+    """Surf or Dive catches prey (Dive as it goes under, not as it comes up), an Arrokuda above half HP and a Pikachu
+    at half or less; the next hit on the holder spits it at the user for a quarter of the user's max HP, lowering its
+    Defense or paralyzing it."""
 
     def before_move(self, name, move, attacker, side, turn):
+        released = attacker.memory.pop(RELEASED, None)
+        if released is not None and released.id == move.id:
+            return None
         if move.id not in abilities.GULP_MOVES[name] or attacker.memory.get(FORM, BASE) != BASE:
             return None
         return _turned(attacker, "gulping" if attacker.hp * 2 > attacker.max_hp else "gorging")

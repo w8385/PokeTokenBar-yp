@@ -10,9 +10,11 @@ SNOW = "snow"
 STAYS_DRY = "chilly-reception-dry"
 PARTING_DROPS = (("attack", -1), ("special_attack", -1))
 # The user's own states Baton Pass hands to the member coming in, with its stat stages and confusion.
-PASSED = frozenset({"aqua-ring", "curse", "embargo", "focus-energy", "heal-block", "ingrain", "laser-focus",
-                    "leech-seed", "magnet-rise", "perish-song", "substitute", "telekinesis"})
-HARMFUL = ("curse", "leech-seed", "perish-song")
+PASSED = frozenset({"aqua-ring", "binding", "charge", "curse", "embargo", "focus-energy", "heal-block", "ingrain",
+                    "laser-focus", "leech-seed", "magnet-rise", "octolock", "perish-song", "substitute", "tar-shot",
+                    "taunt", "telekinesis", "throat-chop", "wish"})
+HARMFUL = ("binding", "curse", "embargo", "heal-block", "leech-seed", "octolock", "perish-song", "tar-shot",
+           "throat-chop")
 PASS_WORTH = 2
 
 

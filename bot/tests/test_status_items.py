@@ -88,7 +88,7 @@ def test_corrosive_gas_cannot_melt_an_item_bound_to_a_form():
     assert resolve(user, foe, CORROSIVE_GAS, arena).failed and foe.item is not None
 
 
-def test_teatime_feeds_every_berry_whatever_it_waits_for_and_an_embargo_keeps_one_uneaten():
+def test_teatime_feeds_every_berry_whatever_it_waits_for_and_an_embargo_wastes_one():
     user, foe, arena = fighters(items.LUM_BERRY, items.SITRUS_BERRY)
     resolve(user, foe, TEATIME, arena)
     assert [type(event) for event in arena.log] == [ItemEffect, ItemHeal]
@@ -96,7 +96,8 @@ def test_teatime_feeds_every_berry_whatever_it_waits_for_and_an_embargo_keeps_on
     user, foe, arena = fighters(items.LUM_BERRY, items.SITRUS_BERRY)
     foe.volatiles["embargo"] = 5
     resolve(user, foe, TEATIME, arena)
-    assert foe.item == items.SITRUS_BERRY and user.item is None
+    assert [type(event) for event in arena.log] == [ItemEffect, ItemEffect]
+    assert foe.item is None and user.item is None
     user, foe, arena = fighters(LEFTOVERS)
     assert resolve(user, foe, TEATIME, arena).failed
 
