@@ -2036,19 +2036,21 @@ Action turn=1 side=1 attacker='P528' defender='P248' move='분노의앞니' defe
 Action turn=1 side=0 attacker='P248' defender='P528' move='대타출동' attacker_hp=25 effect='substitute' move_id=164
 ItemEffect turn=1 side=0 pokemon='P248' item='starf-berry' effect='eaten' changes=(Change(side=0, pokemon='P248', kind='speed', stages=4),)
 Action turn=2 side=0 attacker='P248' defender='P528' move='봄의폭풍' missed=True multiplier=2.0 attacker_hp=25 move_id=831
-Action turn=2 side=1 attacker='P528' defender='P248' move='아머캐논' changes=(Change(side=1, pokemon='P528', kind='defense', stages=-1), Change(side=1, pokemon='P528', kind='special_defense', stages=-1)) defender_hp=25 move_id=890
-VolatileTick turn=2 side=0 pokemon='P248' kind='substitute' hp=41
-Action turn=3 side=0 attacker='P248' defender='P528' move='봄의폭풍' missed=True multiplier=2.0 attacker_hp=25 move_id=831
-Action turn=3 side=1 attacker='P528' defender='P248' move='아머캐논' changes=(Change(side=1, pokemon='P528', kind='defense', stages=-1), Change(side=1, pokemon='P528', kind='special_defense', stages=-1)) defender_hp=25 move_id=890
-VolatileEnd turn=3 side=0 pokemon='P248' kind='substitute'
+Action turn=2 side=1 attacker='P528' defender='P248' move='앙코르' defender_hp=25 effect='encore' move_id=227
+Action turn=3 side=0 attacker='P248' defender='P528' move='봄의폭풍' multiplier=2.0 defender_hp=46 attacker_hp=25 move_id=831
+Action turn=3 side=1 attacker='P528' defender='P248' move='아머캐논' changes=(Change(side=1, pokemon='P528', kind='defense', stages=-1), Change(side=1, pokemon='P528', kind='special_defense', stages=-1)) defender_hp=25 attacker_hp=46 move_id=890
+VolatileTick turn=3 side=0 pokemon='P248' kind='substitute' hp=39
 Action turn=4 side=0 attacker='P248' defender='P528' move='봄의폭풍' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=25 move_id=831
+VolatileEnd turn=4 side=0 pokemon='P248' kind='encore'
 SendOut turn=4 side=1 pokemon='P846' member=1
-Action turn=5 side=0 attacker='P248' defender='P846' move='봄의폭풍' critical=True changes=(Change(side=1, pokemon='P846', kind='attack', stages=-1),) defender_hp=46 attacker_hp=25 move_id=831
+Action turn=5 side=0 attacker='P248' defender='P846' move='봄의폭풍' defender_hp=62 attacker_hp=25 move_id=831
 AbilityAct turn=5 side=1 pokemon='P846' ability='spicy-spray' changes=(Change(side=0, pokemon='P248', kind='burn', stages=0),)
-Action turn=5 side=1 attacker='P846' defender='P248' move='회오리' multiplier=2.0 defender_hp=10 attacker_hp=46 move_id=239
-StatusDamage turn=5 side=0 pokemon='P248' hp=4 fainted=False
-Action turn=6 side=0 attacker='P248' defender='P846' move='봄의폭풍' changes=(Change(side=1, pokemon='P846', kind='attack', stages=-1),) defender_hp=6 attacker_hp=4 move_id=831
-Action turn=6 side=1 attacker='P846' defender='P248' move='회오리' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=6 move_id=239
+Action turn=5 side=1 attacker='P846' defender='P248' move='회오리' multiplier=2.0 defender_hp=25 attacker_hp=62 move_id=239
+VolatileEnd turn=5 side=0 pokemon='P248' kind='substitute'
+StatusDamage turn=5 side=0 pokemon='P248' hp=19 fainted=False
+Action turn=6 side=0 attacker='P248' defender='P846' move='봄의폭풍' changes=(Change(side=1, pokemon='P846', kind='attack', stages=-1),) defender_hp=22 attacker_hp=19 move_id=831
+Action turn=6 side=1 attacker='P846' defender='P248' move='회오리' multiplier=2.0 defender_hp=5 attacker_hp=22 move_id=239
+StatusDamage turn=6 side=0 pokemon='P248' hp=0 fainted=True
 SendOut turn=6 side=0 pokemon='P961' member=1
 Action turn=7 side=0 attacker='P961' defender='P846' move='엑셀브레이크' multiplier=2.0 defender_hp=0 knockout=True move_id=878
 AbilityAct turn=7 side=1 pokemon='P846' ability='spicy-spray' changes=(Change(side=0, pokemon='P961', kind='burn', stages=0),)

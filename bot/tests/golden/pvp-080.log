@@ -654,28 +654,24 @@ SendOut turn=17 side=0 pokemon='P1024' member=4
 FormShift turn=17 side=0 pokemon='P1024' kind='terastal' form_id=10276
 Action turn=18 side=0 attacker='P1024' defender='P663' move='만나자마자' multiplier=2.0 defender_hp=0 knockout=True move_id=660
 SendOut turn=18 side=1 pokemon='P436' member=4
-Action turn=19 side=0 attacker='P1024' defender='P436' move='목화포자' changes=(Change(side=1, pokemon='P436', kind='speed', stages=-2),) effect='stages' move_id=178
+Action turn=19 side=0 attacker='P1024' defender='P436' move='목화포자' failed=True move_id=178
 Action turn=19 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=92 ability='tera-shell' move_id=34
-Action turn=20 side=0 attacker='P1024' defender='P436' move='스모그' missed=True attacker_hp=92 move_id=123
-Action turn=20 side=1 attacker='P436' defender='P1024' move='자기암시' defender_hp=92 effect='psych-up' move_id=244
-Action turn=21 side=0 attacker='P1024' defender='P436' move='목화포자' changes=(Change(side=1, pokemon='P436', kind='speed', stages=-2),) attacker_hp=92 effect='stages' move_id=178
-Action turn=21 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=85 move_id=34
-Action turn=22 side=0 attacker='P1024' defender='P436' move='스모그' changes=(Change(side=1, pokemon='P436', kind='poison', stages=0),) defender_hp=77 attacker_hp=85 move_id=123
-Action turn=22 side=1 attacker='P436' defender='P1024' move='자기암시' defender_hp=85 attacker_hp=77 effect='psych-up' move_id=244
-StatusDamage turn=22 side=1 pokemon='P436' hp=65 fainted=False kind='poison'
-Action turn=23 side=0 attacker='P1024' defender='P436' move='목화포자' changes=(Change(side=1, pokemon='P436', kind='speed', stages=-2),) defender_hp=65 attacker_hp=85 effect='stages' move_id=178
-Action turn=23 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=79 attacker_hp=65 move_id=34
-StatusDamage turn=23 side=1 pokemon='P436' hp=53 fainted=False kind='poison'
-Action turn=24 side=0 attacker='P1024' defender='P436' move='스모그' missed=True defender_hp=53 attacker_hp=79 move_id=123
-Action turn=24 side=1 attacker='P436' defender='P1024' move='자기암시' defender_hp=79 attacker_hp=53 effect='psych-up' move_id=244
-StatusDamage turn=24 side=1 pokemon='P436' hp=41 fainted=False kind='poison'
-Action turn=25 side=0 attacker='P1024' defender='P436' move='목화포자' changes=(Change(side=1, pokemon='P436', kind='speed', stages=-2),) defender_hp=41 attacker_hp=79 effect='stages' move_id=178
-Action turn=25 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=72 attacker_hp=41 move_id=34
-StatusDamage turn=25 side=1 pokemon='P436' hp=29 fainted=False kind='poison'
-Action turn=26 side=0 attacker='P1024' defender='P436' move='스모그' defender_hp=5 attacker_hp=72 move_id=123
-Action turn=26 side=1 attacker='P436' defender='P1024' move='자기암시' defender_hp=72 attacker_hp=5 effect='psych-up' move_id=244
-StatusDamage turn=26 side=1 pokemon='P436' hp=0 fainted=True kind='poison'
-result winner=0 turns=26 remaining=((0, 0, 0, 0, 72, None), (0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), ('paralysis', None, None, None, 'poison'))
+Action turn=20 side=0 attacker='P1024' defender='P436' move='목화포자' failed=True attacker_hp=92 move_id=178
+Action turn=20 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=85 move_id=34
+Action turn=21 side=0 attacker='P1024' defender='P436' move='목화포자' failed=True attacker_hp=85 move_id=178
+Action turn=21 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 changes=(Change(side=0, pokemon='P1024', kind='paralysis', stages=0),) defender_hp=78 move_id=34
+Action turn=22 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=72 move_id=34
+Action turn=22 side=0 attacker='P1024' defender='P436' move='스모그' missed=True attacker_hp=72 move_id=123
+Action turn=23 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=64 move_id=34
+Action turn=23 side=0 attacker='P1024' defender='P436' move='스모그' changes=(Change(side=1, pokemon='P436', kind='poison', stages=0),) defender_hp=77 attacker_hp=64 move_id=123
+StatusDamage turn=23 side=1 pokemon='P436' hp=65 fainted=False kind='poison'
+Action turn=24 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=56 attacker_hp=65 move_id=34
+Action turn=24 side=0 attacker='P1024' defender='P436' move='스모그' defender_hp=39 attacker_hp=56 move_id=123
+StatusDamage turn=24 side=1 pokemon='P436' hp=27 fainted=False kind='poison'
+Action turn=25 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=50 attacker_hp=27 move_id=34
+Action turn=25 side=0 attacker='P1024' defender='P436' move='스모그' defender_hp=4 attacker_hp=50 move_id=123
+StatusDamage turn=25 side=1 pokemon='P436' hp=0 fainted=True kind='poison'
+result winner=0 turns=25 remaining=((0, 0, 0, 0, 50, None), (0, 0, 0, 0, 0)) statuses=((None, None, None, None, 'paralysis', None), ('paralysis', None, None, None, 'poison'))
 ## pvp 93
 side=0 P1007 Lv40 ('fairy', 'dragon') item=splash-plate ability=rough-skin nature=None moves=[262, 263, 68, 843] mega=None
 side=0 P531 Lv50 ('flying',) item=audinite ability=sand-veil nature=timid moves=[271, 272, 332, 460] mega=('mega', 10069, 'ice-scales')

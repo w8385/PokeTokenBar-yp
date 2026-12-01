@@ -4479,50 +4479,44 @@ Action turn=1 side=0 attacker='P673' defender='P254' move='대타출동' attacke
 Action turn=1 side=1 attacker='P254' defender='P673' move='변덕레이저' multiplier=0.5 defender_hp=75 move_id=907
 VolatileTick turn=1 side=0 pokemon='P673' kind='substitute' hp=77
 Action turn=2 side=0 attacker='P673' defender='P254' move='발버둥' defender_hp=57 attacker_hp=75 move_id=165
-Action turn=2 side=1 attacker='P254' defender='P673' move='변덕레이저' multiplier=0.5 defender_hp=75 attacker_hp=57 move_id=907
-VolatileTick turn=2 side=0 pokemon='P673' kind='substitute' hp=54
-Action turn=3 side=0 attacker='P673' defender='P254' move='섀도볼' defender_hp=12 attacker_hp=75 move_id=247
-Action turn=3 side=1 attacker='P254' defender='P673' move='변덕레이저' multiplier=0.5 defender_hp=75 attacker_hp=12 move_id=907
-VolatileTick turn=3 side=0 pokemon='P673' kind='substitute' hp=11
-Action turn=4 side=0 attacker='P673' defender='P254' move='섀도볼' defender_hp=0 knockout=True attacker_hp=75 move_id=247
+Action turn=2 side=1 attacker='P254' defender='P673' move='앙코르' defender_hp=75 failed=True attacker_hp=57 move_id=227
+Action turn=3 side=0 attacker='P673' defender='P254' move='섀도볼' defender_hp=14 attacker_hp=75 move_id=247
+Action turn=3 side=1 attacker='P254' defender='P673' move='변덕레이저' multiplier=0.5 defender_hp=75 attacker_hp=14 move_id=907
+VolatileTick turn=3 side=0 pokemon='P673' kind='substitute' hp=54
+Action turn=4 side=0 attacker='P673' defender='P254' move='섀도볼' critical=True defender_hp=0 knockout=True attacker_hp=75 move_id=247
 SendOut turn=4 side=1 pokemon='P201' member=1
 Action turn=5 side=1 attacker='P201' defender='P673' move='분풀이' defender_hp=75 move_id=808
 VolatileEnd turn=5 side=0 pokemon='P673' kind='substitute'
 Action turn=5 side=0 attacker='P673' defender='P201' move='구멍파기' attacker_hp=75 effect='underground' move_id=91
 Action turn=6 side=1 attacker='P201' defender='P673' move='회오리' missed=True defender_hp=75 move_id=239
-Action turn=6 side=0 attacker='P673' defender='P201' move='구멍파기' multiplier=2.0 defender_hp=20 attacker_hp=75 move_id=91
+Action turn=6 side=0 attacker='P673' defender='P201' move='구멍파기' multiplier=2.0 defender_hp=18 attacker_hp=75 move_id=91
 ItemEffect turn=6 side=1 pokemon='P201' item='ganlon-berry' effect='eaten' changes=(Change(side=1, pokemon='P201', kind='defense', stages=2),)
-Action turn=7 side=1 attacker='P201' defender='P673' move='분풀이' defender_hp=43 attacker_hp=20 move_id=808
-Action turn=7 side=0 attacker='P673' defender='P201' move='구멍파기' defender_hp=20 attacker_hp=43 effect='underground' move_id=91
-Action turn=8 side=1 attacker='P201' defender='P673' move='회오리' missed=True defender_hp=43 attacker_hp=20 move_id=239
+Action turn=7 side=1 attacker='P201' defender='P673' move='분풀이' defender_hp=43 attacker_hp=18 move_id=808
+Action turn=7 side=0 attacker='P673' defender='P201' move='구멍파기' defender_hp=18 attacker_hp=43 effect='underground' move_id=91
+Action turn=8 side=1 attacker='P201' defender='P673' move='회오리' missed=True defender_hp=43 attacker_hp=18 move_id=239
 Action turn=8 side=0 attacker='P673' defender='P201' move='구멍파기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=43 move_id=91
 SendOut turn=8 side=1 pokemon='P211' member=2
-Action turn=9 side=0 attacker='P673' defender='P211' move='섀도볼' multiplier=2.0 defender_hp=46 attacker_hp=43 move_id=247
-Action turn=9 side=1 attacker='P211' defender='P673' move='라이징볼트' defender_hp=34 attacker_hp=46 move_id=804
+Action turn=9 side=0 attacker='P673' defender='P211' move='섀도볼' multiplier=2.0 changes=(Change(side=1, pokemon='P211', kind='special_defense', stages=-1),) defender_hp=48 attacker_hp=43 move_id=247
+Action turn=9 side=1 attacker='P211' defender='P673' move='라이징볼트' defender_hp=34 attacker_hp=48 move_id=804
 Action turn=10 side=0 attacker='P673' defender='P211' move='섀도볼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=34 move_id=247
 SendOut turn=10 side=1 pokemon='P384' member=3
 MegaEvolution turn=11 side=1 pokemon='P384' ability='철가시' form_id=10079
-Action turn=11 side=1 attacker='P384' defender='P673' move='화룡점정' multiplier=0.5 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=1 move_id=620
-Action turn=11 side=0 attacker='P673' defender='P384' move='섀도볼' defender_hp=83 attacker_hp=1 move_id=247
-Action turn=12 side=1 attacker='P384' defender='P673' move='화룡점정' multiplier=0.5 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=83 move_id=620
-SendOut turn=12 side=0 pokemon='P780' member=1
-Action turn=13 side=1 attacker='P384' defender='P780' move='화룡점정' multiplier=2.0 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=19 attacker_hp=83 move_id=620
-Action turn=13 side=0 attacker='P780' defender='P384' move='저주' changes=(Change(side=0, pokemon='P780', kind='speed', stages=-1), Change(side=0, pokemon='P780', kind='attack', stages=1), Change(side=0, pokemon='P780', kind='defense', stages=1)) defender_hp=83 attacker_hp=19 effect='stages' move_id=174
-AbilityAct turn=14 side=0 pokemon='P780' ability='quick-draw' effect='first'
-Action turn=14 side=0 attacker='P780' defender='P384' move='그로우펀치' multiplier=0.5 changes=(Change(side=0, pokemon='P780', kind='attack', stages=1),) defender_hp=70 attacker_hp=7 ability='iron-barbs' move_id=612
-Action turn=14 side=1 attacker='P384' defender='P780' move='화룡점정' multiplier=2.0 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=70 move_id=620
-SendOut turn=14 side=0 pokemon='P394' member=2
-Action turn=15 side=1 attacker='P384' defender='P394' move='썬더프리즌' changes=(Change(side=0, pokemon='P394', kind='binding', stages=0),) defender_hp=75 attacker_hp=70 move_id=819
-Action turn=15 side=0 attacker='P394' defender='P384' move='연속자르기' multiplier=0.5 defender_hp=61 attacker_hp=63 ability='iron-barbs' move_id=210
-VolatileTick turn=15 side=0 pokemon='P394' kind='binding' hp=51
-Action turn=16 side=1 attacker='P384' defender='P394' move='썬더프리즌' defender_hp=24 attacker_hp=61 move_id=819
-Action turn=16 side=0 attacker='P394' defender='P384' move='연속자르기' multiplier=0.5 defender_hp=40 attacker_hp=12 ability='iron-barbs' move_id=210
-VolatileTick turn=16 side=0 pokemon='P394' kind='binding' hp=0 fainted=True
-result winner=1 turns=16 remaining=((0, 0, 0), (0, 0, 0, 40)) statuses=((None, None, None), (None, None, None, None))
-header 🏆 B 승 · 3:4 · 16턴
+Action turn=11 side=1 attacker='P384' defender='P673' move='화룡점정' multiplier=0.5 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=620
+SendOut turn=11 side=0 pokemon='P780' member=1
+Action turn=12 side=1 attacker='P384' defender='P780' move='화룡점정' multiplier=2.0 critical=True changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=620
+SendOut turn=12 side=0 pokemon='P394' member=2
+Action turn=13 side=1 attacker='P384' defender='P394' move='썬더프리즌' changes=(Change(side=0, pokemon='P394', kind='binding', stages=0),) defender_hp=73 move_id=819
+Action turn=13 side=0 attacker='P394' defender='P384' move='연속자르기' multiplier=0.5 defender_hp=94 attacker_hp=61 ability='iron-barbs' move_id=210
+VolatileTick turn=13 side=0 pokemon='P394' kind='binding' hp=49
+Action turn=14 side=1 attacker='P384' defender='P394' move='썬더프리즌' defender_hp=25 attacker_hp=94 move_id=819
+Action turn=14 side=0 attacker='P394' defender='P384' move='연속자르기' missed=True multiplier=0.5 defender_hp=94 attacker_hp=25 move_id=210
+VolatileTick turn=14 side=0 pokemon='P394' kind='binding' hp=13
+Action turn=15 side=1 attacker='P384' defender='P394' move='썬더프리즌' defender_hp=0 knockout=True attacker_hp=94 move_id=819
+result winner=1 turns=15 remaining=((0, 0, 0), (0, 0, 0, 94)) statuses=((None, None, None), (None, None, None, None))
+header 🏆 B 승 · 3:4 · 15턴
 column '🔵 *A*\nP673 @불구슬플레이트 💥\nP780 @가벼운돌 💥\nP394 Lv43 @비행주얼 💥'
-column '🔴 *B*\nP254 Lv43 @만복향로 💥\nP201 @용아열매 💥\nP211 Lv43 @고스트주얼 💥\nP384(메가) @고스트메모리 ▰▰▰▰▱▱▱▱▱▱ 40%'
-card title='🏆 B 승' detail='3:4 · 16턴' highlights=('💥 결정타 P394 🪢조이기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10079.png', 'P384')
+column '🔴 *B*\nP254 Lv43 @만복향로 💥\nP201 @용아열매 💥\nP211 Lv43 @고스트주얼 💥\nP384(메가) @고스트메모리 ▰▰▰▰▰▰▰▰▰▱ 94%'
+card title='🏆 B 승' detail='3:4 · 15턴' highlights=('💥 결정타 P384 썬더프리즌',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10079.png', 'P384')
 card log Matchup(left=Portrait(form_id=673, shiny=False, name='P673'), right=Portrait(form_id=254, shiny=False, name='P254')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -4534,51 +4528,43 @@ card log None = turn 8
 card log Matchup(left=Portrait(form_id=673, shiny=False, name='P673'), right=Portrait(form_id=211, shiny=False, name='P211')) = turn 9
 card log None = turn 10
 card log Matchup(left=Portrait(form_id=673, shiny=False, name='P673'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 11
-card log None = turn 12
-card log Matchup(left=Portrait(form_id=780, shiny=False, name='P780'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 13
+card log Matchup(left=Portrait(form_id=780, shiny=False, name='P780'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 12
+card log Matchup(left=Portrait(form_id=394, shiny=False, name='P394'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 13
 card log None = turn 14
-card log Matchup(left=Portrait(form_id=394, shiny=False, name='P394'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 15
-card log None = turn 16
+card log None = turn 15
 turn 1 🔵 P673 › 대타출동 🧸대타를 세웠다
 turn 1 🔴 P254 › 변덕레이저 → P673 75% 효과 별로
 turn 1 🔵 P673 🧸대타 77%
 turn 2 🔵 P673 › 발버둥 → P254 57%
-turn 2 🔴 P254 › 변덕레이저 → P673 75% 효과 별로
-turn 2 🔵 P673 🧸대타 54%
-turn 3 🔵 P673 › 섀도볼 → P254 12%
+turn 2 🔴 P254 › 앙코르 → 실패
+turn 3 🔵 P673 › 섀도볼 → P254 14%
 turn 3 🔴 P254 › 변덕레이저 → P673 75% 효과 별로
-turn 3 🔵 P673 🧸대타 11%
-turn 4 🔵 P673 › 섀도볼 → P254 💥
+turn 3 🔵 P673 🧸대타 54%
+turn 4 🔵 P673 › 섀도볼 → P254 💥 급소
 turn 4 ↪ 🔴 P201 등장
 turn 5 🔴 P201 › 분풀이 → P673 75%
 turn 5 🔵 P673 🧸대타 부서졌다
 turn 5 🔵 P673 › 구멍파기 ⛏️땅속으로 파고들었다
 turn 6 🔴 P201 › 회오리 → 빗나감
-turn 6 🔵 P673 › 구멍파기 → P201 20% 효과 굉장
+turn 6 🔵 P673 › 구멍파기 → P201 18% 효과 굉장
 turn 6 🔴 P201 @용아열매 먹음 방어↑↑
 turn 7 🔴 P201 › 분풀이 → P673 43%
 turn 7 🔵 P673 › 구멍파기 ⛏️땅속으로 파고들었다
 turn 8 🔴 P201 › 회오리 → 빗나감
 turn 8 🔵 P673 › 구멍파기 → P201 💥 효과 굉장
 turn 8 ↪ 🔴 P211 등장
-turn 9 🔵 P673 › 섀도볼 → P211 46% 효과 굉장
+turn 9 🔵 P673 › 섀도볼 → P211 48% 효과 굉장 특방↓
 turn 9 🔴 P211 › 라이징볼트 → P673 34%
 turn 10 🔵 P673 › 섀도볼 → P211 💥 효과 굉장
 turn 10 ↪ 🔴 P384 등장 메가진화 [철가시]
-turn 11 🔴 P384 › 화룡점정 → P673 1% 효과 별로 자신 방어↓
-turn 11 🔵 P673 › 섀도볼 → P384 83%
-turn 12 🔴 P384 › 화룡점정 → P673 💥 효과 별로 자신 방어↓
-turn 12 ↪ 🔵 P780 등장
-turn 13 🔴 P384 › 화룡점정 → P780 19% 효과 굉장 자신 방어↓
-turn 13 🔵 P780 › 저주 → 자신 스피드↓ 자신 공격↑ 자신 방어↑
-turn 14 🔵 P780 [퀵드로] 선제공격
-turn 14 🔵 P780 › 그로우펀치 → P384 70% 효과 별로 [철가시]
-turn 14 🔴 P384 › 화룡점정 → P780 💥 효과 굉장 자신 방어↓
-turn 14 ↪ 🔵 P394 등장
-turn 15 🔴 P384 › 썬더프리즌 → P394 75% 🪢조여졌다
-turn 15 🔵 P394 › 연속자르기 → P384 61% 효과 별로 [철가시]
-turn 15 🔵 P394 🪢조이기 51%
-turn 16 🔴 P384 › 썬더프리즌 → P394 24%
-turn 16 🔵 P394 › 연속자르기 → P384 40% 효과 별로 [철가시]
-turn 16 🔵 P394 🪢조이기 0%
-turn 16 💥 P394 쓰러짐
+turn 11 🔴 P384 › 화룡점정 → P673 💥 효과 별로 자신 방어↓
+turn 11 ↪ 🔵 P780 등장
+turn 12 🔴 P384 › 화룡점정 → P780 💥 급소 효과 굉장
+turn 12 ↪ 🔵 P394 등장
+turn 13 🔴 P384 › 썬더프리즌 → P394 73% 🪢조여졌다
+turn 13 🔵 P394 › 연속자르기 → P384 94% 효과 별로 [철가시]
+turn 13 🔵 P394 🪢조이기 49%
+turn 14 🔴 P384 › 썬더프리즌 → P394 25%
+turn 14 🔵 P394 › 연속자르기 → 빗나감
+turn 14 🔵 P394 🪢조이기 13%
+turn 15 🔴 P384 › 썬더프리즌 → P394 💥

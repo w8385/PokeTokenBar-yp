@@ -1249,32 +1249,28 @@ SendOut turn=17 side=0 pokemon='P1024' member=4
 FormShift turn=17 side=0 pokemon='P1024' kind='terastal' form_id=10276
 Action turn=18 side=0 attacker='P1024' defender='P663' move='만나자마자' multiplier=2.0 defender_hp=0 knockout=True move_id=660
 SendOut turn=18 side=1 pokemon='P436' member=4
-Action turn=19 side=0 attacker='P1024' defender='P436' move='목화포자' changes=(Change(side=1, pokemon='P436', kind='speed', stages=-2),) effect='stages' move_id=178
+Action turn=19 side=0 attacker='P1024' defender='P436' move='목화포자' failed=True move_id=178
 Action turn=19 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=92 ability='tera-shell' move_id=34
-Action turn=20 side=0 attacker='P1024' defender='P436' move='스모그' missed=True attacker_hp=92 move_id=123
-Action turn=20 side=1 attacker='P436' defender='P1024' move='자기암시' defender_hp=92 effect='psych-up' move_id=244
-Action turn=21 side=0 attacker='P1024' defender='P436' move='목화포자' changes=(Change(side=1, pokemon='P436', kind='speed', stages=-2),) attacker_hp=92 effect='stages' move_id=178
-Action turn=21 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=85 move_id=34
-Action turn=22 side=0 attacker='P1024' defender='P436' move='스모그' changes=(Change(side=1, pokemon='P436', kind='poison', stages=0),) defender_hp=77 attacker_hp=85 move_id=123
-Action turn=22 side=1 attacker='P436' defender='P1024' move='자기암시' defender_hp=85 attacker_hp=77 effect='psych-up' move_id=244
-StatusDamage turn=22 side=1 pokemon='P436' hp=65 fainted=False kind='poison'
-Action turn=23 side=0 attacker='P1024' defender='P436' move='목화포자' changes=(Change(side=1, pokemon='P436', kind='speed', stages=-2),) defender_hp=65 attacker_hp=85 effect='stages' move_id=178
-Action turn=23 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=79 attacker_hp=65 move_id=34
-StatusDamage turn=23 side=1 pokemon='P436' hp=53 fainted=False kind='poison'
-Action turn=24 side=0 attacker='P1024' defender='P436' move='스모그' missed=True defender_hp=53 attacker_hp=79 move_id=123
-Action turn=24 side=1 attacker='P436' defender='P1024' move='자기암시' defender_hp=79 attacker_hp=53 effect='psych-up' move_id=244
-StatusDamage turn=24 side=1 pokemon='P436' hp=41 fainted=False kind='poison'
-Action turn=25 side=0 attacker='P1024' defender='P436' move='목화포자' changes=(Change(side=1, pokemon='P436', kind='speed', stages=-2),) defender_hp=41 attacker_hp=79 effect='stages' move_id=178
-Action turn=25 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=72 attacker_hp=41 move_id=34
-StatusDamage turn=25 side=1 pokemon='P436' hp=29 fainted=False kind='poison'
-Action turn=26 side=0 attacker='P1024' defender='P436' move='스모그' defender_hp=5 attacker_hp=72 move_id=123
-Action turn=26 side=1 attacker='P436' defender='P1024' move='자기암시' defender_hp=72 attacker_hp=5 effect='psych-up' move_id=244
-StatusDamage turn=26 side=1 pokemon='P436' hp=0 fainted=True kind='poison'
-result winner=0 turns=26 remaining=((0, 0, 0, 0, 72, None), (0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), ('paralysis', None, None, None, 'poison'))
-header 🏆 A 승 · 6:5 · 26턴
-column '🔵 *A*\nP94(메가) Lv45 💥\nP837 @번개카세트 💥\nP384 Lv44 @슈캐열매 💥\nP426 @실크스카프 💥\nP1024 Lv45 @별빛 결정 ▰▰▰▰▰▰▰▱▱▱ 72%\nP137 Lv49 @자뭉열매 대기'
+Action turn=20 side=0 attacker='P1024' defender='P436' move='목화포자' failed=True attacker_hp=92 move_id=178
+Action turn=20 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=85 move_id=34
+Action turn=21 side=0 attacker='P1024' defender='P436' move='목화포자' failed=True attacker_hp=85 move_id=178
+Action turn=21 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 changes=(Change(side=0, pokemon='P1024', kind='paralysis', stages=0),) defender_hp=78 move_id=34
+Action turn=22 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=72 move_id=34
+Action turn=22 side=0 attacker='P1024' defender='P436' move='스모그' missed=True attacker_hp=72 move_id=123
+Action turn=23 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=64 move_id=34
+Action turn=23 side=0 attacker='P1024' defender='P436' move='스모그' changes=(Change(side=1, pokemon='P436', kind='poison', stages=0),) defender_hp=77 attacker_hp=64 move_id=123
+StatusDamage turn=23 side=1 pokemon='P436' hp=65 fainted=False kind='poison'
+Action turn=24 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=56 attacker_hp=65 move_id=34
+Action turn=24 side=0 attacker='P1024' defender='P436' move='스모그' defender_hp=39 attacker_hp=56 move_id=123
+StatusDamage turn=24 side=1 pokemon='P436' hp=27 fainted=False kind='poison'
+Action turn=25 side=1 attacker='P436' defender='P1024' move='누르기' multiplier=0.5 defender_hp=50 attacker_hp=27 move_id=34
+Action turn=25 side=0 attacker='P1024' defender='P436' move='스모그' defender_hp=4 attacker_hp=50 move_id=123
+StatusDamage turn=25 side=1 pokemon='P436' hp=0 fainted=True kind='poison'
+result winner=0 turns=25 remaining=((0, 0, 0, 0, 50, None), (0, 0, 0, 0, 0)) statuses=((None, None, None, None, 'paralysis', None), ('paralysis', None, None, None, 'poison'))
+header 🏆 A 승 · 6:5 · 25턴
+column '🔵 *A*\nP94(메가) Lv45 💥\nP837 @번개카세트 💥\nP384 Lv44 @슈캐열매 💥\nP426 @실크스카프 💥\nP1024 Lv45 @별빛 결정 ▰▰▰▰▰▱▱▱▱▱ 50%\nP137 Lv49 @자뭉열매 대기'
 column '🔴 *B*\nP573 @푸른하늘플레이트 💥\nP780(메가) Lv41 💥\nP558 @눈덩이 💥\nP663 @부드러운모래 💥\nP436 Lv42 💥'
-card title='🏆 A 승' detail='6:5 · 26턴' highlights=('💥 결정타 P436 ☠️',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10276.png', 'P1024')
+card title='🏆 A 승' detail='6:5 · 25턴' highlights=('💥 결정타 P436 ☠️',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10276.png', 'P1024')
 card log Matchup(left=Portrait(form_id=10038, shiny=False, name='P94'), right=Portrait(form_id=573, shiny=False, name='P573')) = turn 1
 card log None = turn 2
 card log Matchup(left=Portrait(form_id=837, shiny=False, name='P837'), right=Portrait(form_id=573, shiny=False, name='P573')) = turn 3
@@ -1300,7 +1296,6 @@ card log None = turn 22
 card log None = turn 23
 card log None = turn 24
 card log None = turn 25
-card log None = turn 26
 turn 1 🔵 P94 메가진화 [열폭주]
 turn 1 🔴 P573 › 역린 → P94 48% 자신 🔒날뛰기 시작
 turn 1 🔵 P94 › 뱀눈초리 → P573 ⚡마비
@@ -1344,28 +1339,24 @@ turn 17 ↪ 🔵 P1024 등장
 turn 17 🔵 P1024은(는) 테라스탈폼이 되었다!
 turn 18 🔵 P1024 › 만나자마자 → P663 💥 효과 굉장
 turn 18 ↪ 🔴 P436 등장
-turn 19 🔵 P1024 › 목화포자 → 스피드↓↓
+turn 19 🔵 P1024 › 목화포자 → 실패
 turn 19 🔴 P436 › 누르기 → P1024 92% 효과 별로 [테라셸]
-turn 20 🔵 P1024 › 스모그 → 빗나감
-turn 20 🔴 P436 › 자기암시 🪞상대의 능력 변화를 따라 했다
-turn 21 🔵 P1024 › 목화포자 → 스피드↓↓
-turn 21 🔴 P436 › 누르기 → P1024 85% 효과 별로
-turn 22 🔵 P1024 › 스모그 → P436 77% ☠️독
-turn 22 🔴 P436 › 자기암시 🪞상대의 능력 변화를 따라 했다
-turn 22 🔴 P436 ☠️ 65%
-turn 23 🔵 P1024 › 목화포자 → 스피드↓↓
-turn 23 🔴 P436 › 누르기 → P1024 79% 효과 별로
-turn 23 🔴 P436 ☠️ 53%
-turn 24 🔵 P1024 › 스모그 → 빗나감
-turn 24 🔴 P436 › 자기암시 🪞상대의 능력 변화를 따라 했다
-turn 24 🔴 P436 ☠️ 41%
-turn 25 🔵 P1024 › 목화포자 → 스피드↓↓
-turn 25 🔴 P436 › 누르기 → P1024 72% 효과 별로
-turn 25 🔴 P436 ☠️ 29%
-turn 26 🔵 P1024 › 스모그 → P436 5%
-turn 26 🔴 P436 › 자기암시 🪞상대의 능력 변화를 따라 했다
-turn 26 🔴 P436 ☠️ 0%
-turn 26 💥 P436 쓰러짐
+turn 20 🔵 P1024 › 목화포자 → 실패
+turn 20 🔴 P436 › 누르기 → P1024 85% 효과 별로
+turn 21 🔵 P1024 › 목화포자 → 실패
+turn 21 🔴 P436 › 누르기 → P1024 78% 효과 별로 ⚡마비
+turn 22 🔴 P436 › 누르기 → P1024 72% 효과 별로
+turn 22 🔵 P1024 › 스모그 → 빗나감
+turn 23 🔴 P436 › 누르기 → P1024 64% 효과 별로
+turn 23 🔵 P1024 › 스모그 → P436 77% ☠️독
+turn 23 🔴 P436 ☠️ 65%
+turn 24 🔴 P436 › 누르기 → P1024 56% 효과 별로
+turn 24 🔵 P1024 › 스모그 → P436 39%
+turn 24 🔴 P436 ☠️ 27%
+turn 25 🔴 P436 › 누르기 → P1024 50% 효과 별로
+turn 25 🔵 P1024 › 스모그 → P436 4%
+turn 25 🔴 P436 ☠️ 0%
+turn 25 💥 P436 쓰러짐
 ## pvp-080 13
 MegaEvolution turn=1 side=1 pokemon='P609' ability='심술꾸러기' form_id=10291
 Action turn=1 side=1 attacker='P609' defender='P1007' move='금속음' missed=True move_id=319

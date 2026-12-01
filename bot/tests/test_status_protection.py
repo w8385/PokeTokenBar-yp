@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 from status_moves import choose, data_move, pair, put, resolve, weather
-from test_battle import TACKLE, mon
+from test_battle import mon
 
 from ypoke import battle
 from ypoke.battle import Change, Move, _Arena, _Team
@@ -13,8 +13,8 @@ QUICK_GUARD, CRAFTY_SHIELD, MAT_BLOCK, ENDURE = data_move(501), data_move(578), 
 SUBSTITUTE, SHED_TAIL, WISH = data_move(164), data_move(880), data_move(273)
 GROWL, HYPER_VOICE, SWORDS_DANCE, FLAIL = data_move(45), data_move(304), data_move(14), data_move(175)
 LEER, BODY_SLAM, EARTHQUAKE = data_move(43), data_move(34), data_move(89)
+TACKLE, QUICK_ATTACK = data_move(33), data_move(98)
 EMBER = Move("불꽃세례", "fire", 40, physical=False, accuracy=100)
-QUICK_ATTACK = Move("전광석화", "normal", 40, physical=True, accuracy=100, priority=1)
 HUGE_HIT = Move("큰기술", "normal", 250, physical=True, accuracy=100)
 
 

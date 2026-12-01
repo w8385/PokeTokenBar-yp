@@ -9,11 +9,11 @@ from ypoke.effects import Handler, elsewhere, hooks, register
 
 class StatusMove(Handler):
     """A status move draws for accuracy, then acts; `_apply` returns what it did ("" when it failed) and the changes.
-    One aimed at the foe (`hits_foe`) meets the foe's Substitute, Magic Coat and Magic Bounce; one aimed at its user
-    can be taken by the foe's Snatch (`snatchable`)."""
+    One that lands on the foe (`hits_foe`, or Showdown's `protect` flag) meets the foe's Substitute, and as a powder
+    fails on a Grass type. Showdown's flags decide the rest: `reflectable` meets the foe's Magic Coat and Magic Bounce,
+    `snatch` the foe's Snatch."""
 
     hits_foe = False
-    snatchable = False
 
     def use(self, move, user, foe, side, turn, weather, arena, rng):
         if (move.accuracy is not None and not battle._sure_hit(user, foe) and not self.never_misses(move, user)
@@ -21,17 +21,21 @@ class StatusMove(Handler):
             return {"missed": True}
         attacker = user
         taken = ""
-        if self.targets_foe(move):
+        lands = self.targets_foe(move) or move.flagged("protect")
+        if lands:
             shield = next(iter(battle._field(foe, "shields", move, user)), "")
             if shield:
                 return {"failed": True, "blocked": shield}
+        if move.flagged("reflectable"):
             taken = next(iter(battle._field(foe, "reflects", move)), "")
             if not taken and hooks.ability(foe, "reflects", move, default=False):
                 taken = foe.ability
-        elif self.snatchable:
+        elif move.flagged("snatch"):
             taken = next(iter(battle._field(foe, "snatches", move)), "")
         if taken:
             user, foe, side = foe, user, 1 - side
+        if lands and move.flagged("powder") and "grass" in foe.combatant.types:
+            return {"failed": True, "blocked": taken}
         effect, changes = self._apply(move, user, foe, side, turn, arena, rng)
         return {"failed": not effect, "effect": effect, "changes": changes, "attacker_fainted": attacker.hp == 0,
                 "blocked": taken}

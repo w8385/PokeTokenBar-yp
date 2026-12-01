@@ -678,44 +678,53 @@ Action turn=2 side=1 attacker='P589' defender='P784' move='하이퍼드릴' defe
 AbilityAct turn=2 side=0 pokemon='P784' ability='perish-body' foe='P589' effect='perish'
 VolatileTick turn=2 side=0 pokemon='P784' kind='perish-song' hp=60 count=3
 VolatileTick turn=2 side=1 pokemon='P589' kind='perish-song' hp=47 count=3
-Action turn=3 side=0 attacker='P784' defender='P589' move='화염의수호' missed=True defender_hp=47 attacker_hp=60 move_id=908
-Action turn=3 side=1 attacker='P589' defender='P784' move='하이퍼드릴' defender_hp=18 attacker_hp=47 move_id=887
+Action turn=3 side=0 attacker='P784' defender='P589' move='화염의수호' defender_hp=47 attacker_hp=60 effect='burning-bulwark' move_id=908
+Action turn=3 side=1 attacker='P589' defender='P784' move='하이퍼드릴' defender_hp=14 attacker_hp=47 move_id=887
 ItemEffect turn=3 side=0 pokemon='P784' item='petaya-berry' effect='eaten' changes=(Change(side=0, pokemon='P784', kind='special_attack', stages=1),)
-VolatileTick turn=3 side=0 pokemon='P784' kind='perish-song' hp=18 count=2
+VolatileTick turn=3 side=0 pokemon='P784' kind='perish-song' hp=14 count=2
 VolatileTick turn=3 side=1 pokemon='P589' kind='perish-song' hp=47 count=2
-Action turn=4 side=0 attacker='P784' defender='P589' move='화염의수호' missed=True defender_hp=47 attacker_hp=18 move_id=908
-Action turn=4 side=1 attacker='P589' defender='P784' move='하이퍼드릴' defender_hp=0 knockout=True attacker_hp=47 move_id=887
-VolatileTick turn=4 side=1 pokemon='P589' kind='perish-song' hp=47 count=1
+Action turn=4 side=0 attacker='P784' defender='P589' move='변덕레이저' defender_hp=9 attacker_hp=14 move_id=907
+Action turn=4 side=1 attacker='P589' defender='P784' move='하이퍼드릴' defender_hp=0 knockout=True attacker_hp=9 move_id=887
+VolatileTick turn=4 side=1 pokemon='P589' kind='perish-song' hp=9 count=1
 SendOut turn=4 side=0 pokemon='P382' member=1
 MegaEvolution turn=4 side=0 pokemon='P382' ability='위협' form_id=10077 kind='primal'
 AbilityTrigger side=0 pokemon='P382' ability='intimidate' change=Change(side=1, pokemon='P589', kind='attack', stages=-1)
-Action turn=5 side=0 attacker='P382' defender='P589' move='불꽃춤' multiplier=2.0 defender_hp=0 knockout=True move_id=552
+Action turn=5 side=0 attacker='P382' defender='P589' move='불꽃춤' multiplier=2.0 changes=(Change(side=0, pokemon='P382', kind='special_attack', stages=1),) defender_hp=0 knockout=True move_id=552
 SendOut turn=5 side=1 pokemon='P262' member=1
-Action turn=6 side=0 attacker='P382' defender='P262' move='썬더다이브' defender_hp=62 move_id=916
+Action turn=6 side=0 attacker='P382' defender='P262' move='썬더다이브' defender_hp=60 move_id=916
 AbilityTrigger side=1 pokemon='P262' ability='sand-spit' weather='sandstorm'
-Action turn=6 side=1 attacker='P262' defender='P382' move='용의분노' defender_hp=72 attacker_hp=62 move_id=82
+Action turn=6 side=1 attacker='P262' defender='P382' move='용의분노' defender_hp=72 attacker_hp=60 move_id=82
 WeatherDamage turn=6 side=0 pokemon='P382' hp=66 fainted=False weather='sandstorm'
-WeatherDamage turn=6 side=1 pokemon='P262' hp=56 fainted=False weather='sandstorm'
-Action turn=7 side=0 attacker='P382' defender='P262' move='썬더다이브' defender_hp=14 attacker_hp=66 move_id=916
-Action turn=7 side=1 attacker='P262' defender='P382' move='용의분노' defender_hp=38 attacker_hp=14 move_id=82
-WeatherDamage turn=7 side=0 pokemon='P382' hp=32 fainted=False weather='sandstorm'
-WeatherDamage turn=7 side=1 pokemon='P262' hp=8 fainted=False weather='sandstorm'
-Action turn=8 side=0 attacker='P382' defender='P262' move='썬더다이브' defender_hp=0 knockout=True attacker_hp=32 move_id=916
-WeatherDamage turn=8 side=0 pokemon='P382' hp=27 fainted=False weather='sandstorm'
-SendOut turn=8 side=1 pokemon='P1008' member=2
-Action turn=9 side=0 attacker='P382' defender='P1008' move='유턴' defender_hp=72 attacker_hp=27 pivoted=True move_id=369
-SendOut turn=9 side=0 pokemon='P6' member=2
-Action turn=9 side=1 attacker='P1008' defender='P6' move='투닥투닥프렌드타임' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=72 move_id=726
-WeatherDamage turn=9 side=1 pokemon='P1008' hp=66 fainted=False weather='sandstorm'
-SendOut turn=9 side=0 pokemon='P128' member=3
-AbilityField side=0 pokemon='P128' ability='psychic-surge' terrain='psychic-terrain'
-Action turn=10 side=0 attacker='P128' defender='P1008' move='얼어붙는시선' defender_hp=3 move_id=821
-Action turn=10 side=1 attacker='P1008' defender='P128' move='맹독' changes=(Change(side=0, pokemon='P128', kind='toxic', stages=0),) attacker_hp=3 effect='inflict' move_id=92
-StatusDamage turn=10 side=0 pokemon='P128' hp=94 fainted=False kind='toxic'
-WeatherDamage turn=10 side=0 pokemon='P128' hp=88 fainted=False weather='sandstorm'
-WeatherDamage turn=10 side=1 pokemon='P1008' hp=0 fainted=True weather='sandstorm'
+WeatherDamage turn=6 side=1 pokemon='P262' hp=54 fainted=False weather='sandstorm'
+Action turn=7 side=0 attacker='P382' defender='P262' move='썬더다이브' missed=True changes=(Change(side=0, pokemon='P382', kind='crash', stages=0),) defender_hp=54 attacker_hp=16 move_id=916
+Action turn=7 side=1 attacker='P262' defender='P382' move='용의분노' defender_hp=0 knockout=True attacker_hp=54 move_id=82
+WeatherDamage turn=7 side=1 pokemon='P262' hp=48 fainted=False weather='sandstorm'
+SendOut turn=7 side=0 pokemon='P6' member=2
+Action turn=8 side=0 attacker='P6' defender='P262' move='칼춤' changes=(Change(side=0, pokemon='P6', kind='attack', stages=2),) defender_hp=48 effect='swords-dance' move_id=14
+Action turn=8 side=1 attacker='P262' defender='P6' move='용의분노' defender_hp=70 attacker_hp=48 move_id=82
+WeatherDamage turn=8 side=0 pokemon='P6' hp=64 fainted=False weather='sandstorm'
+WeatherDamage turn=8 side=1 pokemon='P262' hp=42 fainted=False weather='sandstorm'
+Action turn=9 side=0 attacker='P6' defender='P262' move='바람일으키기' defender_hp=31 attacker_hp=64 move_id=16
+Action turn=9 side=1 attacker='P262' defender='P6' move='용의분노' defender_hp=33 attacker_hp=31 move_id=82
+WeatherDamage turn=9 side=0 pokemon='P6' hp=27 fainted=False weather='sandstorm'
+WeatherDamage turn=9 side=1 pokemon='P262' hp=25 fainted=False weather='sandstorm'
+Action turn=10 side=0 attacker='P6' defender='P262' move='바람일으키기' defender_hp=15 attacker_hp=27 move_id=16
+Action turn=10 side=1 attacker='P262' defender='P6' move='용의분노' defender_hp=0 knockout=True attacker_hp=15 move_id=82
+WeatherDamage turn=10 side=1 pokemon='P262' hp=9 fainted=False weather='sandstorm'
 WeatherEnd turn=10 weather='sandstorm'
-result winner=0 turns=10 remaining=((0, 27, 0, 88, None, None), (0, 0, 0)) statuses=((None, None, None, 'toxic', None, None), (None, None, None))
+SendOut turn=10 side=0 pokemon='P128' member=3
+AbilityField side=0 pokemon='P128' ability='psychic-surge' terrain='psychic-terrain'
+Action turn=11 side=0 attacker='P128' defender='P262' move='번개펀치' defender_hp=0 knockout=True move_id=9
+AbilityTrigger side=1 pokemon='P262' ability='sand-spit' weather='sandstorm'
+WeatherDamage turn=11 side=0 pokemon='P128' hp=94 fainted=False weather='sandstorm'
+SendOut turn=11 side=1 pokemon='P1008' member=2
+Action turn=12 side=0 attacker='P128' defender='P1008' move='얼어붙는시선' defender_hp=30 attacker_hp=94 move_id=821
+Action turn=12 side=1 attacker='P1008' defender='P128' move='맹독' changes=(Change(side=0, pokemon='P128', kind='toxic', stages=0),) defender_hp=94 attacker_hp=30 effect='inflict' move_id=92
+StatusDamage turn=12 side=0 pokemon='P128' hp=88 fainted=False kind='toxic'
+WeatherDamage turn=12 side=0 pokemon='P128' hp=83 fainted=False weather='sandstorm'
+WeatherDamage turn=12 side=1 pokemon='P1008' hp=24 fainted=False weather='sandstorm'
+Action turn=13 side=0 attacker='P128' defender='P1008' move='얼어붙는시선' defender_hp=0 knockout=True attacker_hp=83 move_id=821
+result winner=0 turns=13 remaining=((0, 0, 0, 83, None, None), (0, 0, 0)) statuses=((None, None, None, 'toxic', None, None), (None, None, None))
 ## pvp 13
 side=0 P623 Lv48 ('bug', 'ground') item=golurkite ability=soul-heart nature=jolly moves=[128, 130, 360, 909] mega=('mega', 10313, 'earth-eater')
 side=0 P834 Lv50 ('fighting',) item=psychic-gem ability=stall nature=timid moves=[138, 139, 68, 528] mega=None
