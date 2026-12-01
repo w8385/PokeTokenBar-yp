@@ -45,6 +45,7 @@ CLASSES=(
   WalletLedgerScanTests            # spentTokens is written only by CompanionStore.spend and refund
   FormDisplayScanTests             # screens read details through the individual's form and draw its gender
   SaveFormatPinTests               # every saved field, nested ones too, is in the save fixture
+  BattleDataCoverageTests          # data/battle against the app: a bot-only change un-inerting an item breaks the shop check
 )
 
 # Single methods of classes that are otherwise unrelated (Class/method).
