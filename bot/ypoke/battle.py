@@ -141,11 +141,7 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
             loser = _exhausted(teams, (side, 1 - side) if _self_ko(acting) else (1 - side, side))
             if loser is not None:
                 break
-            if action.pivoted:
-                loser = _pivot(teams, side, turn, arena, weather, rng, events)
-                if loser is not None:
-                    break
-            loser = _drag_out(teams, turn, arena, weather, rng, events)
+            loser = _switch_outs(teams, turn, arena, weather, rng, events, side if action.pivoted else None)
             if loser is not None:
                 break
             _item_triggers(turn, (teams[0].active, teams[1].active), events)
@@ -296,6 +292,17 @@ def _send_in(team: "_Team", side: int, turn: int, arena: "_Arena", events: list[
     if not returning:
         _enter_forms(team, side, turn, events)
     return True
+
+
+def _switch_outs(teams: tuple["_Team", "_Team"], turn: int, arena: "_Arena", weather: "_Weather",
+                 rng: random.Random, events: list[Event], pivoting: int | None = None) -> int | None:
+    """Once an action is over: the Pokémon marked to be dragged out go first, then the pivot move's user of side
+    `pivoting`, unless it was dragged out. Returns the side that ran out."""
+    user = teams[pivoting].active if pivoting is not None else None
+    loser = _drag_out(teams, turn, arena, weather, rng, events)
+    if loser is None and user is not None and teams[pivoting].active is user:
+        loser = _pivot(teams, pivoting, turn, arena, weather, rng, events)
+    return loser
 
 
 def _pivot(teams: tuple["_Team", "_Team"], side: int, turn: int, arena: "_Arena", weather: "_Weather",
