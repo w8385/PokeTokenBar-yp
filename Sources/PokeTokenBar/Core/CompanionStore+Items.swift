@@ -208,9 +208,26 @@ extension CompanionStore {
 
     /// 그 종의 개체 중 맞는 메가스톤을 든 개체가 있으면 그 메가 스프라이트 id.
     func megaSpriteID(forSpecies speciesID: Int) -> Int? {
-        var holders = state.dex.filter { $0.releasedAt == nil && $0.finalID == speciesID }.map(\.id)
-        if state.active?.currentID == speciesID, let id = state.active?.profile?.instanceID { holders.append(id) }
-        return holders.lazy.compactMap { self.megaSpriteID(instanceID: $0, speciesID: speciesID) }.first
+        individualIDs(ofSpecies: speciesID).lazy.compactMap { self.megaSpriteID(instanceID: $0, speciesID: speciesID) }.first
+    }
+
+    /// The plate, drive or memory forme an individual of that species holds, for a species-level sprite.
+    func heldForm(forSpecies speciesID: Int) -> PokemonForm? {
+        individualIDs(ofSpecies: speciesID).lazy.compactMap { self.heldItemForm(of: $0, speciesID: speciesID)?.form }.first
+    }
+
+    /// How an individual is drawn outside battle: the variety its item or moves give it, else its held item's
+    /// forme, else its own form.
+    func drawnSprite(instanceID: String, speciesID: Int, form: PokemonForm?, female: Bool)
+        -> (speciesID: Int, form: PokemonForm?, female: Bool) {
+        if let variety = megaSpriteID(instanceID: instanceID, speciesID: speciesID) { return (variety, nil, false) }
+        return (speciesID, heldItemForm(of: instanceID, speciesID: speciesID)?.form ?? form, female)
+    }
+
+    private func individualIDs(ofSpecies speciesID: Int) -> [String] {
+        var ids = state.dex.filter { $0.releasedAt == nil && $0.finalID == speciesID }.map(\.id)
+        if state.active?.currentID == speciesID, let id = state.active?.profile?.instanceID { ids.append(id) }
+        return ids
     }
 
     /// 지금 키우는 개체가 메가진화 중으로 보일 때의 스프라이트 id.
