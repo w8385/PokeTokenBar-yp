@@ -292,26 +292,17 @@ SendOut turn=14 side=0 pokemon='P1017' member=5
 FormShift turn=14 side=0 pokemon='P1017' kind='mask' form_id=10273 change=Change(side=0, pokemon='P1017', kind='special_defense', stages=1)
 Action turn=15 side=1 attacker='P657' defender='P1017' move='냉동빔' multiplier=2.0 defender_hp=62 attacker_hp=62 move_id=58
 Action turn=15 side=0 attacker='P1017' defender='P657' move='노래하기' changes=(Change(side=1, pokemon='P657', kind='sleep', stages=0),) defender_hp=62 attacker_hp=62 effect='inflict' move_id=47
-Action turn=16 side=1 attacker='P657' defender='P1017' move='' defender_hp=62 blocked='sleep' attacker_hp=62
-Action turn=16 side=0 attacker='P1017' defender='P657' move='초음파' changes=(Change(side=1, pokemon='P657', kind='confusion', stages=0),) defender_hp=62 attacker_hp=62 effect='inflict' move_id=48
-Action turn=17 side=1 attacker='P657' defender='P1017' move='' defender_hp=62 blocked='sleep' attacker_hp=62
-Action turn=17 side=0 attacker='P1017' defender='P657' move='짓밟기' defender_hp=47 attacker_hp=62 move_id=23
-Action turn=18 side=1 attacker='P657' defender='P1017' move='' defender_hp=62 blocked='sleep' attacker_hp=47
-Action turn=18 side=0 attacker='P1017' defender='P657' move='짓밟기' defender_hp=32 attacker_hp=62 move_id=23
-Action turn=19 side=1 attacker='P657' defender='P1017' move='' defender_hp=62 blocked='confusion' recovered=('sleep',) attacker_hp=25
-Action turn=19 side=0 attacker='P1017' defender='P657' move='짓밟기' defender_hp=10 attacker_hp=62 move_id=23
-Action turn=20 side=1 attacker='P657' defender='P1017' move='' defender_hp=62 blocked='confusion' attacker_hp=2
-Action turn=20 side=0 attacker='P1017' defender='P657' move='짓밟기' defender_hp=0 knockout=True attacker_hp=62 move_id=23
-SendOut turn=20 side=1 pokemon='P689' member=3
-Action turn=21 side=1 attacker='P689' defender='P1017' move='스톤에지' missed=True defender_hp=62 move_id=444
-Action turn=21 side=0 attacker='P1017' defender='P689' move='노래하기' changes=(Change(side=1, pokemon='P689', kind='sleep', stages=0),) attacker_hp=62 effect='inflict' move_id=47
-Action turn=22 side=1 attacker='P689' defender='P1017' move='' defender_hp=62 blocked='sleep'
-Action turn=22 side=0 attacker='P1017' defender='P689' move='초음파' changes=(Change(side=1, pokemon='P689', kind='confusion', stages=0),) attacker_hp=62 effect='inflict' move_id=48
-Action turn=23 side=1 attacker='P689' defender='P1017' move='스톤에지' missed=True defender_hp=62 recovered=('sleep',) move_id=444
-Action turn=23 side=0 attacker='P1017' defender='P689' move='짓밟기' defender_hp=78 attacker_hp=62 move_id=23
-Action turn=24 side=1 attacker='P689' defender='P1017' move='스톤에지' defender_hp=0 knockout=True attacker_hp=68 attacker_item='life-orb' move_id=444
-result winner=1 turns=24 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 68, None, None)) statuses=((None, None, 'freeze', None, None, None), ('sleep', None, None, None, None, None))
-won=False carry=null body=ad6e9bfa85473ea8cdfb20ba0858bfa24ad1a77565ec06b5b79460165bd264dc
+AbilityAct turn=15 side=0 pokemon='P1017' ability='bad-dreams' foe='P657' foe_hp=49
+Action turn=16 side=1 attacker='P657' defender='P1017' move='' defender_hp=62 blocked='sleep' attacker_hp=49
+Action turn=16 side=0 attacker='P1017' defender='P657' move='짓밟기' defender_hp=35 attacker_hp=62 move_id=23
+AbilityAct turn=16 side=0 pokemon='P1017' ability='bad-dreams' foe='P657' foe_hp=23
+Action turn=17 side=1 attacker='P657' defender='P1017' move='' defender_hp=62 blocked='sleep' attacker_hp=23
+Action turn=17 side=0 attacker='P1017' defender='P657' move='짓밟기' defender_hp=8 attacker_hp=62 move_id=23
+AbilityAct turn=17 side=0 pokemon='P1017' ability='bad-dreams' foe='P657' foe_hp=0 foe_fainted=True
+SendOut turn=17 side=1 pokemon='P689' member=3
+Action turn=18 side=1 attacker='P689' defender='P1017' move='스톤에지' defender_hp=0 knockout=True attacker_hp=90 attacker_item='life-orb' move_id=444
+result winner=1 turns=18 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 90, None, None)) statuses=((None, None, 'freeze', None, None, None), ('sleep', None, 'sleep', None, None, None))
+won=False carry=null body=f6a03234370785a45d044f8ed75fef776b92c95874f3d0dcfc05e6b47f82262f
 ## kalos-8 party 0 carried null
 Action turn=1 side=1 attacker='P683' defender='P384' move='문포스' multiplier=2.0 changes=(Change(side=0, pokemon='P384', kind='special_attack', stages=-1),) defender_hp=6 move_id=585
 Action turn=1 side=0 attacker='P384' defender='P683' move='버섯포자' changes=(Change(side=1, pokemon='P683', kind='sleep', stages=0),) attacker_hp=6 effect='inflict' move_id=147
@@ -349,12 +340,14 @@ StatusDamage turn=10 side=1 pokemon='P683' hp=0 fainted=True kind='poison'
 SendOut turn=10 side=1 pokemon='P707' member=1
 Action turn=11 side=0 attacker='P1017' defender='P707' move='노래하기' changes=(Change(side=1, pokemon='P707', kind='sleep', stages=0),) attacker_hp=44 effect='inflict' move_id=47
 Action turn=11 side=1 attacker='P707' defender='P1017' move='' defender_hp=44 blocked='sleep'
-Action turn=12 side=0 attacker='P1017' defender='P707' move='초음파' missed=True attacker_hp=44 move_id=48
-Action turn=12 side=1 attacker='P707' defender='P1017' move='' defender_hp=44 blocked='sleep'
-Action turn=13 side=0 attacker='P1017' defender='P707' move='초음파' changes=(Change(side=1, pokemon='P707', kind='confusion', stages=0),) attacker_hp=44 effect='inflict' move_id=48
-Action turn=13 side=1 attacker='P707' defender='P1017' move='속임수' multiplier=2.0 defender_hp=0 knockout=True recovered=('sleep',) move_id=492
-result winner=1 turns=13 remaining=((0, 0, 0, 0, 0, 0), (0, 100, None, None, None, None)) statuses=((None, None, None, None, None, None), ('poison', None, None, None, None, None))
-won=False carry=null body=b48405157bc7956f7fc54c3232eaf3b934a508e78ac1435cefadd7fe6243fd22
+AbilityAct turn=11 side=0 pokemon='P1017' ability='bad-dreams' foe='P707' foe_hp=88
+Action turn=12 side=0 attacker='P1017' defender='P707' move='초음파' missed=True defender_hp=88 attacker_hp=44 move_id=48
+Action turn=12 side=1 attacker='P707' defender='P1017' move='' defender_hp=44 blocked='sleep' attacker_hp=88
+AbilityAct turn=12 side=0 pokemon='P1017' ability='bad-dreams' foe='P707' foe_hp=76
+Action turn=13 side=0 attacker='P1017' defender='P707' move='초음파' changes=(Change(side=1, pokemon='P707', kind='confusion', stages=0),) defender_hp=76 attacker_hp=44 effect='inflict' move_id=48
+Action turn=13 side=1 attacker='P707' defender='P1017' move='속임수' multiplier=2.0 defender_hp=0 knockout=True recovered=('sleep',) attacker_hp=76 move_id=492
+result winner=1 turns=13 remaining=((0, 0, 0, 0, 0, 0), (0, 76, None, None, None, None)) statuses=((None, None, None, None, None, None), ('poison', None, None, None, None, None))
+won=False carry=null body=e340727bf9032ed934a8ff0cf145b3c11e8cf6b05de9429e4fd377e7f464a199
 ## kalos-elite-1 party 0 carried null
 Action turn=1 side=1 attacker='P675' defender='P384' move='엄청난힘' changes=(Change(side=1, pokemon='P675', kind='attack', stages=-1), Change(side=1, pokemon='P675', kind='defense', stages=-1)) defender_hp=38 move_id=276
 Action turn=1 side=0 attacker='P384' defender='P675' move='버섯포자' changes=(Change(side=1, pokemon='P675', kind='sleep', stages=0),) attacker_hp=38 effect='inflict' move_id=147
@@ -394,12 +387,11 @@ SendOut turn=14 side=0 pokemon='P1017' member=5
 FormShift turn=14 side=0 pokemon='P1017' kind='mask' form_id=10273 change=Change(side=0, pokemon='P1017', kind='special_defense', stages=1)
 Action turn=15 side=1 attacker='P652' defender='P1017' move='스톤에지' defender_hp=50 attacker_hp=78 move_id=444
 Action turn=15 side=0 attacker='P1017' defender='P652' move='노래하기' changes=(Change(side=1, pokemon='P652', kind='sleep', stages=0),) defender_hp=78 attacker_hp=50 effect='inflict' move_id=47
-Action turn=16 side=1 attacker='P652' defender='P1017' move='' defender_hp=50 blocked='sleep' attacker_hp=78
-Action turn=16 side=0 attacker='P1017' defender='P652' move='초음파' changes=(Change(side=1, pokemon='P652', kind='confusion', stages=0),) defender_hp=78 attacker_hp=50 effect='inflict' move_id=48
-Action turn=17 side=1 attacker='P652' defender='P1017' move='' defender_hp=50 blocked='sleep' attacker_hp=78
-Action turn=17 side=0 attacker='P1017' defender='P652' move='깜짝헤드' multiplier=2.0 changes=(Change(side=0, pokemon='P1017', kind='hp-cost', stages=0),) defender_hp=2 attacker_fainted=True attacker_hp=0 move_id=720
-result winner=1 turns=17 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 2, None, None)) statuses=((None, 'poison', None, None, None, None), ('sleep', None, None, 'sleep', None, None))
-won=False carry=null body=127a41f914432afc58afb9a0258b44dfb9d15641d77c2f6dafb67a5e30dc6a0b
+AbilityAct turn=15 side=0 pokemon='P1017' ability='bad-dreams' foe='P652' foe_hp=66
+Action turn=16 side=1 attacker='P652' defender='P1017' move='' defender_hp=50 blocked='sleep' attacker_hp=66
+Action turn=16 side=0 attacker='P1017' defender='P652' move='깜짝헤드' multiplier=2.0 changes=(Change(side=0, pokemon='P1017', kind='hp-cost', stages=0),) defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 move_id=720
+result winner=1 turns=16 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, None, None)) statuses=((None, 'poison', None, None, None, None), ('sleep', None, None, 'sleep', None, None))
+won=False carry=null body=4aa0502cb15676235f5ebf488a4c4df150540bfa8fee0035e5b9b7e7a7f9a348
 ## kalos-elite-2 party 0 carried null
 Action turn=1 side=1 attacker='P678' defender='P384' move='사이코키네시스' multiplier=2.0 defender_hp=57 move_id=94
 Action turn=1 side=0 attacker='P384' defender='P678' move='버섯포자' changes=(Change(side=1, pokemon='P678', kind='sleep', stages=0),) attacker_hp=57 effect='inflict' move_id=147
@@ -451,11 +443,13 @@ Action turn=18 side=0 attacker='P1017' defender='P673' move='깜짝헤드' multi
 SendOut turn=18 side=1 pokemon='P655' member=4
 Action turn=19 side=1 attacker='P655' defender='P1017' move='오버히트' missed=True multiplier=2.0 defender_hp=50 move_id=315
 Action turn=19 side=0 attacker='P1017' defender='P655' move='노래하기' changes=(Change(side=1, pokemon='P655', kind='sleep', stages=0),) attacker_hp=50 effect='inflict' move_id=47
-Action turn=20 side=1 attacker='P655' defender='P1017' move='' defender_hp=50 blocked='sleep'
-Action turn=20 side=0 attacker='P1017' defender='P655' move='초음파' missed=True attacker_hp=50 move_id=48
-Action turn=21 side=1 attacker='P655' defender='P1017' move='오버히트' multiplier=2.0 changes=(Change(side=1, pokemon='P655', kind='special_attack', stages=-2),) defender_hp=0 knockout=True recovered=('sleep',) attacker_hp=90 attacker_item='life-orb' move_id=315
-result winner=1 turns=21 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 90, None)) statuses=((None, None, None, None, None, None), ('sleep', None, 'poison', None, None, None))
-won=False carry=null body=eafd90b2f40c1970d501a61cd3455fc810b3c1eec92d6d68d7cfda0c75e277e6
+AbilityAct turn=19 side=0 pokemon='P1017' ability='bad-dreams' foe='P655' foe_hp=88
+Action turn=20 side=1 attacker='P655' defender='P1017' move='' defender_hp=50 blocked='sleep' attacker_hp=88
+Action turn=20 side=0 attacker='P1017' defender='P655' move='초음파' missed=True defender_hp=88 attacker_hp=50 move_id=48
+AbilityAct turn=20 side=0 pokemon='P1017' ability='bad-dreams' foe='P655' foe_hp=76
+Action turn=21 side=1 attacker='P655' defender='P1017' move='오버히트' multiplier=2.0 changes=(Change(side=1, pokemon='P655', kind='special_attack', stages=-2),) defender_hp=0 knockout=True recovered=('sleep',) attacker_hp=66 attacker_item='life-orb' move_id=315
+result winner=1 turns=21 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 66, None)) statuses=((None, None, None, None, None, None), ('sleep', None, 'poison', None, None, None))
+won=False carry=null body=c2abe54c9b0fb010b534c9f681e5b2e87de3a40469d7dcd1f375518fa2042f08
 ## kalos-elite-3 party 0 carried null
 Action turn=1 side=1 attacker='P687' defender='P384' move='사이코커터' multiplier=2.0 defender_hp=24 move_id=427
 Action turn=1 side=0 attacker='P384' defender='P687' move='버섯포자' changes=(Change(side=1, pokemon='P687', kind='sleep', stages=0),) attacker_hp=24 effect='inflict' move_id=147
@@ -512,32 +506,22 @@ SendOut turn=21 side=0 pokemon='P1017' member=5
 FormShift turn=21 side=0 pokemon='P1017' kind='mask' form_id=10273 change=Change(side=0, pokemon='P1017', kind='special_defense', stages=1)
 Action turn=22 side=1 attacker='P703' defender='P1017' move='문포스' defender_hp=90 attacker_hp=64 move_id=585
 Action turn=22 side=0 attacker='P1017' defender='P703' move='노래하기' changes=(Change(side=1, pokemon='P703', kind='sleep', stages=0),) defender_hp=64 attacker_hp=90 effect='inflict' move_id=47
-Action turn=23 side=1 attacker='P703' defender='P1017' move='' defender_hp=90 blocked='sleep' attacker_hp=64
-Action turn=23 side=0 attacker='P1017' defender='P703' move='초음파' missed=True defender_hp=64 attacker_hp=90 move_id=48
-Action turn=24 side=1 attacker='P703' defender='P1017' move='문포스' defender_hp=80 recovered=('sleep',) attacker_hp=64 move_id=585
-Action turn=24 side=0 attacker='P1017' defender='P703' move='초음파' changes=(Change(side=1, pokemon='P703', kind='confusion', stages=0),) defender_hp=64 attacker_hp=80 effect='inflict' move_id=48
-Action turn=25 side=1 attacker='P703' defender='P1017' move='문포스' defender_hp=71 attacker_hp=64 move_id=585
-Action turn=25 side=0 attacker='P1017' defender='P703' move='노래하기' changes=(Change(side=1, pokemon='P703', kind='sleep', stages=0),) defender_hp=64 attacker_hp=71 effect='inflict' move_id=47
-Action turn=26 side=1 attacker='P703' defender='P1017' move='' defender_hp=71 blocked='sleep' attacker_hp=64
-Action turn=26 side=0 attacker='P1017' defender='P703' move='짓밟기' defender_hp=46 attacker_hp=71 move_id=23
-Action turn=27 side=1 attacker='P703' defender='P1017' move='' defender_hp=71 blocked='sleep' attacker_hp=46
-Action turn=27 side=0 attacker='P1017' defender='P703' move='짓밟기' defender_hp=26 attacker_hp=71 move_id=23
-Action turn=28 side=1 attacker='P703' defender='P1017' move='' defender_hp=71 blocked='sleep' attacker_hp=26
-Action turn=28 side=0 attacker='P1017' defender='P703' move='짓밟기' defender_hp=8 attacker_hp=71 move_id=23
-Action turn=29 side=1 attacker='P703' defender='P1017' move='' defender_hp=71 attacker_fainted=True blocked='confusion' recovered=('sleep',) attacker_hp=0
-SendOut turn=29 side=1 pokemon='P668' member=4
-Action turn=30 side=0 attacker='P1017' defender='P668' move='노래하기' changes=(Change(side=1, pokemon='P668', kind='sleep', stages=0),) attacker_hp=71 effect='inflict' move_id=47
-Action turn=30 side=1 attacker='P668' defender='P1017' move='' defender_hp=71 blocked='sleep'
-Action turn=31 side=0 attacker='P1017' defender='P668' move='초음파' changes=(Change(side=1, pokemon='P668', kind='confusion', stages=0),) attacker_hp=71 effect='inflict' move_id=48
-Action turn=31 side=1 attacker='P668' defender='P1017' move='' defender_hp=71 blocked='sleep'
-Action turn=32 side=0 attacker='P1017' defender='P668' move='짓밟기' defender_hp=82 attacker_hp=71 move_id=23
-Action turn=32 side=1 attacker='P668' defender='P1017' move='' defender_hp=71 blocked='sleep' attacker_hp=82
-Action turn=33 side=0 attacker='P1017' defender='P668' move='짓밟기' defender_hp=66 attacker_hp=71 move_id=23
-Action turn=33 side=1 attacker='P668' defender='P1017' move='' defender_hp=71 blocked='flinch' recovered=('sleep',) attacker_hp=66
-Action turn=34 side=0 attacker='P1017' defender='P668' move='노래하기' missed=True defender_hp=66 attacker_hp=71 move_id=47
-Action turn=34 side=1 attacker='P668' defender='P1017' move='오버히트' multiplier=2.0 changes=(Change(side=1, pokemon='P668', kind='special_attack', stages=-2),) defender_hp=0 knockout=True attacker_hp=56 attacker_item='life-orb' move_id=315
-result winner=1 turns=34 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 56, None)) statuses=((None, None, None, None, None, None), (None, 'poison', None, None, None, None))
-won=False carry=null body=ad3bfb01f675735c66a6974be445fdc96fc397327a4cb8d0b21de6ca74bd7d99
+AbilityAct turn=22 side=0 pokemon='P1017' ability='bad-dreams' foe='P703' foe_hp=52
+Action turn=23 side=1 attacker='P703' defender='P1017' move='' defender_hp=90 blocked='sleep' attacker_hp=52
+Action turn=23 side=0 attacker='P1017' defender='P703' move='초음파' missed=True defender_hp=52 attacker_hp=90 move_id=48
+AbilityAct turn=23 side=0 pokemon='P1017' ability='bad-dreams' foe='P703' foe_hp=40
+Action turn=24 side=1 attacker='P703' defender='P1017' move='문포스' defender_hp=80 recovered=('sleep',) attacker_hp=40 move_id=585
+Action turn=24 side=0 attacker='P1017' defender='P703' move='짓밟기' defender_hp=22 attacker_hp=80 move_id=23
+Action turn=25 side=1 attacker='P703' defender='P1017' move='문포스' defender_hp=71 attacker_hp=22 move_id=585
+Action turn=25 side=0 attacker='P1017' defender='P703' move='노래하기' changes=(Change(side=1, pokemon='P703', kind='sleep', stages=0),) defender_hp=22 attacker_hp=71 effect='inflict' move_id=47
+AbilityAct turn=25 side=0 pokemon='P1017' ability='bad-dreams' foe='P703' foe_hp=10
+Action turn=26 side=1 attacker='P703' defender='P1017' move='' defender_hp=71 blocked='sleep' attacker_hp=10
+Action turn=26 side=0 attacker='P1017' defender='P703' move='짓밟기' defender_hp=0 knockout=True attacker_hp=71 move_id=23
+SendOut turn=26 side=1 pokemon='P668' member=4
+Action turn=27 side=0 attacker='P1017' defender='P668' move='노래하기' missed=True attacker_hp=71 move_id=47
+Action turn=27 side=1 attacker='P668' defender='P1017' move='오버히트' multiplier=2.0 changes=(Change(side=1, pokemon='P668', kind='special_attack', stages=-2),) defender_hp=0 knockout=True attacker_hp=90 attacker_item='life-orb' move_id=315
+result winner=1 turns=27 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 90, None)) statuses=((None, None, None, None, None, None), (None, 'poison', None, 'sleep', None, None))
+won=False carry=null body=e259b403ef56b0a6a6ff1d3590df58b61478dd26f14a6b43dfd70beb538c7e24
 ## kalos-elite-4 party 0 carried null
 Action turn=1 side=1 attacker='P709' defender='P384' move='지진' defender_hp=20 attacker_hp=90 attacker_item='life-orb' move_id=89
 Action turn=1 side=0 attacker='P384' defender='P709' move='버섯포자' changes=(Change(side=1, pokemon='P709', kind='sleep', stages=0),) defender_hp=90 attacker_hp=20 effect='inflict' move_id=147
@@ -584,15 +568,20 @@ Action turn=16 side=0 attacker='P1017' defender='P711' move='깜짝헤드' chang
 SendOut turn=16 side=1 pokemon='P681' member=4
 Action turn=17 side=1 attacker='P681' defender='P1017' move='섀도볼' multiplier=2.0 defender_hp=17 move_id=247
 Action turn=17 side=0 attacker='P1017' defender='P681' move='노래하기' changes=(Change(side=1, pokemon='P681', kind='sleep', stages=0),) attacker_hp=17 effect='inflict' move_id=47
-Action turn=18 side=1 attacker='P681' defender='P1017' move='' defender_hp=17 blocked='sleep'
-Action turn=18 side=0 attacker='P1017' defender='P681' move='초음파' changes=(Change(side=1, pokemon='P681', kind='confusion', stages=0),) attacker_hp=17 effect='inflict' move_id=48
-Action turn=19 side=1 attacker='P681' defender='P1017' move='' defender_hp=17 blocked='sleep'
-Action turn=19 side=0 attacker='P1017' defender='P681' move='짓밟기' defender_hp=77 attacker_hp=17 move_id=23
-Action turn=20 side=1 attacker='P681' defender='P1017' move='' defender_hp=17 blocked='confusion' recovered=('sleep',) attacker_hp=66
-Action turn=20 side=0 attacker='P1017' defender='P681' move='짓밟기' critical=True defender_hp=31 attacker_hp=17 move_id=23
-Action turn=21 side=1 attacker='P681' defender='P1017' move='섀도볼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=31 move_id=247
-result winner=1 turns=21 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 31, None)) statuses=((None, None, 'burn', None, None, None), (None, 'poison', None, None, None, None))
-won=False carry=null body=ea9b4dd0ecb01377e131a1330dafb7ac97875225ad27f6eb2beeec0d86be8e1c
+AbilityAct turn=17 side=0 pokemon='P1017' ability='bad-dreams' foe='P681' foe_hp=88
+Action turn=18 side=1 attacker='P681' defender='P1017' move='' defender_hp=17 blocked='sleep' attacker_hp=88
+Action turn=18 side=0 attacker='P1017' defender='P681' move='초음파' changes=(Change(side=1, pokemon='P681', kind='confusion', stages=0),) defender_hp=88 attacker_hp=17 effect='inflict' move_id=48
+AbilityAct turn=18 side=0 pokemon='P1017' ability='bad-dreams' foe='P681' foe_hp=76
+Action turn=19 side=1 attacker='P681' defender='P1017' move='' defender_hp=17 blocked='sleep' attacker_hp=76
+Action turn=19 side=0 attacker='P1017' defender='P681' move='짓밟기' defender_hp=54 attacker_hp=17 move_id=23
+AbilityAct turn=19 side=0 pokemon='P1017' ability='bad-dreams' foe='P681' foe_hp=42
+Action turn=20 side=1 attacker='P681' defender='P1017' move='' defender_hp=17 blocked='confusion' recovered=('sleep',) attacker_hp=30
+Action turn=20 side=0 attacker='P1017' defender='P681' move='짓밟기' critical=True defender_hp=0 knockout=True attacker_hp=17 move_id=23
+SendOut turn=20 side=1 pokemon='P693' member=5
+Action turn=21 side=0 attacker='P1017' defender='P693' move='노래하기' missed=True attacker_hp=17 move_id=47
+Action turn=21 side=1 attacker='P693' defender='P1017' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True move_id=58
+result winner=1 turns=21 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 100)) statuses=((None, None, 'burn', None, None, None), (None, 'poison', None, None, None, None))
+won=False carry=null body=2a58aecb867431cfbfed4a595207ae4dd0511d359770b07b8451fa2c23074a9b
 ## kalos-champion party 0 carried null
 MegaEvolution turn=1 side=1 pokemon='P701' ability='비비드바디' form_id=10300
 Action turn=1 side=1 attacker='P701' defender='P384' move='브레이브버드' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=78 move_id=413
@@ -727,16 +716,19 @@ Action turn=15 side=0 attacker='P1017' defender='P678' move='노래하기' misse
 Action turn=15 side=1 attacker='P678' defender='P1017' move='섀도볼' multiplier=2.0 defender_hp=3 move_id=247
 Action turn=16 side=0 attacker='P1017' defender='P678' move='노래하기' changes=(Change(side=1, pokemon='P678', kind='sleep', stages=0),) attacker_hp=3 effect='inflict' move_id=47
 Action turn=16 side=1 attacker='P678' defender='P1017' move='' defender_hp=3 blocked='sleep'
-Action turn=17 side=0 attacker='P1017' defender='P678' move='초음파' changes=(Change(side=1, pokemon='P678', kind='confusion', stages=0),) attacker_hp=3 effect='inflict' move_id=48
-Action turn=17 side=1 attacker='P678' defender='P1017' move='' defender_hp=3 blocked='sleep'
-Action turn=18 side=0 attacker='P1017' defender='P678' move='짓밟기' multiplier=0.5 defender_hp=88 attacker_hp=3 move_id=23
-Action turn=18 side=1 attacker='P678' defender='P1017' move='' defender_hp=3 blocked='flinch' recovered=('sleep',) attacker_hp=88
-Action turn=19 side=0 attacker='P1017' defender='P678' move='노래하기' changes=(Change(side=1, pokemon='P678', kind='sleep', stages=0),) defender_hp=88 attacker_hp=3 effect='inflict' move_id=47
-Action turn=19 side=1 attacker='P678' defender='P1017' move='' defender_hp=3 blocked='sleep' attacker_hp=88
-Action turn=20 side=0 attacker='P1017' defender='P678' move='짓밟기' multiplier=0.5 defender_hp=74 attacker_hp=3 move_id=23
-Action turn=20 side=1 attacker='P678' defender='P1017' move='섀도볼' multiplier=2.0 defender_hp=0 knockout=True recovered=('sleep',) attacker_hp=74 move_id=247
-result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 74, None, None, None)) statuses=((None, None, None, None, None, None), (None, 'poison', None, None, None, None))
-won=False carry=null body=f52d33e153ba9d38a99b11b4cec6594c336a5cba578367399da1116d52b8fb60
+AbilityAct turn=16 side=0 pokemon='P1017' ability='bad-dreams' foe='P678' foe_hp=88
+Action turn=17 side=0 attacker='P1017' defender='P678' move='초음파' changes=(Change(side=1, pokemon='P678', kind='confusion', stages=0),) defender_hp=88 attacker_hp=3 effect='inflict' move_id=48
+Action turn=17 side=1 attacker='P678' defender='P1017' move='' defender_hp=3 blocked='sleep' attacker_hp=88
+AbilityAct turn=17 side=0 pokemon='P1017' ability='bad-dreams' foe='P678' foe_hp=76
+Action turn=18 side=0 attacker='P1017' defender='P678' move='짓밟기' multiplier=0.5 defender_hp=64 attacker_hp=3 move_id=23
+Action turn=18 side=1 attacker='P678' defender='P1017' move='' defender_hp=3 blocked='flinch' recovered=('sleep',) attacker_hp=64
+Action turn=19 side=0 attacker='P1017' defender='P678' move='노래하기' changes=(Change(side=1, pokemon='P678', kind='sleep', stages=0),) defender_hp=64 attacker_hp=3 effect='inflict' move_id=47
+Action turn=19 side=1 attacker='P678' defender='P1017' move='' defender_hp=3 blocked='sleep' attacker_hp=64
+AbilityAct turn=19 side=0 pokemon='P1017' ability='bad-dreams' foe='P678' foe_hp=52
+Action turn=20 side=0 attacker='P1017' defender='P678' move='짓밟기' multiplier=0.5 defender_hp=38 attacker_hp=3 move_id=23
+Action turn=20 side=1 attacker='P678' defender='P1017' move='섀도볼' multiplier=2.0 defender_hp=0 knockout=True recovered=('sleep',) attacker_hp=38 move_id=247
+result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 38, None, None, None)) statuses=((None, None, None, None, None, None), (None, 'poison', None, None, None, None))
+won=False carry=null body=717ef6165b2646ebbc541a8c74a6cce9dbeadd0e5e706aae749ef341f0f771c8
 ## kalos-hideout-3 party 0 carried null
 Action turn=1 side=1 attacker='P707' defender='P384' move='치근거리기' multiplier=2.0 defender_hp=0 knockout=True move_id=583
 SendOut turn=1 side=0 pokemon='P593' member=1
@@ -777,22 +769,35 @@ SendOut turn=13 side=0 pokemon='P1017' member=5
 FormShift turn=13 side=0 pokemon='P1017' kind='mask' form_id=10273 change=Change(side=0, pokemon='P1017', kind='special_defense', stages=1)
 Action turn=14 side=0 attacker='P1017' defender='P687' move='노래하기' changes=(Change(side=1, pokemon='P687', kind='sleep', stages=0),) defender_hp=64 effect='inflict' move_id=47
 Action turn=14 side=1 attacker='P687' defender='P1017' move='' blocked='sleep' attacker_hp=64
-Action turn=15 side=0 attacker='P1017' defender='P687' move='초음파' changes=(Change(side=1, pokemon='P687', kind='confusion', stages=0),) defender_hp=64 effect='inflict' move_id=48
-Action turn=15 side=1 attacker='P687' defender='P1017' move='속임수' multiplier=2.0 defender_hp=7 recovered=('sleep',) attacker_hp=64 move_id=492
-Action turn=16 side=0 attacker='P1017' defender='P687' move='노래하기' changes=(Change(side=1, pokemon='P687', kind='sleep', stages=0),) defender_hp=64 attacker_hp=7 effect='inflict' move_id=47
-Action turn=16 side=1 attacker='P687' defender='P1017' move='' defender_hp=7 blocked='sleep' attacker_hp=64
-Action turn=17 side=0 attacker='P1017' defender='P687' move='짓밟기' defender_hp=37 attacker_hp=7 move_id=23
-Action turn=17 side=1 attacker='P687' defender='P1017' move='' defender_hp=7 blocked='sleep' attacker_hp=37
-Action turn=18 side=0 attacker='P1017' defender='P687' move='짓밟기' defender_hp=9 attacker_hp=7 move_id=23
-Action turn=18 side=1 attacker='P687' defender='P1017' move='' defender_hp=7 blocked='sleep' attacker_hp=9
-Action turn=19 side=0 attacker='P1017' defender='P687' move='짓밟기' defender_hp=0 knockout=True attacker_hp=7 move_id=23
-SendOut turn=19 side=1 pokemon='P681' member=4
-Action turn=20 side=0 attacker='P1017' defender='P681' move='노래하기' changes=(Change(side=1, pokemon='P681', kind='sleep', stages=0),) attacker_hp=7 effect='inflict' move_id=47
-Action turn=20 side=1 attacker='P681' defender='P1017' move='' defender_hp=7 blocked='sleep'
-Action turn=21 side=0 attacker='P1017' defender='P681' move='초음파' changes=(Change(side=1, pokemon='P681', kind='confusion', stages=0),) attacker_hp=7 effect='inflict' move_id=48
-Action turn=21 side=1 attacker='P681' defender='P1017' move='양날박치기' recoil=True defender_hp=0 knockout=True recovered=('sleep',) attacker_hp=95 move_id=457
-result winner=1 turns=21 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 95, None)) statuses=((None, None, None, None, None, None), ('poison', None, None, 'sleep', None, None))
-won=False carry=null body=8205c13fb82bb2c7364f4e3a57cfe88803738604c4a1952068b6e265dfa33914
+AbilityAct turn=14 side=0 pokemon='P1017' ability='bad-dreams' foe='P687' foe_hp=52
+Action turn=15 side=0 attacker='P1017' defender='P687' move='초음파' changes=(Change(side=1, pokemon='P687', kind='confusion', stages=0),) defender_hp=52 effect='inflict' move_id=48
+Action turn=15 side=1 attacker='P687' defender='P1017' move='속임수' multiplier=2.0 defender_hp=7 recovered=('sleep',) attacker_hp=52 move_id=492
+Action turn=16 side=0 attacker='P1017' defender='P687' move='노래하기' changes=(Change(side=1, pokemon='P687', kind='sleep', stages=0),) defender_hp=52 attacker_hp=7 effect='inflict' move_id=47
+Action turn=16 side=1 attacker='P687' defender='P1017' move='' defender_hp=7 blocked='sleep' attacker_hp=52
+AbilityAct turn=16 side=0 pokemon='P1017' ability='bad-dreams' foe='P687' foe_hp=40
+Action turn=17 side=0 attacker='P1017' defender='P687' move='짓밟기' defender_hp=13 attacker_hp=7 move_id=23
+Action turn=17 side=1 attacker='P687' defender='P1017' move='' defender_hp=7 blocked='sleep' attacker_hp=13
+AbilityAct turn=17 side=0 pokemon='P1017' ability='bad-dreams' foe='P687' foe_hp=1
+Action turn=18 side=0 attacker='P1017' defender='P687' move='짓밟기' defender_hp=0 knockout=True attacker_hp=7 move_id=23
+SendOut turn=18 side=1 pokemon='P681' member=4
+Action turn=19 side=0 attacker='P1017' defender='P681' move='노래하기' changes=(Change(side=1, pokemon='P681', kind='sleep', stages=0),) attacker_hp=7 effect='inflict' move_id=47
+Action turn=19 side=1 attacker='P681' defender='P1017' move='' defender_hp=7 blocked='sleep'
+AbilityAct turn=19 side=0 pokemon='P1017' ability='bad-dreams' foe='P681' foe_hp=88
+Action turn=20 side=0 attacker='P1017' defender='P681' move='초음파' changes=(Change(side=1, pokemon='P681', kind='confusion', stages=0),) defender_hp=88 attacker_hp=7 effect='inflict' move_id=48
+Action turn=20 side=1 attacker='P681' defender='P1017' move='' defender_hp=7 blocked='sleep' attacker_hp=88
+AbilityAct turn=20 side=0 pokemon='P1017' ability='bad-dreams' foe='P681' foe_hp=75
+Action turn=21 side=0 attacker='P1017' defender='P681' move='짓밟기' defender_hp=50 attacker_hp=7 move_id=23
+Action turn=21 side=1 attacker='P681' defender='P1017' move='' defender_hp=7 blocked='flinch' recovered=('sleep',) attacker_hp=50
+Action turn=22 side=0 attacker='P1017' defender='P681' move='노래하기' changes=(Change(side=1, pokemon='P681', kind='sleep', stages=0),) defender_hp=50 attacker_hp=7 effect='inflict' move_id=47
+Action turn=22 side=1 attacker='P681' defender='P1017' move='' defender_hp=7 blocked='sleep' attacker_hp=50
+AbilityAct turn=22 side=0 pokemon='P1017' ability='bad-dreams' foe='P681' foe_hp=38
+Action turn=23 side=0 attacker='P1017' defender='P681' move='짓밟기' defender_hp=11 attacker_hp=7 move_id=23
+Action turn=23 side=1 attacker='P681' defender='P1017' move='' defender_hp=7 blocked='flinch' recovered=('sleep',) attacker_hp=11
+Action turn=24 side=0 attacker='P1017' defender='P681' move='짓밟기' defender_hp=0 knockout=True attacker_hp=7 move_id=23
+SendOut turn=24 side=1 pokemon='P689' member=5
+Action turn=25 side=1 attacker='P689' defender='P1017' move='스톤에지' defender_hp=0 knockout=True move_id=444
+result winner=1 turns=25 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 100)) statuses=((None, None, None, None, None, None), ('poison', None, None, 'sleep', None, None))
+won=False carry=null body=ba746f81f270990df62e6b52099232027559988fdc80be2fd616bfffbf33126b
 ## kalos-hideout-4 party 0 carried null
 Action turn=1 side=1 attacker='P707' defender='P384' move='치근거리기' multiplier=2.0 defender_hp=0 knockout=True move_id=583
 SendOut turn=1 side=0 pokemon='P593' member=1

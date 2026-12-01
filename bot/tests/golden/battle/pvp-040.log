@@ -2321,38 +2321,32 @@ SendOut turn=4 side=0 pokemon='P1017' member=3
 FormShift turn=4 side=0 pokemon='P1017' kind='mask' form_id=10275 change=Change(side=0, pokemon='P1017', kind='defense', stages=1)
 Action turn=5 side=1 attacker='P360' defender='P1017' move='플라스마피스트' defender_hp=77 attacker_hp=64 move_id=721
 Action turn=5 side=0 attacker='P1017' defender='P360' move='분함의발구르기' defender_hp=40 attacker_hp=77 move_id=707
-AbilityAct turn=5 side=1 pokemon='P360' ability='mummy' foe='P1017' effect='spread'
 FieldEnd turn=5 kind='ion-deluge'
 Action turn=6 side=1 attacker='P360' defender='P1017' move='플라스마피스트' defender_hp=53 attacker_hp=40 move_id=721
 Action turn=6 side=0 attacker='P1017' defender='P360' move='분함의발구르기' defender_hp=17 attacker_hp=53 move_id=707
 FieldEnd turn=6 kind='ion-deluge'
 Action turn=7 side=1 attacker='P360' defender='P1017' move='플라스마피스트' defender_hp=29 attacker_hp=17 move_id=721
 Action turn=7 side=0 attacker='P1017' defender='P360' move='분함의발구르기' defender_hp=0 knockout=True attacker_hp=29 move_id=707
+AbilityAct turn=7 side=0 pokemon='P1017' ability='battle-bond' changes=(Change(side=0, pokemon='P1017', kind='attack', stages=1), Change(side=0, pokemon='P1017', kind='special_attack', stages=1), Change(side=0, pokemon='P1017', kind='speed', stages=1))
 FieldEnd turn=7 kind='ion-deluge'
 SendOut turn=7 side=1 pokemon='P631' member=1
 AbilityField side=1 pokemon='P631' ability='psychic-surge' terrain='psychic-terrain'
 Action turn=8 side=1 attacker='P631' defender='P1017' move='메가톤킥' defender_hp=6 move_id=25
-AbilityAct turn=8 side=0 pokemon='P1017' ability='mummy' foe='P631' effect='spread'
-Action turn=8 side=0 attacker='P1017' defender='P631' move='분함의발구르기' multiplier=2.0 defender_hp=61 attacker_hp=6 move_id=707
-Action turn=9 side=1 attacker='P631' defender='P1017' move='메가톤킥' missed=True defender_hp=6 attacker_hp=61 move_id=25
-Action turn=9 side=0 attacker='P1017' defender='P631' move='분함의발구르기' multiplier=2.0 defender_hp=19 attacker_hp=6 move_id=707
-Action turn=10 side=1 attacker='P631' defender='P1017' move='바둥바둥' defender_hp=0 knockout=True attacker_hp=19 move_id=175
-SendOut turn=10 side=0 pokemon='P384' member=4
-MegaEvolution turn=11 side=0 pokemon='P384' ability='철가시' form_id=10079
-Action turn=11 side=1 attacker='P631' defender='P384' move='바둥바둥' defender_hp=81 attacker_hp=7 ability='iron-barbs' move_id=175
-Action turn=11 side=0 attacker='P384' defender='P631' move='물거품아리아' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=81 move_id=664
-SendOut turn=11 side=1 pokemon='P384' member=2
-MegaEvolution turn=12 side=1 pokemon='P384' ability='철가시' form_id=10079
-Action turn=12 side=1 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=58 attacker_hp=88 ability='iron-barbs' move_id=620
-Action turn=12 side=0 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=53 attacker_hp=46 ability='iron-barbs' move_id=620
-FieldEnd turn=12 kind='psychic-terrain'
-Action turn=13 side=1 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=10 attacker_hp=40 ability='iron-barbs' move_id=620
-Action turn=13 side=0 attacker='P384' defender='P384' move='화룡점정' critical=True changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 ability='iron-barbs' move_id=620
-result winner=0 turns=13 remaining=((0, 0, 0, 0, 0), (0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None))
-header 🏆 A 승 · 5:3 · 13턴
-column '🔵 *A*\nP769 @부스트에너지 💥\nP733 @반짝가루 💥\nP92 @벌레주얼 💥\nP1017 @주춧돌의가면 💥\nP384(메가) @블레이즈카세트 💥'
+Action turn=8 side=0 attacker='P1017' defender='P631' move='기어오르기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=6 move_id=681
+SendOut turn=8 side=1 pokemon='P384' member=2
+MegaEvolution turn=9 side=1 pokemon='P384' ability='철가시' form_id=10079
+Action turn=9 side=1 attacker='P384' defender='P1017' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=620
+SendOut turn=9 side=0 pokemon='P384' member=4
+MegaEvolution turn=10 side=0 pokemon='P384' ability='철가시' form_id=10079
+Action turn=10 side=1 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=77 attacker_hp=88 ability='iron-barbs' move_id=620
+Action turn=10 side=0 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=39 attacker_hp=65 ability='iron-barbs' move_id=620
+Action turn=11 side=1 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=28 attacker_hp=26 ability='iron-barbs' move_id=620
+Action turn=11 side=0 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=16 ability='iron-barbs' move_id=620
+result winner=0 turns=11 remaining=((0, 0, 0, 0, 16), (0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None))
+header 🏆 A 승 · 5:3 · 11턴
+column '🔵 *A*\nP769 @부스트에너지 💥\nP733 @반짝가루 💥\nP92 @벌레주얼 💥\nP1017 @주춧돌의가면 💥\nP384(메가) @블레이즈카세트 ▰▰▱▱▱▱▱▱▱▱ 16%'
 column '🔴 *B*\nP360 @목탄 💥\nP631 @루미열매 💥\nP384(메가) @버치열매 💥'
-card title='🏆 A 승' detail='5:3 · 13턴' highlights=('💥 결정타 P384 화룡점정',) sprite=None
+card title='🏆 A 승' detail='5:3 · 11턴' highlights=('💥 결정타 P384 화룡점정',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10079.png', 'P384')
 card log Matchup(left=Portrait(form_id=769, shiny=False, name='P769'), right=Portrait(form_id=360, shiny=False, name='P360')) = turn 1
 card log None = turn 2
 card log Matchup(left=Portrait(form_id=733, shiny=False, name='P733'), right=Portrait(form_id=360, shiny=False, name='P360')) = turn 3
@@ -2361,11 +2355,9 @@ card log Matchup(left=Portrait(form_id=10275, shiny=False, name='P1017'), right=
 card log None = turn 6
 card log None = turn 7
 card log Matchup(left=Portrait(form_id=10275, shiny=False, name='P1017'), right=Portrait(form_id=631, shiny=False, name='P631')) = turn 8
-card log None = turn 9
-card log None = turn 10
-card log Matchup(left=Portrait(form_id=10079, shiny=False, name='P384'), right=Portrait(form_id=631, shiny=False, name='P631')) = turn 11
-card log Matchup(left=Portrait(form_id=10079, shiny=False, name='P384'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 12
-card log None = turn 13
+card log Matchup(left=Portrait(form_id=10275, shiny=False, name='P1017'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 9
+card log Matchup(left=Portrait(form_id=10079, shiny=False, name='P384'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 10
+card log None = turn 11
 turn 1 🔴 P360 › 둥실둥실폴 → P769 31% 효과 굉장
 turn 1 🔵 P769 😖풀죽어서 못 움직임
 turn 1 🔵 P769 [변덕쟁이] 특공↑↑ 공격↓
@@ -2381,31 +2373,24 @@ turn 4 ↪ 🔵 P1017 등장
 turn 4 🔵 P1017의 가면이 빛났다! 자신 방어↑
 turn 5 🔴 P360 › 플라스마피스트 → P1017 77%
 turn 5 🔵 P1017 › 분함의발구르기 → P360 40%
-turn 5 🔴 P360 [미라] 특성 전염 → P1017
 turn 5 ⚡플라스마샤워 끝
 turn 6 🔴 P360 › 플라스마피스트 → P1017 53%
 turn 6 🔵 P1017 › 분함의발구르기 → P360 17%
 turn 6 ⚡플라스마샤워 끝
 turn 7 🔴 P360 › 플라스마피스트 → P1017 29%
 turn 7 🔵 P1017 › 분함의발구르기 → P360 💥
+turn 7 🔵 P1017 [유대변화] 공격↑ 특공↑ 스피드↑
 turn 7 ⚡플라스마샤워 끝
 turn 7 ↪ 🔴 P631 등장 [사이코메이커] 🔮사이코필드
 turn 8 🔴 P631 › 메가톤킥 → P1017 6%
-turn 8 🔵 P1017 [미라] 특성 전염 → P631
-turn 8 🔵 P1017 › 분함의발구르기 → P631 61% 효과 굉장
-turn 9 🔴 P631 › 메가톤킥 → 빗나감
-turn 9 🔵 P1017 › 분함의발구르기 → P631 19% 효과 굉장
-turn 10 🔴 P631 › 바둥바둥 → P1017 💥
-turn 10 ↪ 🔵 P384 등장 메가진화 [철가시]
-turn 11 🔴 P631 › 바둥바둥 → P384 81% [철가시]
-turn 11 🔵 P384 › 물거품아리아 → P631 💥 효과 굉장
-turn 11 ↪ 🔴 P384 등장 메가진화 [철가시]
-turn 12 🔴 P384 › 화룡점정 → P384 58% [철가시] 자신 방어↓
-turn 12 🔵 P384 › 화룡점정 → P384 53% [철가시] 자신 방어↓
-turn 12 🔮사이코필드 끝
-turn 13 🔴 P384 › 화룡점정 → P384 10% [철가시] 자신 방어↓
-turn 13 🔵 P384 › 화룡점정 → P384 💥 급소 [철가시]
-turn 13 💥 P384 쓰러짐
+turn 8 🔵 P1017 › 기어오르기 → P631 💥 효과 굉장
+turn 8 ↪ 🔴 P384 등장 메가진화 [철가시]
+turn 9 🔴 P384 › 화룡점정 → P1017 💥 자신 방어↓ 자신 특방↓
+turn 9 ↪ 🔵 P384 등장 메가진화 [철가시]
+turn 10 🔴 P384 › 화룡점정 → P384 77% [철가시] 자신 방어↓
+turn 10 🔵 P384 › 화룡점정 → P384 39% [철가시] 자신 방어↓
+turn 11 🔴 P384 › 화룡점정 → P384 28% [철가시] 자신 방어↓
+turn 11 🔵 P384 › 화룡점정 → P384 💥 [철가시] 자신 방어↓
 ## pvp-040 20
 Action turn=1 side=0 attacker='P7' defender='P697' move='페이탈클로' changes=(Change(side=1, pokemon='P697', kind='paralysis', stages=0),) defender_hp=52 move_id=827
 Action turn=1 side=1 attacker='P697' defender='P7' move='번개폭풍' defender_hp=81 attacker_hp=52 move_id=847
@@ -4601,6 +4586,7 @@ SendOut turn=16 side=0 pokemon='P1017' member=5
 FormShift turn=16 side=0 pokemon='P1017' kind='mask' form_id=10275 change=Change(side=0, pokemon='P1017', kind='defense', stages=1)
 Action turn=17 side=1 attacker='P625' defender='P1017' move='덩굴방망이' defender_hp=67 attacker_hp=59 move_id=904
 Action turn=17 side=0 attacker='P1017' defender='P625' move='성묘' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=67 move_id=854
+AbilityAct turn=17 side=0 pokemon='P1017' ability='battle-bond' changes=(Change(side=0, pokemon='P1017', kind='attack', stages=1), Change(side=0, pokemon='P1017', kind='special_attack', stages=1), Change(side=0, pokemon='P1017', kind='speed', stages=1))
 result winner=0 turns=17 remaining=((0, 0, 0, 0, 0, 67), (0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None))
 header 🏆 A 승 · 6:4 · 17턴
 column '🔵 *A*\nP402 @쪽빛구슬 💥\nP565 Lv43 @허탕보험 💥\nP459 Lv49 @부스트에너지 💥\nP233 @반짝가루 💥\nP894 @벌레주얼 💥\nP1017 @주춧돌의가면 ▰▰▰▰▰▰▰▱▱▱ 67%'
@@ -4662,6 +4648,7 @@ turn 16 ↪ 🔵 P1017 등장
 turn 16 🔵 P1017의 가면이 빛났다! 자신 방어↑
 turn 17 🔴 P625 › 덩굴방망이 → P1017 67%
 turn 17 🔵 P1017 › 성묘 → P625 💥 급소 효과 굉장
+turn 17 🔵 P1017 [유대변화] 공격↑ 특공↑ 스피드↑
 ## pvp-040 39
 Action turn=1 side=0 attacker='P701' defender='P88' move='불대문자' multiplier=2.0 defender_hp=36 move_id=126
 Action turn=1 side=1 attacker='P88' defender='P701' move='순간이동' attacker_hp=36 effect='teleport' pivoted=True move_id=100

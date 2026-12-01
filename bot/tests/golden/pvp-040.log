@@ -1129,7 +1129,7 @@ result winner=0 turns=15 remaining=((0, 0, 0, 84), (0, 0, 0, 0, 0)) statuses=((N
 side=0 P769 Lv50 ('ghost', 'grass') item=booster-energy ability=moody nature=timid moves=[600, 601, 740, 280] mega=None
 side=0 P733 Lv50 ('ghost', 'grass') item=bright-powder ability=mummy nature=modest moves=[620, 621, 264, 185] mega=None
 side=0 P92 Lv50 ('water', 'fairy') item=bug-gem ability=no-guard nature=quiet moves=[666, 668, 888, 827] mega=None
-side=0 P1017 Lv50 ('dark',) item=cornerstone-mask ability=overcoat nature=brave moves=[678, 681, 42, 707] mega=None
+side=0 P1017 Lv50 ('dark',) item=cornerstone-mask ability=battle-bond nature=brave moves=[678, 681, 42, 707] mega=None
 side=0 P384 Lv50 ('fighting',) item=burn-drive ability=perish-body nature=modest moves=[620, 694, 140, 664] mega=('mega', 10079, 'iron-barbs')
 side=1 P360 Lv50 ('normal',) item=charcoal ability=pressure nature=brave moves=[721, 731, 692, 124] mega=None
 side=1 P631 Lv50 ('fire', 'psychic') item=charti-berry ability=psychic-surge nature=timid moves=[750, 752, 25, 175] mega=None
@@ -1149,34 +1149,28 @@ SendOut turn=4 side=0 pokemon='P1017' member=3
 FormShift turn=4 side=0 pokemon='P1017' kind='mask' form_id=10275 change=Change(side=0, pokemon='P1017', kind='defense', stages=1)
 Action turn=5 side=1 attacker='P360' defender='P1017' move='플라스마피스트' defender_hp=77 attacker_hp=64 move_id=721
 Action turn=5 side=0 attacker='P1017' defender='P360' move='분함의발구르기' defender_hp=40 attacker_hp=77 move_id=707
-AbilityAct turn=5 side=1 pokemon='P360' ability='mummy' foe='P1017' effect='spread'
 FieldEnd turn=5 kind='ion-deluge'
 Action turn=6 side=1 attacker='P360' defender='P1017' move='플라스마피스트' defender_hp=53 attacker_hp=40 move_id=721
 Action turn=6 side=0 attacker='P1017' defender='P360' move='분함의발구르기' defender_hp=17 attacker_hp=53 move_id=707
 FieldEnd turn=6 kind='ion-deluge'
 Action turn=7 side=1 attacker='P360' defender='P1017' move='플라스마피스트' defender_hp=29 attacker_hp=17 move_id=721
 Action turn=7 side=0 attacker='P1017' defender='P360' move='분함의발구르기' defender_hp=0 knockout=True attacker_hp=29 move_id=707
+AbilityAct turn=7 side=0 pokemon='P1017' ability='battle-bond' changes=(Change(side=0, pokemon='P1017', kind='attack', stages=1), Change(side=0, pokemon='P1017', kind='special_attack', stages=1), Change(side=0, pokemon='P1017', kind='speed', stages=1))
 FieldEnd turn=7 kind='ion-deluge'
 SendOut turn=7 side=1 pokemon='P631' member=1
 AbilityField side=1 pokemon='P631' ability='psychic-surge' terrain='psychic-terrain'
 Action turn=8 side=1 attacker='P631' defender='P1017' move='메가톤킥' defender_hp=6 move_id=25
-AbilityAct turn=8 side=0 pokemon='P1017' ability='mummy' foe='P631' effect='spread'
-Action turn=8 side=0 attacker='P1017' defender='P631' move='분함의발구르기' multiplier=2.0 defender_hp=61 attacker_hp=6 move_id=707
-Action turn=9 side=1 attacker='P631' defender='P1017' move='메가톤킥' missed=True defender_hp=6 attacker_hp=61 move_id=25
-Action turn=9 side=0 attacker='P1017' defender='P631' move='분함의발구르기' multiplier=2.0 defender_hp=19 attacker_hp=6 move_id=707
-Action turn=10 side=1 attacker='P631' defender='P1017' move='바둥바둥' defender_hp=0 knockout=True attacker_hp=19 move_id=175
-SendOut turn=10 side=0 pokemon='P384' member=4
-MegaEvolution turn=11 side=0 pokemon='P384' ability='철가시' form_id=10079
-Action turn=11 side=1 attacker='P631' defender='P384' move='바둥바둥' defender_hp=81 attacker_hp=7 ability='iron-barbs' move_id=175
-Action turn=11 side=0 attacker='P384' defender='P631' move='물거품아리아' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=81 move_id=664
-SendOut turn=11 side=1 pokemon='P384' member=2
-MegaEvolution turn=12 side=1 pokemon='P384' ability='철가시' form_id=10079
-Action turn=12 side=1 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=58 attacker_hp=88 ability='iron-barbs' move_id=620
-Action turn=12 side=0 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=53 attacker_hp=46 ability='iron-barbs' move_id=620
-FieldEnd turn=12 kind='psychic-terrain'
-Action turn=13 side=1 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=10 attacker_hp=40 ability='iron-barbs' move_id=620
-Action turn=13 side=0 attacker='P384' defender='P384' move='화룡점정' critical=True changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 ability='iron-barbs' move_id=620
-result winner=0 turns=13 remaining=((0, 0, 0, 0, 0), (0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None))
+Action turn=8 side=0 attacker='P1017' defender='P631' move='기어오르기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=6 move_id=681
+SendOut turn=8 side=1 pokemon='P384' member=2
+MegaEvolution turn=9 side=1 pokemon='P384' ability='철가시' form_id=10079
+Action turn=9 side=1 attacker='P384' defender='P1017' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=620
+SendOut turn=9 side=0 pokemon='P384' member=4
+MegaEvolution turn=10 side=0 pokemon='P384' ability='철가시' form_id=10079
+Action turn=10 side=1 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=77 attacker_hp=88 ability='iron-barbs' move_id=620
+Action turn=10 side=0 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=39 attacker_hp=65 ability='iron-barbs' move_id=620
+Action turn=11 side=1 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=28 attacker_hp=26 ability='iron-barbs' move_id=620
+Action turn=11 side=0 attacker='P384' defender='P384' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=16 ability='iron-barbs' move_id=620
+result winner=0 turns=11 remaining=((0, 0, 0, 0, 16), (0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None))
 ## pvp 60
 side=0 P7 Lv50 ('poison', 'steel') item=choice-band ability=scrappy nature=modest moves=[826, 827, 49, 862] mega=None
 side=0 P920 Lv42 ('water', 'fairy') item=choice-scarf ability=sharpness nature=adamant moves=[837, 839, 594, 454] mega=None
@@ -2237,7 +2231,7 @@ side=0 P565 Lv43 ('poison', 'steel') item=blunder-policy ability=neutralizing-ga
 side=0 P459 Lv49 ('flying',) item=booster-energy ability=orichalcum-pulse nature=modest moves=[816, 819, 843, 736] mega=None
 side=0 P233 Lv50 ('fairy', 'dragon') item=bright-powder ability=pastel-veil nature=adamant moves=[830, 833, 557, 912] mega=None
 side=0 P894 Lv50 ('rock',) item=bug-gem ability=poison-heal nature=None moves=[843, 844, 224, 915] mega=None
-side=0 P1017 Lv50 ('dark',) item=cornerstone-mask ability=prankster nature=brave moves=[854, 858, 439, 420] mega=None
+side=0 P1017 Lv50 ('dark',) item=cornerstone-mask ability=battle-bond nature=brave moves=[854, 858, 439, 420] mega=None
 side=1 P542 Lv50 ('water', 'fairy') item=burn-drive ability=protosynthesis nature=adamant moves=[866, 867, 916, 919] mega=None
 side=1 P176 Lv50 ('dragon', 'bug') item=cell-battery ability=quark-drive nature=None moves=[877, 878, 736, 29] mega=None
 side=1 P54 Lv50 ('normal',) item=charcoal ability=rattled nature=timid moves=[887, 889, 223, 84] mega=None
@@ -2283,6 +2277,7 @@ SendOut turn=16 side=0 pokemon='P1017' member=5
 FormShift turn=16 side=0 pokemon='P1017' kind='mask' form_id=10275 change=Change(side=0, pokemon='P1017', kind='defense', stages=1)
 Action turn=17 side=1 attacker='P625' defender='P1017' move='덩굴방망이' defender_hp=67 attacker_hp=59 move_id=904
 Action turn=17 side=0 attacker='P1017' defender='P625' move='성묘' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=67 move_id=854
+AbilityAct turn=17 side=0 pokemon='P1017' ability='battle-bond' changes=(Change(side=0, pokemon='P1017', kind='attack', stages=1), Change(side=0, pokemon='P1017', kind='special_attack', stages=1), Change(side=0, pokemon='P1017', kind='speed', stages=1))
 result winner=0 turns=17 remaining=((0, 0, 0, 0, 0, 67), (0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None))
 ## pvp 79
 side=0 P701 Lv50 ('fairy', 'dragon') item=chilan-berry ability=shadow-shield nature=brave moves=[23, 26, 228, 126] mega=None

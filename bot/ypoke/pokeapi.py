@@ -220,7 +220,7 @@ def _forms_of(member: dict) -> list[tuple[str, int]]:
     if pokemon_id == tera_forms.TERAPAGOS:
         forms.append(("pokemon", tera_forms.TERASTAL_FORM))
     if item in tera_forms.MASKS and tera_forms.MASKS[item][0] is not None:
-        forms.append(("pokemon", tera_forms.MASKS[item][0]))
+        forms.append(("mega", tera_forms.MASKS[item][0]))
     if item == items.STELLAR_CRYSTAL:
         forms.append(("pokemon", tera_forms.STELLAR_FORM))
     if item in tera_forms.ITEM_FORMS:
