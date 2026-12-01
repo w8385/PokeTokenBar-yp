@@ -169,7 +169,7 @@ class PokeAPIService:
 
     def learnset(self, pokemon_id: int) -> list[dict]:
         """`{"move_id", "level", "source"}` from the newest main game the Pokémon is in: level-up moves by level, then machine moves by id."""
-        key = f"learnset-v2/{pokemon_id}"
+        key = f"learnset-v3/{pokemon_id}"
         cached = self._store.cached(key)
         if cached is not None:
             return cached
@@ -235,26 +235,32 @@ def _forms_of(member: dict) -> list[tuple[str, int]]:
 
 def learnset_from(pokemon: dict) -> list[dict]:
     """Pick one version group out of a `/pokemon/{id}` body: its level-up moves (a move learned twice keeps its lowest level),
-    then the moves it teaches by machine with level 0. The group is the newest one with level-up moves."""
+    then the moves it teaches by machine with level 0. The group is the newest one with level-up moves. A move only the
+    Move Reminder teaches there counts as learned at level 1, as Showdown lists it."""
     levels_by_group: dict[tuple[bool, int], dict[int, int]] = {}
     machines_by_group: dict[tuple[bool, int], set[int]] = {}
+    reminders_by_group: dict[tuple[bool, int], set[int]] = {}
     for entry in pokemon["moves"]:
         move_id = _id_from_url(entry["move"]["url"])
         for detail in entry["version_group_details"]:
             method = detail["move_learn_method"]["name"]
-            if method not in ("level-up", "machine"):
+            if method not in ("level-up", "machine", "reminder"):
                 continue
             group = detail["version_group"]
             rank = (group["name"] not in _SIDE_VERSION_GROUPS, _id_from_url(group["url"]))
             if method == "machine":
                 machines_by_group.setdefault(rank, set()).add(move_id)
                 continue
+            if method == "reminder":
+                reminders_by_group.setdefault(rank, set()).add(move_id)
+                continue
             levels = levels_by_group.setdefault(rank, {})
             levels[move_id] = min(levels.get(move_id, detail["level_learned_at"]), detail["level_learned_at"])
     if not levels_by_group:
         return []
     rank = max(levels_by_group)
-    by_level = sorted(levels_by_group[rank].items(), key=lambda item: (item[1], item[0]))
+    levels = {**{move_id: 1 for move_id in reminders_by_group.get(rank, ())}, **levels_by_group[rank]}
+    by_level = sorted(levels.items(), key=lambda item: (item[1], item[0]))
     return [
         *({"move_id": move_id, "level": level, "source": "level"} for move_id, level in by_level),
         *({"move_id": move_id, "level": 0, "source": "machine"} for move_id in sorted(machines_by_group.get(rank, ()))),
