@@ -3,7 +3,7 @@
 import random
 import re
 import secrets
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta, timezone
@@ -213,6 +213,7 @@ class CommandHandler:
         remote: RemoteOps | None = None,
         trades: TradeService | None = None,
         miracle: MiracleService | None = None,
+        new_seed: Callable[[], int] = lambda: secrets.randbits(31),
     ):
         """`trades` and `miracle` are the services the HTTP server uses; without them `/교환` gets its own and
         `/미라클` has no board to post on."""
@@ -228,6 +229,7 @@ class CommandHandler:
         self._pokeapi = pokeapi
         self._public_url = public_url
         self._now = now
+        self._new_seed = new_seed
         self._bot_user_id = bot_user_id
         self._help = f"{HELP_TEXT}\n대결 채널: <#{home_channel}>" if home_channel else HELP_TEXT
 
@@ -480,7 +482,7 @@ class CommandHandler:
         mine = entry_rules.lineup(challenger.party)
         entry = mine.fighters[:size]
         notes = mine.notes(f"<@{challenger_id}>", size)
-        seed = secrets.randbits(31)
+        seed = self._new_seed()
         if opponent_id == self._bot_user_id:
             wild = [{"pokemon_id": species, "level": member["level"], "shiny": False, "ivs": {}}
                     for species, member in zip(bot_entry(seed, len(entry)), entry)]
