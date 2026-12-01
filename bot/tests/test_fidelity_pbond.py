@@ -10,6 +10,7 @@ from ypoke.battle import Action, _Arena
 
 SOLAR_BEAM, SKULL_BASH, FLY, DIG = attack(76), attack(130), attack(19), attack(91)
 FUTURE_SIGHT, DOOM_DESIRE, HYPER_BEAM = attack(248), attack(353), attack(63)
+EXPLOSION, ROLLOUT, ENDEAVOR = attack(153), attack(205), attack(283)
 CHARGED_KEYS = ("charge-turn", "semi-invulnerable")
 
 
@@ -52,9 +53,10 @@ def test_parental_bond_still_hits_a_recharge_move_twice():
     assert act(user, foe, arena).hits == 2
 
 
-def test_parental_bond_scores_charge_and_future_moves_at_one_hit_and_others_at_two():
+def test_parental_bond_scores_charge_future_and_noparentalbond_moves_at_one_hit_and_others_at_two():
     user, _, _ = _parental_bond()
-    assert [battle._expected_hits(move, user, 100) for move in (SOLAR_BEAM, FLY, FUTURE_SIGHT)] == [1, 1, 1]
+    one_hit = (SOLAR_BEAM, FLY, FUTURE_SIGHT, EXPLOSION, ROLLOUT, ENDEAVOR)
+    assert [battle._expected_hits(move, user, 100) for move in one_hit] == [1] * len(one_hit)
     assert battle._expected_hits(TACKLE, user, 100) == battle._expected_hits(HYPER_BEAM, user, 100) > 1
 
 
