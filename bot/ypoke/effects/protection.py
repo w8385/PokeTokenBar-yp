@@ -12,15 +12,19 @@ STREAK_ODDS = 3
 SUBSTITUTE_SHARE = 4
 SPIKY_SHARE = 8
 ENDURE_PAYOFF = frozenset({175, 179, 283})
+# Move id → the PokéAPI variety id of the only Pokémon that can use it.
+OWN_USER = {464: 491}
 TICKING_STATUSES = ("poison", "toxic", "burn")
 TICKING_STATES = ("leech-seed", "perish-song", "curse", "nightmare", "octolock", "salt-cure")
 
 
 class Guard(StatusMove):
     """Sets a state on the user that lasts until the end of the turn and never misses. It fails when the user moves
-    last, and on a repeat turn unless the 1/3-per-success draw lands (`counted`)."""
+    last, and on a repeat turn unless the 1/3-per-success draw lands (`rolls`). A `counted` success adds to the
+    streak the next guard draws against."""
 
     counted = True
+    rolls = True
 
     def never_misses(self, move, user):
         return True
@@ -31,7 +35,7 @@ class Guard(StatusMove):
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
         streak = streak_of(user, turn)
-        if foe.acted or not self._ready(user) or (self.counted and streak and rng.random() * STREAK_ODDS ** streak >= 1):
+        if foe.acted or not self._ready(user) or (self.rolls and streak and rng.random() * STREAK_ODDS ** streak >= 1):
             user.memory["guard"] = (turn, 0)
             return "", ()
         user.memory["guard"] = (turn, streak + 1 if self.counted else 0)
@@ -144,6 +148,7 @@ class MatBlock(Protect):
 
     blocks_status = False
     counted = False
+    rolls = False
 
     def _worth(self, user, foe, weather):
         return user.fresh
@@ -154,9 +159,10 @@ class MatBlock(Protect):
 
 @register("moves", "quick-guard")
 class QuickGuard(Guard):
-    """Stops the foe's raised-priority moves. Picked when the foe's last move was one."""
+    """Stops the foe's raised-priority moves. It never draws against the streak but adds to it. Picked when the
+    foe's last move was one."""
 
-    counted = False
+    rolls = False
 
     def _worth(self, user, foe, weather):
         last = last_move(foe)
@@ -171,6 +177,7 @@ class CraftyShield(Guard):
     """Stops the foe's status moves aimed at the user. Picked when the foe's last move was one."""
 
     counted = False
+    rolls = False
 
     def _worth(self, user, foe, weather):
         last = last_move(foe)
@@ -220,7 +227,7 @@ def _status_loss(fighter) -> int:
 class Substitute(StatusMove):
     """Pays a quarter of the max HP for a doll that takes hits and stops the foe's status moves until it breaks.
     Moves Showdown flags `bypasssub` and an Infiltrator user pass it. Picked above half HP when a hit would not break it at once or the
-    foe has a status move for the user."""
+    foe has a status move for the user. Making one frees the user from a binding move (Wrap)."""
 
     def wanted(self, move, team, foes, side, arena, weather):
         user, foe = team.active, foes.active
@@ -234,6 +241,7 @@ class Substitute(StatusMove):
             return "", ()
         user.hp -= cost
         user.volatiles[self.key] = cost
+        user.volatiles.pop("binding", None)
         return self.key, ()
 
     def shields(self, name, move, user):
@@ -263,8 +271,8 @@ def bypasses(move, user) -> bool:
 
 @register("moves", "breaks-guard")
 class BreaksGuard(Handler):
-    """Passes the Protect family and Quick Guard. With `args.lifts` a hit also takes the target's guard down (Feint),
-    and with `args.substitute` the move passes a Substitute too (Hyperspace Hole)."""
+    """Passes the Protect family and Quick Guard. With `args.lifts` a hit also takes the target's guard down (Feint)
+    and ends its guard streak, and with `args.substitute` the move passes a Substitute too (Hyperspace Hole)."""
 
     by_id = True
 
@@ -281,23 +289,23 @@ class BreaksGuard(Handler):
             return ()
         for name in guards:
             del target.volatiles[name]
+        target.memory["guard"] = (target.memory.get("guard", (None, 0))[0], 0)
         return (battle.Change(target.side, target.combatant.name, "guard-lifted"),)
 
 
 @register("moves", "shed-tail")
 class ShedTail(StatusMove):
-    """Pays half the max HP for a Substitute that the next member takes over as the user switches out; fails with no
-    member to come."""
+    """Pays half the max HP, rounded up, for a Substitute that the next member takes over as the user switches out;
+    fails with no member to come or a Substitute up already."""
 
     def wanted(self, move, team, foes, side, arena, weather):
-        user = team.active
-        return team.pivot_target() is not None and user.hp * 2 > user.max_hp
+        return team.pivot_target() is not None and affords(team.active)
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
         team = arena.teams[side] if arena.teams else None
-        cost = max(1, user.max_hp // 2)
-        if team is None or team.pivot_target() is None or user.hp <= cost:
+        if team is None or team.pivot_target() is None or not affords(user):
             return "", ()
+        cost = shed_cost(user)
         user.hp -= cost
         arena.hazards[side][self.key] = max(1, user.max_hp // SUBSTITUTE_SHARE)
         return self.key, ()
@@ -309,3 +317,17 @@ class ShedTail(StatusMove):
         del fighter.arena.hazards[side][name]
         fighter.volatiles["substitute"] = layers
         return battle.VolatileTick(turn, side, fighter.combatant.name, name)
+
+
+def affords(user) -> bool:
+    return "substitute" not in user.volatiles and user.hp > shed_cost(user)
+
+
+def shed_cost(user) -> int:
+    return (user.max_hp + 1) // 2
+
+
+def own_user(move, user) -> bool:
+    """A move in `OWN_USER` works only from its Pokémon or one transformed (Dark Void from Darkrai)."""
+    owner = OWN_USER.get(move.id)
+    return owner is None or user.combatant.pokemon_id == owner or "transform" in user.volatiles

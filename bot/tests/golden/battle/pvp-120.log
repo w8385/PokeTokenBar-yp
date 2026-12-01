@@ -4017,27 +4017,22 @@ Action turn=5 side=0 attacker='P235' defender='P691' move='심판의뭉치' defe
 Action turn=6 side=1 attacker='P691' defender='P235' move='땅고르기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=2 move_id=523
 SendOut turn=6 side=0 pokemon='P765' member=2
 Action turn=7 side=1 attacker='P691' defender='P765' move='엉겨붙기' multiplier=0.5 changes=(Change(side=0, pokemon='P765', kind='binding', stages=0),) defender_hp=89 attacker_hp=2 move_id=611
-Action turn=7 side=0 attacker='P765' defender='P691' move='다크홀' missed=True defender_hp=2 attacker_hp=89 move_id=464
+Action turn=7 side=0 attacker='P765' defender='P691' move='마그마스톰' missed=True defender_hp=2 attacker_hp=89 move_id=463
 VolatileTick turn=7 side=0 pokemon='P765' kind='binding' hp=77
 Action turn=8 side=1 attacker='P691' defender='P765' move='엉겨붙기' multiplier=0.5 defender_hp=68 attacker_hp=2 move_id=611
-Action turn=8 side=0 attacker='P765' defender='P691' move='다크홀' changes=(Change(side=1, pokemon='P691', kind='sleep', stages=0),) defender_hp=2 attacker_hp=68 effect='inflict' move_id=464
-VolatileTick turn=8 side=0 pokemon='P765' kind='binding' hp=56
-Action turn=9 side=1 attacker='P691' defender='P765' move='' defender_hp=56 blocked='sleep' attacker_hp=2
-Action turn=9 side=0 attacker='P765' defender='P691' move='마그마스톰' defender_hp=0 knockout=True attacker_hp=56 move_id=463
-VolatileEnd turn=9 side=0 pokemon='P765' kind='binding'
-SendOut turn=9 side=1 pokemon='P740' member=1
-Action turn=10 side=0 attacker='P765' defender='P740' move='다크홀' missed=True attacker_hp=56 move_id=464
-Action turn=10 side=1 attacker='P740' defender='P765' move='원수갚기' defender_hp=23 move_id=514
-Action turn=11 side=0 attacker='P765' defender='P740' move='다크홀' missed=True attacker_hp=23 move_id=464
-Action turn=11 side=1 attacker='P740' defender='P765' move='원수갚기' defender_hp=6 move_id=514
-Action turn=12 side=0 attacker='P765' defender='P740' move='다크홀' changes=(Change(side=1, pokemon='P740', kind='sleep', stages=0),) attacker_hp=6 effect='inflict' move_id=464
-ItemEffect turn=12 side=1 pokemon='P740' item='chesto-berry' effect='cure'
-Action turn=12 side=1 attacker='P740' defender='P765' move='원수갚기' defender_hp=0 knockout=True move_id=514
-result winner=1 turns=12 remaining=((0, 0, 0), (0, 100, None)) statuses=((None, None, None), ('sleep', None, None))
-header 🏆 B 승 · 3:3 · 12턴
-column '🔵 *A*\nP168 @벌레주얼 💥\nP235 @버그메모리 💥\nP765 @블레이즈카세트 💥'
-column '🔴 *B*\nP691(메가) 💥\nP740 @유루열매 ▰▰▰▰▰▰▰▰▰▰ 100%\nP918 Lv42 @카리열매 대기'
-card title='🏆 B 승' detail='3:3 · 12턴' highlights=('💥 결정타 P740 원수갚기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/740.png', 'P740')
+Action turn=8 side=0 attacker='P765' defender='P691' move='마그마스톰' defender_hp=0 knockout=True attacker_hp=68 move_id=463
+VolatileEnd turn=8 side=0 pokemon='P765' kind='binding'
+SendOut turn=8 side=1 pokemon='P740' member=1
+Action turn=9 side=0 attacker='P765' defender='P740' move='차지빔' multiplier=2.0 defender_hp=45 attacker_hp=68 move_id=451
+Action turn=9 side=1 attacker='P740' defender='P765' move='원수갚기' defender_hp=36 attacker_hp=45 move_id=514
+Action turn=10 side=0 attacker='P765' defender='P740' move='차지빔' multiplier=2.0 changes=(Change(side=0, pokemon='P765', kind='special_attack', stages=1),) defender_hp=0 knockout=True attacker_hp=36 move_id=451
+SendOut turn=10 side=1 pokemon='P918' member=2
+Action turn=11 side=0 attacker='P765' defender='P918' move='마그마스톰' defender_hp=0 knockout=True attacker_hp=36 move_id=463
+result winner=0 turns=11 remaining=((0, 0, 36), (0, 0, 0)) statuses=((None, None, None), (None, None, None))
+header 🏆 A 승 · 3:3 · 11턴
+column '🔵 *A*\nP168 @벌레주얼 💥\nP235 @버그메모리 💥\nP765 @블레이즈카세트 ▰▰▰▰▱▱▱▱▱▱ 36%'
+column '🔴 *B*\nP691(메가) 💥\nP740 @유루열매 💥\nP918 Lv42 @카리열매 💥'
+card title='🏆 A 승' detail='3:3 · 11턴' highlights=('💥 결정타 P765 마그마스톰',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/765.png', 'P765')
 card log Matchup(left=Portrait(form_id=168, shiny=False, name='P168'), right=Portrait(form_id=10299, shiny=False, name='P691')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -4046,10 +4041,9 @@ card log Matchup(left=Portrait(form_id=235, shiny=False, name='P235'), right=Por
 card log None = turn 6
 card log Matchup(left=Portrait(form_id=765, shiny=False, name='P765'), right=Portrait(form_id=10299, shiny=False, name='P691')) = turn 7
 card log None = turn 8
-card log None = turn 9
-card log Matchup(left=Portrait(form_id=765, shiny=False, name='P765'), right=Portrait(form_id=740, shiny=False, name='P740')) = turn 10
-card log None = turn 11
-card log None = turn 12
+card log Matchup(left=Portrait(form_id=765, shiny=False, name='P765'), right=Portrait(form_id=740, shiny=False, name='P740')) = turn 9
+card log None = turn 10
+card log Matchup(left=Portrait(form_id=765, shiny=False, name='P765'), right=Portrait(form_id=918, shiny=False, name='P918')) = turn 11
 turn 1 🔴 P691 메가진화 [불굴의방패]
 turn 1 🔴 P691 [불굴의방패] 방어↑
 turn 1 🔵 P168 › 사념의박치기 → P691 80%
@@ -4065,22 +4059,17 @@ turn 5 🔵 P235 › 심판의뭉치 → P691 2%
 turn 6 🔴 P691 › 땅고르기 → P235 💥 효과 굉장
 turn 6 ↪ 🔵 P765 등장
 turn 7 🔴 P691 › 엉겨붙기 → P765 89% 효과 별로 🪢조여졌다
-turn 7 🔵 P765 › 다크홀 → 빗나감
+turn 7 🔵 P765 › 마그마스톰 → 빗나감
 turn 7 🔵 P765 🪢조이기 77%
 turn 8 🔴 P691 › 엉겨붙기 → P765 68% 효과 별로
-turn 8 🔵 P765 › 다크홀 → P691 💤잠듦
-turn 8 🔵 P765 🪢조이기 56%
-turn 9 🔴 P691 💤자는 중
-turn 9 🔵 P765 › 마그마스톰 → P691 💥
-turn 9 🔵 P765 🪢조이기 풀려났다
-turn 9 ↪ 🔴 P740 등장
-turn 10 🔵 P765 › 다크홀 → 빗나감
-turn 10 🔴 P740 › 원수갚기 → P765 23%
-turn 11 🔵 P765 › 다크홀 → 빗나감
-turn 11 🔴 P740 › 원수갚기 → P765 6%
-turn 12 🔵 P765 › 다크홀 → P740 💤잠듦
-turn 12 🔴 P740 @유루열매 상태 회복
-turn 12 🔴 P740 › 원수갚기 → P765 💥
+turn 8 🔵 P765 › 마그마스톰 → P691 💥
+turn 8 🔵 P765 🪢조이기 풀려났다
+turn 8 ↪ 🔴 P740 등장
+turn 9 🔵 P765 › 차지빔 → P740 45% 효과 굉장
+turn 9 🔴 P740 › 원수갚기 → P765 36%
+turn 10 🔵 P765 › 차지빔 → P740 💥 효과 굉장 자신 특공↑
+turn 10 ↪ 🔴 P918 등장
+turn 11 🔵 P765 › 마그마스톰 → P918 💥
 ## pvp-120 36
 Action turn=1 side=0 attacker='P890' defender='P895' move='포이즌테일' defender_hp=85 move_id=342
 Action turn=1 side=1 attacker='P895' defender='P890' move='트랩셸' multiplier=2.0 defender_hp=11 attacker_hp=85 move_id=704
