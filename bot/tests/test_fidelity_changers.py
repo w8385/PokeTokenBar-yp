@@ -121,6 +121,32 @@ def test_role_play_and_doodle_fail_on_a_failroleplay_or_cantsuppress_ability(mov
     assert resolve(user, foe, move, arena).failed and user.ability == "blaze"
 
 
+@pytest.mark.parametrize("move", [ROLE_PLAY, DOODLE])
+@pytest.mark.parametrize("suppressor", [GASTRO_ACID, CORE_ENFORCER])
+def test_role_play_and_doodle_copy_an_ability_gastro_acid_or_core_enforcer_took_away(move, suppressor):
+    user, foe, arena = fighters("own-tempo", "intimidate")
+    foe.acted = True
+    resolve(user, foe, suppressor, arena)
+    assert not resolve(user, foe, move, arena).failed
+    assert (user.ability, foe.ability, foe.stages["attack"]) == ("intimidate", None, -1)
+
+
+@pytest.mark.parametrize("move", [ROLE_PLAY, DOODLE])
+@pytest.mark.parametrize("mine, theirs", [("own-tempo", "wonder-guard"), ("intimidate", "intimidate")])
+def test_role_play_and_doodle_judge_the_ability_gastro_acid_took_away(move, mine, theirs):
+    user, foe, arena = fighters(mine, theirs)
+    resolve(user, foe, GASTRO_ACID, arena)
+    assert resolve(user, foe, move, arena).failed and user.ability == mine
+
+
+@pytest.mark.parametrize("move", [ROLE_PLAY, DOODLE])
+def test_a_neutralizing_gas_user_copies_the_ability_its_gas_keeps_quiet(move):
+    user, foe, arena = facing("neutralizing-gas", "intimidate")
+    assert not resolve(user, foe, move, arena).failed
+    assert (user.ability, foe.ability, user.stages["attack"], foe.stages["attack"]) == (
+        "intimidate", "intimidate", -1, -1)
+
+
 @pytest.mark.parametrize("species", [ARCEUS, SILVALLY])
 @pytest.mark.parametrize("move", [SOAK, MAGIC_POWDER])
 def test_soak_and_magic_powder_leave_arceus_and_silvally_alone(species, move):
