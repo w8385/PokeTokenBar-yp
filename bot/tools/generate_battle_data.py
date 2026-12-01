@@ -6,7 +6,8 @@ are; a new entry gets an effect from `_default_effect` (inert by rule, plain dam
 
 PokéAPI has no move flags. `python3 tools/generate_battle_data.py --showdown-flags <moves.ts>` sets the
 `SHOWDOWN_FLAGS` of every move from Pokémon Showdown's `data/moves.ts` (`flags`, MIT, `data/battle/LICENSE-showdown`)
-at `SHOWDOWN_COMMIT`, matching Showdown's `num` to the move id. Other flags stay as they are.
+at `SHOWDOWN_COMMIT`, matching Showdown's `num` to the move id. Other flags stay as they are. The same run sets
+`nonstandard` to Showdown's `isNonstandard` ("Past", "LGPE", "Unobtainable"), absent for a move of the current games.
 
 `python3 tools/generate_battle_data.py --showdown-events <showdown data dir>` writes `data/battle/showdown-events.json`
 from that commit's `moves.ts`, `items.ts` and `abilities.ts`: for each entry here that Showdown has, which of
@@ -28,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ypoke import battle_data, pokeapi  # noqa: E402
 from ypoke.store import Store  # noqa: E402
 
-HAND_FIELDS = ("effect", "args", "flags", "note", "bot_name", "pokeapi", "names_extra")
+HAND_FIELDS = ("effect", "args", "flags", "nonstandard", "note", "bot_name", "pokeapi", "names_extra")
 SHOWDOWN_COMMIT = "5b88c476113d51a939bddbcd00b5cd182a5d8058"
 SHOWDOWN_FLAGS = (
     "contact", "protect", "reflectable", "snatch", "mirror", "bypasssub", "powder", "defrost",
@@ -170,6 +171,7 @@ def main() -> None:
 
 def _set_flags(showdown_moves: str) -> None:
     showdown = _showdown_flags(showdown_moves)
+    nonstandard = _showdown_nonstandard(showdown_moves)
     moves = battle_data.read("moves")
     for move_id, entry in moves.items():
         flags = [flag for flag in entry.get("flags", ()) if flag not in SHOWDOWN_FLAGS]
@@ -178,9 +180,14 @@ def _set_flags(showdown_moves: str) -> None:
             entry["flags"] = flags
         else:
             entry.pop("flags", None)
+        if int(move_id) in nonstandard:
+            entry["nonstandard"] = nonstandard[int(move_id)]
+        else:
+            entry.pop("nonstandard", None)
     battle_data.write("moves", moves)
     for flag in SHOWDOWN_FLAGS:
         print(f"moves: {sum(flag in entry.get('flags', ()) for entry in moves.values())} {flag}", file=sys.stderr)
+    print(f"moves: {sum('nonstandard' in entry for entry in moves.values())} nonstandard", file=sys.stderr)
 
 
 def _showdown_flags(showdown_moves: str) -> dict[int, set[str]]:
@@ -192,6 +199,21 @@ def _showdown_flags(showdown_moves: str) -> dict[int, set[str]]:
         if num and flags:
             flags_by_id.setdefault(int(num.group(1)), set(re.findall(r"\b([a-z]+): 1\b", flags.group(1))))
     return flags_by_id
+
+
+def _showdown_nonstandard(showdown_moves: str) -> dict[int, str]:
+    """The `isNonstandard` of each move id that has one ("Past", "LGPE", ...), the first entry of a num winning."""
+    seen: set[int] = set()
+    nonstandard: dict[int, str] = {}
+    for body in SHOWDOWN_ENTRY.findall(showdown_moves):
+        num = re.search(r"^\t\tnum: (\d+),", body, re.MULTILINE)
+        if not num or int(num.group(1)) in seen:
+            continue
+        seen.add(int(num.group(1)))
+        value = re.search(r'^\t\tisNonstandard: "([A-Za-z]+)",', body, re.MULTILINE)
+        if value:
+            nonstandard[int(num.group(1))] = value.group(1)
+    return nonstandard
 
 
 def _write_events(showdown_data: Path) -> None:
