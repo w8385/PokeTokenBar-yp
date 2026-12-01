@@ -9,7 +9,7 @@ from ypoke.effects.changers import CANT_SUPPRESS, reshape, shielded
 from ypoke.effects.item_moves import hold, received, yields
 from ypoke.effects.secondary import afflict
 from ypoke.effects.stats import arg, shift
-from ypoke.effects.volatiles import due, hurt, ticked
+from ypoke.effects.volatiles import due, hurt, mark_source, source_in, ticked
 from ypoke.move_effects import SOUND_MOVES
 
 FELL_STINGER_STAGES = 3
@@ -211,11 +211,11 @@ class SyrupBomb(Countdown):
     def secondary(self, move, user, target, side, rng):
         changes = super().secondary(move, user, target, side, rng)
         if changes:
-            user.memory[self.key] = target.memory[self.key] = object()
+            mark_source(user, target, self.key)
         return changes
 
     def volatile_end(self, name, fighter, side, turn, rng):
-        if not _source_in(fighter, side, self.key):
+        if not source_in(fighter, side, self.key):
             del fighter.volatiles[name]
             return battle.VolatileEnd(turn, side, fighter.combatant.name, name)
         return super().volatile_end(name, fighter, side, turn, rng)
@@ -286,9 +286,7 @@ class IfRaised(Handler):
     by_id = True
 
     def secondary(self, move, user, target, side, rng):
-        before = target.turn_stages or {}
-        raised = any(stage > before.get(key, 0) for key, stage in target.stages.items())
-        if not raised or secondary_blocked(move, user, target):
+        if not target.raised or secondary_blocked(move, user, target):
             return ()
         landed = afflict(arg(move, "ailment"), user, target, side, rng)
         return () if landed is None else (landed,)
@@ -365,16 +363,6 @@ def _airborne(fighter) -> bool:
     """A Flying type or Levitate holder that no state or item grounds (Gravity, Ingrain, Iron Ball)."""
     floats = "flying" in fighter.combatant.types or hooks.ability(fighter, "airborne", default=False)
     return floats and not (any(battle._field(fighter, "grounds")) or hooks.item(fighter, "grounds", default=False))
-
-
-def _source_in(fighter, side: int, key: str) -> bool:
-    """Whether the foe that left `key` on `fighter` is still in: the foe facing it carries the same token."""
-    teams = fighter.arena.teams if fighter.arena is not None else None
-    if not teams:
-        return True
-    source = teams[1 - side].active
-    token = fighter.memory.get(key)
-    return token is not None and source.hp > 0 and source.memory.get(key) is token
 
 
 def log(fighter) -> list:

@@ -1334,7 +1334,6 @@ Action turn=13 side=0 attacker='P997' defender='P547' move='문어굳히기' att
 VolatileTick turn=13 side=1 pokemon='P547' kind='octolock'
 Action turn=14 side=1 attacker='P547' defender='P997' move='발꿈치찍기' defender_hp=0 knockout=True move_id=853
 AbilityAct turn=14 side=0 pokemon='P997' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
-VolatileTick turn=14 side=1 pokemon='P547' kind='octolock'
 SendOut turn=14 side=0 pokemon='P233' member=3
 AbilityEntry side=0 pokemon='P233' ability='turboblaze' effect='breaks'
 Action turn=15 side=1 attacker='P547' defender='P233' move='발꿈치찍기' multiplier=0.5 defender_hp=73 move_id=853
@@ -1733,15 +1732,16 @@ VolatileTick turn=15 side=1 pokemon='P455' kind='leech-seed' hp=0 fainted=True
 SendOut turn=15 side=0 pokemon='P803' member=3
 HazardDamage turn=15 side=0 pokemon='P803' hp=88 fainted=False
 SendOut turn=15 side=1 pokemon='P499' member=3
-Action turn=16 side=0 attacker='P803' defender='P499' move='문어굳히기' attacker_hp=88 effect='octolock' move_id=753
-Action turn=16 side=1 attacker='P499' defender='P803' move='농성' changes=(Change(side=1, pokemon='P499', kind='defense', stages=2),) defender_hp=88 effect='stages' move_id=842
-VolatileTick turn=16 side=1 pokemon='P499' kind='octolock'
-Action turn=17 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=93 attacker_hp=88 move_id=754
-Action turn=17 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 critical=True defender_hp=35 attacker_hp=93 move_id=136
-VolatileTick turn=17 side=1 pokemon='P499' kind='octolock' hp=93
-Action turn=18 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=84 attacker_hp=35 move_id=754
-Action turn=18 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=84 move_id=136
-result winner=1 turns=18 remaining=((0, 0, 0, 0), (0, 0, 0, 84)) statuses=((None, 'burn', None, None), (None, None, None, None))
+Action turn=16 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=90 attacker_hp=88 move_id=754
+Action turn=16 side=1 attacker='P499' defender='P803' move='농성' changes=(Change(side=1, pokemon='P499', kind='defense', stages=2),) defender_hp=88 attacker_hp=90 effect='stages' move_id=842
+Action turn=17 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=84 attacker_hp=88 move_id=754
+Action turn=17 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 defender_hp=52 attacker_hp=84 move_id=136
+Action turn=18 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=78 attacker_hp=52 move_id=754
+Action turn=18 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 defender_hp=9 attacker_hp=78 move_id=136
+ItemHeal turn=18 side=0 pokemon='P803' item='mago-berry' hp=42
+Action turn=19 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=74 attacker_hp=42 move_id=754
+Action turn=19 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=74 move_id=136
+result winner=1 turns=19 remaining=((0, 0, 0, 0), (0, 0, 0, 74)) statuses=((None, 'burn', None, None), (None, None, None, None))
 ## pvp 30
 side=0 P384 Lv50 ('fighting',) item=miracle-seed ability=immunity nature=timid moves=[620, 877, 326, 25] mega=('mega', 10079, 'iron-barbs')
 side=0 P487 Lv50 ('fire', 'psychic') item=mirror-herb ability=insomnia nature=adamant moves=[883, 887, 32, 202] mega=None

@@ -1330,6 +1330,7 @@ def shift_stage(fighter: _Fighter, side: int, key: str, stages: int, *, guarded:
     if fighter.stages[key] == before:
         return None
     fighter.lowered = fighter.lowered or fighter.stages[key] < before
+    fighter.raised = fighter.raised or fighter.stages[key] > before
     change = Change(side, fighter.combatant.name, key, fighter.stages[key] - before)
     if by_foe:
         _announce(fighter, hooks.ability(fighter, "on_stat_lowered", fighter, side))

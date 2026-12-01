@@ -238,12 +238,12 @@ class _Team:
 
     def start_turn(self) -> None:
         """Clears the active member's this-turn state and tells it how many teammates have fainted so far and
-        whether one fainted during the last turn."""
+        whether one fainted during the last turn. A stat raised as it entered still counts on turn 1."""
         fallen = sum(fighter.hp == 0 for fighter in self.fighters.values())
         fighter = self.active
         fighter.acted = fighter.hit_by_foe = fighter.lowered = False
         fighter.hurt = None
-        fighter.turn_stages = dict(fighter.stages)
+        fighter.raised = fighter.raised and self.arena is not None and self.arena.turn == 1
         fighter.flopped_last, fighter.flopped = fighter.flopped, False
         fighter.fallen_allies = fallen
         fighter.ally_fell_last_turn = fallen > self.fallen_before
@@ -325,7 +325,7 @@ class _Fighter:
     hit_by_foe: bool = False
     hurt: Hurt | None = None
     lowered: bool = False
-    turn_stages: dict[str, int] | None = None
+    raised: bool = False
     flopped: bool = False
     flopped_last: bool = False
     times_hit: int = 0
@@ -365,7 +365,7 @@ class _Fighter:
         self.confusion_left = self.toxic_ticks = self.drowsy_at = 0
         self.fresh = True
         self.danced = False
-        self.acted = self.hit_by_foe = self.lowered = self.flopped = self.flopped_last = False
+        self.acted = self.hit_by_foe = self.lowered = self.raised = self.flopped = self.flopped_last = False
 
     @classmethod
     def enter(cls, combatant: Combatant, carry: Carry | None = None) -> "_Fighter":

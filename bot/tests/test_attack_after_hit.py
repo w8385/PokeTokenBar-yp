@@ -169,10 +169,9 @@ def test_burning_jealousy_and_alluring_voice_act_only_on_a_target_raised_this_tu
     for move, landed in ((BURNING_JEALOUSY, lambda foe: foe.status == "burn"),
                          (ALLURING_VOICE, lambda foe: foe.confusion_left > 0)):
         user, foe, arena = duel()
-        foe.turn_stages = dict(foe.stages)
         hit(user, foe, move, arena)
         assert not landed(foe)
-        foe.stages["attack"] = 1
+        foe.raised = True
         hit(user, foe, move, arena)
         assert landed(foe)
 
