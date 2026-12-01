@@ -3942,10 +3942,10 @@ SendOut turn=2 side=1 pokemon='P1024' member=1
 FormShift turn=2 side=1 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=3 side=1 pokemon='P1024' kind='stellar' form_id=10277
 Action turn=3 side=0 attacker='P620' defender='P1024' move='포톤가이저' defender_hp=41 hits=2 attacker_hp=76 move_id=722
-Action turn=3 side=1 attacker='P1024' defender='P620' move='빙산바람' defender_hp=38 attacker_hp=41 move_id=836
-Action turn=4 side=0 attacker='P620' defender='P1024' move='분노의주먹' defender_hp=0 knockout=True attacker_hp=38 move_id=889
+Action turn=3 side=1 attacker='P1024' defender='P620' move='빙산바람' defender_hp=30 attacker_hp=41 move_id=836
+Action turn=4 side=0 attacker='P620' defender='P1024' move='분노의주먹' defender_hp=0 knockout=True attacker_hp=30 move_id=889
 SendOut turn=4 side=1 pokemon='P350' member=2
-Action turn=5 side=0 attacker='P620' defender='P350' move='분노의주먹' defender_hp=40 hits=2 attacker_hp=38 move_id=889
+Action turn=5 side=0 attacker='P620' defender='P350' move='분노의주먹' defender_hp=40 hits=2 attacker_hp=30 move_id=889
 Action turn=5 side=1 attacker='P350' defender='P620' move='블레이즈킥' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=40 move_id=299
 SendOut turn=5 side=0 pokemon='P573' member=1
 Action turn=6 side=0 attacker='P573' defender='P350' move='숟가락휘기' changes=(Change(side=1, pokemon='P350', kind='accuracy', stages=-1),) defender_hp=40 effect='stages' move_id=134
@@ -4029,7 +4029,7 @@ turn 2 ↪ 🔴 P1024 등장
 turn 2 🔴 P1024은(는) 테라스탈폼이 되었다!
 turn 2 🔴 P1024은(는) 스텔라폼이 되었다!
 turn 3 🔵 P620 › 포톤가이저 → P1024 41% 2연타
-turn 3 🔴 P1024 › 빙산바람 → P620 38%
+turn 3 🔴 P1024 › 빙산바람 → P620 30%
 turn 4 🔵 P620 › 분노의주먹 → P1024 💥
 turn 4 ↪ 🔴 P350 등장
 turn 5 🔵 P620 › 분노의주먹 → P350 40% 2연타

@@ -92,18 +92,18 @@ turn 16 🔴 P384 › 화룡점정 → P553 💥 효과 굉장 자신 방어↓
 ## pvp-040 1
 AbilityTrigger side=0 pokemon='P662' ability='primordial-sea' weather='rain'
 Action turn=1 side=1 attacker='P591' defender='P662' move='프리즈드라이' multiplier=2.0 defender_hp=30 move_id=573
-Action turn=1 side=0 attacker='P662' defender='P591' move='오라휠' changes=(Change(side=0, pokemon='P662', kind='speed', stages=1),) defender_hp=83 attacker_hp=30 move_id=783
-Action turn=2 side=1 attacker='P591' defender='P662' move='프리즈드라이' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=83 move_id=573
+Action turn=1 side=0 attacker='P662' defender='P591' move='열탕' defender_hp=84 attacker_hp=30 move_id=503
+Action turn=2 side=1 attacker='P591' defender='P662' move='프리즈드라이' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=84 move_id=573
 WeatherEnd turn=2 weather='rain'
 SendOut turn=2 side=0 pokemon='P47' member=1
-Action turn=3 side=1 attacker='P591' defender='P47' move='프리즈드라이' multiplier=2.0 defender_hp=32 attacker_hp=83 move_id=573
-Action turn=3 side=0 attacker='P47' defender='P591' move='엉겨붙기' multiplier=2.0 changes=(Change(side=1, pokemon='P591', kind='binding', stages=0),) defender_hp=67 attacker_hp=32 move_id=611
+Action turn=3 side=1 attacker='P591' defender='P47' move='프리즈드라이' multiplier=2.0 defender_hp=32 attacker_hp=84 move_id=573
+Action turn=3 side=0 attacker='P47' defender='P591' move='엉겨붙기' multiplier=2.0 changes=(Change(side=1, pokemon='P591', kind='binding', stages=0),) defender_hp=68 attacker_hp=32 move_id=611
 VolatileTick turn=3 side=1 pokemon='P591' kind='binding' hp=55
 Action turn=4 side=1 attacker='P591' defender='P47' move='프리즈드라이' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=55 move_id=573
 VolatileEnd turn=4 side=1 pokemon='P591' kind='binding'
 SendOut turn=4 side=0 pokemon='P70' member=2
-Action turn=5 side=0 attacker='P70' defender='P591' move='만나자마자' multiplier=2.0 defender_hp=16 move_id=660
-Action turn=5 side=1 attacker='P591' defender='P70' move='프리즈드라이' multiplier=0.5 defender_hp=89 attacker_hp=16 move_id=573
+Action turn=5 side=0 attacker='P70' defender='P591' move='만나자마자' multiplier=2.0 defender_hp=17 move_id=660
+Action turn=5 side=1 attacker='P591' defender='P70' move='프리즈드라이' multiplier=0.5 defender_hp=89 attacker_hp=17 move_id=573
 AbilityAct turn=6 side=0 pokemon='P70' ability='quick-draw' effect='first'
 Action turn=6 side=0 attacker='P70' defender='P591' move='근원의파동' defender_hp=0 knockout=True attacker_hp=89 move_id=618
 SendOut turn=6 side=1 pokemon='P530' member=1
@@ -134,17 +134,17 @@ card log Matchup(left=Portrait(form_id=70, shiny=False, name='P70'), right=Portr
 card log None = turn 11
 turn 1 🔵 P662 [시작의바다] ☔
 turn 1 🔴 P591 › 프리즈드라이 → P662 30% 효과 굉장
-turn 1 🔵 P662 › 오라휠 → P591 83% 자신 스피드↑
+turn 1 🔵 P662 › 열탕 → P591 84%
 turn 2 🔴 P591 › 프리즈드라이 → P662 💥 효과 굉장
 turn 2 ☔끝
 turn 2 ↪ 🔵 P47 등장
 turn 3 🔴 P591 › 프리즈드라이 → P47 32% 효과 굉장
-turn 3 🔵 P47 › 엉겨붙기 → P591 67% 효과 굉장 🪢조여졌다
+turn 3 🔵 P47 › 엉겨붙기 → P591 68% 효과 굉장 🪢조여졌다
 turn 3 🔴 P591 🪢조이기 55%
 turn 4 🔴 P591 › 프리즈드라이 → P47 💥 효과 굉장
 turn 4 🔴 P591 🪢조이기 풀려났다
 turn 4 ↪ 🔵 P70 등장
-turn 5 🔵 P70 › 만나자마자 → P591 16% 효과 굉장
+turn 5 🔵 P70 › 만나자마자 → P591 17% 효과 굉장
 turn 5 🔴 P591 › 프리즈드라이 → P70 89% 효과 별로
 turn 6 🔵 P70 [퀵드로] 선제공격
 turn 6 🔵 P70 › 근원의파동 → P591 💥
@@ -159,134 +159,104 @@ turn 10 🔵 P70 › 프리즈볼트 ⏳힘을 모으는 중
 turn 10 🔴 P247 › 번개폭풍 → P70 57%
 turn 11 🔵 P70 › 프리즈볼트 → P247 💥 효과 굉장
 ## pvp-040 2
-Action turn=1 side=0 attacker='P787' defender='P558' move='오라휠' critical=True changes=(Change(side=0, pokemon='P787', kind='speed', stages=1),) defender_hp=57 move_id=783
-Action turn=1 side=1 attacker='P558' defender='P787' move='대격분' multiplier=2.0 changes=(Change(side=1, pokemon='P558', kind='rampage', stages=0),) defender_hp=31 attacker_hp=57 move_id=833
-Action turn=2 side=0 attacker='P787' defender='P558' move='오라휠' critical=True changes=(Change(side=0, pokemon='P787', kind='speed', stages=1),) defender_hp=16 attacker_hp=31 move_id=783
-Action turn=2 side=1 attacker='P558' defender='P787' move='대격분' multiplier=2.0 changes=(Change(side=1, pokemon='P558', kind='fatigue', stages=0),) defender_hp=0 knockout=True attacker_hp=16 move_id=833
+Action turn=1 side=0 attacker='P787' defender='P558' move='세차게휘두르기' critical=True defender_hp=76 move_id=693
+Action turn=1 side=1 attacker='P558' defender='P787' move='대격분' multiplier=2.0 changes=(Change(side=1, pokemon='P558', kind='rampage', stages=0),) defender_hp=31 attacker_hp=76 move_id=833
+Action turn=2 side=0 attacker='P787' defender='P558' move='세차게휘두르기' critical=True defender_hp=54 attacker_hp=31 move_id=693
+Action turn=2 side=1 attacker='P558' defender='P787' move='대격분' multiplier=2.0 changes=(Change(side=1, pokemon='P558', kind='fatigue', stages=0),) defender_hp=0 knockout=True attacker_hp=54 move_id=833
 SendOut turn=2 side=0 pokemon='P969' member=1
-Action turn=3 side=0 attacker='P969' defender='P558' move='화염탄' defender_hp=0 knockout=True move_id=545
-SendOut turn=3 side=1 pokemon='P678' member=1
-Action turn=4 side=1 attacker='P678' defender='P969' move='농성' changes=(Change(side=1, pokemon='P678', kind='defense', stages=2),) effect='stages' move_id=842
-Action turn=4 side=0 attacker='P969' defender='P678' move='분함의발구르기' multiplier=2.0 defender_hp=73 move_id=707
-Action turn=5 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=67 attacker_hp=73 move_id=529
-Action turn=5 side=0 attacker='P969' defender='P678' move='무한다이빔' defender_hp=16 attacker_hp=67 move_id=795
-Action turn=6 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=38 attacker_hp=16 move_id=529
-Action turn=6 side=0 attacker='P969' defender='P678' move='' defender_hp=16 blocked='recharge' attacker_hp=38
-Action turn=7 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=4 attacker_hp=16 move_id=529
-Action turn=7 side=0 attacker='P969' defender='P678' move='무한다이빔' defender_hp=0 knockout=True attacker_hp=4 move_id=795
-SendOut turn=7 side=1 pokemon='P79' member=2
-Action turn=8 side=1 attacker='P79' defender='P969' move='번개폭풍' defender_hp=0 knockout=True move_id=847
-SendOut turn=8 side=0 pokemon='P409' member=2
-Action turn=9 side=0 attacker='P409' defender='P79' move='자연의분노' defender_hp=50 move_id=717
-Action turn=9 side=1 attacker='P79' defender='P409' move='자연의분노' defender_hp=50 attacker_hp=50 move_id=717
-Action turn=10 side=0 attacker='P409' defender='P79' move='자연의분노' missed=True multiplier=0.25 defender_hp=50 attacker_hp=50 move_id=717
-Action turn=10 side=1 attacker='P79' defender='P409' move='사념의박치기' defender_hp=24 attacker_hp=50 move_id=428
-Action turn=11 side=0 attacker='P409' defender='P79' move='자연의분노' defender_hp=25 attacker_hp=24 move_id=717
-Action turn=11 side=1 attacker='P79' defender='P409' move='사념의박치기' defender_hp=0 knockout=True attacker_hp=25 move_id=428
-SendOut turn=11 side=0 pokemon='P482' member=3
-Action turn=12 side=1 attacker='P79' defender='P482' move='자연의분노' defender_hp=50 attacker_hp=25 move_id=717
-Action turn=12 side=0 attacker='P482' defender='P79' move='질투의불꽃' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=50 move_id=807
+Action turn=3 side=0 attacker='P969' defender='P558' move='화염탄' defender_hp=15 move_id=545
+Action turn=3 side=1 attacker='P558' defender='P969' move='' blocked='confusion' attacker_hp=5
+Action turn=4 side=0 attacker='P969' defender='P558' move='화염탄' defender_hp=0 knockout=True move_id=545
+SendOut turn=4 side=1 pokemon='P678' member=1
+Action turn=5 side=1 attacker='P678' defender='P969' move='농성' changes=(Change(side=1, pokemon='P678', kind='defense', stages=2),) effect='stages' move_id=842
+Action turn=5 side=0 attacker='P969' defender='P678' move='분함의발구르기' multiplier=2.0 defender_hp=73 move_id=707
+Action turn=6 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=71 attacker_hp=73 move_id=529
+Action turn=6 side=0 attacker='P969' defender='P678' move='무한다이빔' defender_hp=17 attacker_hp=71 move_id=795
+Action turn=7 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=37 attacker_hp=17 move_id=529
+Action turn=7 side=0 attacker='P969' defender='P678' move='' defender_hp=17 blocked='recharge' attacker_hp=37
+Action turn=8 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=8 attacker_hp=17 move_id=529
+Action turn=8 side=0 attacker='P969' defender='P678' move='무한다이빔' defender_hp=0 knockout=True attacker_hp=8 move_id=795
+SendOut turn=8 side=1 pokemon='P79' member=2
+Action turn=9 side=1 attacker='P79' defender='P969' move='번개폭풍' missed=True defender_hp=8 move_id=847
+Action turn=9 side=0 attacker='P969' defender='P79' move='' blocked='recharge' attacker_hp=8
+Action turn=10 side=1 attacker='P79' defender='P969' move='번개폭풍' missed=True defender_hp=8 move_id=847
+Action turn=10 side=0 attacker='P969' defender='P79' move='분함의발구르기' multiplier=4.0 defender_hp=5 attacker_hp=8 move_id=707
+Action turn=11 side=1 attacker='P79' defender='P969' move='번개폭풍' defender_hp=0 knockout=True attacker_hp=5 move_id=847
+SendOut turn=11 side=0 pokemon='P409' member=2
+Action turn=12 side=0 attacker='P409' defender='P79' move='얼음엄니' multiplier=0.5 defender_hp=0 knockout=True move_id=423
 SendOut turn=12 side=1 pokemon='P351' member=3
-Action turn=13 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 changes=(Change(side=0, pokemon='P482', kind='paralysis', stages=0),) defender_hp=43 move_id=730
-Action turn=13 side=0 attacker='P482' defender='P351' move='더블펀처' defender_hp=31 hits=2 attacker_hp=43 move_id=742
-Action turn=14 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 defender_hp=38 attacker_hp=31 move_id=730
-Action turn=14 side=0 attacker='P482' defender='P351' move='' defender_hp=31 blocked='paralysis' attacker_hp=38
-Action turn=15 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 defender_hp=31 attacker_hp=31 move_id=730
-Action turn=15 side=0 attacker='P482' defender='P351' move='' defender_hp=31 blocked='paralysis' attacker_hp=31
-Action turn=16 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 defender_hp=24 attacker_hp=31 move_id=730
-Action turn=16 side=0 attacker='P482' defender='P351' move='' defender_hp=31 blocked='paralysis' attacker_hp=24
-Action turn=17 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 defender_hp=18 attacker_hp=31 move_id=730
-Action turn=17 side=0 attacker='P482' defender='P351' move='더블펀처' defender_hp=0 knockout=True attacker_hp=18 move_id=742
-SendOut turn=17 side=1 pokemon='P493' member=4
-Action turn=18 side=1 attacker='P493' defender='P482' move='대검돌격' multiplier=2.0 defender_hp=0 knockout=True move_id=862
-SendOut turn=18 side=0 pokemon='P790' member=4
-Action turn=19 side=0 attacker='P790' defender='P493' move='전격부리' defender_hp=44 move_id=754
-Action turn=19 side=1 attacker='P493' defender='P790' move='농성' changes=(Change(side=1, pokemon='P493', kind='defense', stages=2),) attacker_hp=44 effect='stages' move_id=842
-Action turn=20 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=67 attacker_hp=44 move_id=729
-Action turn=20 side=0 attacker='P790' defender='P493' move='전격부리' defender_hp=36 attacker_hp=67 move_id=754
-Action turn=21 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=38 attacker_hp=36 move_id=729
-Action turn=21 side=0 attacker='P790' defender='P493' move='전격부리' defender_hp=28 attacker_hp=38 move_id=754
-Action turn=22 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=6 attacker_hp=28 move_id=729
-Action turn=22 side=0 attacker='P790' defender='P493' move='전격부리' defender_hp=20 attacker_hp=6 move_id=754
-Action turn=23 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=0 knockout=True attacker_hp=20 move_id=729
-result winner=1 turns=23 remaining=((0, 0, 0, 0, 0), (0, 0, 0, 0, 20, None)) statuses=((None, None, None, 'paralysis', None), (None, None, None, None, None, None))
-header 🏆 B 승 · 5:6 · 23턴
-column '🔵 *A*\nP787 Lv47 @은밀망토 💥\nP969 @애슈열매 💥\nP409 @축축한바위 💥\nP482 @악주얼 💥\nP790 @다크메모리 💥'
-column '🔴 *B*\nP558 💥\nP678 @아쿠아카세트 💥\nP79 @용의플레이트 💥\nP351 Lv42 @용의이빨 💥\nP493 @정령플레이트 ▰▰▱▱▱▱▱▱▱▱ 20%\nP183 @드래곤메모리 대기'
-card title='🏆 B 승' detail='5:6 · 23턴' highlights=('💥 결정타 P493 파찌파찌액셀',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/493.png', 'P493')
+Action turn=13 side=0 attacker='P409' defender='P351' move='셸암즈' changes=(Change(side=1, pokemon='P351', kind='poison', stages=0),) defender_hp=24 move_id=801
+Action turn=13 side=1 attacker='P351' defender='P409' move='파워시프트' attacker_hp=24 effect='stat-swap' move_id=829
+StatusDamage turn=13 side=1 pokemon='P351' hp=11 fainted=False kind='poison'
+Action turn=14 side=1 attacker='P351' defender='P409' move='파찌파찌액셀' multiplier=0.5 defender_hp=89 attacker_hp=11 move_id=729
+Action turn=14 side=0 attacker='P409' defender='P351' move='셸암즈' defender_hp=0 knockout=True attacker_hp=89 move_id=801
+SendOut turn=14 side=1 pokemon='P493' member=4
+Action turn=15 side=0 attacker='P409' defender='P493' move='셸암즈' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=89 move_id=801
+SendOut turn=15 side=1 pokemon='P183' member=5
+Action turn=16 side=1 attacker='P183' defender='P409' move='제살깎기' changes=(Change(side=1, pokemon='P183', kind='attack', stages=2), Change(side=1, pokemon='P183', kind='special_attack', stages=2), Change(side=1, pokemon='P183', kind='speed', stages=2)) defender_hp=89 attacker_hp=50 effect='stages' move_id=868
+Action turn=16 side=0 attacker='P409' defender='P183' move='셸암즈' defender_hp=5 attacker_hp=89 move_id=801
+Action turn=17 side=1 attacker='P183' defender='P409' move='G의힘' multiplier=0.5 changes=(Change(side=0, pokemon='P409', kind='defense', stages=-1),) defender_hp=65 attacker_hp=5 move_id=788
+Action turn=17 side=0 attacker='P409' defender='P183' move='셸암즈' defender_hp=0 knockout=True attacker_hp=65 move_id=801
+result winner=0 turns=17 remaining=((0, 0, 65, None, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, 'poison', None, None))
+header 🏆 A 승 · 5:6 · 17턴
+column '🔵 *A*\nP787 Lv47 @은밀망토 💥\nP969 @애슈열매 💥\nP409 @축축한바위 ▰▰▰▰▰▰▰▱▱▱ 65%\nP482 @악주얼 대기\nP790 @다크메모리 대기'
+column '🔴 *B*\nP558 💥\nP678 @아쿠아카세트 💥\nP79 @용의플레이트 💥\nP351 Lv42 @용의이빨 💥\nP493 @정령플레이트 💥\nP183 @드래곤메모리 💥'
+card title='🏆 A 승' detail='5:6 · 17턴' highlights=('💥 결정타 P409 셸암즈',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/409.png', 'P409')
 card log Matchup(left=Portrait(form_id=787, shiny=False, name='P787'), right=Portrait(form_id=558, shiny=False, name='P558')) = turn 1
 card log None = turn 2
 card log Matchup(left=Portrait(form_id=969, shiny=False, name='P969'), right=Portrait(form_id=558, shiny=False, name='P558')) = turn 3
-card log Matchup(left=Portrait(form_id=969, shiny=False, name='P969'), right=Portrait(form_id=678, shiny=False, name='P678')) = turn 4
-card log None = turn 5
+card log None = turn 4
+card log Matchup(left=Portrait(form_id=969, shiny=False, name='P969'), right=Portrait(form_id=678, shiny=False, name='P678')) = turn 5
 card log None = turn 6
 card log None = turn 7
-card log Matchup(left=Portrait(form_id=969, shiny=False, name='P969'), right=Portrait(form_id=79, shiny=False, name='P79')) = turn 8
-card log Matchup(left=Portrait(form_id=409, shiny=False, name='P409'), right=Portrait(form_id=79, shiny=False, name='P79')) = turn 9
+card log None = turn 8
+card log Matchup(left=Portrait(form_id=969, shiny=False, name='P969'), right=Portrait(form_id=79, shiny=False, name='P79')) = turn 9
 card log None = turn 10
 card log None = turn 11
-card log Matchup(left=Portrait(form_id=482, shiny=False, name='P482'), right=Portrait(form_id=79, shiny=False, name='P79')) = turn 12
-card log Matchup(left=Portrait(form_id=482, shiny=False, name='P482'), right=Portrait(form_id=351, shiny=False, name='P351')) = turn 13
+card log Matchup(left=Portrait(form_id=409, shiny=False, name='P409'), right=Portrait(form_id=79, shiny=False, name='P79')) = turn 12
+card log Matchup(left=Portrait(form_id=409, shiny=False, name='P409'), right=Portrait(form_id=351, shiny=False, name='P351')) = turn 13
 card log None = turn 14
-card log None = turn 15
-card log None = turn 16
+card log Matchup(left=Portrait(form_id=409, shiny=False, name='P409'), right=Portrait(form_id=493, shiny=False, name='P493')) = turn 15
+card log Matchup(left=Portrait(form_id=409, shiny=False, name='P409'), right=Portrait(form_id=183, shiny=False, name='P183')) = turn 16
 card log None = turn 17
-card log Matchup(left=Portrait(form_id=482, shiny=False, name='P482'), right=Portrait(form_id=493, shiny=False, name='P493')) = turn 18
-card log Matchup(left=Portrait(form_id=790, shiny=False, name='P790'), right=Portrait(form_id=493, shiny=False, name='P493')) = turn 19
-card log None = turn 20
-card log None = turn 21
-card log None = turn 22
-card log None = turn 23
-turn 1 🔵 P787 › 오라휠 → P558 57% 급소 자신 스피드↑
+turn 1 🔵 P787 › 세차게휘두르기 → P558 76% 급소
 turn 1 🔴 P558 › 대격분 → P787 31% 효과 굉장 자신 🔒날뛰기 시작
-turn 2 🔵 P787 › 오라휠 → P558 16% 급소 자신 스피드↑
+turn 2 🔵 P787 › 세차게휘두르기 → P558 54% 급소
 turn 2 🔴 P558 › 대격분 → P787 💥 효과 굉장 자신 💫지쳐서 혼란
 turn 2 ↪ 🔵 P969 등장
-turn 3 🔵 P969 › 화염탄 → P558 💥
-turn 3 ↪ 🔴 P678 등장
-turn 4 🔴 P678 › 농성 → 자신 방어↑↑
-turn 4 🔵 P969 › 분함의발구르기 → P678 73% 효과 굉장
-turn 5 🔴 P678 › 드릴라이너 → P969 67%
-turn 5 🔵 P969 › 무한다이빔 → P678 16%
-turn 6 🔴 P678 › 드릴라이너 → P969 38%
-turn 6 🔵 P969 😮‍💨반동으로 못 움직임
-turn 7 🔴 P678 › 드릴라이너 → P969 4%
-turn 7 🔵 P969 › 무한다이빔 → P678 💥
-turn 7 ↪ 🔴 P79 등장
-turn 8 🔴 P79 › 번개폭풍 → P969 💥
-turn 8 ↪ 🔵 P409 등장
-turn 9 🔵 P409 › 자연의분노 → P79 50%
-turn 9 🔴 P79 › 자연의분노 → P409 50%
-turn 10 🔵 P409 › 자연의분노 → 빗나감
-turn 10 🔴 P79 › 사념의박치기 → P409 24%
-turn 11 🔵 P409 › 자연의분노 → P79 25%
-turn 11 🔴 P79 › 사념의박치기 → P409 💥
-turn 11 ↪ 🔵 P482 등장
-turn 12 🔴 P79 › 자연의분노 → P482 50%
-turn 12 🔵 P482 › 질투의불꽃 → P79 💥 효과 굉장
+turn 3 🔵 P969 › 화염탄 → P558 15%
+turn 3 🔴 P558 💫혼란 자해 5%
+turn 4 🔵 P969 › 화염탄 → P558 💥
+turn 4 ↪ 🔴 P678 등장
+turn 5 🔴 P678 › 농성 → 자신 방어↑↑
+turn 5 🔵 P969 › 분함의발구르기 → P678 73% 효과 굉장
+turn 6 🔴 P678 › 드릴라이너 → P969 71%
+turn 6 🔵 P969 › 무한다이빔 → P678 17%
+turn 7 🔴 P678 › 드릴라이너 → P969 37%
+turn 7 🔵 P969 😮‍💨반동으로 못 움직임
+turn 8 🔴 P678 › 드릴라이너 → P969 8%
+turn 8 🔵 P969 › 무한다이빔 → P678 💥
+turn 8 ↪ 🔴 P79 등장
+turn 9 🔴 P79 › 번개폭풍 → 빗나감
+turn 9 🔵 P969 😮‍💨반동으로 못 움직임
+turn 10 🔴 P79 › 번개폭풍 → 빗나감
+turn 10 🔵 P969 › 분함의발구르기 → P79 5% 효과 굉장
+turn 11 🔴 P79 › 번개폭풍 → P969 💥
+turn 11 ↪ 🔵 P409 등장
+turn 12 🔵 P409 › 얼음엄니 → P79 💥 효과 별로
 turn 12 ↪ 🔴 P351 등장
-turn 13 🔴 P351 › 참방참방서핑 → P482 43% 효과 별로 ⚡마비
-turn 13 🔵 P482 › 더블펀처 → P351 31% 2연타
-turn 14 🔴 P351 › 참방참방서핑 → P482 38% 효과 별로
-turn 14 🔵 P482 ⚡몸이 저려 못 움직임
-turn 15 🔴 P351 › 참방참방서핑 → P482 31% 효과 별로
-turn 15 🔵 P482 ⚡몸이 저려 못 움직임
-turn 16 🔴 P351 › 참방참방서핑 → P482 24% 효과 별로
-turn 16 🔵 P482 ⚡몸이 저려 못 움직임
-turn 17 🔴 P351 › 참방참방서핑 → P482 18% 효과 별로
-turn 17 🔵 P482 › 더블펀처 → P351 💥
-turn 17 ↪ 🔴 P493 등장
-turn 18 🔴 P493 › 대검돌격 → P482 💥 효과 굉장
-turn 18 ↪ 🔵 P790 등장
-turn 19 🔵 P790 › 전격부리 → P493 44%
-turn 19 🔴 P493 › 농성 → 자신 방어↑↑
-turn 20 🔴 P493 › 파찌파찌액셀 → P790 67%
-turn 20 🔵 P790 › 전격부리 → P493 36%
-turn 21 🔴 P493 › 파찌파찌액셀 → P790 38%
-turn 21 🔵 P790 › 전격부리 → P493 28%
-turn 22 🔴 P493 › 파찌파찌액셀 → P790 6%
-turn 22 🔵 P790 › 전격부리 → P493 20%
-turn 23 🔴 P493 › 파찌파찌액셀 → P790 💥
+turn 13 🔵 P409 › 셸암즈 → P351 24% ☠️독
+turn 13 🔴 P351 › 파워시프트 🔁능력치가 바뀌었다
+turn 13 🔴 P351 ☠️ 11%
+turn 14 🔴 P351 › 파찌파찌액셀 → P409 89% 효과 별로
+turn 14 🔵 P409 › 셸암즈 → P351 💥
+turn 14 ↪ 🔴 P493 등장
+turn 15 🔵 P409 › 셸암즈 → P493 💥 급소 효과 굉장
+turn 15 ↪ 🔴 P183 등장
+turn 16 🔴 P183 › 제살깎기 → 자신 공격↑↑ 자신 특공↑↑ 자신 스피드↑↑
+turn 16 🔵 P409 › 셸암즈 → P183 5%
+turn 17 🔴 P183 › G의힘 → P409 65% 효과 별로 방어↓
+turn 17 🔵 P409 › 셸암즈 → P183 💥
 ## pvp-040 3
 MegaEvolution turn=1 side=0 pokemon='P530' ability='눈치우기' form_id=10287
 Action turn=1 side=1 attacker='P756' defender='P530' move='대지의파동' defender_hp=69 move_id=805

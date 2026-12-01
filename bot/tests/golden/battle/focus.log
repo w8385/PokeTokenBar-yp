@@ -10535,14 +10535,14 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=54 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=74 attacker_hp=54 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=12 attacker_hp=74 move_id=370
-Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=43 attacker_hp=12 move_id=33
-Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=43 move_id=370
-result winner=1 turns=4 remaining=((0, 0), (43,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=69 attacker_hp=54 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=12 attacker_hp=69 move_id=370
+Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=30 attacker_hp=12 move_id=33
+Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=30 move_id=370
+result winner=1 turns=4 remaining=((0, 0), (30,)) statuses=((None, None), (None,))
 header 🏆 B 승 · 2:1 · 4턴
 column '🔵 *A*\nP36 💥\nP1024 @별빛 결정 💥'
-column '🔴 *B*\nP6 ▰▰▰▰▱▱▱▱▱▱ 43%'
+column '🔴 *B*\nP6 ▰▰▰▱▱▱▱▱▱▱ 30%'
 card title='🏆 B 승' detail='2:1 · 4턴' highlights=('💥 결정타 P6 인파이트',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png', 'P6')
 card log Matchup(left=Portrait(form_id=36, shiny=False, name='P36'), right=Portrait(form_id=6, shiny=False, name='P6')) = turn 1
 card log Matchup(left=Portrait(form_id=10277, shiny=False, name='P1024'), right=Portrait(form_id=6, shiny=False, name='P6')) = turn 2
@@ -10554,9 +10554,9 @@ turn 1 ↪ 🔵 P1024 등장 [제로포밍] 날씨와 필드가 사라졌다
 turn 1 🔵 P1024은(는) 테라스탈폼이 되었다!
 turn 1 🔵 P1024은(는) 스텔라폼이 되었다!
 turn 2 🔴 P6 › 인파이트 → P1024 54% 효과 별로 자신 방어↓
-turn 2 🔵 P1024 › 몸통박치기 → P6 74%
+turn 2 🔵 P1024 › 몸통박치기 → P6 69%
 turn 3 🔴 P6 › 인파이트 → P1024 12% 효과 별로 자신 방어↓
-turn 3 🔵 P1024 › 몸통박치기 → P6 43%
+turn 3 🔵 P1024 › 몸통박치기 → P6 30%
 turn 4 🔴 P6 › 인파이트 → P1024 💥 효과 별로 자신 방어↓
 ## focus 213
 AbilityTrigger side=1 pokemon='P6' ability='drought' weather='sun'
@@ -10566,14 +10566,14 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=49 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' critical=True defender_hp=61 attacker_hp=49 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=4 attacker_hp=61 move_id=370
-Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=32 attacker_hp=4 move_id=33
-Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 critical=True changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=32 move_id=370
-result winner=1 turns=4 remaining=((0, 0), (32,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' critical=True defender_hp=53 attacker_hp=49 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=4 attacker_hp=53 move_id=370
+Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=18 attacker_hp=4 move_id=33
+Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 critical=True changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=18 move_id=370
+result winner=1 turns=4 remaining=((0, 0), (18,)) statuses=((None, None), (None,))
 header 🏆 B 승 · 2:1 · 4턴
 column '🔵 *A*\nP36 💥\nP1024 @별빛 결정 💥'
-column '🔴 *B*\nP6 ▰▰▰▱▱▱▱▱▱▱ 32%'
+column '🔴 *B*\nP6 ▰▰▱▱▱▱▱▱▱▱ 18%'
 card title='🏆 B 승' detail='2:1 · 4턴' highlights=('💥 결정타 P6 인파이트',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png', 'P6')
 card log Matchup(left=Portrait(form_id=36, shiny=False, name='P36'), right=Portrait(form_id=6, shiny=False, name='P6')) = turn 1
 card log Matchup(left=Portrait(form_id=10277, shiny=False, name='P1024'), right=Portrait(form_id=6, shiny=False, name='P6')) = turn 2
@@ -10585,9 +10585,9 @@ turn 1 ↪ 🔵 P1024 등장 [제로포밍] 날씨와 필드가 사라졌다
 turn 1 🔵 P1024은(는) 테라스탈폼이 되었다!
 turn 1 🔵 P1024은(는) 스텔라폼이 되었다!
 turn 2 🔴 P6 › 인파이트 → P1024 49% 효과 별로 자신 방어↓
-turn 2 🔵 P1024 › 몸통박치기 → P6 61% 급소
+turn 2 🔵 P1024 › 몸통박치기 → P6 53% 급소
 turn 3 🔴 P6 › 인파이트 → P1024 4% 효과 별로 자신 방어↓
-turn 3 🔵 P1024 › 몸통박치기 → P6 32%
+turn 3 🔵 P1024 › 몸통박치기 → P6 18%
 turn 4 🔴 P6 › 인파이트 → P1024 💥 급소 효과 별로
 ## focus 214
 Action turn=1 side=1 attacker='P36' defender='P658' move='몸통박치기' defender_hp=84 move_id=33

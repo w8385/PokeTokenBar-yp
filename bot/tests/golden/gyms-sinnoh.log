@@ -891,9 +891,9 @@ Action turn=11 side=0 attacker='P857' defender='P441' move='에어로블라스�
 ItemHeal turn=11 side=1 pokemon='P441' item='sitrus-berry' hp=53
 Action turn=11 side=1 attacker='P441' defender='P857' move='수다' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=53 move_id=448
 SendOut turn=11 side=0 pokemon='P915' member=3
-Action turn=12 side=0 attacker='P915' defender='P441' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True move_id=783
+Action turn=12 side=0 attacker='P915' defender='P441' move='투닥투닥프렌드타임' defender_hp=0 knockout=True move_id=726
 result winner=0 turns=12 remaining=((0, 0, 0, 100, None, None), (0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None))
-won=True carry=null body=17ed4e62fdead945f3e1e416015175c4a99b50f806ca013e1658d53493ccd3ce
+won=True carry=null body=87033c3344bba2b56c5ffac1e4f5611da34709f4a40d46ff289b8a3f4956704e
 ## sinnoh-4 party 1 carried null
 Action turn=1 side=1 attacker='P423' defender='P307' move='지진' multiplier=2.0 defender_hp=2 move_id=89
 Action turn=1 side=0 attacker='P307' defender='P423' move='하이퍼드릴' defender_hp=54 attacker_hp=2 move_id=887
@@ -907,28 +907,32 @@ Action turn=5 side=1 attacker='P423' defender='P857' move='파도타기' multipl
 Action turn=5 side=0 attacker='P857' defender='P423' move='성장' changes=(Change(side=0, pokemon='P857', kind='attack', stages=1), Change(side=0, pokemon='P857', kind='special_attack', stages=1)) defender_hp=54 attacker_hp=49 effect='stages' move_id=74
 Action turn=6 side=1 attacker='P423' defender='P857' move='파도타기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=54 move_id=57
 SendOut turn=6 side=0 pokemon='P915' member=3
-Action turn=7 side=0 attacker='P915' defender='P423' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True move_id=783
+Action turn=7 side=0 attacker='P915' defender='P423' move='투닥투닥프렌드타임' defender_hp=0 knockout=True move_id=726
 SendOut turn=7 side=1 pokemon='P472' member=1
-Action turn=8 side=0 attacker='P915' defender='P472' move='투닥투닥프렌드타임' defender_hp=12 move_id=726
-Action turn=8 side=1 attacker='P472' defender='P915' move='지진' defender_hp=89 attacker_hp=12 ability='multiscale' move_id=89
-Action turn=9 side=0 attacker='P915' defender='P472' move='오라휠' multiplier=0.5 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=89 move_id=783
-SendOut turn=9 side=1 pokemon='P389' member=2
-Action turn=10 side=1 attacker='P389' defender='P915' move='들이받기' changes=(Change(side=1, pokemon='P389', kind='defense', stages=-1), Change(side=1, pokemon='P389', kind='special_defense', stages=-1)) defender_hp=27 move_id=838
-Action turn=10 side=0 attacker='P915' defender='P389' move='리벤지' multiplier=0.5 defender_hp=65 attacker_hp=27 move_id=279
-Action turn=11 side=1 attacker='P389' defender='P915' move='들이받기' changes=(Change(side=1, pokemon='P389', kind='defense', stages=-1), Change(side=1, pokemon='P389', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=65 move_id=838
-SendOut turn=11 side=0 pokemon='P245' member=4
-Action turn=12 side=1 attacker='P389' defender='P245' move='들이받기' multiplier=0.5 changes=(Change(side=1, pokemon='P389', kind='defense', stages=-1), Change(side=1, pokemon='P389', kind='special_defense', stages=-1)) defender_hp=67 attacker_hp=65 move_id=838
-Action turn=12 side=0 attacker='P245' defender='P389' move='더블펀처' defender_hp=0 knockout=True hits=2 attacker_hp=67 move_id=742
-SendOut turn=12 side=1 pokemon='P473' member=3
-Action turn=13 side=1 attacker='P473' defender='P245' move='고드름침' multiplier=2.0 defender_hp=22 hits=3 move_id=333
-Action turn=13 side=0 attacker='P245' defender='P473' move='더블펀처' defender_hp=56 hits=2 attacker_hp=22 move_id=742
-Action turn=14 side=1 attacker='P473' defender='P245' move='고드름침' multiplier=2.0 defender_hp=0 knockout=True hits=2 attacker_hp=56 move_id=333
-SendOut turn=14 side=0 pokemon='P406' member=5
-Action turn=15 side=1 attacker='P473' defender='P406' move='지진' multiplier=2.0 defender_hp=45 attacker_hp=56 move_id=89
-Action turn=15 side=0 attacker='P406' defender='P473' move='악의파동' defender_hp=26 attacker_hp=45 move_id=399
-Action turn=16 side=1 attacker='P473' defender='P406' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=26 move_id=89
-result winner=1 turns=16 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 26)) statuses=((None, None, None, None, None, None), (None, None, None, None))
-won=False carry=null body=f521121235834a696f6bc6c2beab5d64b1f1ca5995f31653256589ec45b3445a
+Action turn=8 side=1 attacker='P472' defender='P915' move='지진' defender_hp=90 ability='multiscale' move_id=89
+Action turn=8 side=0 attacker='P915' defender='P472' move='오라휠' failed=True attacker_hp=90 move_id=783
+Action turn=9 side=1 attacker='P472' defender='P915' move='지진' defender_hp=68 move_id=89
+Action turn=9 side=0 attacker='P915' defender='P472' move='오라휠' failed=True attacker_hp=68 move_id=783
+Action turn=10 side=1 attacker='P472' defender='P915' move='지진' defender_hp=47 move_id=89
+Action turn=10 side=0 attacker='P915' defender='P472' move='오라휠' failed=True attacker_hp=47 move_id=783
+Action turn=11 side=1 attacker='P472' defender='P915' move='지진' defender_hp=24 move_id=89
+Action turn=11 side=0 attacker='P915' defender='P472' move='오라휠' failed=True attacker_hp=24 move_id=783
+Action turn=12 side=1 attacker='P472' defender='P915' move='지진' defender_hp=2 move_id=89
+Action turn=12 side=0 attacker='P915' defender='P472' move='오라휠' failed=True attacker_hp=2 move_id=783
+Action turn=13 side=1 attacker='P472' defender='P915' move='지진' defender_hp=0 knockout=True move_id=89
+SendOut turn=13 side=0 pokemon='P245' member=4
+Action turn=14 side=1 attacker='P472' defender='P245' move='더블윙' multiplier=2.0 defender_hp=65 hits=2 move_id=814
+Action turn=14 side=0 attacker='P245' defender='P472' move='더블펀처' defender_hp=57 hits=2 attacker_hp=65 move_id=742
+Action turn=15 side=1 attacker='P472' defender='P245' move='더블윙' multiplier=2.0 defender_hp=31 hits=2 attacker_hp=57 move_id=814
+Action turn=15 side=0 attacker='P245' defender='P472' move='더블펀처' defender_hp=13 hits=2 attacker_hp=31 move_id=742
+Action turn=16 side=1 attacker='P472' defender='P245' move='더블윙' multiplier=2.0 defender_hp=0 knockout=True hits=2 attacker_hp=13 move_id=814
+SendOut turn=16 side=0 pokemon='P406' member=5
+Action turn=17 side=1 attacker='P472' defender='P406' move='지진' multiplier=2.0 defender_hp=19 attacker_hp=13 move_id=89
+Action turn=17 side=0 attacker='P406' defender='P472' move='악의파동' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=19 move_id=399
+SendOut turn=17 side=1 pokemon='P389' member=2
+Action turn=18 side=1 attacker='P389' defender='P406' move='들이받기' multiplier=2.0 changes=(Change(side=1, pokemon='P389', kind='defense', stages=-1), Change(side=1, pokemon='P389', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=838
+result winner=1 turns=18 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 100, None)) statuses=((None, None, None, None, None, None), (None, None, None, None))
+won=False carry=null body=6b7e4d784fbaca140b380e387032313f349afec4fd294946b721d68e4ecd9e77
 ## sinnoh-5 party 1 carried null
 Action turn=1 side=1 attacker='P411' defender='P307' move='속임수' multiplier=2.0 defender_hp=0 knockout=True move_id=492
 SendOut turn=1 side=0 pokemon='P75' member=1
@@ -944,24 +948,24 @@ Action turn=6 side=1 attacker='P411' defender='P915' move='지진' defender_hp=8
 Action turn=6 side=0 attacker='P915' defender='P411' move='투닥투닥프렌드타임' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=88 move_id=726
 SendOut turn=6 side=1 pokemon='P437' member=1
 Action turn=7 side=1 attacker='P437' defender='P915' move='아이스스피너' critical=True defender_hp=56 move_id=861
-Action turn=7 side=0 attacker='P915' defender='P437' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=17 attacker_hp=56 move_id=783
-Action turn=8 side=0 attacker='P915' defender='P437' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=56 move_id=783
+Action turn=7 side=0 attacker='P915' defender='P437' move='리벤지' multiplier=2.0 defender_hp=10 attacker_hp=56 move_id=279
+Action turn=8 side=1 attacker='P437' defender='P915' move='아이스스피너' defender_hp=33 attacker_hp=10 move_id=861
+Action turn=8 side=0 attacker='P915' defender='P437' move='리벤지' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=33 move_id=279
 SendOut turn=8 side=1 pokemon='P448' member=2
-Action turn=9 side=0 attacker='P915' defender='P448' move='오라휠' changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=62 attacker_hp=56 move_id=783
-Action turn=9 side=1 attacker='P448' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P448', kind='defense', stages=-1), Change(side=1, pokemon='P448', kind='special_defense', stages=-1)) defender_hp=9 attacker_hp=62 move_id=370
-Action turn=10 side=0 attacker='P915' defender='P448' move='오라휠' changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=13 attacker_hp=9 move_id=783
-Action turn=10 side=1 attacker='P448' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P448', kind='defense', stages=-1), Change(side=1, pokemon='P448', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=13 move_id=370
-SendOut turn=10 side=0 pokemon='P245' member=4
-Action turn=11 side=1 attacker='P448' defender='P245' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P448', kind='defense', stages=-1), Change(side=1, pokemon='P448', kind='special_defense', stages=-1)) defender_hp=85 attacker_hp=13 move_id=370
-Action turn=11 side=0 attacker='P245' defender='P448' move='블라스트번' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=85 move_id=307
+Action turn=9 side=1 attacker='P448' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P448', kind='defense', stages=-1), Change(side=1, pokemon='P448', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=370
+SendOut turn=9 side=0 pokemon='P245' member=4
+Action turn=10 side=1 attacker='P448' defender='P245' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P448', kind='defense', stages=-1), Change(side=1, pokemon='P448', kind='special_defense', stages=-1)) defender_hp=86 move_id=370
+Action turn=10 side=0 attacker='P245' defender='P448' move='블라스트번' missed=True multiplier=2.0 attacker_hp=86 move_id=307
+Action turn=11 side=1 attacker='P448' defender='P245' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P448', kind='defense', stages=-1), Change(side=1, pokemon='P448', kind='special_defense', stages=-1)) defender_hp=74 move_id=370
+Action turn=11 side=0 attacker='P245' defender='P448' move='블라스트번' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=74 move_id=307
 SendOut turn=11 side=1 pokemon='P395' member=3
-Action turn=12 side=1 attacker='P395' defender='P245' move='냉동빔' multiplier=2.0 changes=(Change(side=0, pokemon='P245', kind='freeze', stages=0),) defender_hp=21 attacker_hp=90 attacker_item='life-orb' move_id=58
-Action turn=12 side=0 attacker='P245' defender='P395' move='' defender_hp=90 blocked='freeze' attacker_hp=21
-Action turn=13 side=1 attacker='P395' defender='P245' move='웨이브태클' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=72 attacker_item='life-orb' move_id=834
+Action turn=12 side=1 attacker='P395' defender='P245' move='냉동빔' multiplier=2.0 defender_hp=11 attacker_hp=90 attacker_item='life-orb' move_id=58
+Action turn=12 side=0 attacker='P245' defender='P395' move='' defender_hp=90 blocked='recharge' attacker_hp=11
+Action turn=13 side=1 attacker='P395' defender='P245' move='웨이브태클' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=76 attacker_item='life-orb' move_id=834
 SendOut turn=13 side=0 pokemon='P406' member=5
-Action turn=14 side=1 attacker='P395' defender='P406' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=62 attacker_item='life-orb' move_id=89
-result winner=1 turns=14 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 62, None)) statuses=((None, None, None, None, 'freeze', None), (None, None, None, None, None))
-won=False carry=null body=d88ab63fa36fd3b72c144b48b50c7317ca9882b077b75af2496380cf31f8824c
+Action turn=14 side=1 attacker='P395' defender='P406' move='지진' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=66 attacker_item='life-orb' move_id=89
+result winner=1 turns=14 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 66, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None))
+won=False carry=null body=767a91de4f7abaf425147ffdf367240f174d95e61ffd27e2f034a9fd086e1710
 ## sinnoh-6 party 1 carried null
 Action turn=1 side=1 attacker='P400' defender='P307' move='폭포오르기' multiplier=2.0 defender_hp=19 move_id=127
 Action turn=1 side=0 attacker='P307' defender='P400' move='나뭇잎' multiplier=0.5 defender_hp=91 attacker_hp=19 move_id=670
@@ -989,16 +993,21 @@ Action turn=9 side=1 attacker='P423' defender='P857' move='파도타기' multipl
 Action turn=9 side=0 attacker='P857' defender='P423' move='도각참' defender_hp=41 attacker_hp=47 move_id=869
 Action turn=10 side=1 attacker='P423' defender='P857' move='파도타기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=41 move_id=57
 SendOut turn=10 side=0 pokemon='P915' member=3
-Action turn=11 side=0 attacker='P915' defender='P423' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True move_id=783
+Action turn=11 side=0 attacker='P915' defender='P423' move='투닥투닥프렌드타임' defender_hp=0 knockout=True move_id=726
 SendOut turn=11 side=1 pokemon='P419' member=3
-Action turn=12 side=0 attacker='P915' defender='P419' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=40 move_id=783
-Action turn=12 side=1 attacker='P419' defender='P915' move='웨이브태클' recoil=True defender_hp=77 attacker_hp=20 ability='multiscale' attacker_item='life-orb' move_id=834
-Action turn=13 side=0 attacker='P915' defender='P419' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=77 move_id=783
+Action turn=12 side=1 attacker='P419' defender='P915' move='웨이브태클' recoil=True defender_hp=77 attacker_hp=81 ability='multiscale' attacker_item='life-orb' move_id=834
+Action turn=12 side=0 attacker='P915' defender='P419' move='리벤지' multiplier=2.0 defender_hp=16 attacker_hp=77 move_id=279
+Action turn=13 side=1 attacker='P419' defender='P915' move='아이스스피너' defender_hp=45 attacker_hp=6 attacker_item='life-orb' move_id=861
+Action turn=13 side=0 attacker='P915' defender='P419' move='리벤지' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=45 move_id=279
 SendOut turn=13 side=1 pokemon='P395' member=4
-Action turn=14 side=0 attacker='P915' defender='P395' move='투닥투닥프렌드타임' multiplier=2.0 defender_hp=1 attacker_hp=77 defender_item='focus-sash' move_id=726
-Action turn=14 side=1 attacker='P395' defender='P915' move='웨이브태클' recoil=True defender_hp=49 attacker_fainted=True attacker_hp=0 move_id=834
-result winner=0 turns=14 remaining=((0, 0, 0, 49, None, None), (0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None))
-won=True carry=null body=74e54f4af6887cf53d1a3311ee06de204326929b7d4f1b5a8e7142abf6e93d6e
+Action turn=14 side=1 attacker='P395' defender='P915' move='웨이브태클' recoil=True defender_hp=21 attacker_hp=90 move_id=834
+Action turn=14 side=0 attacker='P915' defender='P395' move='리벤지' multiplier=0.5 defender_hp=62 attacker_hp=21 move_id=279
+Action turn=15 side=1 attacker='P395' defender='P915' move='웨이브태클' recoil=True defender_hp=0 knockout=True attacker_hp=53 move_id=834
+SendOut turn=15 side=0 pokemon='P245' member=4
+Action turn=16 side=1 attacker='P395' defender='P245' move='냉동빔' multiplier=2.0 defender_hp=52 attacker_hp=53 move_id=58
+Action turn=16 side=0 attacker='P245' defender='P395' move='더블펀처' multiplier=2.0 defender_hp=0 knockout=True hits=2 attacker_hp=52 move_id=742
+result winner=0 turns=16 remaining=((0, 0, 0, 0, 52, None), (0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None))
+won=True carry=null body=123655a4f7b314224ce6b3adfed89813c49bbe02c6fbb5976ed862710ac493d0
 ## sinnoh-7 party 1 carried null
 Action turn=1 side=0 attacker='P307' defender='P479' move='하이퍼드릴' defender_hp=41 move_id=887
 Action turn=1 side=1 attacker='P479' defender='P307' move='섀도볼' multiplier=2.0 defender_hp=51 attacker_hp=41 move_id=247
@@ -1071,10 +1080,21 @@ Action turn=28 side=1 attacker='P426' defender='P915' move='10만볼트' defende
 Action turn=28 side=0 attacker='P915' defender='P426' move='리벤지' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=59 move_id=279
 SendOut turn=28 side=1 pokemon='P477' member=5
 Action turn=29 side=1 attacker='P477' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=26 move_id=280
-Action turn=29 side=0 attacker='P915' defender='P477' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=34 attacker_hp=26 move_id=783
-Action turn=30 side=0 attacker='P915' defender='P477' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=26 move_id=783
-result winner=0 turns=30 remaining=((0, 0, 0, 26, None, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, 'paralysis', None, None), (None, None, None, None, None, None))
-won=True carry=null body=c2dd0eaf318e6fc312a237e4d64c5fec44494ba9c2755a3007d76eaa6211538c
+Action turn=29 side=0 attacker='P915' defender='P477' move='리벤지' multiplier=0.5 defender_hp=82 attacker_hp=26 move_id=279
+Action turn=30 side=1 attacker='P477' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=82 move_id=280
+SendOut turn=30 side=0 pokemon='P245' member=4
+Action turn=31 side=1 attacker='P477' defender='P245' move='냉동펀치' multiplier=2.0 defender_hp=64 attacker_hp=82 move_id=8
+Action turn=31 side=0 attacker='P245' defender='P477' move='더블펀처' defender_hp=51 hits=2 attacker_hp=64 move_id=742
+Action turn=32 side=1 attacker='P477' defender='P245' move='냉동펀치' multiplier=2.0 defender_hp=28 attacker_hp=51 move_id=8
+Action turn=32 side=0 attacker='P245' defender='P477' move='더블펀처' defender_hp=19 hits=2 attacker_hp=28 move_id=742
+Action turn=33 side=1 attacker='P477' defender='P245' move='냉동펀치' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=19 move_id=8
+SendOut turn=33 side=0 pokemon='P406' member=5
+Action turn=34 side=0 attacker='P406' defender='P477' move='프리즈볼트' defender_hp=19 effect='charge-turn' move_id=553
+Action turn=34 side=1 attacker='P477' defender='P406' move='지진' multiplier=2.0 defender_hp=32 attacker_hp=19 move_id=89
+Action turn=35 side=0 attacker='P406' defender='P477' move='프리즈볼트' missed=True multiplier=2.0 defender_hp=19 attacker_hp=32 move_id=553
+Action turn=35 side=1 attacker='P477' defender='P406' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=19 move_id=89
+result winner=1 turns=35 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 19)) statuses=((None, None, None, 'paralysis', None, None), (None, None, None, None, None, None))
+won=False carry=null body=e0f24d7c1356414b38e805da35c5027af84017f6333262e1282d1325ba39177c
 ## sinnoh-8 party 1 carried null
 Action turn=1 side=0 attacker='P307' defender='P451' move='하이퍼드릴' defender_hp=54 move_id=887
 Action turn=1 side=1 attacker='P451' defender='P307' move='깨물어부수기' multiplier=2.0 defender_hp=62 attacker_hp=54 move_id=242
@@ -1114,23 +1134,23 @@ ItemHeal turn=15 side=1 pokemon='P414' item='sitrus-berry' hp=60
 Action turn=16 side=1 attacker='P414' defender='P915' move='벌레의야단법석' multiplier=2.0 defender_hp=41 attacker_hp=60 move_id=405
 Action turn=16 side=0 attacker='P915' defender='P414' move='리벤지' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=41 move_id=279
 SendOut turn=16 side=1 pokemon='P416' member=4
-Action turn=17 side=0 attacker='P915' defender='P416' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=41 move_id=783
-SendOut turn=17 side=1 pokemon='P469' member=5
-Action turn=18 side=0 attacker='P915' defender='P469' move='오라휠' changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=60 attacker_hp=41 move_id=783
-Action turn=18 side=1 attacker='P469' defender='P915' move='벌레의야단법석' multiplier=2.0 defender_hp=9 attacker_hp=60 move_id=405
-Action turn=19 side=0 attacker='P915' defender='P469' move='오라휠' changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=22 attacker_hp=9 move_id=783
-Action turn=19 side=1 attacker='P469' defender='P915' move='벌레의야단법석' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=22 move_id=405
-SendOut turn=19 side=0 pokemon='P245' member=4
-Action turn=20 side=1 attacker='P469' defender='P245' move='에어슬래시' multiplier=2.0 defender_hp=62 attacker_hp=22 move_id=403
-Action turn=20 side=0 attacker='P245' defender='P469' move='더블펀처' multiplier=0.5 defender_hp=4 hits=2 attacker_hp=62 move_id=742
-Action turn=21 side=1 attacker='P469' defender='P245' move='에어슬래시' multiplier=2.0 defender_hp=27 attacker_hp=4 move_id=403
-Action turn=21 side=0 attacker='P245' defender='P469' move='' defender_hp=4 blocked='flinch' attacker_hp=27
-Action turn=22 side=1 attacker='P469' defender='P245' move='에어슬래시' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=4 move_id=403
-SendOut turn=22 side=0 pokemon='P406' member=5
-Action turn=23 side=1 attacker='P469' defender='P406' move='섀도볼' multiplier=2.0 changes=(Change(side=0, pokemon='P406', kind='special_defense', stages=-1),) defender_hp=40 attacker_hp=4 move_id=247
-Action turn=23 side=0 attacker='P406' defender='P469' move='악의파동' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=40 move_id=399
-result winner=0 turns=23 remaining=((0, 0, 0, 0, 0, 40), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
-won=True carry=null body=3b64b01f6fdc3508a1ff45b92a352b8d229a7a3bafcfa48a2d66117f9b26c6b7
+Action turn=17 side=1 attacker='P416' defender='P915' move='벌레의야단법석' multiplier=2.0 defender_hp=11 move_id=405
+Action turn=17 side=0 attacker='P915' defender='P416' move='리벤지' multiplier=0.5 defender_hp=68 attacker_hp=11 move_id=279
+Action turn=18 side=1 attacker='P416' defender='P915' move='벌레의야단법석' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=68 move_id=405
+SendOut turn=18 side=0 pokemon='P245' member=4
+Action turn=19 side=1 attacker='P416' defender='P245' move='폭풍' multiplier=2.0 changes=(Change(side=0, pokemon='P245', kind='confusion', stages=0),) defender_hp=58 attacker_hp=68 move_id=542
+Action turn=19 side=0 attacker='P245' defender='P416' move='' defender_hp=68 blocked='confusion' attacker_hp=49
+Action turn=20 side=1 attacker='P416' defender='P245' move='폭풍' multiplier=2.0 defender_hp=9 attacker_hp=68 move_id=542
+Action turn=20 side=0 attacker='P245' defender='P416' move='더블펀처' defender_hp=13 recovered=('confusion',) hits=2 attacker_hp=9 move_id=742
+Action turn=21 side=1 attacker='P416' defender='P245' move='폭풍' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=13 move_id=542
+SendOut turn=21 side=0 pokemon='P406' member=5
+Action turn=22 side=0 attacker='P406' defender='P416' move='브레이크클로' defender_hp=0 knockout=True move_id=306
+SendOut turn=22 side=1 pokemon='P469' member=5
+Action turn=23 side=1 attacker='P469' defender='P406' move='섀도볼' multiplier=2.0 changes=(Change(side=0, pokemon='P406', kind='special_defense', stages=-1),) defender_hp=39 move_id=247
+Action turn=23 side=0 attacker='P406' defender='P469' move='악의파동' multiplier=2.0 defender_hp=59 attacker_hp=39 move_id=399
+Action turn=24 side=1 attacker='P469' defender='P406' move='섀도볼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=59 move_id=247
+result winner=1 turns=24 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 59)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
+won=False carry=null body=3e92b18ad4550d7afd07590f51090a0e7b1b3797727524a47f614eaec04863e5
 ## sinnoh-elite-1 party 1 carried null
 Action turn=1 side=0 attacker='P307' defender='P405' move='하이퍼드릴' defender_hp=30 move_id=887
 Action turn=1 side=1 attacker='P405' defender='P307' move='썬더다이브' defender_hp=70 attacker_hp=30 move_id=916
@@ -1159,23 +1179,25 @@ SendOut turn=11 side=1 pokemon='P466' member=4
 Action turn=12 side=1 attacker='P466' defender='P857' move='냉동펀치' multiplier=2.0 defender_hp=0 knockout=True move_id=8
 SendOut turn=12 side=0 pokemon='P915' member=3
 Action turn=13 side=1 attacker='P466' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=87 ability='multiscale' move_id=280
-Action turn=13 side=0 attacker='P915' defender='P466' move='오라휠' changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=66 attacker_hp=87 move_id=783
-Action turn=14 side=0 attacker='P915' defender='P466' move='오라휠' changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=33 attacker_hp=87 move_id=783
-Action turn=14 side=1 attacker='P466' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=59 attacker_hp=33 move_id=280
-Action turn=15 side=0 attacker='P915' defender='P466' move='오라휠' changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=59 move_id=783
+Action turn=13 side=0 attacker='P915' defender='P466' move='리벤지' defender_hp=63 attacker_hp=87 move_id=279
+Action turn=14 side=1 attacker='P466' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=59 attacker_hp=63 move_id=280
+Action turn=14 side=0 attacker='P915' defender='P466' move='리벤지' defender_hp=27 attacker_hp=59 move_id=279
+Action turn=15 side=1 attacker='P466' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=30 attacker_hp=27 move_id=280
+Action turn=15 side=0 attacker='P915' defender='P466' move='리벤지' defender_hp=0 knockout=True attacker_hp=30 move_id=279
 SendOut turn=15 side=1 pokemon='P467' member=5
-Action turn=16 side=0 attacker='P915' defender='P467' move='투닥투닥프렌드타임' multiplier=2.0 defender_hp=24 attacker_hp=59 move_id=726
-Action turn=16 side=1 attacker='P467' defender='P915' move='기합구슬' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=14 attacker_item='life-orb' move_id=411
-SendOut turn=16 side=0 pokemon='P245' member=4
-Action turn=17 side=1 attacker='P467' defender='P245' move='오버히트' multiplier=2.0 changes=(Change(side=1, pokemon='P467', kind='special_attack', stages=-2),) defender_hp=0 knockout=True attacker_hp=4 attacker_item='life-orb' move_id=315
-SendOut turn=17 side=0 pokemon='P406' member=5
-Action turn=18 side=1 attacker='P467' defender='P406' move='지진' multiplier=2.0 defender_hp=23 attacker_fainted=True attacker_hp=0 attacker_item='life-orb' move_id=89
-result winner=0 turns=18 remaining=((0, 0, 0, 0, 0, 23), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
-won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 23, "status": null}] body=3250d314939a35e77084b48085ff3f8835409ab5d39f98ce42220cd58a50f9db
-## sinnoh-elite-2 party 1 carried [{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 23, "status": null}]
-Action turn=1 side=1 attacker='P452' defender='P406' move='지진' multiplier=2.0 defender_hp=0 knockout=True move_id=89
-result winner=1 turns=1 remaining=((0,), (100, None, None, None, None, None)) statuses=((None,), (None, None, None, None, None, None))
-won=False carry=null body=403b7831b296b9bb4ac2bea76e777c1d64e77bc6902a7970a00aa4b5ce130569
+Action turn=16 side=0 attacker='P915' defender='P467' move='투닥투닥프렌드타임' multiplier=2.0 defender_hp=14 attacker_hp=30 move_id=726
+Action turn=16 side=1 attacker='P467' defender='P915' move='기합구슬' missed=True multiplier=2.0 defender_hp=30 attacker_hp=14 move_id=411
+Action turn=17 side=1 attacker='P467' defender='P915' move='기합구슬' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=4 attacker_item='life-orb' move_id=411
+SendOut turn=17 side=0 pokemon='P245' member=4
+Action turn=18 side=1 attacker='P467' defender='P245' move='오버히트' multiplier=2.0 changes=(Change(side=1, pokemon='P467', kind='special_attack', stages=-2),) defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 attacker_item='life-orb' move_id=315
+result winner=0 turns=18 remaining=((0, 0, 0, 0, 0, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
+won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 100, "status": null}] body=366215e8cf0a9ca9811d49c6b1996b79ecaff3b2b760ccfee3d6caac7dce0ca7
+## sinnoh-elite-2 party 1 carried [{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 100, "status": null}]
+Action turn=1 side=1 attacker='P452' defender='P406' move='지진' multiplier=2.0 defender_hp=12 move_id=89
+Action turn=1 side=0 attacker='P406' defender='P452' move='브레이크클로' defender_hp=75 attacker_hp=12 move_id=306
+Action turn=2 side=1 attacker='P452' defender='P406' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=75 move_id=89
+result winner=1 turns=2 remaining=((0,), (75, None, None, None, None, None)) statuses=((None,), (None, None, None, None, None, None))
+won=False carry=null body=f36e99ca6b1af6d78fdf9cc89aa3216335f5f5855106a6ceb5780637b5fef370
 ## sinnoh-elite-3 party 1 carried null
 Action turn=1 side=1 attacker='P461' defender='P307' move='속임수' multiplier=2.0 defender_hp=0 knockout=True move_id=492
 SendOut turn=1 side=0 pokemon='P75' member=1
@@ -1204,27 +1226,48 @@ Action turn=10 side=1 attacker='P471' defender='P915' move='냉동빔' defender_
 Action turn=11 side=1 attacker='P471' defender='P915' move='냉동빔' defender_hp=53 attacker_hp=21 move_id=58
 Action turn=11 side=0 attacker='P915' defender='P471' move='리벤지' defender_hp=0 knockout=True attacker_hp=53 move_id=279
 SendOut turn=11 side=1 pokemon='P477' member=4
-Action turn=12 side=0 attacker='P915' defender='P477' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=36 attacker_hp=53 move_id=783
-Action turn=12 side=1 attacker='P477' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=21 attacker_hp=36 move_id=280
-Action turn=13 side=0 attacker='P915' defender='P477' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=21 move_id=783
-SendOut turn=13 side=1 pokemon='P473' member=5
-Action turn=14 side=0 attacker='P915' defender='P473' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=13 attacker_hp=21 move_id=783
-Action turn=14 side=1 attacker='P473' defender='P915' move='고드름침' defender_hp=2 hits=3 attacker_hp=13 move_id=333
-Action turn=15 side=0 attacker='P915' defender='P473' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=2 move_id=783
-result winner=0 turns=15 remaining=((0, 0, 0, 2, None, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), ('freeze', None, None, None, None, None))
-won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 2, "status": null}, {"hp": 100, "status": null}, {"hp": 100, "status": null}] body=f4123230b5a925e2d95913ca123b4aec639586354570f5193c32852abc6d1394
-## sinnoh-elite-4 party 1 carried [{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 2, "status": null}, {"hp": 100, "status": null}, {"hp": 100, "status": null}]
-Action turn=1 side=1 attacker='P463' defender='P915' move='기합구슬' multiplier=2.0 defender_hp=0 knockout=True move_id=411
-SendOut turn=1 side=0 pokemon='P245' member=1
-Action turn=2 side=1 attacker='P463' defender='P245' move='냉동빔' multiplier=2.0 critical=True defender_hp=4 move_id=58
-Action turn=2 side=0 attacker='P245' defender='P463' move='더블펀처' defender_hp=70 hits=2 attacker_hp=4 move_id=742
-Action turn=3 side=1 attacker='P463' defender='P245' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=70 move_id=58
-SendOut turn=3 side=0 pokemon='P406' member=2
-Action turn=4 side=1 attacker='P463' defender='P406' move='지진' multiplier=2.0 defender_hp=1 attacker_hp=70 move_id=89
-Action turn=4 side=0 attacker='P406' defender='P463' move='프리즈볼트' defender_hp=70 attacker_hp=1 effect='charge-turn' move_id=553
-Action turn=5 side=1 attacker='P463' defender='P406' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=70 move_id=89
-result winner=1 turns=5 remaining=((0, 0, 0), (70, None, None, None, None, None)) statuses=((None, None, None), (None, None, None, None, None, None))
-won=False carry=null body=3a798a0f07f1ede13c7923cae9bc801aa355ba7e516bdd6190277d0ae7a70fc2
+Action turn=12 side=1 attacker='P477' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=19 move_id=280
+Action turn=12 side=0 attacker='P915' defender='P477' move='리벤지' multiplier=0.5 defender_hp=84 attacker_hp=19 move_id=279
+Action turn=13 side=1 attacker='P477' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=84 move_id=280
+SendOut turn=13 side=0 pokemon='P245' member=4
+Action turn=14 side=1 attacker='P477' defender='P245' move='냉동펀치' multiplier=2.0 critical=True defender_hp=42 attacker_hp=84 move_id=8
+Action turn=14 side=0 attacker='P245' defender='P477' move='더블펀처' defender_hp=54 hits=2 attacker_hp=42 move_id=742
+Action turn=15 side=1 attacker='P477' defender='P245' move='냉동펀치' multiplier=2.0 defender_hp=3 attacker_hp=54 move_id=8
+Action turn=15 side=0 attacker='P245' defender='P477' move='더블펀처' defender_hp=22 hits=2 attacker_hp=3 move_id=742
+Action turn=16 side=1 attacker='P477' defender='P245' move='냉동펀치' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=22 move_id=8
+SendOut turn=16 side=0 pokemon='P406' member=5
+Action turn=17 side=0 attacker='P406' defender='P477' move='프리즈볼트' defender_hp=22 effect='charge-turn' move_id=553
+Action turn=17 side=1 attacker='P477' defender='P406' move='지진' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=22 move_id=89
+result winner=1 turns=17 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 22, None)) statuses=((None, None, None, None, None, None), ('freeze', None, None, None, None, None))
+won=False carry=null body=2740ac33710f34a0bf61122191d0641a61c502ae547cd44f6750933315fae42d
+## sinnoh-elite-4 party 1 carried null
+Action turn=1 side=1 attacker='P463' defender='P307' move='지진' multiplier=2.0 defender_hp=0 knockout=True move_id=89
+SendOut turn=1 side=0 pokemon='P75' member=1
+Action turn=2 side=1 attacker='P463' defender='P75' move='지진' multiplier=2.0 critical=True defender_hp=0 knockout=True move_id=89
+SendOut turn=2 side=0 pokemon='P857' member=2
+Action turn=3 side=1 attacker='P463' defender='P857' move='냉동빔' multiplier=2.0 defender_hp=13 move_id=58
+Action turn=3 side=0 attacker='P857' defender='P463' move='성장' changes=(Change(side=0, pokemon='P857', kind='attack', stages=1), Change(side=0, pokemon='P857', kind='special_attack', stages=1)) attacker_hp=13 effect='stages' move_id=74
+Action turn=4 side=1 attacker='P463' defender='P857' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True move_id=58
+SendOut turn=4 side=0 pokemon='P915' member=3
+Action turn=5 side=1 attacker='P463' defender='P915' move='기합구슬' missed=True multiplier=2.0 move_id=411
+Action turn=5 side=0 attacker='P915' defender='P463' move='투닥투닥프렌드타임' defender_hp=42 move_id=726
+Action turn=6 side=1 attacker='P463' defender='P915' move='기합구슬' missed=True multiplier=2.0 attacker_hp=42 move_id=411
+Action turn=6 side=0 attacker='P915' defender='P463' move='오라휠' defender_hp=42 failed=True move_id=783
+Action turn=7 side=1 attacker='P463' defender='P915' move='기합구슬' multiplier=2.0 defender_hp=72 attacker_hp=42 ability='multiscale' move_id=411
+Action turn=7 side=0 attacker='P915' defender='P463' move='오라휠' defender_hp=42 failed=True attacker_hp=72 move_id=783
+Action turn=8 side=1 attacker='P463' defender='P915' move='기합구슬' missed=True multiplier=2.0 defender_hp=72 attacker_hp=42 move_id=411
+Action turn=8 side=0 attacker='P915' defender='P463' move='오라휠' defender_hp=42 failed=True attacker_hp=72 move_id=783
+Action turn=9 side=1 attacker='P463' defender='P915' move='기합구슬' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='special_defense', stages=-1),) defender_hp=15 attacker_hp=42 move_id=411
+Action turn=9 side=0 attacker='P915' defender='P463' move='오라휠' defender_hp=42 failed=True attacker_hp=15 move_id=783
+Action turn=10 side=1 attacker='P463' defender='P915' move='냉동빔' defender_hp=0 knockout=True attacker_hp=42 move_id=58
+SendOut turn=10 side=0 pokemon='P245' member=4
+Action turn=11 side=1 attacker='P463' defender='P245' move='냉동빔' multiplier=2.0 defender_hp=34 attacker_hp=42 move_id=58
+Action turn=11 side=0 attacker='P245' defender='P463' move='더블펀처' defender_hp=12 hits=2 attacker_hp=34 move_id=742
+Action turn=12 side=1 attacker='P463' defender='P245' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=12 move_id=58
+SendOut turn=12 side=0 pokemon='P406' member=5
+Action turn=13 side=1 attacker='P463' defender='P406' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=12 move_id=89
+result winner=1 turns=13 remaining=((0, 0, 0, 0, 0, 0), (12, None, None, None, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
+won=False carry=null body=db3425fd9c8031640a5372893ce9020eb350b9a36c67ce412087f83af74f71a1
 ## sinnoh-champion party 1 carried null
 MegaEvolution turn=1 side=1 pokemon='P448' ability='승리의별' form_id=10059
 Action turn=1 side=1 attacker='P448' defender='P307' move='지진' multiplier=2.0 defender_hp=37 move_id=89
@@ -1252,29 +1295,29 @@ Action turn=10 side=1 attacker='P468' defender='P915' move='매지컬샤인' mul
 Action turn=11 side=1 attacker='P468' defender='P915' move='매지컬샤인' multiplier=2.0 defender_hp=34 attacker_hp=2 move_id=605
 Action turn=11 side=0 attacker='P915' defender='P468' move='리벤지' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=34 move_id=279
 SendOut turn=11 side=1 pokemon='P392' member=3
-Action turn=12 side=0 attacker='P915' defender='P392' move='오라휠' multiplier=0.5 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=77 attacker_hp=34 move_id=783
-Action turn=12 side=1 attacker='P392' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P392', kind='defense', stages=-1), Change(side=1, pokemon='P392', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=77 move_id=370
+Action turn=12 side=1 attacker='P392' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P392', kind='defense', stages=-1), Change(side=1, pokemon='P392', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=370
 SendOut turn=12 side=0 pokemon='P245' member=4
-Action turn=13 side=1 attacker='P392' defender='P245' move='플레어드라이브' multiplier=2.0 recoil=True defender_hp=47 attacker_hp=56 move_id=394
-Action turn=13 side=0 attacker='P245' defender='P392' move='더블펀처' defender_hp=0 knockout=True hits=2 attacker_hp=47 move_id=742
-SendOut turn=13 side=1 pokemon='P407' member=4
-Action turn=14 side=1 attacker='P407' defender='P245' move='꽃잎댄스' changes=(Change(side=1, pokemon='P407', kind='rampage', stages=0),) defender_hp=9 move_id=80
-Action turn=14 side=0 attacker='P245' defender='P407' move='블라스트번' missed=True multiplier=2.0 attacker_hp=9 move_id=307
-Action turn=15 side=1 attacker='P407' defender='P245' move='꽃잎댄스' defender_hp=0 knockout=True move_id=80
-SendOut turn=15 side=0 pokemon='P406' member=5
-Action turn=16 side=0 attacker='P406' defender='P407' move='프리즈볼트' effect='charge-turn' move_id=553
-Action turn=16 side=1 attacker='P407' defender='P406' move='꽃잎댄스' multiplier=0.5 changes=(Change(side=1, pokemon='P407', kind='fatigue', stages=0),) defender_hp=69 move_id=80
-AbilityAct turn=16 side=0 pokemon='P406' ability='wandering-spirit' foe='P407' effect='swap'
-Action turn=17 side=0 attacker='P406' defender='P407' move='프리즈볼트' multiplier=2.0 changes=(Change(side=1, pokemon='P407', kind='paralysis', stages=0),) defender_hp=30 attacker_hp=69 move_id=553
-Action turn=17 side=1 attacker='P407' defender='P406' move='' defender_hp=69 blocked='confusion' attacker_hp=22
-Action turn=18 side=0 attacker='P406' defender='P407' move='프리즈볼트' defender_hp=22 attacker_hp=69 effect='charge-turn' move_id=553
-Action turn=18 side=1 attacker='P407' defender='P406' move='섀도볼' multiplier=2.0 defender_hp=1 recovered=('confusion',) attacker_hp=22 move_id=247
-Action turn=19 side=0 attacker='P406' defender='P407' move='프리즈볼트' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=1 move_id=553
-SendOut turn=19 side=1 pokemon='P485' member=5
-Action turn=20 side=0 attacker='P406' defender='P485' move='프리즈볼트' attacker_hp=1 effect='charge-turn' move_id=553
-Action turn=20 side=1 attacker='P485' defender='P406' move='대지의힘' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=90 attacker_item='life-orb' move_id=414
-result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 90, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, 'paralysis', None, None))
-won=False carry=null body=e6e81a7d6b388ace8604231274b8f52477f64ae1fcdbfac217d32a692b8f18a2
+Action turn=13 side=1 attacker='P392' defender='P245' move='플레어드라이브' multiplier=2.0 recoil=True defender_hp=55 attacker_hp=81 move_id=394
+Action turn=13 side=0 attacker='P245' defender='P392' move='더블펀처' defender_hp=21 hits=2 attacker_hp=55 move_id=742
+Action turn=14 side=1 attacker='P392' defender='P245' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P392', kind='defense', stages=-1), Change(side=1, pokemon='P392', kind='special_defense', stages=-1)) defender_hp=43 attacker_hp=21 move_id=370
+Action turn=14 side=0 attacker='P245' defender='P392' move='더블펀처' defender_hp=0 knockout=True attacker_hp=43 move_id=742
+SendOut turn=14 side=1 pokemon='P407' member=4
+Action turn=15 side=1 attacker='P407' defender='P245' move='꽃잎댄스' changes=(Change(side=1, pokemon='P407', kind='rampage', stages=0),) defender_hp=6 move_id=80
+Action turn=15 side=0 attacker='P245' defender='P407' move='블라스트번' multiplier=2.0 defender_hp=33 attacker_hp=6 move_id=307
+Action turn=16 side=1 attacker='P407' defender='P245' move='꽃잎댄스' changes=(Change(side=1, pokemon='P407', kind='fatigue', stages=0),) defender_hp=0 knockout=True attacker_hp=33 move_id=80
+SendOut turn=16 side=0 pokemon='P406' member=5
+Action turn=17 side=0 attacker='P406' defender='P407' move='프리즈볼트' defender_hp=33 effect='charge-turn' move_id=553
+Action turn=17 side=1 attacker='P407' defender='P406' move='' blocked='confusion' attacker_hp=25
+Action turn=18 side=0 attacker='P406' defender='P407' move='프리즈볼트' missed=True multiplier=2.0 defender_hp=25 move_id=553
+Action turn=18 side=1 attacker='P407' defender='P406' move='' blocked='confusion' attacker_hp=16
+Action turn=19 side=0 attacker='P406' defender='P407' move='프리즈볼트' defender_hp=16 effect='charge-turn' move_id=553
+Action turn=19 side=1 attacker='P407' defender='P406' move='섀도볼' multiplier=2.0 defender_hp=31 attacker_hp=16 move_id=247
+Action turn=20 side=0 attacker='P406' defender='P407' move='프리즈볼트' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=31 move_id=553
+SendOut turn=20 side=1 pokemon='P485' member=5
+Action turn=21 side=0 attacker='P406' defender='P485' move='프리즈볼트' attacker_hp=31 effect='charge-turn' move_id=553
+Action turn=21 side=1 attacker='P485' defender='P406' move='대지의힘' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=90 attacker_item='life-orb' move_id=414
+result winner=1 turns=21 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 90, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None, None))
+won=False carry=null body=2d762c673f6dd19a3d7339a9a4d982dc770edb47d7e55bc709eab89bec38dab2
 ## sinnoh-hideout-1 party 1 carried null
 Action turn=1 side=0 attacker='P307' defender='P413' move='하이퍼드릴' defender_hp=61 move_id=887
 Action turn=1 side=1 attacker='P413' defender='P307' move='섀도볼' multiplier=2.0 defender_hp=53 attacker_hp=61 move_id=247
@@ -1313,25 +1356,25 @@ Action turn=15 side=1 attacker='P435' defender='P857' move='속임수' critical=
 SendOut turn=15 side=0 pokemon='P915' member=3
 Action turn=16 side=0 attacker='P915' defender='P435' move='투닥투닥프렌드타임' defender_hp=0 knockout=True move_id=726
 SendOut turn=16 side=1 pokemon='P454' member=4
-Action turn=17 side=0 attacker='P915' defender='P454' move='오라휠' multiplier=0.5 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=83 move_id=783
-Action turn=17 side=1 attacker='P454' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P454', kind='defense', stages=-1), Change(side=1, pokemon='P454', kind='special_defense', stages=-1)) defender_hp=78 attacker_hp=83 ability='multiscale' move_id=370
-Action turn=18 side=0 attacker='P915' defender='P454' move='오라휠' multiplier=0.5 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=59 attacker_hp=78 move_id=783
-Action turn=18 side=1 attacker='P454' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P454', kind='defense', stages=-1), Change(side=1, pokemon='P454', kind='special_defense', stages=-1)) defender_hp=36 attacker_hp=59 move_id=370
-Action turn=19 side=0 attacker='P915' defender='P454' move='오라휠' multiplier=0.5 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=26 attacker_hp=36 move_id=783
-Action turn=19 side=1 attacker='P454' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P454', kind='defense', stages=-1), Change(side=1, pokemon='P454', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=26 move_id=370
+Action turn=17 side=0 attacker='P915' defender='P454' move='오라휠' failed=True move_id=783
+Action turn=17 side=1 attacker='P454' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P454', kind='defense', stages=-1), Change(side=1, pokemon='P454', kind='special_defense', stages=-1)) defender_hp=76 ability='multiscale' move_id=370
+Action turn=18 side=0 attacker='P915' defender='P454' move='오라휠' failed=True attacker_hp=76 move_id=783
+Action turn=18 side=1 attacker='P454' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P454', kind='defense', stages=-1), Change(side=1, pokemon='P454', kind='special_defense', stages=-1)) defender_hp=32 move_id=370
+Action turn=19 side=0 attacker='P915' defender='P454' move='오라휠' failed=True attacker_hp=32 move_id=783
+Action turn=19 side=1 attacker='P454' defender='P915' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P454', kind='defense', stages=-1), Change(side=1, pokemon='P454', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=370
 SendOut turn=19 side=0 pokemon='P245' member=4
-Action turn=20 side=1 attacker='P454' defender='P245' move='속임수' defender_hp=80 attacker_hp=26 move_id=492
-Action turn=20 side=0 attacker='P245' defender='P454' move='블라스트번' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=80 move_id=307
-SendOut turn=20 side=1 pokemon='P411' member=5
-Action turn=21 side=1 attacker='P411' defender='P245' move='속임수' defender_hp=46 move_id=492
-Action turn=21 side=0 attacker='P245' defender='P411' move='' blocked='recharge' attacker_hp=46
-Action turn=22 side=1 attacker='P411' defender='P245' move='속임수' defender_hp=15 move_id=492
-Action turn=22 side=0 attacker='P245' defender='P411' move='더블펀처' defender_hp=63 hits=2 attacker_hp=15 move_id=742
-Action turn=23 side=1 attacker='P411' defender='P245' move='속임수' defender_hp=0 knockout=True attacker_hp=63 move_id=492
+Action turn=20 side=1 attacker='P454' defender='P245' move='속임수' defender_hp=81 move_id=492
+Action turn=20 side=0 attacker='P245' defender='P454' move='블라스트번' multiplier=2.0 defender_hp=1 attacker_hp=81 defender_item='focus-sash' move_id=307
+Action turn=21 side=1 attacker='P454' defender='P245' move='속임수' defender_hp=60 attacker_hp=1 move_id=492
+Action turn=21 side=0 attacker='P245' defender='P454' move='' defender_hp=1 blocked='recharge' attacker_hp=60
+Action turn=22 side=1 attacker='P454' defender='P245' move='속임수' critical=True defender_hp=28 attacker_hp=1 move_id=492
+Action turn=22 side=0 attacker='P245' defender='P454' move='블라스트번' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=28 move_id=307
+SendOut turn=22 side=1 pokemon='P411' member=5
+Action turn=23 side=1 attacker='P411' defender='P245' move='속임수' defender_hp=0 knockout=True move_id=492
 SendOut turn=23 side=0 pokemon='P406' member=5
-Action turn=24 side=1 attacker='P411' defender='P406' move='속임수' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=63 move_id=492
-result winner=1 turns=24 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 63)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
-won=False carry=null body=81e5cdcf7d92405a9164cd93e4c7495035ab99d6e340bc54c35f6705fa897829
+Action turn=24 side=1 attacker='P411' defender='P406' move='속임수' multiplier=2.0 defender_hp=0 knockout=True move_id=492
+result winner=1 turns=24 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 100)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
+won=False carry=null body=93080aaf2f62aa1d1b1d7295c622870ec85f5b09b11eecb746bbd983ec499bf9
 ## sinnoh-hideout-2 party 1 carried null
 Action turn=1 side=0 attacker='P307' defender='P441' move='하이퍼드릴' critical=True defender_hp=23 move_id=887
 Action turn=1 side=1 attacker='P441' defender='P307' move='유턴' defender_hp=72 attacker_hp=23 pivoted=True move_id=369
@@ -1381,30 +1424,30 @@ Action turn=20 side=0 attacker='P915' defender='P411' move='리벤지' multiplie
 Action turn=21 side=1 attacker='P411' defender='P915' move='지진' defender_hp=60 attacker_hp=26 move_id=89
 Action turn=21 side=0 attacker='P915' defender='P411' move='리벤지' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=60 move_id=279
 SendOut turn=21 side=1 pokemon='P441' member=0
-Action turn=22 side=0 attacker='P915' defender='P441' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=60 move_id=783
-result winner=0 turns=22 remaining=((0, 0, 0, 60, None, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
-won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 60, "status": null}, {"hp": 100, "status": null}, {"hp": 100, "status": null}] body=13f94755e8bc50204418cd2a76e14df11adf269002afad2b531f2ec57c24c7f1
-## sinnoh-hideout-3 party 1 carried [{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 60, "status": null}, {"hp": 100, "status": null}, {"hp": 100, "status": null}]
-Action turn=1 side=0 attacker='P915' defender='P435' move='투닥투닥프렌드타임' defender_hp=23 attacker_hp=60 move_id=726
-Action turn=1 side=1 attacker='P435' defender='P915' move='치근거리기' multiplier=2.0 defender_hp=20 attacker_hp=23 move_id=583
-Action turn=2 side=1 attacker='P435' defender='P915' move='치근거리기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=23 move_id=583
-SendOut turn=2 side=0 pokemon='P245' member=1
-Action turn=3 side=1 attacker='P435' defender='P245' move='열불내기' multiplier=2.0 defender_hp=58 attacker_hp=23 move_id=915
-Action turn=3 side=0 attacker='P245' defender='P435' move='더블펀처' multiplier=0.5 critical=True defender_hp=0 knockout=True hits=2 attacker_hp=58 move_id=742
-SendOut turn=3 side=1 pokemon='P478' member=1
-Action turn=4 side=1 attacker='P478' defender='P245' move='냉동빔' multiplier=2.0 defender_hp=24 move_id=58
-Action turn=4 side=0 attacker='P245' defender='P478' move='에어커터' defender_hp=80 attacker_hp=24 move_id=314
-Action turn=5 side=1 attacker='P478' defender='P245' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=80 move_id=58
-SendOut turn=5 side=0 pokemon='P406' member=2
-Action turn=6 side=1 attacker='P478' defender='P406' move='섀도볼' multiplier=2.0 defender_hp=52 attacker_hp=80 move_id=247
-Action turn=6 side=0 attacker='P406' defender='P478' move='악의파동' multiplier=2.0 defender_hp=15 attacker_hp=52 move_id=399
-Action turn=7 side=1 attacker='P478' defender='P406' move='섀도볼' multiplier=2.0 defender_hp=11 attacker_hp=15 move_id=247
-Action turn=7 side=0 attacker='P406' defender='P478' move='악의파동' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=11 move_id=399
-SendOut turn=7 side=1 pokemon='P442' member=2
-Action turn=8 side=0 attacker='P406' defender='P442' move='악의파동' multiplier=2.0 defender_hp=49 attacker_hp=11 move_id=399
-Action turn=8 side=1 attacker='P442' defender='P406' move='속임수' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=49 move_id=492
-result winner=1 turns=8 remaining=((0, 0, 0), (0, 0, 49, None, None, None)) statuses=((None, None, None), (None, None, None, None, None, None))
-won=False carry=null body=563f6c88a3650fd76cad259adcdcbc1860fed5dcd52a3b20fccbe99b5717e016
+Action turn=22 side=1 attacker='P441' defender='P915' move='유턴' multiplier=2.0 defender_hp=30 attacker_hp=23 move_id=369
+Action turn=22 side=0 attacker='P915' defender='P441' move='리벤지' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=30 move_id=279
+result winner=0 turns=22 remaining=((0, 0, 0, 30, None, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
+won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 30, "status": null}, {"hp": 100, "status": null}, {"hp": 100, "status": null}] body=27b7cb8e98802df42031661dd47ddc88a31b1bf0afc1a301201f677601ef55c6
+## sinnoh-hideout-3 party 1 carried [{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 30, "status": null}, {"hp": 100, "status": null}, {"hp": 100, "status": null}]
+Action turn=1 side=0 attacker='P915' defender='P435' move='투닥투닥프렌드타임' defender_hp=23 attacker_hp=30 move_id=726
+Action turn=1 side=1 attacker='P435' defender='P915' move='치근거리기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=23 move_id=583
+SendOut turn=1 side=0 pokemon='P245' member=1
+Action turn=2 side=1 attacker='P435' defender='P245' move='열불내기' multiplier=2.0 defender_hp=59 attacker_hp=23 move_id=915
+Action turn=2 side=0 attacker='P245' defender='P435' move='더블펀처' multiplier=0.5 critical=True defender_hp=0 knockout=True hits=2 attacker_hp=59 move_id=742
+SendOut turn=2 side=1 pokemon='P478' member=1
+Action turn=3 side=1 attacker='P478' defender='P245' move='냉동빔' multiplier=2.0 defender_hp=26 move_id=58
+Action turn=3 side=0 attacker='P245' defender='P478' move='에어커터' missed=True attacker_hp=26 move_id=314
+Action turn=4 side=1 attacker='P478' defender='P245' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True move_id=58
+SendOut turn=4 side=0 pokemon='P406' member=2
+Action turn=5 side=1 attacker='P478' defender='P406' move='섀도볼' multiplier=2.0 defender_hp=54 move_id=247
+Action turn=5 side=0 attacker='P406' defender='P478' move='악의파동' multiplier=2.0 defender_hp=25 attacker_hp=54 move_id=399
+Action turn=6 side=1 attacker='P478' defender='P406' move='섀도볼' multiplier=2.0 defender_hp=7 attacker_hp=25 move_id=247
+Action turn=6 side=0 attacker='P406' defender='P478' move='악의파동' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=7 move_id=399
+SendOut turn=6 side=1 pokemon='P442' member=2
+Action turn=7 side=0 attacker='P406' defender='P442' move='악의파동' multiplier=2.0 defender_hp=51 attacker_hp=7 move_id=399
+Action turn=7 side=1 attacker='P442' defender='P406' move='속임수' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=51 move_id=492
+result winner=1 turns=7 remaining=((0, 0, 0), (0, 0, 51, None, None, None)) statuses=((None, None, None), (None, None, None, None, None, None))
+won=False carry=null body=c830a9fc110ef0b61e86838719e22b867464a3d97956403826bd29c092edccae
 ## sinnoh-hideout-4 party 1 carried null
 Action turn=1 side=1 attacker='P411' defender='P307' move='속임수' multiplier=2.0 defender_hp=0 knockout=True move_id=492
 SendOut turn=1 side=0 pokemon='P75' member=1
@@ -1421,21 +1464,26 @@ Action turn=6 side=1 attacker='P411' defender='P915' move='지진' defender_hp=8
 Action turn=6 side=0 attacker='P915' defender='P411' move='투닥투닥프렌드타임' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=87 move_id=726
 SendOut turn=6 side=1 pokemon='P452' member=1
 Action turn=7 side=1 attacker='P452' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=51 move_id=280
-Action turn=7 side=0 attacker='P915' defender='P452' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=17 attacker_hp=51 move_id=783
-Action turn=8 side=0 attacker='P915' defender='P452' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=51 move_id=783
-SendOut turn=8 side=1 pokemon='P407' member=2
-Action turn=9 side=1 attacker='P407' defender='P915' move='매지컬샤인' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=90 attacker_item='life-orb' move_id=605
+Action turn=7 side=0 attacker='P915' defender='P452' move='리벤지' multiplier=0.5 defender_hp=78 attacker_hp=51 move_id=279
+Action turn=8 side=1 attacker='P452' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=10 attacker_hp=78 move_id=280
+Action turn=8 side=0 attacker='P915' defender='P452' move='리벤지' multiplier=0.5 defender_hp=59 attacker_hp=10 move_id=279
+Action turn=9 side=1 attacker='P452' defender='P915' move='깨뜨리다' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=59 move_id=280
 SendOut turn=9 side=0 pokemon='P245' member=4
-Action turn=10 side=1 attacker='P407' defender='P245' move='꽃잎댄스' changes=(Change(side=1, pokemon='P407', kind='rampage', stages=0),) defender_hp=58 attacker_hp=80 attacker_item='life-orb' move_id=80
-Action turn=10 side=0 attacker='P245' defender='P407' move='블라스트번' multiplier=2.0 defender_hp=10 attacker_hp=58 move_id=307
-Action turn=11 side=1 attacker='P407' defender='P245' move='꽃잎댄스' defender_hp=19 attacker_hp=1 attacker_item='life-orb' move_id=80
-Action turn=11 side=0 attacker='P245' defender='P407' move='' defender_hp=1 blocked='recharge' attacker_hp=19
-Action turn=12 side=1 attacker='P407' defender='P245' move='꽃잎댄스' changes=(Change(side=1, pokemon='P407', kind='fatigue', stages=0),) defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 attacker_item='life-orb' move_id=80
-SendOut turn=12 side=0 pokemon='P406' member=5
-SendOut turn=12 side=1 pokemon='P476' member=3
-Action turn=13 side=1 attacker='P476' defender='P406' move='대지의힘' multiplier=2.0 defender_hp=0 knockout=True move_id=414
-result winner=1 turns=13 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 100, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
-won=False carry=null body=a9eef034d2564f03407318eda3534bd7a71fa964dbe07a1c0bd521aa40e79b52
+Action turn=10 side=1 attacker='P452' defender='P245' move='깨물어부수기' defender_hp=75 attacker_hp=59 move_id=242
+Action turn=10 side=0 attacker='P245' defender='P452' move='더블펀처' defender_hp=24 hits=2 attacker_hp=75 move_id=742
+Action turn=11 side=1 attacker='P452' defender='P245' move='깨물어부수기' defender_hp=49 attacker_hp=24 move_id=242
+Action turn=11 side=0 attacker='P245' defender='P452' move='더블펀처' defender_hp=0 knockout=True hits=2 attacker_hp=49 move_id=742
+SendOut turn=11 side=1 pokemon='P407' member=2
+Action turn=12 side=1 attacker='P407' defender='P245' move='꽃잎댄스' changes=(Change(side=1, pokemon='P407', kind='rampage', stages=0),) defender_hp=9 attacker_hp=90 attacker_item='life-orb' move_id=80
+Action turn=12 side=0 attacker='P245' defender='P407' move='블라스트번' multiplier=2.0 defender_hp=18 attacker_hp=9 move_id=307
+Action turn=13 side=1 attacker='P407' defender='P245' move='꽃잎댄스' changes=(Change(side=1, pokemon='P407', kind='fatigue', stages=0),) defender_hp=0 knockout=True attacker_hp=8 attacker_item='life-orb' move_id=80
+SendOut turn=13 side=0 pokemon='P406' member=5
+Action turn=14 side=0 attacker='P406' defender='P407' move='프리즈볼트' defender_hp=8 effect='charge-turn' move_id=553
+Action turn=14 side=1 attacker='P407' defender='P406' move='섀도볼' multiplier=2.0 defender_hp=17 attacker_fainted=True attacker_hp=0 attacker_item='life-orb' move_id=247
+SendOut turn=14 side=1 pokemon='P476' member=3
+Action turn=15 side=1 attacker='P476' defender='P406' move='대지의힘' multiplier=2.0 defender_hp=0 knockout=True move_id=414
+result winner=1 turns=15 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 100, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
+won=False carry=null body=1c5d000d780c590e03cf9a8dafef289fef952c38d203209e6ccbef3a4a56c0de
 ## sinnoh-hidden party 1 carried null
 MegaEvolution turn=1 side=1 pokemon='P448' ability='승리의별' form_id=10059
 Action turn=1 side=1 attacker='P448' defender='P307' move='지진' multiplier=2.0 defender_hp=19 move_id=89
@@ -1463,22 +1511,22 @@ Action turn=10 side=1 attacker='P488' defender='P857' move='냉동빔' multiplie
 ItemHeal turn=10 side=1 pokemon='P488' item='leftovers' hp=68
 SendOut turn=10 side=0 pokemon='P915' member=3
 Action turn=11 side=1 attacker='P488' defender='P915' move='문포스' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='special_attack', stages=-1),) defender_hp=71 attacker_hp=68 ability='multiscale' move_id=585
-Action turn=11 side=0 attacker='P915' defender='P488' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=16 attacker_hp=71 move_id=783
-ItemHeal turn=11 side=1 pokemon='P488' item='leftovers' hp=22
-Action turn=12 side=1 attacker='P488' defender='P915' move='문포스' multiplier=2.0 defender_hp=12 attacker_hp=22 move_id=585
-Action turn=12 side=0 attacker='P915' defender='P488' move='오라휠' multiplier=2.0 changes=(Change(side=0, pokemon='P915', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=12 move_id=783
+Action turn=11 side=0 attacker='P915' defender='P488' move='투닥투닥프렌드타임' defender_hp=19 attacker_hp=71 move_id=726
+ItemHeal turn=11 side=1 pokemon='P488' item='leftovers' hp=25
+Action turn=12 side=1 attacker='P488' defender='P915' move='문포스' multiplier=2.0 defender_hp=15 attacker_hp=25 move_id=585
+Action turn=12 side=0 attacker='P915' defender='P488' move='리벤지' multiplier=0.5 defender_hp=11 attacker_hp=15 move_id=279
+ItemHeal turn=12 side=1 pokemon='P488' item='leftovers' hp=17
 TrickRoomEnd turn=12
-SendOut turn=12 side=1 pokemon='P484' member=3
-FormShift turn=12 side=1 pokemon='P484' kind='origin' form_id=10246
-Action turn=13 side=0 attacker='P915' defender='P484' move='투닥투닥프렌드타임' defender_hp=50 attacker_hp=12 move_id=726
-Action turn=13 side=1 attacker='P484' defender='P915' move='공간절단' defender_hp=0 knockout=True attacker_hp=50 move_id=460
-AbilityRetype side=1 pokemon='P484' ability='protean' into='dragon'
+Action turn=13 side=1 attacker='P488' defender='P915' move='문포스' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=17 move_id=585
+ItemHeal turn=13 side=1 pokemon='P488' item='leftovers' hp=23
 SendOut turn=13 side=0 pokemon='P245' member=4
-Action turn=14 side=1 attacker='P484' defender='P245' move='하이드로펌프' multiplier=2.0 defender_hp=14 attacker_hp=50 move_id=56
-Action turn=14 side=0 attacker='P245' defender='P484' move='더블펀처' defender_hp=23 hits=2 attacker_hp=14 move_id=742
-Action turn=15 side=1 attacker='P484' defender='P245' move='하이드로펌프' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=23 move_id=56
+Action turn=14 side=0 attacker='P245' defender='P488' move='더블펀처' defender_hp=0 knockout=True hits=2 move_id=742
+SendOut turn=14 side=1 pokemon='P484' member=3
+FormShift turn=14 side=1 pokemon='P484' kind='origin' form_id=10246
+Action turn=15 side=1 attacker='P484' defender='P245' move='하이드로펌프' multiplier=2.0 defender_hp=0 knockout=True move_id=56
+AbilityRetype side=1 pokemon='P484' ability='protean' into='water'
 SendOut turn=15 side=0 pokemon='P406' member=5
-Action turn=16 side=0 attacker='P406' defender='P484' move='프리즈볼트' defender_hp=23 effect='charge-turn' move_id=553
-Action turn=16 side=1 attacker='P484' defender='P406' move='하이드로펌프' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=23 move_id=56
-result winner=1 turns=16 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 23, None, None, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None, None, None))
-won=False carry=null body=ccca3789fcb941d25a94d5b34d9e1ca397dea8b7bc08b5f7038c083692894daa
+Action turn=16 side=0 attacker='P406' defender='P484' move='브레이크클로' defender_hp=81 move_id=306
+Action turn=16 side=1 attacker='P484' defender='P406' move='하이드로펌프' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=81 move_id=56
+result winner=1 turns=16 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 81, None, None, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None, None, None))
+won=False carry=null body=5312f67e29b540b70ce12c78c074fb43c5c32d4c4b468eca04ef0406d7f63f17

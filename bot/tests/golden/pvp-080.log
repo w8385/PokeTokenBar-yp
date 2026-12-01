@@ -236,25 +236,42 @@ side=0 P154 Lv50 ('psychic', 'fire') item=meganiumite ability=swarm nature=brave
 side=1 P121 Lv50 ('ghost', 'grass') item=ice-gem ability=tinted-lens nature=None moves=[783, 685, 183, 767] mega=None
 side=1 P413 Lv50 ('fairy', 'dragon') item=ice-memory ability=toxic-debris nature=timid moves=[795, 707, 676, 465] mega=None
 side=1 P819 Lv50 ('flying',) item=icicle-plate ability=turboblaze nature=jolly moves=[801, 717, 611, 233] mega=None
-Action turn=1 side=1 attacker='P121' defender='P509' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=66 move_id=783
-Action turn=1 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=67 attacker_hp=66 move_id=704
-Action turn=2 side=1 attacker='P121' defender='P509' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=32 attacker_hp=67 move_id=783
-Action turn=2 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=34 attacker_hp=32 move_id=704
-Action turn=3 side=1 attacker='P121' defender='P509' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=34 move_id=783
-SendOut turn=3 side=0 pokemon='P473' member=1
-Action turn=4 side=1 attacker='P121' defender='P473' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=44 attacker_hp=34 move_id=783
-Action turn=4 side=0 attacker='P473' defender='P121' move='물기' multiplier=2.0 defender_hp=9 attacker_hp=44 move_id=44
-Action turn=5 side=1 attacker='P121' defender='P473' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=9 move_id=783
-SendOut turn=5 side=0 pokemon='P236' member=2
-Action turn=6 side=1 attacker='P121' defender='P236' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=28 attacker_hp=9 move_id=783
-Action turn=6 side=0 attacker='P236' defender='P121' move='벌레의저항' defender_hp=0 knockout=True attacker_hp=28 move_id=522
-SendOut turn=6 side=1 pokemon='P413' member=1
-Action turn=7 side=1 attacker='P413' defender='P236' move='시드플레어' multiplier=2.0 defender_hp=0 knockout=True move_id=465
-SendOut turn=7 side=0 pokemon='P154' member=3
-MegaEvolution turn=8 side=0 pokemon='P154' ability='인분' form_id=10282
-Action turn=8 side=0 attacker='P154' defender='P413' move='초롱초롱눈동자' changes=(Change(side=1, pokemon='P413', kind='attack', stages=-1),) effect='stages' move_id=608
-Action turn=8 side=1 attacker='P413' defender='P154' move='무한다이빔' defender_hp=0 knockout=True move_id=795
-result winner=1 turns=8 remaining=((0, 0, 0, 0), (0, 100, None)) statuses=((None, None, None, None), (None, None, None))
+Action turn=1 side=1 attacker='P121' defender='P509' move='마하펀치' multiplier=2.0 defender_hp=87 move_id=183
+Action turn=1 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=67 attacker_hp=87 move_id=704
+Action turn=2 side=1 attacker='P121' defender='P509' move='마하펀치' multiplier=2.0 defender_hp=73 attacker_hp=67 move_id=183
+Action turn=2 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=34 attacker_hp=73 move_id=704
+Action turn=3 side=1 attacker='P121' defender='P509' move='마하펀치' multiplier=2.0 defender_hp=60 attacker_hp=34 move_id=183
+Action turn=3 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=60 move_id=704
+SendOut turn=3 side=1 pokemon='P413' member=1
+Action turn=4 side=1 attacker='P413' defender='P509' move='시드플레어' multiplier=2.0 defender_hp=0 knockout=True move_id=465
+SendOut turn=4 side=0 pokemon='P473' member=1
+Action turn=5 side=0 attacker='P473' defender='P413' move='메테오드라이브' multiplier=2.0 defender_hp=67 move_id=713
+AbilityAct turn=5 side=1 pokemon='P413' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
+Action turn=5 side=1 attacker='P413' defender='P473' move='시드플레어' multiplier=2.0 defender_hp=5 attacker_hp=67 move_id=465
+Action turn=6 side=0 attacker='P473' defender='P413' move='메테오드라이브' multiplier=2.0 defender_hp=35 attacker_hp=5 move_id=713
+AbilityAct turn=6 side=1 pokemon='P413' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
+Action turn=6 side=1 attacker='P413' defender='P473' move='시드플레어' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=35 move_id=465
+SendOut turn=6 side=0 pokemon='P236' member=2
+HazardHit turn=6 side=0 pokemon='P236' hazard='toxic-spikes' change=Change(side=0, pokemon='P236', kind='toxic', stages=0)
+Action turn=7 side=1 attacker='P413' defender='P236' move='시드플레어' multiplier=2.0 defender_hp=25 attacker_hp=35 move_id=465
+Action turn=7 side=0 attacker='P236' defender='P413' move='멀티어택' defender_hp=17 attacker_hp=25 move_id=718
+StatusDamage turn=7 side=0 pokemon='P236' hp=19 fainted=False kind='toxic'
+Action turn=8 side=1 attacker='P413' defender='P236' move='시드플레어' missed=True multiplier=2.0 defender_hp=19 attacker_hp=17 move_id=465
+Action turn=8 side=0 attacker='P236' defender='P413' move='멀티어택' defender_hp=0 knockout=True attacker_hp=19 move_id=718
+StatusDamage turn=8 side=0 pokemon='P236' hp=6 fainted=False kind='toxic'
+SendOut turn=8 side=1 pokemon='P819' member=2
+AbilityEntry side=1 pokemon='P819' ability='turboblaze' effect='breaks'
+Action turn=9 side=1 attacker='P819' defender='P236' move='셸암즈' multiplier=2.0 defender_hp=0 knockout=True move_id=801
+SendOut turn=9 side=0 pokemon='P154' member=3
+HazardHit turn=9 side=0 pokemon='P154' hazard='toxic-spikes' change=Change(side=0, pokemon='P154', kind='toxic', stages=0)
+MegaEvolution turn=10 side=0 pokemon='P154' ability='인분' form_id=10282
+Action turn=10 side=0 attacker='P154' defender='P819' move='초롱초롱눈동자' changes=(Change(side=1, pokemon='P819', kind='attack', stages=-1),) effect='stages' move_id=608
+Action turn=10 side=1 attacker='P819' defender='P154' move='셸암즈' defender_hp=58 move_id=801
+StatusDamage turn=10 side=0 pokemon='P154' hp=52 fainted=False kind='toxic'
+Action turn=11 side=0 attacker='P154' defender='P819' move='초롱초롱눈동자' changes=(Change(side=1, pokemon='P819', kind='attack', stages=-1),) attacker_hp=52 effect='stages' move_id=608
+Action turn=11 side=1 attacker='P819' defender='P154' move='셸암즈' defender_hp=8 move_id=801
+StatusDamage turn=11 side=0 pokemon='P154' hp=0 fainted=True kind='toxic'
+result winner=1 turns=11 remaining=((0, 0, 0, 0), (0, 0, 100)) statuses=((None, None, 'toxic', 'toxic'), (None, None, None))
 ## pvp 86
 side=0 P752 Lv50 ('dragon', 'bug') item=iron-plate ability=wonder-guard nature=quiet moves=[833, 797, 345, 529] mega=None
 side=0 P491 Lv50 ('ice', 'water') item=jaboca-berry ability=None nature=brave moves=[842, 805, 809, 123] mega=None
@@ -946,21 +963,19 @@ FormShift turn=11 side=0 pokemon='P1024' kind='stellar' form_id=10277
 Action turn=11 side=1 attacker='P246' defender='P1024' move='겁나는얼굴' changes=(Change(side=0, pokemon='P1024', kind='speed', stages=-2),) attacker_hp=69 effect='stages' move_id=184
 Action turn=11 side=0 attacker='P1024' defender='P246' move='악마의키스' changes=(Change(side=1, pokemon='P246', kind='sleep', stages=0),) defender_hp=69 effect='inflict' move_id=142
 Action turn=12 side=1 attacker='P246' defender='P1024' move='' blocked='sleep' attacker_hp=69
-Action turn=12 side=0 attacker='P1024' defender='P246' move='에너지볼' multiplier=2.0 changes=(Change(side=1, pokemon='P246', kind='special_defense', stages=-1),) defender_hp=15 move_id=412
-Action turn=13 side=1 attacker='P246' defender='P1024' move='' blocked='sleep' attacker_hp=15
+Action turn=12 side=0 attacker='P1024' defender='P246' move='에너지볼' multiplier=2.0 changes=(Change(side=1, pokemon='P246', kind='special_defense', stages=-1),) defender_hp=4 move_id=412
+Action turn=13 side=1 attacker='P246' defender='P1024' move='' blocked='sleep' attacker_hp=4
 Action turn=13 side=0 attacker='P1024' defender='P246' move='에너지볼' multiplier=2.0 defender_hp=0 knockout=True move_id=412
 SendOut turn=13 side=1 pokemon='P609' member=2
 Action turn=14 side=1 attacker='P609' defender='P1024' move='찌리리따끔따끔' multiplier=0.5 defender_hp=80 move_id=716
-Action turn=14 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=66 attacker_hp=80 move_id=412
-Action turn=15 side=1 attacker='P609' defender='P1024' move='찌리리따끔따끔' multiplier=0.5 defender_hp=59 attacker_hp=66 move_id=716
-Action turn=15 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=35 attacker_hp=59 move_id=412
-Action turn=16 side=1 attacker='P609' defender='P1024' move='찌리리따끔따끔' multiplier=0.5 defender_hp=40 attacker_hp=35 move_id=716
-Action turn=16 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=6 attacker_hp=40 move_id=412
-ItemEffect turn=16 side=1 pokemon='P609' item='apicot-berry' effect='eaten' changes=(Change(side=1, pokemon='P609', kind='special_defense', stages=1),)
-Action turn=17 side=1 attacker='P609' defender='P1024' move='길동무' defender_hp=40 attacker_hp=6 effect='destiny-bond' move_id=194
-Action turn=17 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 move_id=412
-VolatileEnd turn=17 side=1 pokemon='P609' kind='destiny-bond'
-result winner=0 turns=17 remaining=((0, 0, None), (0, 0, 0)) statuses=(('burn', None, None), (None, 'sleep', None))
+Action turn=14 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=59 attacker_hp=80 move_id=412
+Action turn=15 side=1 attacker='P609' defender='P1024' move='찌리리따끔따끔' multiplier=0.5 defender_hp=59 attacker_hp=59 move_id=716
+Action turn=15 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=22 attacker_hp=59 move_id=412
+ItemEffect turn=15 side=1 pokemon='P609' item='apicot-berry' effect='eaten' changes=(Change(side=1, pokemon='P609', kind='special_defense', stages=1),)
+Action turn=16 side=1 attacker='P609' defender='P1024' move='길동무' defender_hp=59 attacker_hp=22 effect='destiny-bond' move_id=194
+Action turn=16 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 move_id=412
+VolatileEnd turn=16 side=1 pokemon='P609' kind='destiny-bond'
+result winner=0 turns=16 remaining=((0, 0, None), (0, 0, 0)) statuses=(('burn', None, None), (None, 'sleep', None))
 ## pvp 98
 side=0 P59 Lv41 ('ice', 'water') item=big-root ability=natural-cure nature=adamant moves=[222, 706, 919, 162] mega=None
 side=0 P212 Lv50 ('dragon', 'bug') item=scizorite ability=oblivious nature=jolly moves=[234, 716, 168, 10006] mega=('mega', 10046, 'toxic-boost')

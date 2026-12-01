@@ -56,18 +56,18 @@ side=1 P530 Lv41 ('ground', 'ice') item=chople-berry ability=shed-skin nature=qu
 side=1 P247 Lv50 ('ghost', 'grass') item=clear-amulet ability=simple nature=jolly moves=[718, 596, 38, 847] mega=None
 AbilityTrigger side=0 pokemon='P662' ability='primordial-sea' weather='rain'
 Action turn=1 side=1 attacker='P591' defender='P662' move='프리즈드라이' multiplier=2.0 defender_hp=30 move_id=573
-Action turn=1 side=0 attacker='P662' defender='P591' move='오라휠' changes=(Change(side=0, pokemon='P662', kind='speed', stages=1),) defender_hp=83 attacker_hp=30 move_id=783
-Action turn=2 side=1 attacker='P591' defender='P662' move='프리즈드라이' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=83 move_id=573
+Action turn=1 side=0 attacker='P662' defender='P591' move='열탕' defender_hp=84 attacker_hp=30 move_id=503
+Action turn=2 side=1 attacker='P591' defender='P662' move='프리즈드라이' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=84 move_id=573
 WeatherEnd turn=2 weather='rain'
 SendOut turn=2 side=0 pokemon='P47' member=1
-Action turn=3 side=1 attacker='P591' defender='P47' move='프리즈드라이' multiplier=2.0 defender_hp=32 attacker_hp=83 move_id=573
-Action turn=3 side=0 attacker='P47' defender='P591' move='엉겨붙기' multiplier=2.0 changes=(Change(side=1, pokemon='P591', kind='binding', stages=0),) defender_hp=67 attacker_hp=32 move_id=611
+Action turn=3 side=1 attacker='P591' defender='P47' move='프리즈드라이' multiplier=2.0 defender_hp=32 attacker_hp=84 move_id=573
+Action turn=3 side=0 attacker='P47' defender='P591' move='엉겨붙기' multiplier=2.0 changes=(Change(side=1, pokemon='P591', kind='binding', stages=0),) defender_hp=68 attacker_hp=32 move_id=611
 VolatileTick turn=3 side=1 pokemon='P591' kind='binding' hp=55
 Action turn=4 side=1 attacker='P591' defender='P47' move='프리즈드라이' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=55 move_id=573
 VolatileEnd turn=4 side=1 pokemon='P591' kind='binding'
 SendOut turn=4 side=0 pokemon='P70' member=2
-Action turn=5 side=0 attacker='P70' defender='P591' move='만나자마자' multiplier=2.0 defender_hp=16 move_id=660
-Action turn=5 side=1 attacker='P591' defender='P70' move='프리즈드라이' multiplier=0.5 defender_hp=89 attacker_hp=16 move_id=573
+Action turn=5 side=0 attacker='P70' defender='P591' move='만나자마자' multiplier=2.0 defender_hp=17 move_id=660
+Action turn=5 side=1 attacker='P591' defender='P70' move='프리즈드라이' multiplier=0.5 defender_hp=89 attacker_hp=17 move_id=573
 AbilityAct turn=6 side=0 pokemon='P70' ability='quick-draw' effect='first'
 Action turn=6 side=0 attacker='P70' defender='P591' move='근원의파동' defender_hp=0 knockout=True attacker_hp=89 move_id=618
 SendOut turn=6 side=1 pokemon='P530' member=1
@@ -93,57 +93,45 @@ side=1 P79 Lv50 ('poison', 'steel') item=draco-plate ability=unnerve nature=None
 side=1 P351 Lv42 ('flying',) item=dragon-fang ability=volt-absorb nature=timid moves=[853, 829, 729, 730] mega=None
 side=1 P493 Lv50 ('fairy',) item=pixie-plate ability=water-veil nature=adamant moves=[862, 842, 729, 684] mega=None
 side=1 P183 Lv50 ('electric',) item=dragon-memory ability=wind-power nature=timid moves=[868, 849, 812, 788] mega=None
-Action turn=1 side=0 attacker='P787' defender='P558' move='오라휠' critical=True changes=(Change(side=0, pokemon='P787', kind='speed', stages=1),) defender_hp=57 move_id=783
-Action turn=1 side=1 attacker='P558' defender='P787' move='대격분' multiplier=2.0 changes=(Change(side=1, pokemon='P558', kind='rampage', stages=0),) defender_hp=31 attacker_hp=57 move_id=833
-Action turn=2 side=0 attacker='P787' defender='P558' move='오라휠' critical=True changes=(Change(side=0, pokemon='P787', kind='speed', stages=1),) defender_hp=16 attacker_hp=31 move_id=783
-Action turn=2 side=1 attacker='P558' defender='P787' move='대격분' multiplier=2.0 changes=(Change(side=1, pokemon='P558', kind='fatigue', stages=0),) defender_hp=0 knockout=True attacker_hp=16 move_id=833
+Action turn=1 side=0 attacker='P787' defender='P558' move='세차게휘두르기' critical=True defender_hp=76 move_id=693
+Action turn=1 side=1 attacker='P558' defender='P787' move='대격분' multiplier=2.0 changes=(Change(side=1, pokemon='P558', kind='rampage', stages=0),) defender_hp=31 attacker_hp=76 move_id=833
+Action turn=2 side=0 attacker='P787' defender='P558' move='세차게휘두르기' critical=True defender_hp=54 attacker_hp=31 move_id=693
+Action turn=2 side=1 attacker='P558' defender='P787' move='대격분' multiplier=2.0 changes=(Change(side=1, pokemon='P558', kind='fatigue', stages=0),) defender_hp=0 knockout=True attacker_hp=54 move_id=833
 SendOut turn=2 side=0 pokemon='P969' member=1
-Action turn=3 side=0 attacker='P969' defender='P558' move='화염탄' defender_hp=0 knockout=True move_id=545
-SendOut turn=3 side=1 pokemon='P678' member=1
-Action turn=4 side=1 attacker='P678' defender='P969' move='농성' changes=(Change(side=1, pokemon='P678', kind='defense', stages=2),) effect='stages' move_id=842
-Action turn=4 side=0 attacker='P969' defender='P678' move='분함의발구르기' multiplier=2.0 defender_hp=73 move_id=707
-Action turn=5 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=67 attacker_hp=73 move_id=529
-Action turn=5 side=0 attacker='P969' defender='P678' move='무한다이빔' defender_hp=16 attacker_hp=67 move_id=795
-Action turn=6 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=38 attacker_hp=16 move_id=529
-Action turn=6 side=0 attacker='P969' defender='P678' move='' defender_hp=16 blocked='recharge' attacker_hp=38
-Action turn=7 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=4 attacker_hp=16 move_id=529
-Action turn=7 side=0 attacker='P969' defender='P678' move='무한다이빔' defender_hp=0 knockout=True attacker_hp=4 move_id=795
-SendOut turn=7 side=1 pokemon='P79' member=2
-Action turn=8 side=1 attacker='P79' defender='P969' move='번개폭풍' defender_hp=0 knockout=True move_id=847
-SendOut turn=8 side=0 pokemon='P409' member=2
-Action turn=9 side=0 attacker='P409' defender='P79' move='자연의분노' defender_hp=50 move_id=717
-Action turn=9 side=1 attacker='P79' defender='P409' move='자연의분노' defender_hp=50 attacker_hp=50 move_id=717
-Action turn=10 side=0 attacker='P409' defender='P79' move='자연의분노' missed=True multiplier=0.25 defender_hp=50 attacker_hp=50 move_id=717
-Action turn=10 side=1 attacker='P79' defender='P409' move='사념의박치기' defender_hp=24 attacker_hp=50 move_id=428
-Action turn=11 side=0 attacker='P409' defender='P79' move='자연의분노' defender_hp=25 attacker_hp=24 move_id=717
-Action turn=11 side=1 attacker='P79' defender='P409' move='사념의박치기' defender_hp=0 knockout=True attacker_hp=25 move_id=428
-SendOut turn=11 side=0 pokemon='P482' member=3
-Action turn=12 side=1 attacker='P79' defender='P482' move='자연의분노' defender_hp=50 attacker_hp=25 move_id=717
-Action turn=12 side=0 attacker='P482' defender='P79' move='질투의불꽃' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=50 move_id=807
+Action turn=3 side=0 attacker='P969' defender='P558' move='화염탄' defender_hp=15 move_id=545
+Action turn=3 side=1 attacker='P558' defender='P969' move='' blocked='confusion' attacker_hp=5
+Action turn=4 side=0 attacker='P969' defender='P558' move='화염탄' defender_hp=0 knockout=True move_id=545
+SendOut turn=4 side=1 pokemon='P678' member=1
+Action turn=5 side=1 attacker='P678' defender='P969' move='농성' changes=(Change(side=1, pokemon='P678', kind='defense', stages=2),) effect='stages' move_id=842
+Action turn=5 side=0 attacker='P969' defender='P678' move='분함의발구르기' multiplier=2.0 defender_hp=73 move_id=707
+Action turn=6 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=71 attacker_hp=73 move_id=529
+Action turn=6 side=0 attacker='P969' defender='P678' move='무한다이빔' defender_hp=17 attacker_hp=71 move_id=795
+Action turn=7 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=37 attacker_hp=17 move_id=529
+Action turn=7 side=0 attacker='P969' defender='P678' move='' defender_hp=17 blocked='recharge' attacker_hp=37
+Action turn=8 side=1 attacker='P678' defender='P969' move='드릴라이너' defender_hp=8 attacker_hp=17 move_id=529
+Action turn=8 side=0 attacker='P969' defender='P678' move='무한다이빔' defender_hp=0 knockout=True attacker_hp=8 move_id=795
+SendOut turn=8 side=1 pokemon='P79' member=2
+Action turn=9 side=1 attacker='P79' defender='P969' move='번개폭풍' missed=True defender_hp=8 move_id=847
+Action turn=9 side=0 attacker='P969' defender='P79' move='' blocked='recharge' attacker_hp=8
+Action turn=10 side=1 attacker='P79' defender='P969' move='번개폭풍' missed=True defender_hp=8 move_id=847
+Action turn=10 side=0 attacker='P969' defender='P79' move='분함의발구르기' multiplier=4.0 defender_hp=5 attacker_hp=8 move_id=707
+Action turn=11 side=1 attacker='P79' defender='P969' move='번개폭풍' defender_hp=0 knockout=True attacker_hp=5 move_id=847
+SendOut turn=11 side=0 pokemon='P409' member=2
+Action turn=12 side=0 attacker='P409' defender='P79' move='얼음엄니' multiplier=0.5 defender_hp=0 knockout=True move_id=423
 SendOut turn=12 side=1 pokemon='P351' member=3
-Action turn=13 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 changes=(Change(side=0, pokemon='P482', kind='paralysis', stages=0),) defender_hp=43 move_id=730
-Action turn=13 side=0 attacker='P482' defender='P351' move='더블펀처' defender_hp=31 hits=2 attacker_hp=43 move_id=742
-Action turn=14 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 defender_hp=38 attacker_hp=31 move_id=730
-Action turn=14 side=0 attacker='P482' defender='P351' move='' defender_hp=31 blocked='paralysis' attacker_hp=38
-Action turn=15 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 defender_hp=31 attacker_hp=31 move_id=730
-Action turn=15 side=0 attacker='P482' defender='P351' move='' defender_hp=31 blocked='paralysis' attacker_hp=31
-Action turn=16 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 defender_hp=24 attacker_hp=31 move_id=730
-Action turn=16 side=0 attacker='P482' defender='P351' move='' defender_hp=31 blocked='paralysis' attacker_hp=24
-Action turn=17 side=1 attacker='P351' defender='P482' move='참방참방서핑' multiplier=0.5 defender_hp=18 attacker_hp=31 move_id=730
-Action turn=17 side=0 attacker='P482' defender='P351' move='더블펀처' defender_hp=0 knockout=True attacker_hp=18 move_id=742
-SendOut turn=17 side=1 pokemon='P493' member=4
-Action turn=18 side=1 attacker='P493' defender='P482' move='대검돌격' multiplier=2.0 defender_hp=0 knockout=True move_id=862
-SendOut turn=18 side=0 pokemon='P790' member=4
-Action turn=19 side=0 attacker='P790' defender='P493' move='전격부리' defender_hp=44 move_id=754
-Action turn=19 side=1 attacker='P493' defender='P790' move='농성' changes=(Change(side=1, pokemon='P493', kind='defense', stages=2),) attacker_hp=44 effect='stages' move_id=842
-Action turn=20 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=67 attacker_hp=44 move_id=729
-Action turn=20 side=0 attacker='P790' defender='P493' move='전격부리' defender_hp=36 attacker_hp=67 move_id=754
-Action turn=21 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=38 attacker_hp=36 move_id=729
-Action turn=21 side=0 attacker='P790' defender='P493' move='전격부리' defender_hp=28 attacker_hp=38 move_id=754
-Action turn=22 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=6 attacker_hp=28 move_id=729
-Action turn=22 side=0 attacker='P790' defender='P493' move='전격부리' defender_hp=20 attacker_hp=6 move_id=754
-Action turn=23 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=0 knockout=True attacker_hp=20 move_id=729
-result winner=1 turns=23 remaining=((0, 0, 0, 0, 0), (0, 0, 0, 0, 20, None)) statuses=((None, None, None, 'paralysis', None), (None, None, None, None, None, None))
+Action turn=13 side=0 attacker='P409' defender='P351' move='셸암즈' changes=(Change(side=1, pokemon='P351', kind='poison', stages=0),) defender_hp=24 move_id=801
+Action turn=13 side=1 attacker='P351' defender='P409' move='파워시프트' attacker_hp=24 effect='stat-swap' move_id=829
+StatusDamage turn=13 side=1 pokemon='P351' hp=11 fainted=False kind='poison'
+Action turn=14 side=1 attacker='P351' defender='P409' move='파찌파찌액셀' multiplier=0.5 defender_hp=89 attacker_hp=11 move_id=729
+Action turn=14 side=0 attacker='P409' defender='P351' move='셸암즈' defender_hp=0 knockout=True attacker_hp=89 move_id=801
+SendOut turn=14 side=1 pokemon='P493' member=4
+Action turn=15 side=0 attacker='P409' defender='P493' move='셸암즈' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=89 move_id=801
+SendOut turn=15 side=1 pokemon='P183' member=5
+Action turn=16 side=1 attacker='P183' defender='P409' move='제살깎기' changes=(Change(side=1, pokemon='P183', kind='attack', stages=2), Change(side=1, pokemon='P183', kind='special_attack', stages=2), Change(side=1, pokemon='P183', kind='speed', stages=2)) defender_hp=89 attacker_hp=50 effect='stages' move_id=868
+Action turn=16 side=0 attacker='P409' defender='P183' move='셸암즈' defender_hp=5 attacker_hp=89 move_id=801
+Action turn=17 side=1 attacker='P183' defender='P409' move='G의힘' multiplier=0.5 changes=(Change(side=0, pokemon='P409', kind='defense', stages=-1),) defender_hp=65 attacker_hp=5 move_id=788
+Action turn=17 side=0 attacker='P409' defender='P183' move='셸암즈' defender_hp=0 knockout=True attacker_hp=65 move_id=801
+result winner=0 turns=17 remaining=((0, 0, 65, None, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, 'poison', None, None))
 ## pvp 43
 side=0 P530 Lv50 ('ground', 'ice') item=excadrite ability=zero-to-hero nature=brave moves=[877, 861, 431, 911] mega=('mega', 10287, 'slush-rush')
 side=0 P282 Lv44 ('rock',) item=earth-plate ability=aftermath nature=timid moves=[882, 870, 414, 514] mega=None

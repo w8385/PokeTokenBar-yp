@@ -19107,11 +19107,11 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=54 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=74 attacker_hp=54 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=12 attacker_hp=74 move_id=370
-Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=43 attacker_hp=12 move_id=33
-Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=43 move_id=370
-result winner=1 turns=4 remaining=((0, 0), (43,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=69 attacker_hp=54 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=12 attacker_hp=69 move_id=370
+Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=30 attacker_hp=12 move_id=33
+Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=30 move_id=370
+result winner=1 turns=4 remaining=((0, 0), (30,)) statuses=((None, None), (None,))
 ## focus teraform-zero 1
 side=0 P36 Lv50 ('normal',) item=None ability=None nature=None moves=[33] mega=None
 side=0 P1024 Lv50 ('steel', 'poison') item=stellar-crystal ability=tera-shell nature=None moves=[33] mega=('stellar', 10277, 'teraform-zero')
@@ -19123,11 +19123,11 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=49 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' critical=True defender_hp=61 attacker_hp=49 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=4 attacker_hp=61 move_id=370
-Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=32 attacker_hp=4 move_id=33
-Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 critical=True changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=32 move_id=370
-result winner=1 turns=4 remaining=((0, 0), (32,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' critical=True defender_hp=53 attacker_hp=49 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=4 attacker_hp=53 move_id=370
+Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=18 attacker_hp=4 move_id=33
+Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 critical=True changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=18 move_id=370
+result winner=1 turns=4 remaining=((0, 0), (18,)) statuses=((None, None), (None,))
 ## focus teraform-zero 2
 side=0 P36 Lv50 ('normal',) item=None ability=None nature=None moves=[33] mega=None
 side=0 P1024 Lv50 ('steel', 'poison') item=stellar-crystal ability=tera-shell nature=None moves=[33] mega=('stellar', 10277, 'teraform-zero')
@@ -19139,9 +19139,9 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=49 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' critical=True defender_hp=63 attacker_hp=49 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=63 move_id=370
-result winner=1 turns=3 remaining=((0, 0), (63,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' critical=True defender_hp=55 attacker_hp=49 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=55 move_id=370
+result winner=1 turns=3 remaining=((0, 0), (55,)) statuses=((None, None), (None,))
 ## focus teraform-zero 3
 side=0 P36 Lv50 ('normal',) item=None ability=None nature=None moves=[33] mega=None
 side=0 P1024 Lv50 ('steel', 'poison') item=stellar-crystal ability=tera-shell nature=None moves=[33] mega=('stellar', 10277, 'teraform-zero')
@@ -19153,9 +19153,9 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=54 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=77 attacker_hp=54 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=77 move_id=370
-result winner=1 turns=3 remaining=((0, 0), (77,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=72 attacker_hp=54 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=72 move_id=370
+result winner=1 turns=3 remaining=((0, 0), (72,)) statuses=((None, None), (None,))
 ## focus teraform-zero 4
 side=0 P36 Lv50 ('normal',) item=None ability=None nature=None moves=[33] mega=None
 side=0 P1024 Lv50 ('steel', 'poison') item=stellar-crystal ability=tera-shell nature=None moves=[33] mega=('stellar', 10277, 'teraform-zero')
@@ -19167,9 +19167,9 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 critical=True changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=32 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=74 attacker_hp=32 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=74 move_id=370
-result winner=1 turns=3 remaining=((0, 0), (74,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=70 attacker_hp=32 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=70 move_id=370
+result winner=1 turns=3 remaining=((0, 0), (70,)) statuses=((None, None), (None,))
 ## focus teraform-zero 5
 side=0 P36 Lv50 ('normal',) item=None ability=None nature=None moves=[33] mega=None
 side=0 P1024 Lv50 ('steel', 'poison') item=stellar-crystal ability=tera-shell nature=None moves=[33] mega=('stellar', 10277, 'teraform-zero')
@@ -19181,11 +19181,11 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=54 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=74 attacker_hp=54 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=5 attacker_hp=74 move_id=370
-Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=41 attacker_hp=5 move_id=33
-Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=41 move_id=370
-result winner=1 turns=4 remaining=((0, 0), (41,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=70 attacker_hp=54 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=5 attacker_hp=70 move_id=370
+Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=29 attacker_hp=5 move_id=33
+Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=29 move_id=370
+result winner=1 turns=4 remaining=((0, 0), (29,)) statuses=((None, None), (None,))
 ## focus teraform-zero 6
 side=0 P36 Lv50 ('normal',) item=None ability=None nature=None moves=[33] mega=None
 side=0 P1024 Lv50 ('steel', 'poison') item=stellar-crystal ability=tera-shell nature=None moves=[33] mega=('stellar', 10277, 'teraform-zero')
@@ -19197,9 +19197,9 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=41 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=75 attacker_hp=41 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=75 move_id=370
-result winner=1 turns=3 remaining=((0, 0), (75,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=70 attacker_hp=41 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=70 move_id=370
+result winner=1 turns=3 remaining=((0, 0), (70,)) statuses=((None, None), (None,))
 ## focus teraform-zero 7
 side=0 P36 Lv50 ('normal',) item=None ability=None nature=None moves=[33] mega=None
 side=0 P1024 Lv50 ('steel', 'poison') item=stellar-crystal ability=tera-shell nature=None moves=[33] mega=('stellar', 10277, 'teraform-zero')
@@ -19211,11 +19211,11 @@ FormShift turn=1 side=0 pokemon='P1024' kind='terastal' form_id=10276
 FormShift turn=2 side=0 pokemon='P1024' kind='stellar' form_id=10277
 AbilityEntry side=0 pokemon='P1024' ability='teraform-zero' effect='zero'
 Action turn=2 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=59 move_id=370
-Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=70 attacker_hp=59 move_id=33
-Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=12 attacker_hp=70 move_id=370
-Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=38 attacker_hp=12 move_id=33
-Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=38 move_id=370
-result winner=1 turns=4 remaining=((0, 0), (38,)) statuses=((None, None), (None,))
+Action turn=2 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=64 attacker_hp=59 move_id=33
+Action turn=3 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=12 attacker_hp=64 move_id=370
+Action turn=3 side=0 attacker='P1024' defender='P6' move='몸통박치기' defender_hp=26 attacker_hp=12 move_id=33
+Action turn=4 side=1 attacker='P6' defender='P1024' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=26 move_id=370
+result winner=1 turns=4 remaining=((0, 0), (26,)) statuses=((None, None), (None,))
 ## focus battle-bond 0
 side=0 P658 Lv50 ('psychic', 'fire') item=None ability=battle-bond nature=None moves=[370] mega=None
 side=1 P36 Lv50 ('normal',) item=None ability=None nature=None moves=[33] mega=None
