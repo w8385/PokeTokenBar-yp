@@ -238,7 +238,7 @@ class Rest(Heal):
 
 def sleepable(fighter) -> bool:
     return (not any(battle._field(fighter, "guards_ailment", "sleep", fighter, False))
-            and not battle._blocks_ailment(fighter, "sleep"))
+            and not battle._hushed("sleep", fighter) and not battle._blocks_ailment(fighter, "sleep"))
 
 
 @register("moves", "aqua-ring", "ingrain")

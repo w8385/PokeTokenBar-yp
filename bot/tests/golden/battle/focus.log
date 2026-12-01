@@ -2309,18 +2309,18 @@ turn 11 🔵 P25 › 발버둥 → P143 14% 반동
 turn 11 💥 P25 쓰러짐
 ## focus 28
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=96 move_id=99
-Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=93 attacker_hp=96 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=90 attacker_hp=93 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=87 attacker_hp=90 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=83 attacker_hp=87 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=81 attacker_hp=83 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=74 attacker_hp=81 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=74 attacker_hp=74 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=64 attacker_hp=74 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=68 attacker_hp=64 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=53 attacker_hp=68 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=62 attacker_hp=53 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=39 attacker_hp=62 move_id=99
+Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=93 attacker_hp=96 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' defender_hp=90 attacker_hp=93 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=87 attacker_hp=90 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=83 attacker_hp=87 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=81 attacker_hp=83 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' defender_hp=74 attacker_hp=81 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=74 attacker_hp=74 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' defender_hp=64 attacker_hp=74 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=68 attacker_hp=64 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=53 attacker_hp=68 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=62 attacker_hp=53 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=39 attacker_hp=62 move_id=99
 Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=55 attacker_hp=39 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=25 attacker_hp=55 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=49 attacker_hp=25 move_id=33
@@ -2343,18 +2343,18 @@ card log None = turn 8
 card log None = turn 9
 card log None = turn 10
 turn 1 🔵 P56 › 분노 → P143 96%
-turn 1 🔴 P143 › 몸통박치기 → P56 93%
-turn 2 🔵 P56 › 분노 → P143 90% 자신 공격↑
-turn 2 🔴 P143 › 몸통박치기 → P56 87%
-turn 3 🔵 P56 › 분노 → P143 83% 자신 공격↑
-turn 3 🔴 P143 › 몸통박치기 → P56 81%
-turn 4 🔵 P56 › 분노 → P143 74% 자신 공격↑
-turn 4 🔴 P143 › 몸통박치기 → P56 74%
-turn 5 🔵 P56 › 분노 → P143 64% 자신 공격↑
-turn 5 🔴 P143 › 몸통박치기 → P56 68%
-turn 6 🔵 P56 › 분노 → P143 53% 자신 공격↑
-turn 6 🔴 P143 › 몸통박치기 → P56 62%
-turn 7 🔵 P56 › 분노 → P143 39% 자신 공격↑
+turn 1 🔴 P143 › 몸통박치기 → P56 93% 공격↑
+turn 2 🔵 P56 › 분노 → P143 90%
+turn 2 🔴 P143 › 몸통박치기 → P56 87% 공격↑
+turn 3 🔵 P56 › 분노 → P143 83%
+turn 3 🔴 P143 › 몸통박치기 → P56 81% 공격↑
+turn 4 🔵 P56 › 분노 → P143 74%
+turn 4 🔴 P143 › 몸통박치기 → P56 74% 공격↑
+turn 5 🔵 P56 › 분노 → P143 64%
+turn 5 🔴 P143 › 몸통박치기 → P56 68% 공격↑
+turn 6 🔵 P56 › 분노 → P143 53%
+turn 6 🔴 P143 › 몸통박치기 → P56 62% 공격↑
+turn 7 🔵 P56 › 분노 → P143 39%
 turn 7 🔴 P143 › 몸통박치기 → P56 55%
 turn 8 🔵 P56 › 분노 → P143 25%
 turn 8 🔴 P143 › 몸통박치기 → P56 49%
@@ -2364,18 +2364,18 @@ turn 10 🔵 P56 › 분노 → P143 💥
 ## focus 29
 Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=96 attacker_hp=93 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=86 attacker_hp=96 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' critical=True changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=86 attacker_hp=86 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=80 attacker_hp=86 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=79 attacker_hp=80 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=72 attacker_hp=79 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' critical=True changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=66 attacker_hp=72 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=66 attacker_hp=66 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=54 attacker_hp=66 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=59 attacker_hp=54 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=41 attacker_hp=59 move_id=99
-Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=51 attacker_hp=41 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=26 attacker_hp=51 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=86 attacker_hp=96 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' critical=True defender_hp=86 attacker_hp=86 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=80 attacker_hp=86 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=79 attacker_hp=80 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=72 attacker_hp=79 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' critical=True defender_hp=66 attacker_hp=72 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=66 attacker_hp=66 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' defender_hp=54 attacker_hp=66 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=59 attacker_hp=54 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=41 attacker_hp=59 move_id=99
+Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=51 attacker_hp=41 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=26 attacker_hp=51 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=44 attacker_hp=26 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=11 attacker_hp=44 move_id=99
 Action turn=9 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=37 attacker_hp=11 move_id=33
@@ -2396,18 +2396,18 @@ card log None = turn 8
 card log None = turn 9
 turn 1 🔴 P143 › 몸통박치기 → P56 93%
 turn 1 🔵 P56 › 분노 → P143 96%
-turn 2 🔴 P143 › 몸통박치기 → P56 86%
-turn 2 🔵 P56 › 분노 → P143 86% 급소 자신 공격↑
-turn 3 🔴 P143 › 몸통박치기 → P56 80%
-turn 3 🔵 P56 › 분노 → P143 79% 자신 공격↑
-turn 4 🔴 P143 › 몸통박치기 → P56 72%
-turn 4 🔵 P56 › 분노 → P143 66% 급소 자신 공격↑
-turn 5 🔴 P143 › 몸통박치기 → P56 66%
-turn 5 🔵 P56 › 분노 → P143 54% 자신 공격↑
-turn 6 🔴 P143 › 몸통박치기 → P56 59%
-turn 6 🔵 P56 › 분노 → P143 41% 자신 공격↑
-turn 7 🔴 P143 › 몸통박치기 → P56 51%
-turn 7 🔵 P56 › 분노 → P143 26% 자신 공격↑
+turn 2 🔴 P143 › 몸통박치기 → P56 86% 공격↑
+turn 2 🔵 P56 › 분노 → P143 86% 급소
+turn 3 🔴 P143 › 몸통박치기 → P56 80% 공격↑
+turn 3 🔵 P56 › 분노 → P143 79%
+turn 4 🔴 P143 › 몸통박치기 → P56 72% 공격↑
+turn 4 🔵 P56 › 분노 → P143 66% 급소
+turn 5 🔴 P143 › 몸통박치기 → P56 66% 공격↑
+turn 5 🔵 P56 › 분노 → P143 54%
+turn 6 🔴 P143 › 몸통박치기 → P56 59% 공격↑
+turn 6 🔵 P56 › 분노 → P143 41%
+turn 7 🔴 P143 › 몸통박치기 → P56 51% 공격↑
+turn 7 🔵 P56 › 분노 → P143 26%
 turn 8 🔴 P143 › 몸통박치기 → P56 44%
 turn 8 🔵 P56 › 분노 → P143 11%
 turn 9 🔴 P143 › 몸통박치기 → P56 37%

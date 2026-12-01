@@ -147,7 +147,7 @@ VOLATILE_LABEL = {
     "tar-shot": "🛢️타르", "focus-energy": "🎯기충전", "laser-focus": "🎯레이저포커스",
     "baton-pass": "🪄바통 이어받음", "transform": "🔄변신",
     "throat-chop": "🤐지옥찌르기", "salt-cure": "🧂소금절이", "syrup-bomb": "🍯사탕범벅 스피드↓",
-    "binding": "🪢조이기",
+    "binding": "🪢조이기", "rampage": "🔒날뛰기",
 }
 # Changes an attack left on a Pokémon beyond a status or a stat stage.
 CHANGE_TEXT = {
@@ -175,7 +175,7 @@ ABILITY_BLOCKED_TEXT = {
     "truant": " 게으름을 피우고 있다", "magic-bounce": "로 되받아쳤다", "prankster": " 악 타입에는 통하지 않았다",
 }
 VOLATILE_END_TEXT = {"substitute": "부서졌다", "destiny-bond": "발동", "grudge": "발동 (그 기술 PP 0)",
-                     "binding": "풀려났다"}
+                     "binding": "풀려났다", "rampage": "끝 💫지쳐서 혼란"}
 
 
 class Label(Enum):

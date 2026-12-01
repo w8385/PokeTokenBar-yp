@@ -183,6 +183,9 @@ HOOKS = {
                      "Protective Pads)",
     "between_hits": "item: acts between the hits of a multi-hit move",
     "guards_ailment": "state: an ailment a Pokémon on its side cannot get, from anyone or only from a foe",
+    "guards_field_ailment": "state: an ailment no Pokémon out can get while its holder keeps it up (Uproar)",
+    "struck": "state: answers each hit of a foe's damaging move that reached its holder and left it standing, "
+              "before the move's added effects, told by a `battle.Hit` (Rage, Bide); may return changes",
     "blocks_ailment": "ability: an ailment its holder cannot get now",
     "poisons_any_type": "ability: its holder's moves poison Poison and Steel types too (Corrosion)",
     "passes_ailment": "ability: an ailment a foe gave its holder goes to that foe too (Synchronize)",
