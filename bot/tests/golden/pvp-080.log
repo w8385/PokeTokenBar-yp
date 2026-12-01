@@ -2383,7 +2383,7 @@ side=0 P560 Lv50 ('water', 'fairy') item=scraftinite ability=disguise nature=mod
 side=0 P518 Lv50 ('dragon', 'bug') item=dread-plate ability=drought nature=None moves=[514, 515, 835] mega=None
 side=0 P199 Lv50 ('fire', 'psychic') item=earth-plate ability=effect-spore nature=modest moves=[535, 537, 400, 317] mega=None
 side=0 P250 Lv48 ('steel', 'poison') item=electric-gem ability=filter nature=brave moves=[553, 554, 216, 231] mega=None
-side=0 P1017 Lv50 ('ghost', 'grass') item=wellspring-mask ability=flower-gift nature=jolly moves=[562, 563, 820, 5] mega=None
+side=0 P1017 Lv50 ('ghost', 'grass') item=wellspring-mask ability=bad-dreams nature=jolly moves=[562, 563, 820, 5] mega=None
 side=1 P974 Lv50 ('water', 'fairy') item=electric-seed ability=fur-coat nature=brave moves=[569, 571, 440, 540] mega=None
 side=1 P563 Lv50 ('ice', 'water') item=enigma-berry ability=gooey nature=None moves=[580, 581, 862, 529] mega=None
 side=1 P1002 Lv50 ('rock',) item=eviolite ability=guard-dog nature=timid moves=[593, 596, 448, 141] mega=None

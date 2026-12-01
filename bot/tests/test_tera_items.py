@@ -28,9 +28,13 @@ FORMS = {
     10277: ("테라파고스-스텔라", ["normal"], STELLAR_BASE),
     1: ("이상해씨", ["grass", "poison"], PLAIN),
 }
+MASK_ABILITIES = {10273: "water-absorb", 10274: "mold-breaker", 10275: "sturdy"}
 
 
 class FakePokeAPI:
+    def mega_form(self, pokemon_id):
+        return {**self.pokemon(pokemon_id), "ability": None, "ability_id": MASK_ABILITIES.get(pokemon_id)}
+
     def pokemon(self, pokemon_id):
         name, types, base = FORMS.get(pokemon_id, (f"#{pokemon_id}", ["normal"], PLAIN))
         return {"name_ko": name, "types": types, "base": base}
@@ -84,9 +88,13 @@ def test_an_ogerpon_mask_sets_the_form_type_and_keeps_the_species_name_and_stats
     assert fighter.base.attack == 120 and fighter.mega is None and fighter.tera is False
 
 
-def test_a_mask_keeps_the_members_own_ability_and_nickname():
-    fighter = build(1017, "cornerstone-mask", ability="defiant", name="초록이")
-    assert (fighter.ability, fighter.name) == ("defiant", "초록이")
+@pytest.mark.parametrize(("slug", "ability"), [
+    ("wellspring-mask", "water-absorb"), ("hearthflame-mask", "mold-breaker"), ("cornerstone-mask", "sturdy"),
+    ("teal-mask", "defiant"), (None, "defiant"),
+])
+def test_a_mask_form_fights_with_its_own_ability_and_keeps_the_nickname(slug, ability):
+    fighter = build(1017, slug, ability="defiant", name="초록이")
+    assert (fighter.ability, fighter.name) == (ability, "초록이")
 
 
 @pytest.mark.parametrize("slug", ["teal-mask", "wellspring-mask", "hearthflame-mask", "cornerstone-mask",

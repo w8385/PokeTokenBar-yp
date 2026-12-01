@@ -1740,7 +1740,7 @@ result winner=1 turns=18 remaining=((0, 0, 0, 0), (0, 0, 0, 84)) statuses=((None
 side=0 P384 Lv50 ('fighting',) item=miracle-seed ability=immunity nature=timid moves=[620, 877, 326, 25] mega=('mega', 10079, 'iron-barbs')
 side=0 P487 Lv50 ('fire', 'psychic') item=mirror-herb ability=insomnia nature=adamant moves=[883, 887, 32, 202] mega=None
 side=0 P790 Lv50 ('steel', 'poison') item=misty-seed ability=justified nature=modest moves=[902, 903, 754, 793] mega=None
-side=0 P1017 Lv50 ('dark',) item=cornerstone-mask ability=libero nature=quiet moves=[910, 911, 621, 331] mega=None
+side=0 P1017 Lv50 ('dark',) item=cornerstone-mask ability=battle-bond nature=quiet moves=[910, 911, 621, 331] mega=None
 side=0 P870 Lv50 ('fighting',) item=falinksite ability=liquid-ooze nature=brave moves=[918, 919, 198, 359] mega=('mega', 10303, 'delta-stream')
 side=1 P169 Lv50 ('poison', 'steel') item=normal-gem ability=merciless nature=None moves=[35, 37, 145, 793] mega=None
 side=1 P749 Lv50 ('bug', 'ground') item=occa-berry ability=mold-breaker nature=adamant moves=[48, 49, 398, 431] mega=None

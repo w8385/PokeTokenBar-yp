@@ -770,7 +770,7 @@ SendOut turn=5 side=1 pokemon='P1017' member=1
 HazardHit turn=5 side=1 pokemon='P1017' hazard='toxic-spikes' change=Change(side=1, pokemon='P1017', kind='poison', stages=0)
 FormShift turn=5 side=1 pokemon='P1017' kind='mask' form_id=10274 change=Change(side=1, pokemon='P1017', kind='attack', stages=1)
 Action turn=6 side=1 attacker='P1017' defender='P952' move='엄청난힘' changes=(Change(side=1, pokemon='P1017', kind='attack', stages=-1), Change(side=1, pokemon='P1017', kind='defense', stages=-1)) defender_hp=19 move_id=276
-Action turn=6 side=0 attacker='P952' defender='P1017' move='부리캐논' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=19 move_id=690
+Action turn=6 side=0 attacker='P952' defender='P1017' move='부리캐논' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=19 move_id=690
 SendOut turn=6 side=1 pokemon='P1003' member=2
 HazardHit turn=6 side=1 pokemon='P1003' hazard='toxic-spikes' change=Change(side=1, pokemon='P1003', kind='poison', stages=0)
 Action turn=7 side=1 attacker='P1003' defender='P952' move='지진' multiplier=4.0 defender_hp=0 knockout=True move_id=89
@@ -823,7 +823,7 @@ Action turn=18 side=1 attacker='P1024' defender='P354' move='대지의힘' multi
 Action turn=19 side=0 attacker='P354' defender='P1024' move='엑셀브레이크' multiplier=0.5 defender_hp=59 attacker_hp=3 move_id=878
 Action turn=19 side=1 attacker='P1024' defender='P354' move='대지의힘' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=59 move_id=414
 result winner=1 turns=19 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 59)) statuses=((None, None, None, None, None, None), (None, 'poison', 'poison', 'poison', 'poison', 'poison', None))
-won=False carry=null body=e27877208c5b3ce0a8b9f3757369f092fe647b3a1a909302a630c8d5777f076f
+won=False carry=null body=2f1ba2312c509b59c46f3d9af742daf86ced18d2ecf9b399bde227abf5cd8731
 ## paldea-1 party 1 carried null
 Action turn=1 side=1 attacker='P920' defender='P836' move='발꿈치찍기' multiplier=2.0 defender_hp=0 knockout=True move_id=853
 SendOut turn=1 side=0 pokemon='P580' member=1
