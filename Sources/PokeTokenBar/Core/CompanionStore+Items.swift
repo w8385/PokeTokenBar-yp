@@ -104,8 +104,7 @@ extension CompanionStore {
     /// The Mega form this individual battles and is drawn in: its stone, or Rayquaza's through Dragon Ascent.
     func megaForm(of instanceID: String, speciesID: Int) -> MegaStone? {
         MegaStone.form(speciesID: speciesID, heldKey: state.heldItems[instanceID],
-                       moves: BattleEntry.battleMoves(choice: battleMoveChoices[instanceID], pokemonID: speciesID,
-                                                      ownedMachines: MachineMove.ownedIDs(in: state.inventory)))
+                       moves: battleMoves(of: instanceID, speciesID: speciesID))
     }
 
     /// The bag plus every Pokémon holding it. The shop sells a stone only while this is zero.
@@ -164,6 +163,12 @@ extension CompanionStore {
         guard let instanceID, let speciesID else { return nil }
         return megaForm(of: instanceID, speciesID: speciesID)?.spriteID
             ?? teraForm(of: instanceID, speciesID: speciesID)?.id
+            ?? ResoluteKeldeo.pokemonID(speciesID: speciesID, moves: battleMoves(of: instanceID, speciesID: speciesID))
+    }
+
+    private func battleMoves(of instanceID: String, speciesID: Int) -> [Int] {
+        BattleEntry.battleMoves(choice: battleMoveChoices[instanceID], pokemonID: speciesID,
+                                ownedMachines: MachineMove.ownedIDs(in: state.inventory))
     }
 
     /// The form a mask or the Stellar Crystal gives this individual — only on its own species.

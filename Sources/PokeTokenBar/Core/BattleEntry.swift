@@ -14,16 +14,38 @@ struct MoveChoice: Codable, Equatable, Sendable {
     /// The entries of `moves` that are TM moves; they only go to the bot while the TM is owned.
     var machine: [Int] = []
 
-    /// The varieties of one species that learn the same moves but one each, keyed by `pokemonID`: the form's own move.
-    static let formSignatureMoves: [[Int: Int]] = [[720: 593, 10086: 621]]
+    /// Varieties of one species that learn the same moves except each form's own move in `signature`.
+    /// A `learned` form move comes with the form, as Rotom's appliance moves do; otherwise it only takes the other's place.
+    struct FormMoves: Sendable {
+        let varieties: Set<Int>
+        var signature: [Int: Int] = [:]
+        var learned = false
+    }
+
+    static let formSignatureMoves: [FormMoves] = [
+        FormMoves(varieties: [720, 10086], signature: [720: 593, 10086: 621]),
+        FormMoves(varieties: [479, 10008, 10009, 10010, 10011, 10012],
+                  signature: [10008: 315, 10009: 56, 10010: 59, 10011: 403, 10012: 437], learned: true),
+        FormMoves(varieties: [ResoluteKeldeo.speciesID, ResoluteKeldeo.pokemonID]),
+    ]
 
     /// This choice for the same individual seen as `pokemonID`: itself, or, after a form change between varieties
-    /// in `formSignatureMoves`, the same list with the other form's move in its place. Nil for any other variety.
+    /// in `formSignatureMoves`, the same list with the new form's move in the old one's place. A learned form move
+    /// otherwise takes a free slot or the last one, and leaves when the form has none. Nil for any other variety.
     func carried(to pokemonID: Int) -> MoveChoice? {
         if pokemonID == self.pokemonID { return self }
-        guard let moves = Self.formSignatureMoves.first(where: { $0[self.pokemonID] != nil && $0[pokemonID] != nil }),
-              let old = moves[self.pokemonID], let new = moves[pokemonID] else { return nil }
-        return MoveChoice(pokemonID: pokemonID, moves: self.moves.map { $0 == old ? new : $0 }, machine: machine)
+        guard let group = Self.formSignatureMoves.first(where: {
+            $0.varieties.contains(self.pokemonID) && $0.varieties.contains(pokemonID)
+        }) else { return nil }
+        let old = group.signature[self.pokemonID], new = group.signature[pokemonID]
+        var moves = self.moves
+        if let old, let index = moves.firstIndex(of: old) {
+            if let new, !moves.contains(new) { moves[index] = new } else { moves.remove(at: index) }
+        } else if let new, group.learned, !moves.contains(new) {
+            if moves.count < BattleEntry.maxMoves { moves.append(new) } else { moves[moves.count - 1] = new }
+        }
+        guard !moves.isEmpty else { return nil }
+        return MoveChoice(pokemonID: pokemonID, moves: moves, machine: machine.filter(moves.contains))
     }
 }
 
@@ -206,6 +228,9 @@ enum BattleEntry {
             member.moves = usable
             let machine = usable.filter(choice.machine.contains)
             if !machine.isEmpty { member.machine = machine }
+        }
+        if let resolute = ResoluteKeldeo.pokemonID(speciesID: member.pokemonID, moves: usable) {
+            member.pokemonID = resolute
         }
         if let individual = TrainableIndividual.find(id: id, in: state) { member.addTrainingHints(individual) }
         return member

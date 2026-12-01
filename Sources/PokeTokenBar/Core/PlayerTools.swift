@@ -36,6 +36,9 @@ enum FormTool {
         case .dnaSplicers: [646]
         case .reinsOfUnity: [898]
         case .prisonBottle: [720]
+        case .gracidea: [492]
+        case .rotomCatalog: [479]
+        case .meteorite: [386]
         default: nil
         }
     }
@@ -43,6 +46,26 @@ enum FormTool {
     static func tool(forSpecies speciesID: Int) -> ItemKind? {
         ItemKind.allCases.first { species(of: $0)?.contains(speciesID) == true }
     }
+
+    /// Gracidea turns Shaymin to Sky Forme only by day; going back to Land works any time.
+    static func needsDay(speciesID: Int, form: PokemonForm) -> Bool {
+        speciesID == 492 && form == PokemonForm("sky")
+    }
+}
+
+/// Keldeo battles and is drawn as Resolute while it knows Secret Sword, as Showdown's validator sets it.
+/// Like Rayquaza's Dragon Ascent, the moves decide it and the save keeps Keldeo's own form.
+enum ResoluteKeldeo {
+    static let speciesID = 647
+    static let pokemonID = 10024
+    static let secretSword = 548
+
+    static func pokemonID(speciesID: Int, moves: [Int]) -> Int? {
+        speciesID == Self.speciesID && moves.contains(secretSword) ? pokemonID : nil
+    }
+
+    /// The same individual under either Keldeo id, as a Slack op names it by the id it was uploaded with.
+    static func ordinary(_ pokemonID: Int) -> Int { pokemonID == Self.pokemonID ? speciesID : pokemonID }
 }
 
 extension ItemKind {
@@ -60,6 +83,9 @@ extension ItemKind {
         case .dnaSplicers: "dna-splicers"
         case .reinsOfUnity: "reins-of-unity"
         case .prisonBottle: "prison-bottle"
+        case .gracidea: "gracidea"
+        case .rotomCatalog: "rotom-catalog"
+        case .meteorite: "meteorite"
         case .mirrorHerb: "mirror-herb"
         default: nil
         }

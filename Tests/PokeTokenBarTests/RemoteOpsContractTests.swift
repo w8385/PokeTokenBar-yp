@@ -50,7 +50,8 @@ final class RemoteOpsContractTests: XCTestCase {
                      RemoteTrain.Reason.noItem, RemoteTrain.Reason.noTokens, RemoteTrain.Reason.priceChanged,
                      RemoteTrain.Reason.unchanged, RemoteTrain.Reason.notApplicable, RemoteTrain.Reason.noMachine,
                      RemoteTrain.Reason.noHerb, RemoteTrain.Reason.noData, RemoteTrain.Reason.invalid,
-                     RemoteTrain.Reason.wrongTarget, RemoteTrain.Reason.notReady, RemoteTrain.Reason.everstone]
+                     RemoteTrain.Reason.wrongTarget, RemoteTrain.Reason.notReady, RemoteTrain.Reason.everstone,
+                     RemoteTrain.Reason.night]
         for (kind, reasons) in [("buy", buy), ("lineup", lineup), ("train", train)] {
             let entry = try XCTUnwrap(contract.ops[kind])
             XCTAssertEqual(reasons.sorted(), entry.appReasons, kind)

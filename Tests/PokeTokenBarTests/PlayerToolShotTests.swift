@@ -34,6 +34,13 @@ private struct ShotNames: PokemonNameProviding {
 final class PlayerToolShotTests: XCTestCase {
     static let landorusID = "landorus"
     static let hoopaID = "hoopa"
+    static let keldeoID = "keldeo"
+    static let keyItemForms: [(String, ItemKind, String)] = [("shaymin", .gracidea, "sky"), ("rotom", .rotomCatalog, "wash"),
+                                                             ("deoxys", .meteorite, "attack")]
+    static let keyItemSpecies: [(String, Int, String, String)] = [("shaymin", 492, "쉐이미", "Shaymin"),
+                                                                  ("rotom", 479, "로토무", "Rotom"),
+                                                                  ("deoxys", 386, "테오키스", "Deoxys"),
+                                                                  ("keldeo", 647, "케르디오", "Keldeo")]
 
     func testCapturePlayerTools() async throws {
         guard let output = ProcessInfo.processInfo.environment["PTB_PARITY_SHOT_DIR"] else {
@@ -60,10 +67,10 @@ final class PlayerToolShotTests: XCTestCase {
             try await capture(ShopView(store: store, nav: PopoverNavigation(), initialCategory: .growth).environment(store),
                               height: 520, to: dir.appendingPathComponent("shop-growth\(suffix).png"))
             let cards = VStack(spacing: 10) {
-                ForEach([ItemKind.mint, .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap,
-                         .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle], id: \.self) { ShopItemCard(store: store, kind: $0) }
+                ForEach([ItemKind.mint, .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap]
+                        + ItemKind.formTools, id: \.self) { ShopItemCard(store: store, kind: $0) }
             }
-            try await capture(cards.environment(store), height: 1250,
+            try await capture(cards.environment(store), height: 1700,
                               to: dir.appendingPathComponent("shop-training-cards\(suffix).png"))
             try await capture(BagView(store: store, nav: PopoverNavigation(), initialCategory: .growth).environment(store),
                               height: 520, to: dir.appendingPathComponent("bag-growth\(suffix).png"))
@@ -82,6 +89,25 @@ final class PlayerToolShotTests: XCTestCase {
                 try await capture(BoxDetailView(store: store, individual: hoopa, navigation: PopoverNavigation(), onBack: {})
                     .environment(store), height: 1150,
                     to: dir.appendingPathComponent("box-detail-hoopa-\(bottle ? "after" : "before")\(suffix).png"))
+            }
+            for (id, tool, form) in Self.keyItemForms {
+                for after in [false, true] {
+                    store.state.inventory[tool.rawValue] = after ? 1 : nil
+                    if let index = store.state.dex.firstIndex(where: { $0.id == id }) {
+                        store.state.dex[index].form = after ? PokemonForm(form) : nil
+                    }
+                    let individual = try XCTUnwrap(store.boxIndividual(id: id))
+                    try await capture(BoxDetailView(store: store, individual: individual, navigation: PopoverNavigation(),
+                                                    onBack: {}).environment(store), height: 1150,
+                                      to: dir.appendingPathComponent("box-detail-\(id)-\(after ? "after" : "before")\(suffix).png"))
+                }
+            }
+            for after in [false, true] {
+                store.battleMoveChoices[Self.keldeoID] = after ? MoveChoice(pokemonID: 647, moves: [57, 548]) : nil
+                let keldeo = try XCTUnwrap(store.boxIndividual(id: Self.keldeoID))
+                try await capture(BoxDetailView(store: store, individual: keldeo, navigation: PopoverNavigation(), onBack: {})
+                    .environment(store), height: 1150,
+                    to: dir.appendingPathComponent("box-detail-keldeo-\(after ? "after" : "before")\(suffix).png"))
             }
             try await capture(CompanionHeader(store: store, onChangeNature: { _ in }).padding(PopoverMetrics.padding),
                               height: 260, to: dir.appendingPathComponent("home-header\(suffix).png"))
@@ -111,10 +137,17 @@ final class PlayerToolShotTests: XCTestCase {
         state.dex.append(DexEntry(id: Self.hoopaID, baseID: 720, finalID: 720, chainOrder: [720], rarity: .legendary,
                                   caughtAt: Date(timeIntervalSince1970: 1_700_000_600), isShiny: true, nature: .modest,
                                   profile: hoopa, names: [720: ["ko": "후파", "en": "Hoopa"]]))
+        for (offset, (id, speciesID, ko, en)) in Self.keyItemSpecies.enumerated() {
+            var profile = PokemonProfile.generate(seed: UInt64(speciesID), instanceID: id)
+            profile.level = 70
+            state.dex.append(DexEntry(id: id, baseID: speciesID, finalID: speciesID, chainOrder: [speciesID],
+                                      rarity: .legendary, caughtAt: Date(timeIntervalSince1970: 1_700_000_700 + Double(offset)),
+                                      nature: .timid, profile: profile, names: [speciesID: ["ko": ko, "en": en]]))
+        }
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: ShotProvider(), fileURL: file)
-        for id in [95, 645, 4, 5, 720] { await store.loadPokemonDetails(speciesID: id) }
-        await store.loadFormNames(PokemonForm.nameResources(speciesID: 645) + PokemonForm.nameResources(speciesID: 720))
+        for id in [95, 645, 4, 5, 720, 492, 479, 386, 647] { await store.loadPokemonDetails(speciesID: id) }
+        await store.loadFormNames([645, 720, 492, 479, 386, 647].flatMap { PokemonForm.nameResources(speciesID: $0) })
         store.update(todayTokensByProvider: ["test": 0], todayDate: "d1", monthTotal: 0, burnTier: .idle,
                      limitWarning: false, hasUsageData: true)
         try await waitUntil("the raised line to load") { store.currentLine != nil }

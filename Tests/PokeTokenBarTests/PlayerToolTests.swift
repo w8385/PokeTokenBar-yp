@@ -107,6 +107,9 @@ final class PlayerToolTests: XCTestCase {
         (.dnaSplicers, 646, ["black", "white", "normal"]),
         (.reinsOfUnity, 898, ["ice", "shadow", "normal"]),
         (.prisonBottle, 720, ["unbound", "confined"]),
+        (.gracidea, 492, ["sky", "land"]),
+        (.rotomCatalog, 479, ["heat", "wash", "frost", "fan", "mow", "normal"]),
+        (.meteorite, 386, ["attack", "defense", "speed", "normal"]),
     ]
 
     func testEachFormToolTogglesEveryFormAndTheUploadCarriesTheFormPokemonID() async throws {
@@ -116,7 +119,7 @@ final class PlayerToolTests: XCTestCase {
                                               inventory: [tool.rawValue: 1])
             state.raisedEntryID = id
             let fixture = try TrainingFixture(self)
-            let s = try await fixture.store(state)
+            let s = try await fixture.store(state, clock: { TrainingFixture.day })
             for raw in forms {
                 let form = PokemonForm(raw)
                 XCTAssertEqual(s.changeForm(of: id, to: form), .changed, "\(species) → \(raw)")
@@ -159,7 +162,8 @@ final class PlayerToolTests: XCTestCase {
         let prices: [ItemKind: Int] = [
             .abilityCapsule: 5_000_000, .abilityPatch: 20_000_000, .bottleCap: 5_000_000,
             .goldBottleCap: 30_000_000, .revealGlass: 15_000_000, .dnaSplicers: 15_000_000,
-            .reinsOfUnity: 15_000_000, .prisonBottle: 15_000_000, .mint: 2_000_000,
+            .reinsOfUnity: 15_000_000, .prisonBottle: 15_000_000, .gracidea: 15_000_000, .rotomCatalog: 15_000_000,
+            .meteorite: 15_000_000, .mint: 2_000_000,
         ]
         let s = try await store([], inventory: [:], species: [])
         for (kind, price) in prices {
@@ -172,7 +176,7 @@ final class PlayerToolTests: XCTestCase {
 
     func testKeyItemsAreBoughtOnceAndConsumablesStack() async throws {
         let s = try await store([], inventory: [:], species: [])
-        for tool in [ItemKind.revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle] {
+        for tool in ItemKind.formTools {
             XCTAssertTrue(tool.isKeyItem)
             XCTAssertEqual(s.maxBuyCount(tool), 1)
             XCTAssertTrue(s.buy(tool))

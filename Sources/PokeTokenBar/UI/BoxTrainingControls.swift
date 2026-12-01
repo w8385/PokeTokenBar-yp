@@ -54,7 +54,7 @@ struct BoxTrainingControls: View {
             message = nil
             switch use() {
             case .changed: onChange()
-            case .unchanged, .unavailable, .short: message = l.trainingUnavailable
+            case .unchanged, .unavailable, .short, .night: message = l.trainingUnavailable
             }
         } label: {
             Label { Text("\(l.itemName(kind)) ×\(store.itemCount(kind))") } icon: { ItemIconView(kind: kind, size: 14) }
@@ -69,16 +69,28 @@ struct BoxTrainingControls: View {
             get: { PokemonForm.resolved(speciesID: speciesID, form: current) },
             set: { form in
                 message = nil
-                if let form, store.changeForm(of: individualID, to: form) == .changed { onChange() }
+                guard let form else { return }
+                switch store.changeForm(of: individualID, to: form) {
+                case .changed: onChange()
+                case .night: message = l.trainingOnlyByDay
+                case .unchanged, .unavailable, .short: break
+                }
             })
         return HStack(spacing: Spacing.sm) {
             ItemIconView(kind: tool, size: 18).help(l.trainingItemHelp(tool))
-            Picker(l.itemName(tool), selection: selection) {
-                ForEach(PokemonForm.forms(speciesID: speciesID), id: \.self) { form in
-                    Text(formLabel(form)).tag(Optional(form))
-                }
+            ViewThatFits(in: .horizontal) {
+                formChoices(tool, selection).pickerStyle(.segmented).fixedSize()
+                formChoices(tool, selection).pickerStyle(.menu).fixedSize()
             }
-            .pickerStyle(.segmented).labelsHidden().controlSize(.small)
+            .labelsHidden().controlSize(.small)
+        }
+    }
+
+    private func formChoices(_ tool: ItemKind, _ selection: Binding<PokemonForm?>) -> some View {
+        Picker(l.itemName(tool), selection: selection) {
+            ForEach(PokemonForm.forms(speciesID: speciesID), id: \.self) { form in
+                Text(formLabel(form)).tag(Optional(form))
+            }
         }
     }
 

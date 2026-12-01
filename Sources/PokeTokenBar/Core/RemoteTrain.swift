@@ -21,6 +21,7 @@ enum RemoteTrain {
         static let wrongTarget = "wrong_target"
         static let notReady = "not_ready"
         static let everstone = "everstone"
+        static let night = "night"
     }
 
     static let evolveAction = "evolve"
@@ -80,7 +81,8 @@ enum RemoteTrain {
         guard let candidate = BattleEntry.candidates(in: store.state).first(where: { $0.id == payload.id })
         else { return Reason.gone }
         guard !store.isTradeLocked(payload.id) else { return Reason.tradeLocked }
-        guard candidate.member.pokemonID == payload.pokemonID else { return Reason.evolved }
+        guard ResoluteKeldeo.ordinary(candidate.member.pokemonID) == ResoluteKeldeo.ordinary(payload.pokemonID)
+        else { return Reason.evolved }
         return nil
     }
 
@@ -232,6 +234,7 @@ enum RemoteTrain {
         case .unchanged: Reason.unchanged
         case .short: Reason.noTokens
         case .unavailable: Reason.notApplicable
+        case .night: Reason.night
         }
     }
 }
