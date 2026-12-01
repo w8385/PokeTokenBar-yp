@@ -67,7 +67,8 @@ HOOKS = {
     "hits_later": "move: the hit lands on a later turn (Future Sight), so the user's Protean skips it",
     "before_move": "ability: acts as its holder uses a move that did not fail (Protean); returns an event",
     "targets_foe":"move: a status move aimed at the foe, which Protect stops",
-    "never_misses": "move: a status move skips its accuracy draw for this user (Toxic from a Poison type)",
+    "never_misses": "move: a status move skips its accuracy draw for this user and reaches a hidden foe (Toxic from "
+                    "a Poison type)",
     "breaks_guard": "move, then the user's ability: the target's Protect or Quick Guard does not stop it (Feint, "
                     "Unseen Fist)",
     "stops_move": "state, then ability: a used move fails on a target on its side or on its holder, after PP",
@@ -241,7 +242,8 @@ HOOKS = {
     "copies_dance": "ability: its holder repeats a dance the foe facing it just used (Dancer)",
     "switches_user_out": "move: its user switches out after a hit",
     "remember": "move: the team notes an effect move that worked, so it is not picked again",
-    "blocks_weather_chip": "ability, then item: weather does not chip its holder (Overcoat, Safety Goggles)",
+    "blocks_weather_chip": "ability, then item, then state: weather does not chip its holder (Overcoat, Safety "
+                           "Goggles, Dig)",
     "cures_status": "ability: may cure its holder's status at the end of a turn, before the status hurts (Shed Skin); "
                     "returns the event",
     "end_of_turn": "state, then item, then ability: heals, hurts or inflicts at the end of a turn, after weather",

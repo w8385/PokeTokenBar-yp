@@ -2515,6 +2515,216 @@ turn 9 🔵 P900 › 암석액스 → P143 8%
 turn 9 🔴 P143 › 몸통박치기 → P900 17%
 turn 10 🔵 P900 › 암석액스 → P143 💥
 ## focus 32
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=90 attacker_hp=91 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=90 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=81 attacker_hp=83 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=81 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=73 attacker_hp=75 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=66 attacker_hp=73 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=63 attacker_hp=66 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=58 attacker_hp=63 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=55 attacker_hp=58 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=51 attacker_hp=55 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=47 attacker_hp=51 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=43 attacker_hp=47 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=39 attacker_hp=43 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=34 attacker_hp=39 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=29 attacker_hp=34 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=25 attacker_hp=29 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=20 attacker_hp=25 move_id=33
+Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=17 attacker_hp=20 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=11 attacker_hp=17 move_id=33
+Action turn=11 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=9 attacker_hp=11 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=2 attacker_hp=9 move_id=33
+Action turn=12 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=1 attacker_hp=2 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=1 move_id=33
+result winner=1 turns=12 remaining=((0,), (1,)) statuses=((None,), (None,))
+header 🏆 B 승 · 1:1 · 12턴
+column '🔵 *A*\nP903 💥'
+column '🔴 *B*\nP143 ▰▱▱▱▱▱▱▱▱▱ 1%'
+card title='🏆 B 승' detail='1:1 · 12턴' highlights=() sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png', 'P143')
+card log Matchup(left=Portrait(form_id=903, shiny=False, name='P903'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 1
+card log None = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+card log None = turn 8
+card log None = turn 9
+card log None = turn 10
+card log None = turn 11
+card log None = turn 12
+turn 1 🔵 P903 › 비검천중파 → P143 91% 효과 별로
+turn 1 🔴 쪽에 📌압정 깔림
+turn 1 🔴 P143 › 몸통박치기 → P903 90%
+turn 2 🔵 P903 › 비검천중파 → P143 83% 효과 별로
+turn 2 🔴 쪽에 📌압정 깔림
+turn 2 🔴 P143 › 몸통박치기 → P903 81%
+turn 3 🔵 P903 › 비검천중파 → P143 75% 효과 별로
+turn 3 🔴 쪽에 📌압정 깔림
+turn 3 🔴 P143 › 몸통박치기 → P903 73%
+turn 4 🔵 P903 › 비검천중파 → P143 66% 효과 별로
+turn 4 🔴 P143 › 몸통박치기 → P903 63%
+turn 5 🔵 P903 › 비검천중파 → P143 58% 효과 별로
+turn 5 🔴 P143 › 몸통박치기 → P903 55%
+turn 6 🔵 P903 › 비검천중파 → P143 51% 효과 별로
+turn 6 🔴 P143 › 몸통박치기 → P903 47%
+turn 7 🔵 P903 › 비검천중파 → P143 43% 효과 별로
+turn 7 🔴 P143 › 몸통박치기 → P903 39%
+turn 8 🔵 P903 › 비검천중파 → P143 34% 효과 별로
+turn 8 🔴 P143 › 몸통박치기 → P903 29%
+turn 9 🔵 P903 › 비검천중파 → P143 25% 효과 별로
+turn 9 🔴 P143 › 몸통박치기 → P903 20%
+turn 10 🔵 P903 › 비검천중파 → P143 17% 효과 별로
+turn 10 🔴 P143 › 몸통박치기 → P903 11%
+turn 11 🔵 P903 › 비검천중파 → P143 9% 효과 별로
+turn 11 🔴 P143 › 몸통박치기 → P903 2%
+turn 12 🔵 P903 › 비검천중파 → P143 1% 효과 별로
+turn 12 🔴 P143 › 몸통박치기 → P903 💥
+## focus 33
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=92 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=89 attacker_hp=92 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=89 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=72 attacker_hp=83 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=72 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=61 attacker_hp=75 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=66 attacker_hp=61 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=47 attacker_hp=66 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=66 attacker_hp=47 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=35 attacker_hp=66 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=57 attacker_hp=35 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=24 attacker_hp=57 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=48 attacker_hp=24 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=13 attacker_hp=48 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=40 attacker_hp=13 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=2 attacker_hp=40 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=31 attacker_hp=2 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=31 move_id=33
+result winner=1 turns=9 remaining=((0,), (31,)) statuses=((None,), (None,))
+header 🏆 B 승 · 1:1 · 9턴
+column '🔵 *A*\nP903 💥'
+column '🔴 *B*\nP143 ▰▰▰▱▱▱▱▱▱▱ 31%'
+card title='🏆 B 승' detail='1:1 · 9턴' highlights=() sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png', 'P143')
+card log Matchup(left=Portrait(form_id=903, shiny=False, name='P903'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 1
+card log None = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+card log None = turn 8
+card log None = turn 9
+turn 1 🔵 P903 › 비검천중파 → P143 92% 효과 별로
+turn 1 🔴 쪽에 📌압정 깔림
+turn 1 🔴 P143 › 몸통박치기 → P903 89%
+turn 2 🔵 P903 › 비검천중파 → P143 83% 효과 별로
+turn 2 🔴 쪽에 📌압정 깔림
+turn 2 🔴 P143 › 몸통박치기 → P903 72% 급소
+turn 3 🔵 P903 › 비검천중파 → P143 75% 효과 별로
+turn 3 🔴 쪽에 📌압정 깔림
+turn 3 🔴 P143 › 몸통박치기 → P903 61%
+turn 4 🔵 P903 › 비검천중파 → P143 66% 효과 별로
+turn 4 🔴 P143 › 몸통박치기 → P903 47% 급소
+turn 5 🔵 P903 › 비검천중파 → 빗나감
+turn 5 🔴 P143 › 몸통박치기 → P903 35%
+turn 6 🔵 P903 › 비검천중파 → P143 57% 효과 별로
+turn 6 🔴 P143 › 몸통박치기 → P903 24%
+turn 7 🔵 P903 › 비검천중파 → P143 48% 효과 별로
+turn 7 🔴 P143 › 몸통박치기 → P903 13%
+turn 8 🔵 P903 › 비검천중파 → P143 40% 효과 별로
+turn 8 🔴 P143 › 몸통박치기 → P903 2%
+turn 9 🔵 P903 › 비검천중파 → P143 31% 효과 별로
+turn 9 🔴 P143 › 몸통박치기 → P903 💥
+## focus 34
+Action turn=1 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=95 move_id=33
+Action turn=1 side=0 attacker='P934' defender='P143' move='소금절이' changes=(Change(side=1, pokemon='P143', kind='salt-cure', stages=0),) defender_hp=90 attacker_hp=95 move_id=864
+VolatileTick turn=1 side=1 pokemon='P143' kind='salt-cure' hp=78
+Action turn=2 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=90 attacker_hp=78 move_id=33
+Action turn=2 side=0 attacker='P934' defender='P143' move='소금절이' defender_hp=70 attacker_hp=90 move_id=864
+VolatileTick turn=2 side=1 pokemon='P143' kind='salt-cure' hp=57
+Action turn=3 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=85 attacker_hp=57 move_id=33
+Action turn=3 side=0 attacker='P934' defender='P143' move='소금절이' defender_hp=49 attacker_hp=85 move_id=864
+VolatileTick turn=3 side=1 pokemon='P143' kind='salt-cure' hp=37
+Action turn=4 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=80 attacker_hp=37 move_id=33
+Action turn=4 side=0 attacker='P934' defender='P143' move='소금절이' defender_hp=28 attacker_hp=80 move_id=864
+VolatileTick turn=4 side=1 pokemon='P143' kind='salt-cure' hp=15
+Action turn=5 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=74 attacker_hp=15 move_id=33
+Action turn=5 side=0 attacker='P934' defender='P143' move='소금절이' defender_hp=7 attacker_hp=74 move_id=864
+VolatileTick turn=5 side=1 pokemon='P143' kind='salt-cure' hp=0 fainted=True
+result winner=0 turns=5 remaining=((74,), (0,)) statuses=((None,), (None,))
+header 🏆 A 승 · 1:1 · 5턴
+column '🔵 *A*\nP934 ▰▰▰▰▰▰▰▱▱▱ 74%'
+column '🔴 *B*\nP143 💥'
+card title='🏆 A 승' detail='1:1 · 5턴' highlights=() sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/934.png', 'P934')
+card log Matchup(left=Portrait(form_id=934, shiny=False, name='P934'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 1
+card log None = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+turn 1 🔴 P143 › 몸통박치기 → P934 95% 효과 별로
+turn 1 🔵 P934 › 소금절이 → P143 90% 🧂소금절이
+turn 1 🔴 P143 🧂소금절이 78%
+turn 2 🔴 P143 › 몸통박치기 → P934 90% 효과 별로
+turn 2 🔵 P934 › 소금절이 → P143 70%
+turn 2 🔴 P143 🧂소금절이 57%
+turn 3 🔴 P143 › 몸통박치기 → P934 85% 효과 별로
+turn 3 🔵 P934 › 소금절이 → P143 49%
+turn 3 🔴 P143 🧂소금절이 37%
+turn 4 🔴 P143 › 몸통박치기 → P934 80% 효과 별로
+turn 4 🔵 P934 › 소금절이 → P143 28%
+turn 4 🔴 P143 🧂소금절이 15%
+turn 5 🔴 P143 › 몸통박치기 → P934 74% 효과 별로
+turn 5 🔵 P934 › 소금절이 → P143 7%
+turn 5 🔴 P143 🧂소금절이 0%
+turn 5 💥 P143 쓰러짐
+## focus 35
+Action turn=1 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=96 move_id=33
+Action turn=1 side=0 attacker='P934' defender='P143' move='소금절이' changes=(Change(side=1, pokemon='P143', kind='salt-cure', stages=0),) defender_hp=91 attacker_hp=96 move_id=864
+VolatileTick turn=1 side=1 pokemon='P143' kind='salt-cure' hp=78
+Action turn=2 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=91 attacker_hp=78 move_id=33
+Action turn=2 side=0 attacker='P934' defender='P143' move='소금절이' critical=True defender_hp=64 attacker_hp=91 move_id=864
+VolatileTick turn=2 side=1 pokemon='P143' kind='salt-cure' hp=51
+Action turn=3 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=87 attacker_hp=51 move_id=33
+Action turn=3 side=0 attacker='P934' defender='P143' move='소금절이' defender_hp=43 attacker_hp=87 move_id=864
+VolatileTick turn=3 side=1 pokemon='P143' kind='salt-cure' hp=30
+Action turn=4 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=83 attacker_hp=30 move_id=33
+Action turn=4 side=0 attacker='P934' defender='P143' move='소금절이' critical=True defender_hp=18 attacker_hp=83 move_id=864
+VolatileTick turn=4 side=1 pokemon='P143' kind='salt-cure' hp=5
+Action turn=5 side=1 attacker='P143' defender='P934' move='몸통박치기' multiplier=0.5 defender_hp=78 attacker_hp=5 move_id=33
+Action turn=5 side=0 attacker='P934' defender='P143' move='소금절이' defender_hp=0 knockout=True attacker_hp=78 move_id=864
+result winner=0 turns=5 remaining=((78,), (0,)) statuses=((None,), (None,))
+header 🏆 A 승 · 1:1 · 5턴
+column '🔵 *A*\nP934 ▰▰▰▰▰▰▰▰▱▱ 78%'
+column '🔴 *B*\nP143 💥'
+card title='🏆 A 승' detail='1:1 · 5턴' highlights=() sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/934.png', 'P934')
+card log Matchup(left=Portrait(form_id=934, shiny=False, name='P934'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 1
+card log None = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+turn 1 🔴 P143 › 몸통박치기 → P934 96% 효과 별로
+turn 1 🔵 P934 › 소금절이 → P143 91% 🧂소금절이
+turn 1 🔴 P143 🧂소금절이 78%
+turn 2 🔴 P143 › 몸통박치기 → P934 91% 효과 별로
+turn 2 🔵 P934 › 소금절이 → P143 64% 급소
+turn 2 🔴 P143 🧂소금절이 51%
+turn 3 🔴 P143 › 몸통박치기 → P934 87% 효과 별로
+turn 3 🔵 P934 › 소금절이 → P143 43%
+turn 3 🔴 P143 🧂소금절이 30%
+turn 4 🔴 P143 › 몸통박치기 → P934 83% 효과 별로
+turn 4 🔵 P934 › 소금절이 → P143 18% 급소
+turn 4 🔴 P143 🧂소금절이 5%
+turn 5 🔴 P143 › 몸통박치기 → P934 78% 효과 별로
+turn 5 🔵 P934 › 소금절이 → P143 💥
+## focus 36
 Action turn=1 side=0 attacker='P1' defender='P143' move='쑥쑥봄버' multiplier=0.5 changes=(Change(side=1, pokemon='P143', kind='leech-seed', stages=0),) defender_hp=87 move_id=738
 Action turn=1 side=1 attacker='P143' defender='P1' move='몸통박치기' defender_hp=86 attacker_hp=87 move_id=33
 VolatileTick turn=1 side=1 pokemon='P143' kind='leech-seed' hp=75
@@ -2559,7 +2769,7 @@ turn 4 🔴 P143 › 몸통박치기 → P1 87%
 turn 4 🔴 P143 🌱씨뿌리기 3%
 turn 4 🔵 P1 🌱씨뿌리기 흡수 100%
 turn 5 🔵 P1 › 쑥쑥봄버 → P143 💥 효과 별로
-## focus 33
+## focus 37
 Action turn=1 side=0 attacker='P1' defender='P143' move='쑥쑥봄버' multiplier=0.5 changes=(Change(side=1, pokemon='P143', kind='leech-seed', stages=0),) defender_hp=88 move_id=738
 Action turn=1 side=1 attacker='P143' defender='P1' move='몸통박치기' defender_hp=87 attacker_hp=88 move_id=33
 VolatileTick turn=1 side=1 pokemon='P143' kind='leech-seed' hp=76
@@ -2611,7 +2821,7 @@ turn 5 🔴 P143 › 몸통박치기 → P1 83%
 turn 5 🔴 P143 🌱씨뿌리기 0%
 turn 5 💥 P143 쓰러짐
 turn 5 🔵 P1 🌱씨뿌리기 흡수 86%
-## focus 34
+## focus 38
 Action turn=1 side=1 attacker='P143' defender='P52' move='몸통박치기' multiplier=0.5 defender_hp=95 move_id=33
 Action turn=1 side=0 attacker='P52' defender='P143' move='10만볼트' multiplier=0.5 defender_hp=87 attacker_hp=95 move_id=274 via='조수'
 Action turn=2 side=1 attacker='P143' defender='P52' move='몸통박치기' multiplier=0.5 defender_hp=91 attacker_hp=87 move_id=33
@@ -2655,7 +2865,7 @@ turn 6 🔵 P52 › 조수: 10만볼트 → P143 23% 효과 별로 ⚡마비
 turn 7 🔵 P52 › 조수: 10만볼트 → P143 9% 효과 별로
 turn 7 🔴 P143 ⚡몸이 저려 못 움직임
 turn 8 🔵 P52 › 조수: 10만볼트 → P143 💥 효과 별로
-## focus 35
+## focus 39
 Action turn=1 side=1 attacker='P143' defender='P52' move='몸통박치기' multiplier=0.5 defender_hp=95 move_id=33
 Action turn=1 side=0 attacker='P52' defender='P143' move='10만볼트' multiplier=0.5 defender_hp=86 attacker_hp=95 move_id=274 via='조수'
 Action turn=2 side=1 attacker='P143' defender='P52' move='몸통박치기' multiplier=0.5 defender_hp=92 attacker_hp=86 move_id=33
@@ -2701,7 +2911,7 @@ turn 7 🔴 P143 › 몸통박치기 → P52 69% 효과 별로
 turn 7 🔵 P52 › 조수: 10만볼트 → P143 7% 효과 별로
 turn 8 🔴 P143 › 몸통박치기 → P52 64% 효과 별로
 turn 8 🔵 P52 › 조수: 10만볼트 → P143 💥 효과 별로
-## focus 36
+## focus 40
 Action turn=1 side=1 attacker='P143' defender='P133' move='몸통박치기' multiplier=0.5 defender_hp=96 move_id=33
 Action turn=1 side=0 attacker='P133' defender='P143' move='칼춤' changes=(Change(side=0, pokemon='P133', kind='attack', stages=2),) attacker_hp=96 effect='swords-dance' move_id=14
 Action turn=2 side=1 attacker='P143' defender='P133' move='몸통박치기' multiplier=0.5 defender_hp=91 move_id=33
@@ -2766,7 +2976,7 @@ turn 10 🔴 P143 › 몸통박치기 → P143 43%
 turn 10 🔵 P143 › 몸통박치기 → P143 1%
 turn 11 🔴 P143 › 몸통박치기 → P143 36%
 turn 11 🔵 P143 › 몸통박치기 → P143 💥
-## focus 37
+## focus 41
 Action turn=1 side=1 attacker='P143' defender='P133' move='몸통박치기' multiplier=0.5 defender_hp=96 move_id=33
 Action turn=1 side=0 attacker='P133' defender='P143' move='칼춤' changes=(Change(side=0, pokemon='P133', kind='attack', stages=2),) attacker_hp=96 effect='swords-dance' move_id=14
 Action turn=2 side=1 attacker='P143' defender='P133' move='몸통박치기' multiplier=0.5 defender_hp=90 move_id=33
@@ -2824,7 +3034,7 @@ turn 8 🔴 P143 › 몸통박치기 → P143 45%
 turn 9 🔵 P143 › 몸통박치기 → P143 7%
 turn 9 🔴 P143 › 몸통박치기 → P143 37%
 turn 10 🔵 P143 › 몸통박치기 → P143 💥
-## focus 38
+## focus 42
 Action turn=1 side=0 attacker='P56' defender='P143' move='기충전' effect='focus-energy' move_id=116
 Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=94 move_id=33
 Action turn=2 side=0 attacker='P56' defender='P143' move='몸통박치기' defender_hp=92 attacker_hp=94 move_id=33
@@ -2888,7 +3098,7 @@ turn 10 🔴 P143 › 몸통박치기 → P56 42%
 turn 11 🔵 P56 › 몸통박치기 → P143 7%
 turn 11 🔴 P143 › 몸통박치기 → P56 36%
 turn 12 🔵 P56 › 몸통박치기 → P143 💥 급소
-## focus 39
+## focus 43
 Action turn=1 side=0 attacker='P56' defender='P143' move='기충전' effect='focus-energy' move_id=116
 Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=95 move_id=33
 Action turn=2 side=0 attacker='P56' defender='P143' move='몸통박치기' critical=True defender_hp=89 attacker_hp=95 move_id=33
@@ -2957,7 +3167,7 @@ turn 11 🔴 P143 › 몸통박치기 → P56 40%
 turn 12 🔵 P56 › 몸통박치기 → P143 7%
 turn 12 🔴 P143 › 몸통박치기 → P56 35%
 turn 13 🔵 P56 › 몸통박치기 → P143 💥
-## focus 40
+## focus 44
 Action turn=1 side=0 attacker='P819' defender='P143' move='볼가득넣기' changes=(Change(side=0, pokemon='P819', kind='defense', stages=2),) effect='stuff-cheeks' move_id=747
 ItemHeal turn=1 side=0 pokemon='P819' item='sitrus-berry' hp=100
 Action turn=1 side=1 attacker='P143' defender='P819' move='몸통박치기' defender_hp=95 move_id=33
@@ -3038,7 +3248,7 @@ turn 13 🔴 P143 › 몸통박치기 → P819 32%
 turn 14 🔵 P819 › 몸통박치기 → P143 2%
 turn 14 🔴 P143 › 몸통박치기 → P819 26%
 turn 15 🔵 P819 › 몸통박치기 → P143 💥
-## focus 41
+## focus 45
 Action turn=1 side=0 attacker='P819' defender='P143' move='볼가득넣기' changes=(Change(side=0, pokemon='P819', kind='defense', stages=2),) effect='stuff-cheeks' move_id=747
 ItemHeal turn=1 side=0 pokemon='P819' item='sitrus-berry' hp=100
 Action turn=1 side=1 attacker='P143' defender='P819' move='몸통박치기' defender_hp=96 move_id=33
@@ -3114,7 +3324,7 @@ turn 12 🔴 P143 › 몸통박치기 → P819 46%
 turn 13 🔵 P819 › 몸통박치기 → P143 4%
 turn 13 🔴 P143 › 몸통박치기 → P819 42%
 turn 14 🔵 P819 › 몸통박치기 → P143 💥
-## focus 42
+## focus 46
 Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P25' defender='P143' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P25', kind='defense', stages=-1), Change(side=0, pokemon='P25', kind='special_defense', stages=-1)) defender_hp=87 attacker_hp=76 defender_item='rocky-helmet' move_id=370
 Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=66 attacker_hp=87 move_id=33
@@ -3176,7 +3386,7 @@ turn 9 ↪ 🔵 P724 등장
 turn 10 🔵 P724 › 인파이트 → P143 1% 효과 별로 자신 방어↓
 turn 10 🔴 P143 › 몸통박치기 → P724 무효
 turn 11 🔵 P724 › 인파이트 → P143 💥 효과 별로 자신 방어↓
-## focus 43
+## focus 47
 Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=94 move_id=33
 Action turn=1 side=0 attacker='P25' defender='P143' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P25', kind='defense', stages=-1), Change(side=0, pokemon='P25', kind='special_defense', stages=-1)) defender_hp=87 attacker_hp=77 defender_item='rocky-helmet' move_id=370
 Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=67 attacker_hp=87 move_id=33
@@ -3230,7 +3440,7 @@ turn 8 🔵 P68 › 인파이트 → P143 3% 효과 별로 자신 방어↓
 turn 8 🔴 P143 › 몸통박치기 → P68 💥
 turn 8 ↪ 🔵 P724 등장
 turn 9 🔵 P724 › 인파이트 → P143 💥 효과 별로 자신 방어↓
-## focus 44
+## focus 48
 Action turn=1 side=1 attacker='P143' defender='P908' move='바디프레스' multiplier=2.0 defender_hp=54 move_id=776
 Action turn=1 side=0 attacker='P908' defender='P143' move='트릭플라워' multiplier=0.5 critical=True defender_hp=93 attacker_hp=54 move_id=870
 Action turn=2 side=1 attacker='P143' defender='P908' move='바디프레스' multiplier=2.0 defender_hp=10 attacker_hp=93 move_id=776
@@ -3249,7 +3459,7 @@ turn 1 🔵 P908 › 트릭플라워 → P143 93% 급소 효과 별로
 turn 2 🔴 P143 › 바디프레스 → P908 10% 효과 굉장
 turn 2 🔵 P908 › 트릭플라워 → P143 86% 급소 효과 별로
 turn 3 🔴 P143 › 바디프레스 → P908 💥 효과 굉장
-## focus 45
+## focus 49
 Action turn=1 side=1 attacker='P143' defender='P908' move='바디프레스' multiplier=2.0 defender_hp=62 move_id=776
 Action turn=1 side=0 attacker='P908' defender='P143' move='트릭플라워' multiplier=0.5 critical=True defender_hp=93 attacker_hp=62 move_id=870
 Action turn=2 side=1 attacker='P143' defender='P908' move='바디프레스' multiplier=2.0 defender_hp=20 attacker_hp=93 move_id=776
@@ -3268,7 +3478,7 @@ turn 1 🔵 P908 › 트릭플라워 → P143 93% 급소 효과 별로
 turn 2 🔴 P143 › 바디프레스 → P908 20% 효과 굉장
 turn 2 🔵 P908 › 트릭플라워 → P143 86% 급소 효과 별로
 turn 3 🔴 P143 › 바디프레스 → P908 💥 효과 굉장
-## focus 46
+## focus 50
 Action turn=1 side=1 attacker='P143' defender='P89' move='칼춤' changes=(Change(side=1, pokemon='P143', kind='attack', stages=2),) effect='swords-dance' move_id=14
 Action turn=1 side=0 attacker='P89' defender='P143' move='클리어스모그' multiplier=2.0 changes=(Change(side=1, pokemon='P143', kind='reset', stages=0),) defender_hp=66 move_id=499
 Action turn=2 side=1 attacker='P143' defender='P89' move='몸통박치기' defender_hp=91 attacker_hp=66 move_id=33
@@ -3289,7 +3499,7 @@ turn 2 🔴 P143 › 몸통박치기 → P89 91%
 turn 2 🔵 P89 › 클리어스모그 → P143 33% 효과 굉장
 turn 3 🔴 P143 › 몸통박치기 → P89 83%
 turn 3 🔵 P89 › 클리어스모그 → P143 💥 효과 굉장
-## focus 47
+## focus 51
 Action turn=1 side=1 attacker='P143' defender='P89' move='칼춤' changes=(Change(side=1, pokemon='P143', kind='attack', stages=2),) effect='swords-dance' move_id=14
 Action turn=1 side=0 attacker='P89' defender='P143' move='클리어스모그' multiplier=2.0 changes=(Change(side=1, pokemon='P143', kind='reset', stages=0),) defender_hp=65 move_id=499
 Action turn=2 side=1 attacker='P143' defender='P89' move='몸통박치기' defender_hp=90 attacker_hp=65 move_id=33
@@ -3310,7 +3520,7 @@ turn 2 🔴 P143 › 몸통박치기 → P89 90%
 turn 2 🔵 P89 › 클리어스모그 → P143 27% 효과 굉장
 turn 3 🔴 P143 › 몸통박치기 → P89 81%
 turn 3 🔵 P89 › 클리어스모그 → P143 💥 효과 굉장
-## focus 48
+## focus 52
 AbilityTrigger side=1 pokemon='P6' ability='intimidate' change=Change(side=0, pokemon='P398', kind='attack', stages=-1)
 AbilityTrigger side=0 pokemon='P398' ability='intimidate' change=Change(side=1, pokemon='P6', kind='attack', stages=-1)
 MegaEvolution turn=1 side=1 pokemon='P6' ability='필터' form_id=10035
@@ -3344,7 +3554,7 @@ turn 3 🔵 P398 › 인파이트 → P6 75% 효과 별로 자신 방어↓
 turn 3 🔴 P6 › 화염방사 → P398 20% 효과 별로
 turn 4 🔵 P398 › 인파이트 → P6 66% 효과 별로 자신 방어↓
 turn 4 🔴 P6 › 화염방사 → P398 💥 효과 별로
-## focus 49
+## focus 53
 AbilityTrigger side=1 pokemon='P6' ability='intimidate' change=Change(side=0, pokemon='P398', kind='attack', stages=-1)
 AbilityTrigger side=0 pokemon='P398' ability='intimidate' change=Change(side=1, pokemon='P6', kind='attack', stages=-1)
 MegaEvolution turn=1 side=1 pokemon='P6' ability='필터' form_id=10035
@@ -3373,7 +3583,7 @@ turn 2 🔵 P398 › 인파이트 → P6 78% 급소 효과 별로
 turn 2 🔴 P6 › 화염방사 → P398 40% 급소 효과 별로
 turn 3 🔵 P398 › 인파이트 → P6 70% 효과 별로 자신 방어↓
 turn 3 🔴 P6 › 화염방사 → P398 💥 급소 효과 별로
-## focus 50
+## focus 54
 AbilityTrigger side=1 pokemon='P143' ability='intimidate' change=Change(side=0, pokemon='P213', kind='attack', stages=1)
 Action turn=1 side=1 attacker='P143' defender='P213' move='바크아웃' multiplier=0.5 changes=(Change(side=0, pokemon='P213', kind='special_attack', stages=1),) defender_hp=88 move_id=555
 Action turn=1 side=0 attacker='P213' defender='P143' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P213', kind='defense', stages=1), Change(side=0, pokemon='P213', kind='special_defense', stages=1)) defender_hp=87 attacker_hp=88 move_id=370
@@ -3517,7 +3727,7 @@ turn 26 🔵 P213 › 발버둥 → P143 33% 반동
 turn 27 🔴 P143 › 울음소리 → 공격↑
 turn 27 🔵 P213 › 발버둥 → P143 30% 반동
 turn 27 💥 P213 쓰러짐
-## focus 51
+## focus 55
 AbilityTrigger side=1 pokemon='P143' ability='intimidate' change=Change(side=0, pokemon='P213', kind='attack', stages=1)
 Action turn=1 side=1 attacker='P143' defender='P213' move='바크아웃' multiplier=0.5 changes=(Change(side=0, pokemon='P213', kind='special_attack', stages=1),) defender_hp=89 move_id=555
 Action turn=1 side=0 attacker='P213' defender='P143' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P213', kind='defense', stages=1), Change(side=0, pokemon='P213', kind='special_defense', stages=1)) defender_hp=85 attacker_hp=89 move_id=370
@@ -3661,7 +3871,7 @@ turn 26 🔵 P213 › 발버둥 → P143 8% 반동
 turn 27 🔴 P143 › 울음소리 → 공격↑
 turn 27 🔵 P213 › 발버둥 → P143 5% 반동
 turn 27 💥 P213 쓰러짐
-## focus 52
+## focus 56
 Action turn=1 side=1 attacker='P143' defender='P80' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P80' defender='P143' move='비축하기' changes=(Change(side=0, pokemon='P80', kind='defense', stages=1), Change(side=0, pokemon='P80', kind='special_defense', stages=1)) attacker_hp=93 effect='stages' move_id=254
 Action turn=2 side=1 attacker='P143' defender='P80' move='몸통박치기' defender_hp=88 move_id=33
@@ -3804,7 +4014,7 @@ turn 24 🔴 P143 › 몸통박치기 → P25 93% 효과 별로
 turn 24 🔵 P25 › 몸통박치기 → P143 3%
 turn 25 🔴 P143 › 몸통박치기 → P25 86% 효과 별로
 turn 25 🔵 P25 › 몸통박치기 → P143 💥
-## focus 53
+## focus 57
 Action turn=1 side=1 attacker='P143' defender='P80' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P80' defender='P143' move='비축하기' changes=(Change(side=0, pokemon='P80', kind='defense', stages=1), Change(side=0, pokemon='P80', kind='special_defense', stages=1)) attacker_hp=93 effect='stages' move_id=254
 Action turn=2 side=1 attacker='P143' defender='P80' move='몸통박치기' defender_hp=88 move_id=33
@@ -3925,7 +4135,7 @@ turn 20 🔴 P143 › 몸통박치기 → P25 85% 효과 별로
 turn 20 🔵 P25 › 몸통박치기 → P143 3%
 turn 21 🔴 P143 › 몸통박치기 → P25 77% 효과 별로
 turn 21 🔵 P25 › 몸통박치기 → P143 💥
-## focus 54
+## focus 58
 Action turn=1 side=0 attacker='P212' defender='P10' move='마지막일침' defender_hp=86 move_id=565
 Action turn=1 side=1 attacker='P10' defender='P212' move='몸통박치기' defender_hp=85 attacker_hp=86 move_id=33
 Action turn=2 side=0 attacker='P212' defender='P10' move='마지막일침' defender_hp=72 attacker_hp=85 move_id=565
@@ -3969,7 +4179,7 @@ turn 6 🔴 P10 › 몸통박치기 → P212 19%
 turn 7 🔵 P212 › 마지막일침 → P10 5%
 turn 7 🔴 P10 › 몸통박치기 → P212 6%
 turn 8 🔵 P212 › 마지막일침 → P10 💥 자신 공격↑↑
-## focus 55
+## focus 59
 Action turn=1 side=0 attacker='P212' defender='P10' move='마지막일침' defender_hp=87 move_id=565
 Action turn=1 side=1 attacker='P10' defender='P212' move='몸통박치기' defender_hp=88 attacker_hp=87 move_id=33
 Action turn=2 side=0 attacker='P212' defender='P10' move='마지막일침' defender_hp=74 attacker_hp=88 move_id=565
@@ -4013,7 +4223,7 @@ turn 6 🔴 P10 › 몸통박치기 → P212 20%
 turn 7 🔵 P212 › 마지막일침 → P10 6%
 turn 7 🔴 P10 › 몸통박치기 → P212 9%
 turn 8 🔵 P212 › 마지막일침 → P10 💥 자신 공격↑↑
-## focus 56
+## focus 60
 Action turn=1 side=1 attacker='P143' defender='P94' move='몸통박치기' multiplier=0 move_id=33
 Action turn=1 side=0 attacker='P94' defender='P143' move='바꿔치기' effect='switcheroo' move_id=415
 ItemEffect turn=1 side=0 pokemon='P94' item='leftovers' effect='got'
@@ -4076,7 +4286,7 @@ turn 10 🔴 P143 › 몸통박치기 → P94 무효
 turn 10 🔵 P94 › 몸통박치기 → P143 7%
 turn 11 🔴 P143 › 몸통박치기 → P94 무효
 turn 11 🔵 P94 › 몸통박치기 → P143 💥
-## focus 57
+## focus 61
 Action turn=1 side=1 attacker='P143' defender='P94' move='몸통박치기' multiplier=0 move_id=33
 Action turn=1 side=0 attacker='P94' defender='P143' move='바꿔치기' effect='switcheroo' move_id=415
 ItemEffect turn=1 side=0 pokemon='P94' item='leftovers' effect='got'
@@ -4139,7 +4349,7 @@ turn 10 🔴 P143 › 몸통박치기 → P94 무효
 turn 10 🔵 P94 › 몸통박치기 → P143 1%
 turn 11 🔴 P143 › 몸통박치기 → P94 무효
 turn 11 🔵 P94 › 몸통박치기 → P143 💥
-## focus 58
+## focus 62
 MegaEvolution turn=1 side=1 pokemon='P6' ability='페어리오라' form_id=10034
 Action turn=1 side=0 attacker='P25' defender='P6' move='10만볼트' multiplier=0 move_id=85
 Action turn=1 side=1 attacker='P6' defender='P25' move='화염방사' multiplier=2.0 changes=(Change(side=0, pokemon='P25', kind='burn', stages=0),) defender_hp=55 move_id=53
@@ -4173,7 +4383,7 @@ turn 2 ↪ 🔵 P132 등장 [괴짜] P6(으)로 변신
 turn 3 🔴 P6 › 화염방사 → P132 45% 효과 굉장
 turn 3 🔵 P132 › 화염방사 → P6 27% 효과 굉장
 turn 4 🔴 P6 › 화염방사 → P132 💥 효과 굉장
-## focus 59
+## focus 63
 MegaEvolution turn=1 side=1 pokemon='P6' ability='페어리오라' form_id=10034
 Action turn=1 side=0 attacker='P25' defender='P6' move='10만볼트' multiplier=0 move_id=85
 Action turn=1 side=1 attacker='P6' defender='P25' move='화염방사' multiplier=2.0 defender_hp=59 move_id=53
@@ -4202,7 +4412,7 @@ turn 3 🔵 P25 › 10만볼트 → P6 무효
 turn 3 🔴 P6 › 화염방사 → P25 💥 급소 효과 굉장
 turn 3 ↪ 🔵 P132 등장 [괴짜] P6(으)로 변신
 turn 4 🔵 P132 › 화염방사 → P6 💥 급소 효과 굉장
-## focus 60
+## focus 64
 Action turn=1 side=1 attacker='P484' defender='P908' move='공간절단' defender_hp=65 move_id=460
 Action turn=1 side=0 attacker='P908' defender='P484' move='치근거리기' multiplier=0.25 defender_hp=93 attacker_hp=65 move_id=583
 AbilityRetype side=0 pokemon='P908' ability='protean' into='fairy'
@@ -4249,7 +4459,7 @@ turn 7 🔴 P484 › 발버둥 → P908 42% 반동
 turn 7 🔵 P908 › 치근거리기 → 빗나감
 turn 8 🔴 P484 › 발버둥 → P908 31% 반동
 turn 8 💥 P484 쓰러짐
-## focus 61
+## focus 65
 Action turn=1 side=1 attacker='P484' defender='P908' move='공간절단' defender_hp=69 move_id=460
 Action turn=1 side=0 attacker='P908' defender='P484' move='치근거리기' multiplier=0.25 defender_hp=93 attacker_hp=69 move_id=583
 AbilityRetype side=0 pokemon='P908' ability='protean' into='fairy'
@@ -4296,7 +4506,7 @@ turn 7 🔴 P484 › 발버둥 → P908 55% 반동
 turn 7 🔵 P908 › 치근거리기 → P484 10% 효과 별로
 turn 8 🔴 P484 › 발버둥 → P908 47% 반동
 turn 8 💥 P484 쓰러짐
-## focus 62
+## focus 66
 Action turn=1 side=0 attacker='P18' defender='P36' move='아쿠아링' effect='aqua-ring' move_id=392
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=68 move_id=33
 VolatileTick turn=1 side=0 pokemon='P18' kind='aqua-ring' hp=74
@@ -4328,7 +4538,7 @@ turn 3 🔴 P36 › 몸통박치기 → P18 21%
 turn 3 🔵 P18 💧물의고리 27%
 turn 4 🔵 P18 › 몸통박치기 → P36 4%
 turn 4 🔴 P36 › 몸통박치기 → P18 💥
-## focus 63
+## focus 67
 Action turn=1 side=0 attacker='P18' defender='P36' move='아쿠아링' effect='aqua-ring' move_id=392
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=79 move_id=33
 VolatileTick turn=1 side=0 pokemon='P18' kind='aqua-ring' hp=85
@@ -4358,7 +4568,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 27% 급소
 turn 3 🔴 P36 › 몸통박치기 → P18 49%
 turn 3 🔵 P18 💧물의고리 55%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 64
+## focus 68
 Action turn=1 side=0 attacker='P18' defender='P36' move='뿌리박기' effect='ingrain' move_id=275
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=74 move_id=33
 VolatileTick turn=1 side=0 pokemon='P18' kind='ingrain' hp=80
@@ -4395,7 +4605,7 @@ turn 4 🔵 P18 › 몸통박치기 → P36 11%
 turn 4 🔴 P36 › 몸통박치기 → P18 18%
 turn 4 🔵 P18 🌱뿌리박기 24%
 turn 5 🔵 P18 › 몸통박치기 → P36 💥
-## focus 65
+## focus 69
 Action turn=1 side=0 attacker='P18' defender='P36' move='뿌리박기' effect='ingrain' move_id=275
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 move_id=33
 VolatileTick turn=1 side=0 pokemon='P18' kind='ingrain' hp=81
@@ -4425,7 +4635,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 23% 급소
 turn 3 🔴 P36 › 몸통박치기 → P18 37%
 turn 3 🔵 P18 🌱뿌리박기 43%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 66
+## focus 70
 Action turn=1 side=0 attacker='P18' defender='P36' move='10만볼트' changes=(Change(side=1, pokemon='P36', kind='paralysis', stages=0),) defender_hp=68 move_id=85
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 attacker_hp=68 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='10만볼트' defender_hp=38 attacker_hp=72 move_id=85
@@ -4449,7 +4659,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 44%
 turn 3 🔵 P18 › 10만볼트 → P36 9%
 turn 3 🔴 P36 › 몸통박치기 → P18 16%
 turn 4 🔵 P18 › 10만볼트 → P36 💥
-## focus 67
+## focus 71
 Action turn=1 side=0 attacker='P18' defender='P36' move='10만볼트' defender_hp=66 move_id=85
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 attacker_hp=66 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='10만볼트' defender_hp=34 attacker_hp=72 move_id=85
@@ -4468,7 +4678,7 @@ turn 1 🔴 P36 › 몸통박치기 → P18 72%
 turn 2 🔵 P18 › 10만볼트 → P36 34%
 turn 2 🔴 P36 › 몸통박치기 → P18 48%
 turn 3 🔵 P18 › 10만볼트 → P36 💥
-## focus 68
+## focus 72
 Action turn=1 side=1 attacker='P36' defender='P844' move='몸통박치기' multiplier=0.5 defender_hp=92 move_id=33
 AbilityTrigger side=0 pokemon='P844' ability='sand-spit' weather='sandstorm'
 Action turn=1 side=0 attacker='P844' defender='P36' move='지진' defender_hp=74 attacker_hp=92 move_id=89
@@ -4541,7 +4751,7 @@ turn 8 🔵 P844 › 지진 → P143 11%
 turn 8 🔴 P143 🏜️ 5%
 turn 9 🔴 P143 › 누르기 → P844 30% 효과 별로
 turn 9 🔵 P844 › 지진 → P143 💥
-## focus 69
+## focus 73
 Action turn=1 side=1 attacker='P36' defender='P844' move='몸통박치기' multiplier=0.5 defender_hp=92 move_id=33
 AbilityTrigger side=0 pokemon='P844' ability='sand-spit' weather='sandstorm'
 Action turn=1 side=0 attacker='P844' defender='P36' move='지진' defender_hp=71 attacker_hp=92 move_id=89
@@ -4614,7 +4824,7 @@ turn 8 🔵 P844 ⚡몸이 저려 못 움직임
 turn 8 🔴 P143 🏜️ 1%
 turn 9 🔴 P143 › 누르기 → P844 31% 효과 별로
 turn 9 🔵 P844 › 지진 → P143 💥
-## focus 70
+## focus 74
 Action turn=1 side=0 attacker='P724' defender='P760' move='브레이브버드' multiplier=2.0 recoil=True defender_hp=19 attacker_hp=70 move_id=413
 Action turn=1 side=1 attacker='P760' defender='P724' move='누르기' multiplier=0 defender_hp=70 attacker_hp=19 move_id=34
 Action turn=2 side=0 attacker='P724' defender='P760' move='브레이브버드' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=63 move_id=413
@@ -4706,7 +4916,7 @@ turn 12 🔴 P718 › 지진 → P306 5%
 turn 12 🔵 P306 › 이판사판태클 → P718 68% 효과 별로
 turn 12 🔴 P718 💧물의고리 74%
 turn 13 🔴 P718 › 지진 → P306 💥
-## focus 71
+## focus 75
 Action turn=1 side=0 attacker='P724' defender='P760' move='브레이브버드' multiplier=2.0 recoil=True defender_hp=38 attacker_hp=77 move_id=413
 Action turn=1 side=1 attacker='P760' defender='P724' move='누르기' multiplier=0 defender_hp=77 attacker_hp=38 move_id=34
 Action turn=2 side=0 attacker='P724' defender='P760' move='브레이브버드' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=62 move_id=413
@@ -4791,7 +5001,7 @@ turn 11 🔴 P718 › 지진 → P306 13%
 turn 11 🔵 P306 › 이판사판태클 → P718 67% 효과 별로
 turn 11 🔴 P718 💧물의고리 73%
 turn 12 🔴 P718 › 지진 → P306 💥
-## focus 72
+## focus 76
 Action turn=1 side=1 attacker='P718' defender='P892' move='방어' effect='protect' move_id=182
 Action turn=1 side=0 attacker='P892' defender='P718' move='인파이트' changes=(Change(side=0, pokemon='P892', kind='defense', stages=-1), Change(side=0, pokemon='P892', kind='special_defense', stages=-1)) defender_hp=73 move_id=370
 Action turn=2 side=1 attacker='P718' defender='P892' move='방어' failed=True attacker_hp=73 move_id=182
@@ -4817,7 +5027,7 @@ turn 3 🔴 P718 › 방어 🛡️방어 태세
 turn 3 🔵 P892 › 인파이트 → P718 22% 자신 방어↓ 자신 특방↓
 turn 4 🔴 P718 › 방어 🛡️방어 태세
 turn 4 🔵 P892 › 인파이트 → P718 💥 자신 방어↓ 자신 특방↓
-## focus 73
+## focus 77
 Action turn=1 side=1 attacker='P718' defender='P892' move='방어' effect='protect' move_id=182
 Action turn=1 side=0 attacker='P892' defender='P718' move='인파이트' changes=(Change(side=0, pokemon='P892', kind='defense', stages=-1), Change(side=0, pokemon='P892', kind='special_defense', stages=-1)) defender_hp=77 move_id=370
 Action turn=2 side=1 attacker='P718' defender='P892' move='방어' failed=True attacker_hp=77 move_id=182
@@ -4848,7 +5058,7 @@ turn 4 🔴 P718 › 방어 → 실패
 turn 4 🔵 P892 › 인파이트 → P718 5% 자신 방어↓ 자신 특방↓
 turn 5 🔴 P718 › 방어 🛡️방어 태세
 turn 5 🔵 P892 › 인파이트 → P718 💥 자신 방어↓ 자신 특방↓
-## focus 74
+## focus 78
 Action turn=1 side=0 attacker='P18' defender='P36' move='위액' effect='gastro-acid' move_id=380
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=72 attacker_hp=75 move_id=33
@@ -4874,7 +5084,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 45%
 turn 3 🔴 P36 › 몸통박치기 → P18 27%
 turn 4 🔵 P18 › 몸통박치기 → P36 17%
 turn 4 🔴 P36 › 몸통박치기 → P18 💥
-## focus 75
+## focus 79
 Action turn=1 side=0 attacker='P18' defender='P36' move='위액' effect='gastro-acid' move_id=380
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=69 attacker_hp=75 move_id=33
@@ -4903,7 +5113,7 @@ turn 3 🔴 P36 › 몸통박치기 → P18 29%
 turn 4 🔵 P18 › 몸통박치기 → P36 10%
 turn 4 🔴 P36 › 몸통박치기 → P18 4%
 turn 5 🔵 P18 › 몸통박치기 → P36 💥 급소
-## focus 76
+## focus 80
 Action turn=1 side=0 attacker='P306' defender='P25' move='헤비봄버' multiplier=0.5 defender_hp=94 move_id=484
 Action turn=1 side=1 attacker='P25' defender='P306' move='몸통박치기' defender_hp=89 attacker_hp=94 move_id=33
 Action turn=2 side=0 attacker='P306' defender='P25' move='헤비봄버' multiplier=0.5 defender_hp=88 attacker_hp=89 move_id=484
@@ -4963,7 +5173,7 @@ turn 10 🔵 P306 › 헤비봄버 → P25 42% 효과 별로
 turn 10 🔴 P25 › 몸통박치기 → P306 1%
 turn 11 🔵 P306 › 발버둥 → P25 27% 반동
 turn 11 💥 P306 쓰러짐
-## focus 77
+## focus 81
 Action turn=1 side=1 attacker='P25' defender='P306' move='몸통박치기' defender_hp=91 move_id=33
 Action turn=1 side=0 attacker='P306' defender='P25' move='헤비봄버' multiplier=0.5 defender_hp=92 attacker_hp=91 move_id=484
 Action turn=2 side=1 attacker='P25' defender='P306' move='몸통박치기' defender_hp=81 attacker_hp=92 move_id=33
@@ -5022,7 +5232,7 @@ turn 9 🔵 P306 › 헤비봄버 → P25 22% 효과 별로
 turn 10 🔴 P25 › 몸통박치기 → P306 2%
 turn 10 🔵 P306 › 헤비봄버 → P25 14% 효과 별로
 turn 11 🔴 P25 › 몸통박치기 → P306 💥
-## focus 78
+## focus 82
 AbilityTrigger side=0 pokemon='P130' ability='intimidate'
 AbilityAct turn=0 side=1 pokemon='P115' ability='scrappy' effect='guard'
 Action turn=1 side=1 attacker='P115' defender='P130' move='몸통박치기' defender_hp=91 move_id=33
@@ -5155,7 +5365,7 @@ turn 22 🔴 P2 › 클리어스모그 → P306 10%
 turn 22 🔵 P306 › 헤비봄버 → P2 31%
 turn 22 🔴 P2 🌱뿌리박기 37%
 turn 23 🔴 P2 › 클리어스모그 → P306 💥
-## focus 79
+## focus 83
 AbilityTrigger side=0 pokemon='P130' ability='intimidate'
 AbilityAct turn=0 side=1 pokemon='P115' ability='scrappy' effect='guard'
 Action turn=1 side=1 attacker='P115' defender='P130' move='몸통박치기' defender_hp=93 move_id=33
@@ -5283,7 +5493,7 @@ turn 21 🔴 P2 › 클리어스모그 → P306 13% 급소
 turn 21 🔵 P306 › 헤비봄버 → P2 25% 급소
 turn 21 🔴 P2 🌱뿌리박기 31%
 turn 22 🔴 P2 › 클리어스모그 → P306 💥
-## focus 80
+## focus 84
 Action turn=1 side=0 attacker='P18' defender='P36' move='불꽃세례' changes=(Change(side=1, pokemon='P36', kind='burn', stages=0),) defender_hp=82 move_id=52
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=85 attacker_hp=82 move_id=33
 StatusDamage turn=1 side=1 pokemon='P36' hp=77 fainted=False
@@ -5320,7 +5530,7 @@ turn 4 🔵 P18 › 불꽃세례 → P36 15%
 turn 4 🔴 P36 › 몸통박치기 → P18 41%
 turn 4 🔴 P36 🔥 9%
 turn 5 🔵 P18 › 불꽃세례 → P36 💥
-## focus 81
+## focus 85
 Action turn=1 side=0 attacker='P18' defender='P36' move='불꽃세례' defender_hp=86 move_id=52
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=74 attacker_hp=86 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='불꽃세례' defender_hp=73 attacker_hp=74 move_id=52
@@ -5351,7 +5561,7 @@ turn 4 🔵 P18 › 불꽃세례 → P36 42%
 turn 4 🔴 P36 › 몸통박치기 → P18 4%
 turn 5 🔵 P18 › 불꽃세례 → P36 27%
 turn 5 🔴 P36 › 몸통박치기 → P18 💥
-## focus 82
+## focus 86
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=91 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='몸통박치기' multiplier=0.5 defender_hp=93 attacker_hp=91 move_id=33
 Action turn=2 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=82 attacker_hp=93 move_id=33
@@ -5415,7 +5625,7 @@ turn 10 🔵 P101 › 몸통박치기 → P79 36% 효과 별로
 turn 11 🔴 P79 › 몸통박치기 → P101 4%
 turn 11 🔵 P101 › 몸통박치기 → P79 29% 효과 별로
 turn 12 🔴 P79 › 몸통박치기 → P101 💥
-## focus 83
+## focus 87
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=92 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='몸통박치기' multiplier=0.5 defender_hp=93 attacker_hp=92 move_id=33
 Action turn=2 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=83 attacker_hp=93 move_id=33
@@ -5479,7 +5689,7 @@ turn 10 🔵 P101 › 몸통박치기 → P79 22% 효과 별로
 turn 11 🔴 P79 › 몸통박치기 → P101 6%
 turn 11 🔵 P101 › 몸통박치기 → P79 16% 효과 별로
 turn 12 🔴 P79 › 몸통박치기 → P101 💥
-## focus 84
+## focus 88
 AbilityTrigger side=0 pokemon='P130' ability='intimidate'
 AbilityAct turn=0 side=1 pokemon='P143' ability='mirror-armor' changes=(Change(side=0, pokemon='P130', kind='attack', stages=-1),)
 Action turn=1 side=1 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -5579,7 +5789,7 @@ turn 17 🔴 P143 › 몸통박치기 → P130 무효
 turn 17 🔵 P130 › 몸통박치기 → P143 5%
 turn 18 🔴 P143 › 몸통박치기 → P130 무효
 turn 18 🔵 P130 › 몸통박치기 → P143 💥
-## focus 85
+## focus 89
 AbilityTrigger side=0 pokemon='P130' ability='intimidate'
 AbilityAct turn=0 side=1 pokemon='P143' ability='mirror-armor' changes=(Change(side=0, pokemon='P130', kind='attack', stages=-1),)
 Action turn=1 side=1 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -5679,7 +5889,7 @@ turn 17 🔴 P143 › 몸통박치기 → P130 무효
 turn 17 🔵 P130 › 몸통박치기 → P143 1%
 turn 18 🔴 P143 › 몸통박치기 → P130 무효
 turn 18 🔵 P130 › 몸통박치기 → P143 💥
-## focus 86
+## focus 90
 Action turn=1 side=0 attacker='P122' defender='P143' move='몸통박치기' defender_hp=89 move_id=33
 Action turn=1 side=1 attacker='P143' defender='P122' move='몸통박치기' defender_hp=88 attacker_hp=89 move_id=33
 Action turn=2 side=0 attacker='P122' defender='P143' move='몸통박치기' defender_hp=78 attacker_hp=88 move_id=33
@@ -5733,7 +5943,7 @@ turn 8 🔴 P143 › 몸통박치기 → P122 14%
 turn 9 🔵 P122 › 몸통박치기 → P143 3%
 turn 9 🔴 P143 › 몸통박치기 → P122 4%
 turn 10 🔵 P122 › 몸통박치기 → P143 💥
-## focus 87
+## focus 91
 Action turn=1 side=0 attacker='P122' defender='P143' move='몸통박치기' defender_hp=89 move_id=33
 Action turn=1 side=1 attacker='P143' defender='P122' move='몸통박치기' defender_hp=91 attacker_hp=89 move_id=33
 Action turn=2 side=0 attacker='P122' defender='P143' move='몸통박치기' defender_hp=78 attacker_hp=91 move_id=33
@@ -5782,7 +5992,7 @@ turn 7 🔴 P143 › 몸통박치기 → P122 29%
 turn 8 🔵 P122 › 몸통박치기 → P143 9%
 turn 8 🔴 P143 › 몸통박치기 → P122 20%
 turn 9 🔵 P122 › 몸통박치기 → P143 💥
-## focus 88
+## focus 92
 AbilityTrigger side=0 pokemon='P18' ability='drizzle' weather='rain'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=72 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=71 attacker_hp=72 move_id=33
@@ -5808,7 +6018,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 45%
 turn 3 🔵 P18 › 몸통박치기 → P36 19%
 turn 3 🔴 P36 › 몸통박치기 → P18 19%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 89
+## focus 93
 AbilityTrigger side=0 pokemon='P18' ability='drizzle' weather='rain'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=70 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=70 attacker_hp=70 move_id=33
@@ -5831,7 +6041,7 @@ turn 2 🔵 P18 › 몸통박치기 → P36 39%
 turn 2 🔴 P36 › 몸통박치기 → P18 26% 급소
 turn 3 🔵 P18 › 몸통박치기 → P36 10%
 turn 3 🔴 P36 › 몸통박치기 → P18 💥
-## focus 90
+## focus 94
 Action turn=1 side=1 attacker='P143' defender='P474' move='몸통박치기' defender_hp=91 move_id=33
 Action turn=1 side=0 attacker='P474' defender='P143' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P474', kind='defense', stages=-1), Change(side=0, pokemon='P474', kind='special_defense', stages=-1)) defender_hp=82 attacker_hp=91 move_id=370
 Action turn=2 side=1 attacker='P143' defender='P474' move='몸통박치기' defender_hp=77 attacker_hp=82 move_id=33
@@ -5865,7 +6075,7 @@ turn 4 🔵 P474 › 인파이트 → P143 31% 효과 별로 자신 방어↓
 turn 5 🔴 P143 › 몸통박치기 → P474 14%
 turn 5 🔵 P474 › 인파이트 → P143 16% 효과 별로 자신 방어↓
 turn 6 🔴 P143 › 몸통박치기 → P474 💥 급소
-## focus 91
+## focus 95
 Action turn=1 side=1 attacker='P143' defender='P474' move='몸통박치기' defender_hp=92 move_id=33
 Action turn=1 side=0 attacker='P474' defender='P143' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P474', kind='defense', stages=-1), Change(side=0, pokemon='P474', kind='special_defense', stages=-1)) defender_hp=83 attacker_hp=92 move_id=370
 Action turn=2 side=1 attacker='P143' defender='P474' move='몸통박치기' defender_hp=77 attacker_hp=83 move_id=33
@@ -5899,7 +6109,7 @@ turn 4 🔵 P474 › 인파이트 → P143 37% 효과 별로 자신 방어↓
 turn 5 🔴 P143 › 몸통박치기 → P474 3%
 turn 5 🔵 P474 › 인파이트 → P143 20% 효과 별로 자신 방어↓
 turn 6 🔴 P143 › 몸통박치기 → P474 💥
-## focus 92
+## focus 96
 AbilityTrigger side=1 pokemon='P36' ability='drought' weather='sun'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=68 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=66 attacker_hp=68 move_id=33
@@ -5925,7 +6135,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 35%
 turn 3 🔵 P18 › 몸통박치기 → P36 9%
 turn 3 🔴 P36 › 몸통박치기 → P18 5%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 93
+## focus 97
 AbilityTrigger side=1 pokemon='P36' ability='drought' weather='sun'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=71 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=73 attacker_hp=71 move_id=33
@@ -5951,7 +6161,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 34% 급소
 turn 3 🔵 P18 › 몸통박치기 → P36 11%
 turn 3 🔴 P36 › 몸통박치기 → P18 10%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 94
+## focus 98
 Action turn=1 side=1 attacker='P143' defender='P68' move='몸통박치기' defender_hp=87 move_id=33
 Action turn=1 side=0 attacker='P68' defender='P143' move='폭발펀치' multiplier=0.5 critical=True changes=(Change(side=1, pokemon='P143', kind='confusion', stages=0),) defender_hp=86 attacker_hp=87 move_id=223
 Action turn=2 side=1 attacker='P143' defender='P68' move='몸통박치기' defender_hp=75 attacker_hp=86 move_id=33
@@ -5993,7 +6203,7 @@ turn 6 🔵 P68 › 발버둥 → P143 38% 반동
 turn 7 🔴 P143 💫혼란 자해 31%
 turn 7 🔵 P68 › 발버둥 → P143 22% 반동
 turn 7 💥 P68 쓰러짐
-## focus 95
+## focus 99
 Action turn=1 side=1 attacker='P143' defender='P68' move='몸통박치기' defender_hp=87 move_id=33
 Action turn=1 side=0 attacker='P68' defender='P143' move='폭발펀치' multiplier=0.5 changes=(Change(side=1, pokemon='P143', kind='confusion', stages=0),) defender_hp=91 attacker_hp=87 move_id=223
 Action turn=2 side=1 attacker='P143' defender='P68' move='몸통박치기' defender_hp=74 attacker_hp=91 move_id=33
@@ -6032,7 +6242,7 @@ turn 5 🔵 P68 › 폭발펀치 → P143 51% 효과 별로
 turn 6 🔴 P143 💫풀림 › 몸통박치기 → P68 35%
 turn 6 🔵 P68 › 발버둥 → P143 42% 반동
 turn 7 🔴 P143 › 몸통박치기 → P68 💥
-## focus 96
+## focus 100
 Action turn=1 side=1 attacker='P36' defender='P65' move='몸통박치기' defender_hp=72 move_id=33
 Action turn=1 side=0 attacker='P65' defender='P36' move='몸통박치기' defender_hp=79 attacker_hp=72 move_id=33
 Action turn=2 side=1 attacker='P36' defender='P65' move='몸통박치기' defender_hp=45 attacker_hp=79 move_id=33
@@ -6056,7 +6266,7 @@ turn 2 🔵 P65 › 몸통박치기 → P36 61%
 turn 3 🔴 P36 › 몸통박치기 → P65 20%
 turn 3 🔵 P65 › 몸통박치기 → P36 43%
 turn 4 🔴 P36 › 몸통박치기 → P65 💥
-## focus 97
+## focus 101
 Action turn=1 side=1 attacker='P36' defender='P65' move='몸통박치기' defender_hp=76 move_id=33
 Action turn=1 side=0 attacker='P65' defender='P36' move='몸통박치기' defender_hp=80 attacker_hp=76 move_id=33
 Action turn=2 side=1 attacker='P36' defender='P65' move='몸통박치기' defender_hp=51 attacker_hp=80 move_id=33
@@ -6085,7 +6295,7 @@ turn 3 🔵 P65 › 몸통박치기 → P36 33%
 turn 4 🔴 P36 › 몸통박치기 → P65 2%
 turn 4 🔵 P65 › 몸통박치기 → P36 8% 급소
 turn 5 🔴 P36 › 몸통박치기 → P65 💥
-## focus 98
+## focus 102
 Action turn=1 side=1 attacker='P36' defender='P775' move='몸통박치기' defender_hp=55 move_id=33
 Action turn=1 side=0 attacker='P775' defender='P36' move='몸통박치기' defender_hp=89 attacker_hp=55 move_id=33
 Action turn=2 side=1 attacker='P36' defender='P775' move='몸통박치기' defender_hp=12 attacker_hp=89 move_id=33
@@ -6104,7 +6314,7 @@ turn 1 🔵 P775 › 몸통박치기 → P36 89%
 turn 2 🔴 P36 › 몸통박치기 → P775 12%
 turn 2 🔵 P775 › 몸통박치기 → P36 80%
 turn 3 🔴 P36 › 몸통박치기 → P775 💥
-## focus 99
+## focus 103
 Action turn=1 side=1 attacker='P36' defender='P775' move='몸통박치기' defender_hp=55 move_id=33
 Action turn=1 side=0 attacker='P775' defender='P36' move='몸통박치기' defender_hp=92 attacker_hp=55 move_id=33
 Action turn=2 side=1 attacker='P36' defender='P775' move='몸통박치기' defender_hp=9 attacker_hp=92 move_id=33
@@ -6123,7 +6333,7 @@ turn 1 🔵 P775 › 몸통박치기 → P36 92%
 turn 2 🔴 P36 › 몸통박치기 → P775 9%
 turn 2 🔵 P775 › 몸통박치기 → P36 80% 급소
 turn 3 🔴 P36 › 몸통박치기 → P775 💥
-## focus 100
+## focus 104
 Action turn=1 side=0 attacker='P3' defender='P72' move='씨뿌리기' effect='leech-seed' move_id=73
 Action turn=1 side=1 attacker='P72' defender='P3' move='몸통박치기' defender_hp=84 move_id=33
 VolatileTick turn=1 side=1 pokemon='P72' kind='leech-seed' hp=88
@@ -6208,7 +6418,7 @@ turn 7 🔴 P1 › 몸통박치기 → P248 16%
 turn 7 🔵 P248 › 몸통박치기 → P1 80%
 turn 7 🔵 P248 🏜️ 10%
 turn 8 🔴 P1 › 몸통박치기 → P248 💥
-## focus 101
+## focus 105
 Action turn=1 side=0 attacker='P3' defender='P72' move='씨뿌리기' effect='leech-seed' move_id=73
 Action turn=1 side=1 attacker='P72' defender='P3' move='몸통박치기' defender_hp=81 move_id=33
 VolatileTick turn=1 side=1 pokemon='P72' kind='leech-seed' hp=88
@@ -6291,7 +6501,7 @@ turn 7 🔴 P1 › 몸통박치기 → P248 4%
 turn 7 🔵 P248 › 몸통박치기 → P1 79%
 turn 7 🔵 P248 🏜️ 0%
 turn 7 💥 P248 쓰러짐
-## focus 102
+## focus 106
 AbilityTrigger side=0 pokemon='P130' ability='intimidate'
 AbilityAct turn=0 side=1 pokemon='P143' ability='guard-dog' changes=(Change(side=1, pokemon='P143', kind='attack', stages=1),)
 Action turn=1 side=1 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -6361,7 +6571,7 @@ turn 11 🔴 P143 › 몸통박치기 → P130 무효
 turn 11 🔵 P130 › 몸통박치기 → P143 5%
 turn 12 🔴 P143 › 몸통박치기 → P130 무효
 turn 12 🔵 P130 › 몸통박치기 → P143 💥
-## focus 103
+## focus 107
 AbilityTrigger side=0 pokemon='P130' ability='intimidate'
 AbilityAct turn=0 side=1 pokemon='P143' ability='guard-dog' changes=(Change(side=1, pokemon='P143', kind='attack', stages=1),)
 Action turn=1 side=1 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -6431,7 +6641,7 @@ turn 11 🔴 P143 › 몸통박치기 → P130 무효
 turn 11 🔵 P130 › 몸통박치기 → P143 2%
 turn 12 🔴 P143 › 몸통박치기 → P130 무효
 turn 12 🔵 P130 › 몸통박치기 → P143 💥
-## focus 104
+## focus 108
 AbilityTrigger side=0 pokemon='P130' ability='intimidate' change=Change(side=1, pokemon='P128', kind='attack', stages=-1)
 AbilityAct turn=0 side=1 pokemon='P128' ability='rattled' changes=(Change(side=1, pokemon='P128', kind='speed', stages=1),)
 Action turn=1 side=1 attacker='P128' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -6481,7 +6691,7 @@ turn 7 🔴 P128 › 몸통박치기 → P130 무효
 turn 7 🔵 P130 › 몸통박치기 → P128 6%
 turn 8 🔴 P128 › 몸통박치기 → P130 무효
 turn 8 🔵 P130 › 몸통박치기 → P128 💥
-## focus 105
+## focus 109
 AbilityTrigger side=0 pokemon='P130' ability='intimidate' change=Change(side=1, pokemon='P128', kind='attack', stages=-1)
 AbilityAct turn=0 side=1 pokemon='P128' ability='rattled' changes=(Change(side=1, pokemon='P128', kind='speed', stages=1),)
 Action turn=1 side=1 attacker='P128' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -6531,7 +6741,7 @@ turn 7 🔴 P128 › 몸통박치기 → P130 무효
 turn 7 🔵 P130 › 몸통박치기 → P128 4%
 turn 8 🔴 P128 › 몸통박치기 → P130 무효
 turn 8 🔵 P130 › 몸통박치기 → P128 💥 급소
-## focus 106
+## focus 110
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=90 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='칼춤' changes=(Change(side=0, pokemon='P101', kind='attack', stages=2),) attacker_hp=90 effect='swords-dance' move_id=14
 AbilityAct turn=1 side=1 pokemon='P79' ability='opportunist' changes=(Change(side=1, pokemon='P79', kind='attack', stages=2),)
@@ -6567,7 +6777,7 @@ turn 4 🔵 P101 › 몸통박치기 → P79 60% 효과 별로
 turn 5 🔴 P79 › 몸통박치기 → P101 10%
 turn 5 🔵 P101 › 몸통박치기 → P79 46% 효과 별로
 turn 6 🔴 P79 › 몸통박치기 → P101 💥
-## focus 107
+## focus 111
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=92 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='칼춤' changes=(Change(side=0, pokemon='P101', kind='attack', stages=2),) attacker_hp=92 effect='swords-dance' move_id=14
 AbilityAct turn=1 side=1 pokemon='P79' ability='opportunist' changes=(Change(side=1, pokemon='P79', kind='attack', stages=2),)
@@ -6598,7 +6808,7 @@ turn 3 🔵 P101 › 몸통박치기 → P79 76% 효과 별로
 turn 4 🔴 P79 › 몸통박치기 → P101 24%
 turn 4 🔵 P101 › 몸통박치기 → P79 62% 효과 별로
 turn 5 🔴 P79 › 몸통박치기 → P101 💥 급소
-## focus 108
+## focus 112
 Action turn=1 side=0 attacker='P79' defender='P101' move='에어슬래시' multiplier=2.0 defender_hp=66 move_id=403
 Action turn=1 side=1 attacker='P101' defender='P79' move='' blocked='flinch' attacker_hp=66
 AbilityAct turn=1 side=1 pokemon='P101' ability='steadfast' changes=(Change(side=1, pokemon='P101', kind='speed', stages=1),)
@@ -6639,7 +6849,7 @@ turn 5 🔴 P101 › 몸통박치기 → P79 74% 효과 별로
 turn 6 🔵 P79 › 에어슬래시 → 빗나감
 turn 6 🔴 P101 › 몸통박치기 → P79 68% 효과 별로
 turn 7 🔵 P79 › 에어슬래시 → P101 💥 효과 굉장
-## focus 109
+## focus 113
 Action turn=1 side=0 attacker='P79' defender='P101' move='에어슬래시' multiplier=2.0 defender_hp=72 move_id=403
 Action turn=1 side=1 attacker='P101' defender='P79' move='' blocked='flinch' attacker_hp=72
 AbilityAct turn=1 side=1 pokemon='P101' ability='steadfast' changes=(Change(side=1, pokemon='P101', kind='speed', stages=1),)
@@ -6665,7 +6875,7 @@ turn 2 🔴 P101 › 몸통박치기 → P79 89% 급소 효과 별로
 turn 3 🔵 P79 › 에어슬래시 → P101 12% 효과 굉장
 turn 3 🔴 P101 › 몸통박치기 → P79 83% 효과 별로
 turn 4 🔵 P79 › 에어슬래시 → P101 💥 급소 효과 굉장
-## focus 110
+## focus 114
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=91 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='순풍' attacker_hp=91 effect='tailwind' move_id=366
 AbilityAct turn=1 side=0 pokemon='P101' ability='wind-rider' changes=(Change(side=0, pokemon='P101', kind='attack', stages=1),)
@@ -6728,7 +6938,7 @@ turn 9 🔵 P101 › 몸통박치기 → P79 32% 효과 별로
 turn 10 🔴 P79 › 몸통박치기 → P101 9%
 turn 10 🔵 P101 › 몸통박치기 → P79 23% 효과 별로
 turn 11 🔴 P79 › 몸통박치기 → P101 💥
-## focus 111
+## focus 115
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=91 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='순풍' attacker_hp=91 effect='tailwind' move_id=366
 AbilityAct turn=1 side=0 pokemon='P101' ability='wind-rider' changes=(Change(side=0, pokemon='P101', kind='attack', stages=1),)
@@ -6786,7 +6996,7 @@ turn 8 🔵 P101 › 몸통박치기 → P79 25% 효과 별로
 turn 9 🔴 P79 › 몸통박치기 → P101 10%
 turn 9 🔵 P101 › 몸통박치기 → P79 16% 효과 별로
 turn 10 🔴 P79 › 몸통박치기 → P101 💥
-## focus 112
+## focus 116
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=90 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='순풍' attacker_hp=90 effect='tailwind' move_id=366
 AbilityAct turn=1 side=0 pokemon='P101' ability='wind-power' effect='charge'
@@ -6807,7 +7017,7 @@ turn 1 🔵 P101 [풍력발전] ⚡충전
 turn 2 🔵 P101 › 10만볼트 → P79 27%
 turn 2 🔴 P79 › 몸통박치기 → P101 79%
 turn 3 🔵 P101 › 10만볼트 → P79 💥
-## focus 113
+## focus 117
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=92 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='순풍' attacker_hp=92 effect='tailwind' move_id=366
 AbilityAct turn=1 side=0 pokemon='P101' ability='wind-power' effect='charge'
@@ -6833,7 +7043,7 @@ turn 2 🔴 P79 › 몸통박치기 → P101 82%
 turn 3 🔵 P101 › 10만볼트 → P79 8%
 turn 3 🔴 P79 › 몸통박치기 → P101 73%
 turn 4 🔵 P101 › 10만볼트 → P79 💥
-## focus 114
+## focus 118
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=90 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='칼춤' changes=(Change(side=0, pokemon='P101', kind='attack', stages=2),) attacker_hp=90 effect='swords-dance' move_id=14
 AbilityAct turn=1 side=1 pokemon='P79' ability='dancer' effect='dance'
@@ -6871,7 +7081,7 @@ turn 4 🔵 P101 › 몸통박치기 → P79 57% 효과 별로
 turn 5 🔴 P79 › 몸통박치기 → P101 8%
 turn 5 🔵 P101 › 몸통박치기 → P79 44% 효과 별로
 turn 6 🔴 P79 › 몸통박치기 → P101 💥
-## focus 115
+## focus 119
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=91 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='칼춤' changes=(Change(side=0, pokemon='P101', kind='attack', stages=2),) attacker_hp=91 effect='swords-dance' move_id=14
 AbilityAct turn=1 side=1 pokemon='P79' ability='dancer' effect='dance'
@@ -6909,7 +7119,7 @@ turn 4 🔵 P101 › 몸통박치기 → P79 62% 효과 별로
 turn 5 🔴 P79 › 몸통박치기 → P101 7% 급소
 turn 5 🔵 P101 › 몸통박치기 → P79 49% 효과 별로
 turn 6 🔴 P79 › 몸통박치기 → P101 💥
-## focus 116
+## focus 120
 Action turn=1 side=0 attacker='P400' defender='P143' move='칼춤' changes=(Change(side=0, pokemon='P400', kind='attack', stages=4),) effect='swords-dance' move_id=14
 Action turn=1 side=1 attacker='P143' defender='P400' move='몸통박치기' multiplier=0 move_id=33
 Action turn=2 side=0 attacker='P400' defender='P143' move='몸통박치기' defender_hp=70 move_id=33
@@ -6938,7 +7148,7 @@ turn 3 🔴 P143 › 몸통박치기 → P400 무효
 turn 4 🔵 P400 › 몸통박치기 → P143 10%
 turn 4 🔴 P143 › 몸통박치기 → P400 무효
 turn 5 🔵 P400 › 몸통박치기 → P143 💥
-## focus 117
+## focus 121
 Action turn=1 side=0 attacker='P400' defender='P143' move='칼춤' changes=(Change(side=0, pokemon='P400', kind='attack', stages=4),) effect='swords-dance' move_id=14
 Action turn=1 side=1 attacker='P143' defender='P400' move='몸통박치기' multiplier=0 move_id=33
 Action turn=2 side=0 attacker='P400' defender='P143' move='몸통박치기' defender_hp=74 move_id=33
@@ -6967,7 +7177,7 @@ turn 3 🔴 P143 › 몸통박치기 → P400 무효
 turn 4 🔵 P400 › 몸통박치기 → P143 16%
 turn 4 🔴 P143 › 몸통박치기 → P400 무효
 turn 5 🔵 P400 › 몸통박치기 → P143 💥 급소
-## focus 118
+## focus 122
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=91 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='불꽃세례' multiplier=2.0 defender_hp=69 attacker_hp=91 move_id=52
 Action turn=2 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=81 attacker_hp=69 move_id=33
@@ -6993,7 +7203,7 @@ turn 3 🔴 P79 › 몸통박치기 → P101 73%
 turn 3 🔵 P101 › 불꽃세례 → P79 14% 효과 굉장
 turn 4 🔴 P79 › 몸통박치기 → P101 64%
 turn 4 🔵 P101 › 불꽃세례 → P79 💥 효과 굉장
-## focus 119
+## focus 123
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=91 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='불꽃세례' multiplier=2.0 defender_hp=73 attacker_hp=91 move_id=52
 Action turn=2 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=80 attacker_hp=73 move_id=33
@@ -7019,7 +7229,7 @@ turn 3 🔴 P79 › 몸통박치기 → P101 70%
 turn 3 🔵 P101 › 불꽃세례 → P79 23% 효과 굉장
 turn 4 🔴 P79 › 몸통박치기 → P101 57% 급소
 turn 4 🔵 P101 › 불꽃세례 → P79 💥 효과 굉장
-## focus 120
+## focus 124
 Action turn=1 side=0 attacker='P79' defender='P101' move='오버히트' multiplier=2.0 changes=(Change(side=0, pokemon='P79', kind='special_attack', stages=2),) defender_hp=37 move_id=315
 Action turn=1 side=1 attacker='P101' defender='P79' move='몸통박치기' multiplier=0.5 defender_hp=93 attacker_hp=37 move_id=33
 Action turn=2 side=0 attacker='P79' defender='P101' move='오버히트' missed=True multiplier=2.0 defender_hp=37 attacker_hp=93 move_id=315
@@ -7038,7 +7248,7 @@ turn 1 🔴 P101 › 몸통박치기 → P79 93% 효과 별로
 turn 2 🔵 P79 › 오버히트 → 빗나감
 turn 2 🔴 P101 › 몸통박치기 → P79 87% 효과 별로
 turn 3 🔵 P79 › 오버히트 → P101 💥 효과 굉장 자신 특공↑↑
-## focus 121
+## focus 125
 Action turn=1 side=0 attacker='P79' defender='P101' move='오버히트' multiplier=2.0 changes=(Change(side=0, pokemon='P79', kind='special_attack', stages=2),) defender_hp=52 move_id=315
 Action turn=1 side=1 attacker='P101' defender='P79' move='몸통박치기' multiplier=0.5 defender_hp=92 attacker_hp=52 move_id=33
 Action turn=2 side=0 attacker='P79' defender='P101' move='오버히트' multiplier=2.0 changes=(Change(side=0, pokemon='P79', kind='special_attack', stages=2),) defender_hp=0 knockout=True attacker_hp=92 move_id=315
@@ -7052,7 +7262,7 @@ card log None = turn 2
 turn 1 🔵 P79 › 오버히트 → P101 52% 효과 굉장 자신 특공↑↑
 turn 1 🔴 P101 › 몸통박치기 → P79 92% 효과 별로
 turn 2 🔵 P79 › 오버히트 → P101 💥 효과 굉장 자신 특공↑↑
-## focus 122
+## focus 126
 Action turn=1 side=0 attacker='P18' defender='P16' move='맹독' changes=(Change(side=1, pokemon='P16', kind='toxic', stages=0),) effect='inflict' move_id=92
 Action turn=1 side=1 attacker='P16' defender='P18' move='몸통박치기' defender_hp=90 move_id=33
 StatusDamage turn=1 side=1 pokemon='P16' hp=94 fainted=False kind='toxic'
@@ -7094,7 +7304,7 @@ turn 5 🔵 P18 › 몸통박치기 → P16 2% 효과 별로
 turn 5 🔴 P16 › 몸통박치기 → P18 49%
 turn 5 🔴 P16 ☠️ 0%
 turn 5 💥 P16 쓰러짐
-## focus 123
+## focus 127
 Action turn=1 side=0 attacker='P18' defender='P16' move='맹독' changes=(Change(side=1, pokemon='P16', kind='toxic', stages=0),) effect='inflict' move_id=92
 Action turn=1 side=1 attacker='P16' defender='P18' move='몸통박치기' defender_hp=89 move_id=33
 StatusDamage turn=1 side=1 pokemon='P16' hp=94 fainted=False kind='toxic'
@@ -7131,7 +7341,7 @@ turn 4 🔵 P18 › 몸통박치기 → P16 35% 효과 별로
 turn 4 🔴 P16 › 몸통박치기 → P18 56%
 turn 4 🔴 P16 ☠️ 10%
 turn 5 🔵 P18 › 몸통박치기 → P16 💥 급소 효과 별로
-## focus 124
+## focus 128
 Action turn=1 side=1 attacker='P6' defender='P18' move='맹독' changes=(Change(side=0, pokemon='P18', kind='toxic', stages=0),) effect='inflict' move_id=92
 Action turn=1 side=0 attacker='P18' defender='P6' move='유턴' multiplier=0.5 defender_hp=88 pivoted=True move_id=369
 AbilityTrigger side=0 pokemon='P18' ability='natural-cure' change=Change(side=0, pokemon='P18', kind='cure', stages=0)
@@ -7180,7 +7390,7 @@ turn 6 🔴 P6 › 마하펀치 → P36 💥 효과 굉장
 turn 6 ↪ 🔵 P18 등장
 turn 7 🔴 P6 › 맹독 → P18 ☠️맹독
 turn 7 🔵 P18 › 유턴 → P6 💥 효과 별로
-## focus 125
+## focus 129
 Action turn=1 side=1 attacker='P6' defender='P18' move='맹독' changes=(Change(side=0, pokemon='P18', kind='toxic', stages=0),) effect='inflict' move_id=92
 Action turn=1 side=0 attacker='P18' defender='P6' move='유턴' multiplier=0.5 defender_hp=86 pivoted=True move_id=369
 AbilityTrigger side=0 pokemon='P18' ability='natural-cure' change=Change(side=0, pokemon='P18', kind='cure', stages=0)
@@ -7231,7 +7441,7 @@ turn 6 🔴 P6 › 마하펀치 → P18 27% 효과 굉장
 turn 6 🔵 P18 › 유턴 → P6 20% 효과 별로
 turn 6 🔵 P18 ☠️ 15%
 turn 7 🔴 P6 › 마하펀치 → P18 💥 효과 굉장
-## focus 126
+## focus 130
 Action turn=1 side=1 attacker='P6' defender='P18' move='마하펀치' multiplier=2.0 defender_hp=40 move_id=183
 Action turn=1 side=0 attacker='P18' defender='P6' move='유턴' multiplier=0.5 defender_hp=85 attacker_hp=40 pivoted=True move_id=369
 AbilityAct turn=1 side=0 pokemon='P18' ability='regenerator' hp=73
@@ -7264,7 +7474,7 @@ turn 3 ↪ 🔵 P18 등장
 turn 4 🔴 P6 › 마하펀치 → P18 19% 효과 굉장
 turn 4 🔵 P18 › 유턴 → P6 52% 효과 별로
 turn 5 🔴 P6 › 마하펀치 → P18 💥 효과 굉장
-## focus 127
+## focus 131
 Action turn=1 side=1 attacker='P6' defender='P18' move='마하펀치' multiplier=2.0 defender_hp=45 move_id=183
 Action turn=1 side=0 attacker='P18' defender='P6' move='유턴' multiplier=0.5 defender_hp=88 attacker_hp=45 pivoted=True move_id=369
 AbilityAct turn=1 side=0 pokemon='P18' ability='regenerator' hp=78
@@ -7297,7 +7507,7 @@ turn 3 ↪ 🔵 P18 등장
 turn 4 🔴 P6 › 마하펀치 → P18 20% 효과 굉장
 turn 4 🔵 P18 › 유턴 → P6 48% 효과 별로
 turn 5 🔴 P6 › 마하펀치 → P18 💥 급소 효과 굉장
-## focus 128
+## focus 132
 Action turn=1 side=0 attacker='P18' defender='P101' move='몸통박치기' defender_hp=80 move_id=33
 Action turn=1 side=1 attacker='P101' defender='P18' move='몸통박치기' defender_hp=85 attacker_hp=80 move_id=33
 ItemEffect turn=1 side=0 pokemon='P18' item='toxic-orb' effect='toxic'
@@ -7341,7 +7551,7 @@ turn 5 🔵 P18 › 몸통박치기 → P101 6%
 turn 5 🔴 P101 › 몸통박치기 → P18 66%
 turn 5 🔵 P18 [포이즌힐] 79%
 turn 6 🔵 P18 › 몸통박치기 → P101 💥
-## focus 129
+## focus 133
 Action turn=1 side=0 attacker='P18' defender='P101' move='몸통박치기' defender_hp=81 move_id=33
 Action turn=1 side=1 attacker='P101' defender='P18' move='몸통박치기' defender_hp=84 attacker_hp=81 move_id=33
 ItemEffect turn=1 side=0 pokemon='P18' item='toxic-orb' effect='toxic'
@@ -7385,7 +7595,7 @@ turn 5 🔵 P18 › 몸통박치기 → P101 3%
 turn 5 🔴 P101 › 몸통박치기 → P18 47%
 turn 5 🔵 P18 [포이즌힐] 60%
 turn 6 🔵 P18 › 몸통박치기 → P101 💥
-## focus 130
+## focus 134
 Action turn=1 side=0 attacker='P4' defender='P101' move='몸통박치기' defender_hp=90 move_id=33
 Action turn=1 side=1 attacker='P101' defender='P4' move='울음소리' failed=True attacker_hp=90 move_id=45
 AbilityAct turn=1 side=0 pokemon='P4' ability='flower-veil' effect='guard'
@@ -7464,7 +7674,7 @@ turn 10 🔵 P4 › 몸통박치기 → P101 2%
 turn 10 🔴 P101 › 울음소리 → 실패
 turn 10 🔵 P4 [플라워베일] 능력이 떨어지지 않는다
 turn 11 🔵 P4 › 몸통박치기 → P101 💥
-## focus 131
+## focus 135
 Action turn=1 side=0 attacker='P4' defender='P101' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=1 attacker='P101' defender='P4' move='울음소리' failed=True attacker_hp=93 move_id=45
 AbilityAct turn=1 side=0 pokemon='P4' ability='flower-veil' effect='guard'
@@ -7550,7 +7760,7 @@ turn 11 🔵 P4 › 몸통박치기 → P101 3%
 turn 11 🔴 P101 › 울음소리 → 실패
 turn 11 🔵 P4 [플라워베일] 능력이 떨어지지 않는다
 turn 12 🔵 P4 › 몸통박치기 → P101 💥
-## focus 132
+## focus 136
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=90 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='최면술' changes=(Change(side=1, pokemon='P79', kind='sleep', stages=0),) attacker_hp=90 effect='inflict' move_id=95
 Action turn=2 side=1 attacker='P79' defender='P101' move='' defender_hp=90 blocked='sleep'
@@ -7634,7 +7844,7 @@ turn 14 🔵 P101 › 몸통박치기 → P79 44% 효과 별로
 turn 15 🔴 P79 💤깸 › 몸통박치기 → P101 8%
 turn 15 🔵 P101 › 몸통박치기 → P79 38% 효과 별로
 turn 16 🔴 P79 › 몸통박치기 → P101 💥
-## focus 133
+## focus 137
 Action turn=1 side=1 attacker='P79' defender='P101' move='몸통박치기' defender_hp=92 move_id=33
 Action turn=1 side=0 attacker='P101' defender='P79' move='최면술' changes=(Change(side=1, pokemon='P79', kind='sleep', stages=0),) attacker_hp=92 effect='inflict' move_id=95
 Action turn=2 side=1 attacker='P79' defender='P101' move='' defender_hp=92 blocked='sleep'
@@ -7713,7 +7923,7 @@ turn 13 🔵 P101 › 최면술 → P79 💤잠듦
 turn 14 🔴 P79 💤자는 중
 turn 14 🔵 P101 › 몸통박치기 → P79 37% 효과 별로
 turn 15 🔴 P79 💤깸 › 몸통박치기 → P101 💥
-## focus 134
+## focus 138
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=68 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=69 attacker_hp=68 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=38 attacker_hp=69 move_id=33
@@ -7737,7 +7947,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 41%
 turn 3 🔵 P18 › 몸통박치기 → P36 10%
 turn 3 🔴 P36 › 몸통박치기 → P18 14%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 135
+## focus 139
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=70 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 attacker_hp=70 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=38 attacker_hp=75 move_id=33
@@ -7761,7 +7971,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 38% 급소
 turn 3 🔵 P18 › 몸통박치기 → P36 8%
 turn 3 🔴 P36 › 몸통박치기 → P18 15%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 136
+## focus 140
 AbilityTrigger side=0 pokemon='P130' ability='intimidate' change=Change(side=1, pokemon='P18', kind='attack', stages=-1)
 AbilityAct turn=0 side=1 pokemon='P18' ability='defiant' changes=(Change(side=1, pokemon='P18', kind='attack', stages=2),)
 Action turn=1 side=1 attacker='P18' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -7811,7 +8021,7 @@ turn 7 🔴 P18 › 몸통박치기 → P130 무효
 turn 7 🔵 P130 › 몸통박치기 → P18 2%
 turn 8 🔴 P18 › 몸통박치기 → P130 무효
 turn 8 🔵 P130 › 몸통박치기 → P18 💥
-## focus 137
+## focus 141
 AbilityTrigger side=0 pokemon='P130' ability='intimidate' change=Change(side=1, pokemon='P18', kind='attack', stages=-1)
 AbilityAct turn=0 side=1 pokemon='P18' ability='defiant' changes=(Change(side=1, pokemon='P18', kind='attack', stages=2),)
 Action turn=1 side=1 attacker='P18' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -7856,7 +8066,7 @@ turn 6 🔴 P18 › 몸통박치기 → P130 무효
 turn 6 🔵 P130 › 몸통박치기 → P18 7%
 turn 7 🔴 P18 › 몸통박치기 → P130 무효
 turn 7 🔵 P130 › 몸통박치기 → P18 💥
-## focus 138
+## focus 142
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=68 attacker_hp=88 ability='rough-skin' move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=59 attacker_hp=68 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=37 attacker_hp=46 ability='rough-skin' move_id=33
@@ -7877,7 +8087,7 @@ turn 2 🔵 P18 › 몸통박치기 → P36 37% [까칠한피부]
 turn 2 🔴 P36 › 몸통박치기 → P18 20%
 turn 3 🔵 P18 › 돌떨구기 → P36 12%
 turn 3 🔴 P36 › 몸통박치기 → P18 💥
-## focus 139
+## focus 143
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=71 attacker_hp=88 ability='rough-skin' move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=60 attacker_hp=71 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=40 attacker_hp=48 ability='rough-skin' move_id=33
@@ -7898,7 +8108,7 @@ turn 2 🔵 P18 › 몸통박치기 → P36 40% [까칠한피부]
 turn 2 🔴 P36 › 몸통박치기 → P18 8% 급소
 turn 3 🔵 P18 › 돌떨구기 → P36 16%
 turn 3 🔴 P36 › 몸통박치기 → P18 💥
-## focus 140
+## focus 144
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=71 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=68 attacker_hp=71 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=43 attacker_hp=68 move_id=33
@@ -7949,7 +8159,7 @@ turn 8 🔴 P18 › 몸통박치기 → P36 9%
 turn 8 🔵 P36 › 몸통박치기 → P18 💥
 turn 8 💥 P36 쓰러짐
 turn 8 🔴 P18 [내용물분출] → P36 0%
-## focus 141
+## focus 145
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=74 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 attacker_hp=74 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=48 attacker_hp=72 move_id=33
@@ -7993,7 +8203,7 @@ turn 6 🔵 P36 › 몸통박치기 → P18 74%
 turn 7 🔴 P18 › 몸통박치기 → P36 34%
 turn 7 🔵 P36 › 몸통박치기 → P18 45%
 turn 8 🔴 P18 › 몸통박치기 → P36 💥
-## focus 142
+## focus 146
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=70 move_id=33
 AbilityAct turn=1 side=1 pokemon='P36' ability='pickpocket' foe='P18' effect='stole' detail='leftovers'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 attacker_hp=70 move_id=33
@@ -8071,7 +8281,7 @@ turn 9 🔴 P18 › 몸통박치기 → P36 5%
 turn 9 🔵 P36 › 몸통박치기 → P18 19%
 turn 9 🔵 P36 @먹다남은음식 11%
 turn 10 🔴 P18 › 몸통박치기 → P36 💥
-## focus 143
+## focus 147
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=72 move_id=33
 AbilityAct turn=1 side=1 pokemon='P36' ability='pickpocket' foe='P18' effect='stole' detail='leftovers'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=73 attacker_hp=72 move_id=33
@@ -8146,7 +8356,7 @@ turn 8 🔴 P18 › 몸통박치기 → P36 6%
 turn 8 🔵 P36 › 몸통박치기 → P18 33%
 turn 8 🔵 P36 @먹다남은음식 11%
 turn 9 🔴 P18 › 몸통박치기 → P36 💥
-## focus 144
+## focus 148
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=47 move_id=33
 AbilityAct turn=1 side=1 pokemon='P36' ability='mummy' foe='P18' effect='spread'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=71 attacker_hp=47 move_id=33
@@ -8199,7 +8409,7 @@ turn 6 🔵 P36 › 몸통박치기 → P18 20%
 turn 6 🔴 P18 [미라] 특성 전염 → P36
 turn 7 🔴 P18 › 몸통박치기 → P36 41%
 turn 7 🔵 P36 › 몸통박치기 → P18 💥
-## focus 145
+## focus 149
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=50 move_id=33
 AbilityAct turn=1 side=1 pokemon='P36' ability='mummy' foe='P18' effect='spread'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=70 attacker_hp=50 move_id=33
@@ -8249,7 +8459,7 @@ turn 6 🔵 P36 › 몸통박치기 → P18 34%
 turn 7 🔴 P18 › 몸통박치기 → P36 1%
 turn 7 🔵 P36 › 몸통박치기 → P18 4%
 turn 8 🔴 P18 › 몸통박치기 → P36 💥
-## focus 146
+## focus 150
 Action turn=1 side=0 attacker='P18' defender='P36' move='지진' defender_hp=50 move_id=89
 AbilityAct turn=1 side=1 pokemon='P36' ability='cursed-body' foe='P18' effect='disable' detail='지진'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 attacker_hp=50 move_id=33
@@ -8288,7 +8498,7 @@ turn 4 🔵 P18 🚫사슬묶기 끝
 turn 4 🔵 P18 🎵멸망 카운트 3
 turn 4 🔴 P18 🎵멸망 카운트 3
 turn 5 🔴 P18 › 몸통박치기 → P18 💥
-## focus 147
+## focus 151
 Action turn=1 side=0 attacker='P18' defender='P36' move='지진' defender_hp=56 move_id=89
 AbilityAct turn=1 side=1 pokemon='P36' ability='cursed-body' foe='P18' effect='disable' detail='지진'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 attacker_hp=56 move_id=33
@@ -8327,7 +8537,7 @@ turn 4 🔵 P18 🚫사슬묶기 끝
 turn 4 🔵 P18 🎵멸망 카운트 3
 turn 4 🔴 P18 🎵멸망 카운트 3
 turn 5 🔴 P18 › 몸통박치기 → P18 💥
-## focus 148
+## focus 152
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' changes=(Change(side=0, pokemon='P18', kind='sleep', stages=0),) defender_hp=74 ability='effect-spore' move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 attacker_hp=74 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='' defender_hp=74 blocked='sleep' attacker_hp=75
@@ -8358,7 +8568,7 @@ turn 4 🔵 P18 💤자는 중
 turn 4 🔴 P36 › 몸통박치기 → P18 2%
 turn 5 🔵 P18 💤깸 › 몸통박치기 → P36 49%
 turn 5 🔴 P36 › 몸통박치기 → P18 💥
-## focus 149
+## focus 153
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' changes=(Change(side=0, pokemon='P18', kind='poison', stages=0),) defender_hp=69 ability='effect-spore' move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 attacker_hp=69 move_id=33
 StatusDamage turn=1 side=0 pokemon='P18' hp=62 fainted=False kind='poison'
@@ -8386,7 +8596,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 7%
 turn 3 🔴 P36 › 몸통박치기 → P18 7%
 turn 3 🔵 P18 ☠️ 0%
 turn 3 💥 P18 쓰러짐
-## focus 150
+## focus 154
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=73 move_id=33
 AbilityAct turn=1 side=0 pokemon='P18' ability='poison-touch' changes=(Change(side=1, pokemon='P36', kind='poison', stages=0),)
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 attacker_hp=73 move_id=33
@@ -8454,7 +8664,7 @@ turn 7 🔵 P36 🔥 36%
 turn 7 🔴 P18 ☠️ 7%
 turn 8 🔴 P18 › 몸통박치기 → P36 9%
 turn 8 🔵 P36 › 독찌르기 → P18 💥
-## focus 151
+## focus 155
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=69 move_id=33
 AbilityAct turn=1 side=0 pokemon='P18' ability='poison-touch' changes=(Change(side=1, pokemon='P36', kind='poison', stages=0),)
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 attacker_hp=69 move_id=33
@@ -8510,7 +8720,7 @@ turn 5 ↪ 🔵 P36 등장
 turn 6 🔴 P18 › 몸통박치기 → P36 69%
 turn 6 🔵 P36 › 독찌르기 → P18 💥
 turn 6 🔴 P18 [하바네로분출] → P36 🔥화상
-## focus 152
+## focus 156
 AbilityEntry side=0 pokemon='P18' ability='mold-breaker' effect='breaks'
 Action turn=1 side=0 attacker='P18' defender='P36' move='지진' defender_hp=49 move_id=89
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=71 attacker_hp=49 move_id=33
@@ -8526,7 +8736,7 @@ turn 1 🔵 P18 [틀깨기] 상대 특성을 무시한다
 turn 1 🔵 P18 › 지진 → P36 49%
 turn 1 🔴 P36 › 몸통박치기 → P18 71%
 turn 2 🔵 P18 › 지진 → P36 💥
-## focus 153
+## focus 157
 AbilityEntry side=0 pokemon='P18' ability='mold-breaker' effect='breaks'
 Action turn=1 side=0 attacker='P18' defender='P36' move='지진' defender_hp=54 move_id=89
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=70 attacker_hp=54 move_id=33
@@ -8547,7 +8757,7 @@ turn 1 🔴 P36 › 몸통박치기 → P18 70%
 turn 2 🔵 P18 › 지진 → P36 6%
 turn 2 🔴 P36 › 몸통박치기 → P18 25% 급소
 turn 3 🔵 P18 › 지진 → P36 💥
-## focus 154
+## focus 158
 AbilityEntry side=1 pokemon='P36' ability='neutralizing-gas' effect='gas'
 Action turn=1 side=1 attacker='P36' defender='P130' move='몸통박치기' multiplier=0 move_id=33
 Action turn=1 side=0 attacker='P130' defender='P36' move='몸통박치기' defender_hp=83 move_id=33
@@ -8590,7 +8800,7 @@ turn 6 🔴 P36 › 몸통박치기 → P130 무효
 turn 6 🔵 P130 › 몸통박치기 → P36 1%
 turn 7 🔴 P36 › 몸통박치기 → P130 무효
 turn 7 🔵 P130 › 몸통박치기 → P36 💥
-## focus 155
+## focus 159
 AbilityEntry side=1 pokemon='P36' ability='neutralizing-gas' effect='gas'
 Action turn=1 side=1 attacker='P36' defender='P130' move='몸통박치기' multiplier=0 move_id=33
 Action turn=1 side=0 attacker='P130' defender='P36' move='몸통박치기' defender_hp=86 move_id=33
@@ -8633,7 +8843,7 @@ turn 6 🔴 P36 › 몸통박치기 → P130 무효
 turn 6 🔵 P130 › 몸통박치기 → P36 3%
 turn 7 🔴 P36 › 몸통박치기 → P130 무효
 turn 7 🔵 P130 › 몸통박치기 → P36 💥
-## focus 156
+## focus 160
 AbilityEntry side=0 pokemon='P18' ability='trace' effect='trace' detail='intimidate'
 AbilityTrigger side=0 pokemon='P18' ability='intimidate' change=Change(side=1, pokemon='P130', kind='attack', stages=-1)
 AbilityTrigger side=1 pokemon='P130' ability='intimidate' change=Change(side=0, pokemon='P18', kind='attack', stages=-1)
@@ -8695,7 +8905,7 @@ turn 9 🔵 P18 › 몸통박치기 → P130 무효
 turn 9 🔴 P130 › 몸통박치기 → P18 6%
 turn 10 🔵 P18 › 몸통박치기 → P130 무효
 turn 10 🔴 P130 › 몸통박치기 → P18 💥
-## focus 157
+## focus 161
 AbilityEntry side=0 pokemon='P18' ability='trace' effect='trace' detail='intimidate'
 AbilityTrigger side=0 pokemon='P18' ability='intimidate' change=Change(side=1, pokemon='P130', kind='attack', stages=-1)
 AbilityTrigger side=1 pokemon='P130' ability='intimidate' change=Change(side=0, pokemon='P18', kind='attack', stages=-1)
@@ -8757,7 +8967,7 @@ turn 9 🔵 P18 › 몸통박치기 → P130 무효
 turn 9 🔴 P130 › 몸통박치기 → P18 3%
 turn 10 🔵 P18 › 몸통박치기 → P130 무효
 turn 10 🔴 P130 › 몸통박치기 → P18 💥
-## focus 158
+## focus 162
 AbilityTransform side=0 pokemon='P132' ability='imposter' into='P6' form_id=6 own_form_id=132
 Action turn=1 side=1 attacker='P6' defender='P132' move='인파이트' changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=53 move_id=370
 Action turn=1 side=0 attacker='P132' defender='P6' move='인파이트' changes=(Change(side=0, pokemon='P132', kind='defense', stages=-1), Change(side=0, pokemon='P132', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=53 move_id=370
@@ -8770,7 +8980,7 @@ card log Matchup(left=Portrait(form_id=132, shiny=False, name='P132'), right=Por
 turn 1 🔵 P132 [괴짜] P6(으)로 변신
 turn 1 🔴 P6 › 인파이트 → P132 53% 자신 방어↓ 자신 특방↓
 turn 1 🔵 P132 › 인파이트 → P6 💥 자신 방어↓ 자신 특방↓
-## focus 159
+## focus 163
 AbilityTransform side=0 pokemon='P132' ability='imposter' into='P6' form_id=6 own_form_id=132
 Action turn=1 side=0 attacker='P132' defender='P6' move='인파이트' changes=(Change(side=0, pokemon='P132', kind='defense', stages=-1), Change(side=0, pokemon='P132', kind='special_defense', stages=-1)) defender_hp=34 move_id=370
 Action turn=1 side=1 attacker='P6' defender='P132' move='인파이트' changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=30 attacker_hp=34 move_id=370
@@ -8786,7 +8996,7 @@ turn 1 🔵 P132 [괴짜] P6(으)로 변신
 turn 1 🔵 P132 › 인파이트 → P6 34% 자신 방어↓ 자신 특방↓
 turn 1 🔴 P6 › 인파이트 → P132 30% 자신 방어↓ 자신 특방↓
 turn 2 🔵 P132 › 인파이트 → P6 💥 자신 방어↓ 자신 특방↓
-## focus 160
+## focus 164
 Action turn=1 side=0 attacker='P18' defender='P36' move='파도타기' failed=True blocked='dry-skin' move_id=57
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=70 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='파도타기' failed=True blocked='dry-skin' attacker_hp=70 move_id=57
@@ -8812,7 +9022,7 @@ turn 3 🔵 P18 › 파도타기 → [건조피부]에 막힘
 turn 3 🔴 P36 › 몸통박치기 → P18 10%
 turn 4 🔵 P18 › 파도타기 → [건조피부]에 막힘
 turn 4 🔴 P36 › 몸통박치기 → P18 💥
-## focus 161
+## focus 165
 Action turn=1 side=0 attacker='P18' defender='P36' move='파도타기' failed=True blocked='dry-skin' move_id=57
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='파도타기' failed=True blocked='dry-skin' attacker_hp=75 move_id=57
@@ -8838,7 +9048,7 @@ turn 3 🔵 P18 › 파도타기 → [건조피부]에 막힘
 turn 3 🔴 P36 › 몸통박치기 → P18 19%
 turn 4 🔵 P18 › 파도타기 → [건조피부]에 막힘
 turn 4 🔴 P36 › 몸통박치기 → P18 💥 급소
-## focus 162
+## focus 166
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=70 move_id=33
 AbilityAct turn=1 side=1 pokemon='P36' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=73 attacker_hp=70 move_id=33
@@ -8878,7 +9088,7 @@ turn 5 🔵 P18 › 몸통박치기 → P36 69%
 turn 5 🔴 P36 › 몸통박치기 → P18 1%
 turn 6 🔵 P18 › 몸통박치기 → P36 40%
 turn 6 🔴 P36 › 몸통박치기 → P18 💥
-## focus 163
+## focus 167
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=69 move_id=33
 AbilityAct turn=1 side=1 pokemon='P36' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=73 attacker_hp=69 move_id=33
@@ -8913,7 +9123,7 @@ turn 4 🔵 P18 › 몸통박치기 → P36 💥
 turn 4 ↪ 🔴 P36 등장
 turn 5 🔵 P18 › 몸통박치기 → P36 60% 급소
 turn 5 🔴 P36 › 몸통박치기 → P18 💥
-## focus 164
+## focus 168
 AbilityTrigger side=1 pokemon='P36' ability='drizzle' weather='rain'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=72 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='맹독' changes=(Change(side=0, pokemon='P18', kind='toxic', stages=0),) attacker_hp=72 effect='inflict' move_id=92
@@ -8943,7 +9153,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 19%
 turn 3 🔴 P36 › 맹독 → P18 ☠️맹독
 turn 3 🔵 P18 [촉촉바디] 상태 회복
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 165
+## focus 169
 AbilityTrigger side=1 pokemon='P36' ability='drizzle' weather='rain'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=71 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='맹독' changes=(Change(side=0, pokemon='P18', kind='toxic', stages=0),) attacker_hp=71 effect='inflict' move_id=92
@@ -8968,7 +9178,7 @@ turn 2 🔵 P18 › 몸통박치기 → P36 38%
 turn 2 🔴 P36 › 맹독 → P18 ☠️맹독
 turn 2 🔵 P18 [촉촉바디] 상태 회복
 turn 3 🔵 P18 › 몸통박치기 → P36 💥 급소
-## focus 166
+## focus 170
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 move_id=33
 Action turn=1 side=0 attacker='P18' defender='P36' move='맹독' changes=(Change(side=1, pokemon='P36', kind='toxic', stages=0),) attacker_hp=72 effect='inflict' move_id=92
 StatusDamage turn=1 side=1 pokemon='P36' hp=94 fainted=False kind='toxic'
@@ -8998,7 +9208,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 27%
 turn 3 🔴 P36 › 몸통박치기 → P18 20%
 turn 3 🔴 P36 ☠️ 9%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 167
+## focus 171
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 move_id=33
 Action turn=1 side=0 attacker='P18' defender='P36' move='맹독' changes=(Change(side=1, pokemon='P36', kind='toxic', stages=0),) attacker_hp=75 effect='inflict' move_id=92
 StatusDamage turn=1 side=1 pokemon='P36' hp=94 fainted=False kind='toxic'
@@ -9028,7 +9238,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 25%
 turn 3 🔴 P36 › 몸통박치기 → P18 23%
 turn 3 🔴 P36 ☠️ 7%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 168
+## focus 172
 Action turn=1 side=0 attacker='P18' defender='P36' move='칼춤' changes=(Change(side=0, pokemon='P18', kind='attack', stages=2),) effect='swords-dance' move_id=14
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=71 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=63 attacker_hp=71 move_id=33
@@ -9052,7 +9262,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 43%
 turn 3 🔵 P18 › 몸통박치기 → P36 30%
 turn 3 🔴 P36 › 몸통박치기 → P18 17%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 169
+## focus 173
 Action turn=1 side=0 attacker='P18' defender='P36' move='칼춤' changes=(Change(side=0, pokemon='P18', kind='attack', stages=2),) effect='swords-dance' move_id=14
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=79 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=65 attacker_hp=79 move_id=33
@@ -9076,7 +9286,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 57%
 turn 3 🔵 P18 › 몸통박치기 → P36 12% 급소
 turn 3 🔴 P36 › 몸통박치기 → P18 36%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 170
+## focus 174
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=71 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=70 attacker_hp=71 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=44 attacker_hp=70 move_id=33
@@ -9100,7 +9310,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 43%
 turn 3 🔵 P18 › 몸통박치기 → P36 18%
 turn 3 🔴 P36 › 몸통박치기 → P18 16%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 171
+## focus 175
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=75 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 attacker_hp=75 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=49 attacker_hp=72 move_id=33
@@ -9124,7 +9334,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 30% 급소
 turn 3 🔵 P18 › 몸통박치기 → P36 25%
 turn 3 🔴 P36 › 몸통박치기 → P18 5%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 172
+## focus 176
 Action turn=1 side=1 attacker='P36' defender='P555' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P36', kind='defense', stages=-1), Change(side=1, pokemon='P36', kind='special_defense', stages=-1)) defender_hp=34 move_id=370
 Action turn=1 side=0 attacker='P555' defender='P36' move='몸통박치기' defender_hp=85 attacker_hp=34 move_id=33
 FormShift turn=1 side=0 pokemon='P555' kind='zen' form_id=10017
@@ -9145,7 +9355,7 @@ turn 1 🔵 P555은(는) 달마모드가 되었다!
 turn 2 🔴 P36 › 인파이트 → P555 22% 효과 별로 자신 방어↓
 turn 2 🔵 P555 › 몸통박치기 → P36 50%
 turn 3 🔴 P36 › 인파이트 → P555 💥 효과 별로 자신 방어↓
-## focus 173
+## focus 177
 Action turn=1 side=1 attacker='P36' defender='P555' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P36', kind='defense', stages=-1), Change(side=1, pokemon='P36', kind='special_defense', stages=-1)) defender_hp=40 move_id=370
 Action turn=1 side=0 attacker='P555' defender='P36' move='몸통박치기' defender_hp=84 attacker_hp=40 move_id=33
 FormShift turn=1 side=0 pokemon='P555' kind='zen' form_id=10017
@@ -9171,7 +9381,7 @@ turn 2 🔵 P555 › 몸통박치기 → P36 53%
 turn 3 🔴 P36 › 인파이트 → P555 6% 효과 별로 자신 방어↓
 turn 3 🔵 P555 › 몸통박치기 → P36 16%
 turn 4 🔴 P36 › 인파이트 → P555 💥 효과 별로 자신 방어↓
-## focus 174
+## focus 178
 FormShift turn=0 side=0 pokemon='P746' kind='school' form_id=10127
 Action turn=1 side=1 attacker='P36' defender='P746' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P36', kind='defense', stages=-1), Change(side=1, pokemon='P36', kind='special_defense', stages=-1)) defender_hp=83 move_id=370
 Action turn=1 side=0 attacker='P746' defender='P36' move='몸통박치기' defender_hp=74 attacker_hp=83 move_id=33
@@ -9194,7 +9404,7 @@ turn 2 🔴 P36 › 인파이트 → P746 67% 효과 별로 자신 방어↓
 turn 2 🔵 P746 › 몸통박치기 → P36 40%
 turn 3 🔴 P36 › 인파이트 → P746 52% 효과 별로 자신 방어↓
 turn 3 🔵 P746 › 몸통박치기 → P36 💥
-## focus 175
+## focus 179
 FormShift turn=0 side=0 pokemon='P746' kind='school' form_id=10127
 Action turn=1 side=1 attacker='P36' defender='P746' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P36', kind='defense', stages=-1), Change(side=1, pokemon='P36', kind='special_defense', stages=-1)) defender_hp=83 move_id=370
 Action turn=1 side=0 attacker='P746' defender='P36' move='몸통박치기' defender_hp=70 attacker_hp=83 move_id=33
@@ -9217,7 +9427,7 @@ turn 2 🔴 P36 › 인파이트 → P746 66% 효과 별로 자신 방어↓
 turn 2 🔵 P746 › 몸통박치기 → P36 34%
 turn 3 🔴 P36 › 인파이트 → P746 47% 효과 별로 자신 방어↓
 turn 3 🔵 P746 › 몸통박치기 → P36 💥
-## focus 176
+## focus 180
 Action turn=1 side=1 attacker='P36' defender='P681' move='몸통박치기' defender_hp=74 move_id=33
 Action turn=1 side=0 attacker='P681' defender='P36' move='몸통박치기' defender_hp=84 attacker_hp=76 move_id=33
 FormShift turn=1 side=0 pokemon='P681' kind='blade' form_id=10026
@@ -9253,7 +9463,7 @@ turn 4 🔵 P681 › 몸통박치기 → P36 38%
 turn 5 🔴 P36 › 몸통박치기 → P681 9%
 turn 5 🔵 P681 › 몸통박치기 → P36 23%
 turn 6 🔴 P36 › 몸통박치기 → P681 💥
-## focus 177
+## focus 181
 Action turn=1 side=0 attacker='P681' defender='P36' move='몸통박치기' defender_hp=87 move_id=33
 FormShift turn=1 side=0 pokemon='P681' kind='blade' form_id=10026
 Action turn=1 side=1 attacker='P36' defender='P681' move='몸통박치기' defender_hp=81 attacker_hp=87 move_id=33
@@ -9289,7 +9499,7 @@ turn 4 🔵 P681 › 몸통박치기 → P36 34% 급소
 turn 5 🔴 P36 › 몸통박치기 → P681 12%
 turn 5 🔵 P681 › 몸통박치기 → P36 20%
 turn 6 🔴 P36 › 몸통박치기 → P681 💥
-## focus 178
+## focus 182
 Action turn=1 side=1 attacker='P36' defender='P774' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P36', kind='defense', stages=-1), Change(side=1, pokemon='P36', kind='special_defense', stages=-1)) defender_hp=40 move_id=370
 Action turn=1 side=0 attacker='P774' defender='P36' move='몸통박치기' defender_hp=74 attacker_hp=40 move_id=33
 FormShift turn=1 side=0 pokemon='P774' kind='core' form_id=10136
@@ -9319,7 +9529,7 @@ turn 3 🔴 P36 › 인파이트 → P774 8% 효과 굉장 자신 방어↓
 turn 3 🔵 P774 › 몸통박치기 → P36 27%
 turn 3 🔵 P774은(는) 코어의모습이 되었다!
 turn 4 🔴 P36 › 인파이트 → P774 💥 효과 별로 자신 방어↓
-## focus 179
+## focus 183
 Action turn=1 side=1 attacker='P36' defender='P774' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P36', kind='defense', stages=-1), Change(side=1, pokemon='P36', kind='special_defense', stages=-1)) defender_hp=46 move_id=370
 Action turn=1 side=0 attacker='P774' defender='P36' move='몸통박치기' defender_hp=74 attacker_hp=46 move_id=33
 FormShift turn=1 side=0 pokemon='P774' kind='core' form_id=10136
@@ -9353,7 +9563,7 @@ turn 3 🔵 P774 › 몸통박치기 → P36 21%
 turn 3 🔵 P774 ☠️ 4%
 turn 3 🔵 P774은(는) 코어의모습이 되었다!
 turn 4 🔴 P36 › 인파이트 → P774 💥 급소 효과 별로
-## focus 180
+## focus 184
 Action turn=1 side=0 attacker='P718' defender='P36' move='몸통박치기' defender_hp=80 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P718' move='인파이트' changes=(Change(side=1, pokemon='P36', kind='defense', stages=-1), Change(side=1, pokemon='P36', kind='special_defense', stages=-1)) defender_hp=76 attacker_hp=80 move_id=370
 Action turn=2 side=0 attacker='P718' defender='P36' move='몸통박치기' defender_hp=48 attacker_hp=76 move_id=33
@@ -9379,7 +9589,7 @@ turn 3 🔵 P718 › 몸통박치기 → P36 9%
 turn 3 🔴 P36 › 인파이트 → P718 32% 자신 방어↓ 자신 특방↓
 turn 3 🔵 P718은(는) 퍼펙트폼이 되었다!
 turn 4 🔵 P718 › 몸통박치기 → P36 💥
-## focus 181
+## focus 185
 Action turn=1 side=0 attacker='P718' defender='P36' move='몸통박치기' defender_hp=82 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P718' move='인파이트' changes=(Change(side=1, pokemon='P36', kind='defense', stages=-1), Change(side=1, pokemon='P36', kind='special_defense', stages=-1)) defender_hp=75 attacker_hp=82 move_id=370
 Action turn=2 side=0 attacker='P718' defender='P36' move='몸통박치기' defender_hp=50 attacker_hp=75 move_id=33
@@ -9405,7 +9615,7 @@ turn 3 🔵 P718 › 몸통박치기 → P36 13%
 turn 3 🔴 P36 › 인파이트 → P718 29% 자신 방어↓ 자신 특방↓
 turn 3 🔵 P718은(는) 퍼펙트폼이 되었다!
 turn 4 🔵 P718 › 몸통박치기 → P36 💥 급소
-## focus 182
+## focus 186
 Action turn=1 side=1 attacker='P36' defender='P778' move='불꽃세례' multiplier=2.0 changes=(Change(side=0, pokemon='P778', kind='burn', stages=0),) defender_hp=88 move_id=52
 FormShift turn=1 side=0 pokemon='P778' kind='busted' form_id=10143
 AbilityAct turn=1 side=0 pokemon='P778' ability='disguise' hp=88 effect='disguise'
@@ -9462,7 +9672,7 @@ turn 6 🔴 P36 › 불꽃세례 → P778 11%
 turn 6 🔵 P778 🔥 5%
 turn 7 🔵 P778 › 몸통박치기 → P36 33%
 turn 7 🔴 P36 › 불꽃세례 → P778 💥
-## focus 183
+## focus 187
 Action turn=1 side=1 attacker='P36' defender='P778' move='불꽃세례' multiplier=2.0 defender_hp=88 move_id=52
 FormShift turn=1 side=0 pokemon='P778' kind='busted' form_id=10143
 AbilityAct turn=1 side=0 pokemon='P778' ability='disguise' hp=88 effect='disguise'
@@ -9500,7 +9710,7 @@ turn 4 🔴 P36 › 불꽃세례 → P778 50%
 turn 5 🔵 P778 › 몸통박치기 → P36 11%
 turn 5 🔴 P36 › 불꽃세례 → P778 38%
 turn 6 🔵 P778 › 몸통박치기 → P36 💥
-## focus 184
+## focus 188
 AbilityTrigger side=1 pokemon='P36' ability='snow-warning' weather='snow'
 Action turn=1 side=0 attacker='P875' defender='P36' move='몸통박치기' defender_hp=80 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P875' move='몸통박치기' attacker_hp=80 move_id=33
@@ -9558,7 +9768,7 @@ turn 5 🔵 P875은(는) 나이스페이스가 되었다!
 turn 5 🔵 P875은(는) 아이스페이스가 되었다!
 turn 5 ❄️끝
 turn 6 🔵 P875 › 몸통박치기 → P36 💥
-## focus 185
+## focus 189
 AbilityTrigger side=1 pokemon='P36' ability='snow-warning' weather='snow'
 Action turn=1 side=0 attacker='P875' defender='P36' move='몸통박치기' defender_hp=82 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P875' move='몸통박치기' attacker_hp=82 move_id=33
@@ -9616,7 +9826,7 @@ turn 5 🔵 P875은(는) 나이스페이스가 되었다!
 turn 5 🔵 P875은(는) 아이스페이스가 되었다!
 turn 5 ❄️끝
 turn 6 🔵 P875 › 몸통박치기 → P36 💥
-## focus 186
+## focus 190
 Action turn=1 side=0 attacker='P845' defender='P36' move='파도타기' defender_hp=65 attacker_hp=155 move_id=57
 FormShift turn=1 side=0 pokemon='P845' kind='gulping' form_id=10182
 Action turn=1 side=1 attacker='P36' defender='P845' move='몸통박치기' multiplier=0.5 defender_hp=125 attacker_hp=40 move_id=33
@@ -9646,7 +9856,7 @@ turn 2 💥 P36 쓰러짐
 turn 2 🔵 P845 [그대로꿀꺽미사일] 삼킨 것을 뱉었다 → P36 0%
 turn 2 💥 P36 쓰러짐
 turn 2 🔵 P845은(는) 원래모습이 되었다!
-## focus 187
+## focus 191
 Action turn=1 side=0 attacker='P845' defender='P36' move='파도타기' defender_hp=72 attacker_hp=153 move_id=57
 FormShift turn=1 side=0 pokemon='P845' kind='gulping' form_id=10182
 Action turn=1 side=1 attacker='P36' defender='P845' move='몸통박치기' multiplier=0.5 defender_hp=124 attacker_hp=48 move_id=33
@@ -9676,7 +9886,7 @@ turn 2 💥 P36 쓰러짐
 turn 2 🔵 P845 [그대로꿀꺽미사일] 삼킨 것을 뱉었다 → P36 0%
 turn 2 💥 P36 쓰러짐
 turn 2 🔵 P845은(는) 원래모습이 되었다!
-## focus 188
+## focus 192
 Action turn=1 side=0 attacker='P877' defender='P36' move='오라휠' changes=(Change(side=0, pokemon='P877', kind='speed', stages=1),) defender_hp=61 move_id=783
 Action turn=1 side=1 attacker='P36' defender='P877' move='몸통박치기' multiplier=0 attacker_hp=61 move_id=33
 FormShift turn=1 side=0 pokemon='P877' kind='hangry' form_id=10187
@@ -9699,7 +9909,7 @@ turn 2 🔵 P877 › 오라휠 → P36 27% 자신 스피드↑
 turn 2 🔴 P36 › 몸통박치기 → P877 85%
 turn 2 🔵 P877은(는) 원래모습이 되었다!
 turn 3 🔵 P877 › 오라휠 → P36 💥 자신 스피드↑
-## focus 189
+## focus 193
 Action turn=1 side=0 attacker='P877' defender='P36' move='오라휠' changes=(Change(side=0, pokemon='P877', kind='speed', stages=1),) defender_hp=64 move_id=783
 Action turn=1 side=1 attacker='P36' defender='P877' move='몸통박치기' multiplier=0 attacker_hp=64 move_id=33
 FormShift turn=1 side=0 pokemon='P877' kind='hangry' form_id=10187
@@ -9722,7 +9932,7 @@ turn 2 🔵 P877 › 오라휠 → P36 27% 자신 스피드↑
 turn 2 🔴 P36 › 몸통박치기 → P877 75% 급소
 turn 2 🔵 P877은(는) 원래모습이 되었다!
 turn 3 🔵 P877 › 오라휠 → P36 💥 자신 스피드↑
-## focus 190
+## focus 194
 AbilityTrigger side=1 pokemon='P36' ability='drought' weather='sun'
 FormShift turn=0 side=0 pokemon='P351' kind='sunny' form_id=10013
 Action turn=1 side=0 attacker='P351' defender='P36' move='몸통박치기' defender_hp=86 move_id=33
@@ -9752,7 +9962,7 @@ turn 3 🔵 P351 › 몸통박치기 → P36 59%
 turn 3 🔴 P36 › 몸통박치기 → P351 15%
 turn 4 🔵 P351 › 몸통박치기 → P36 45%
 turn 4 🔴 P36 › 몸통박치기 → P351 💥
-## focus 191
+## focus 195
 AbilityTrigger side=1 pokemon='P36' ability='drought' weather='sun'
 FormShift turn=0 side=0 pokemon='P351' kind='sunny' form_id=10013
 Action turn=1 side=0 attacker='P351' defender='P36' move='몸통박치기' defender_hp=86 move_id=33
@@ -9785,7 +9995,7 @@ turn 3 🔵 P351 › 몸통박치기 → P36 54% 급소
 turn 4 🔴 P36 › 몸통박치기 → P351 5%
 turn 4 🔵 P351 › 몸통박치기 → P36 41%
 turn 5 🔴 P36 › 몸통박치기 → P351 💥
-## focus 192
+## focus 196
 AbilityTrigger side=1 pokemon='P36' ability='drought' weather='sun'
 FormShift turn=0 side=0 pokemon='P421' kind='sunshine'
 Action turn=1 side=0 attacker='P421' defender='P36' move='몸통박치기' defender_hp=79 move_id=33
@@ -9818,7 +10028,7 @@ turn 3 🔴 P36 › 몸통박치기 → P421 74% 효과 별로
 turn 4 🔵 P421 › 몸통박치기 → P36 19%
 turn 4 🔴 P36 › 몸통박치기 → P421 65% 효과 별로
 turn 5 🔵 P421 › 몸통박치기 → P36 💥
-## focus 193
+## focus 197
 AbilityTrigger side=1 pokemon='P36' ability='drought' weather='sun'
 FormShift turn=0 side=0 pokemon='P421' kind='sunshine'
 Action turn=1 side=1 attacker='P36' defender='P421' move='몸통박치기' multiplier=0.5 defender_hp=92 move_id=33
@@ -9853,7 +10063,7 @@ turn 4 🔴 P36 › 몸통박치기 → P421 69% 효과 별로
 turn 4 🔵 P421 › 몸통박치기 → P36 10% 급소
 turn 5 🔴 P36 › 몸통박치기 → P421 61% 효과 별로
 turn 5 🔵 P421 › 몸통박치기 → P36 💥
-## focus 194
+## focus 198
 Action turn=1 side=1 attacker='P6' defender='P964' move='몸통박치기' defender_hp=83 move_id=33
 Action turn=1 side=0 attacker='P964' defender='P6' move='유턴' multiplier=0.5 defender_hp=92 attacker_hp=83 pivoted=True move_id=369
 SendOut turn=1 side=0 pokemon='P36' member=1
@@ -9903,7 +10113,7 @@ turn 7 🔴 P6 › 몸통박치기 → P964 69%
 turn 7 🔵 P964 › 유턴 → P6 3% 효과 별로
 turn 8 🔴 P6 › 몸통박치기 → P964 51%
 turn 8 🔵 P964 › 유턴 → P6 💥 효과 별로
-## focus 195
+## focus 199
 Action turn=1 side=1 attacker='P6' defender='P964' move='몸통박치기' defender_hp=85 move_id=33
 Action turn=1 side=0 attacker='P964' defender='P6' move='유턴' multiplier=0.5 defender_hp=91 attacker_hp=85 pivoted=True move_id=369
 SendOut turn=1 side=0 pokemon='P36' member=1
@@ -9936,7 +10146,7 @@ turn 4 🔴 P6 › 몸통박치기 → P36 40%
 turn 4 🔵 P36 › 몸통박치기 → P6 10% 급소
 turn 5 🔴 P6 › 몸통박치기 → P36 20%
 turn 5 🔵 P36 › 몸통박치기 → P6 💥
-## focus 196
+## focus 200
 AbilityField side=1 pokemon='P36' ability='electric-surge' terrain='electric-terrain'
 AbilityAct turn=0 side=0 pokemon='P18' ability='mimicry' effect='retype' detail='electric'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=81 move_id=33
@@ -9971,7 +10181,7 @@ turn 4 🔵 P18 › 몸통박치기 → P36 27%
 turn 4 🔴 P36 › 몸통박치기 → P18 9%
 turn 5 🔵 P18 › 몸통박치기 → P36 9%
 turn 5 🔴 P36 › 몸통박치기 → P18 💥
-## focus 197
+## focus 201
 AbilityField side=1 pokemon='P36' ability='electric-surge' terrain='electric-terrain'
 AbilityAct turn=0 side=0 pokemon='P18' ability='mimicry' effect='retype' detail='electric'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=82 move_id=33
@@ -10001,7 +10211,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 46%
 turn 3 🔴 P36 › 몸통박치기 → P18 3%
 turn 4 🔵 P18 › 몸통박치기 → P36 26%
 turn 4 🔴 P36 › 몸통박치기 → P18 💥 급소
-## focus 198
+## focus 202
 Action turn=1 side=0 attacker='P18' defender='P36' move='파도타기' defender_hp=51 move_id=57
 AbilityRetype side=0 pokemon='P18' ability='protean' into='water'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=76 attacker_hp=51 move_id=33
@@ -10022,7 +10232,7 @@ turn 1 🔴 P36 › 몸통박치기 → P18 76%
 turn 2 🔵 P18 › 파도타기 → P36 4%
 turn 2 🔴 P36 › 몸통박치기 → P18 53%
 turn 3 🔵 P18 › 파도타기 → P36 💥
-## focus 199
+## focus 203
 Action turn=1 side=0 attacker='P18' defender='P36' move='파도타기' defender_hp=50 move_id=57
 AbilityRetype side=0 pokemon='P18' ability='protean' into='water'
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=70 attacker_hp=50 move_id=33
@@ -10038,7 +10248,7 @@ turn 1 🔵 P18 › 파도타기 → P36 50%
 turn 1 🔵 P18 [변환자재] 물 타입이 되었다
 turn 1 🔴 P36 › 몸통박치기 → P18 70%
 turn 2 🔵 P18 › 파도타기 → P36 💥
-## focus 200
+## focus 204
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=68 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='불꽃세례' defender_hp=88 attacker_hp=68 move_id=52
 AbilityAct turn=1 side=0 pokemon='P18' ability='color-change' effect='retype' detail='fire'
@@ -10069,7 +10279,7 @@ turn 3 🔴 P36 › 불꽃세례 → P18 79% 효과 별로
 turn 4 🔵 P18 › 몸통박치기 → P36 5%
 turn 4 🔴 P36 › 불꽃세례 → P18 73% 효과 별로
 turn 5 🔵 P18 › 몸통박치기 → P36 💥
-## focus 201
+## focus 205
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=69 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='불꽃세례' defender_hp=90 attacker_hp=69 move_id=52
 AbilityAct turn=1 side=0 pokemon='P18' ability='color-change' effect='retype' detail='fire'
@@ -10095,7 +10305,7 @@ turn 2 🔴 P36 › 불꽃세례 → P18 85% 효과 별로
 turn 3 🔵 P18 › 몸통박치기 → P36 22%
 turn 3 🔴 P36 › 불꽃세례 → P18 80% 효과 별로
 turn 4 🔵 P18 › 몸통박치기 → P36 💥 급소
-## focus 202
+## focus 206
 FormShift turn=1 side=0 pokemon='P773' kind='fire-memory'
 AbilityEntry side=0 pokemon='P773' ability='rks-system' effect='retype' detail='fire'
 Action turn=1 side=0 attacker='P773' defender='P36' move='멀티어택' defender_hp=32 move_id=718
@@ -10113,7 +10323,7 @@ turn 1 🔵 P773 [AR시스템] 불꽃 타입이 되었다
 turn 1 🔵 P773 › 멀티어택 → P36 32%
 turn 1 🔴 P36 › 몸통박치기 → P773 75%
 turn 2 🔵 P773 › 멀티어택 → P36 💥
-## focus 203
+## focus 207
 FormShift turn=1 side=0 pokemon='P773' kind='fire-memory'
 AbilityEntry side=0 pokemon='P773' ability='rks-system' effect='retype' detail='fire'
 Action turn=1 side=0 attacker='P773' defender='P36' move='멀티어택' defender_hp=44 move_id=718
@@ -10131,7 +10341,7 @@ turn 1 🔵 P773 [AR시스템] 불꽃 타입이 되었다
 turn 1 🔵 P773 › 멀티어택 → P36 44%
 turn 1 🔴 P36 › 몸통박치기 → P773 74%
 turn 2 🔵 P773 › 멀티어택 → P36 💥
-## focus 204
+## focus 208
 Action turn=1 side=1 attacker='P6' defender='P36' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=51 ability='tera-shell' move_id=370
 Action turn=1 side=0 attacker='P36' defender='P6' move='몸통박치기' defender_hp=65 attacker_hp=51 move_id=33
 Action turn=2 side=1 attacker='P6' defender='P36' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=65 move_id=370
@@ -10145,7 +10355,7 @@ card log None = turn 2
 turn 1 🔴 P6 › 인파이트 → P36 51% 효과 별로 [테라셸]
 turn 1 🔵 P36 › 몸통박치기 → P6 65%
 turn 2 🔴 P6 › 인파이트 → P36 💥 효과 굉장 자신 방어↓
-## focus 205
+## focus 209
 Action turn=1 side=1 attacker='P6' defender='P36' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=58 ability='tera-shell' move_id=370
 Action turn=1 side=0 attacker='P36' defender='P6' move='몸통박치기' defender_hp=68 attacker_hp=58 move_id=33
 Action turn=2 side=1 attacker='P6' defender='P36' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=68 move_id=370
@@ -10159,7 +10369,7 @@ card log None = turn 2
 turn 1 🔴 P6 › 인파이트 → P36 58% 효과 별로 [테라셸]
 turn 1 🔵 P36 › 몸통박치기 → P6 68%
 turn 2 🔴 P6 › 인파이트 → P36 💥 효과 굉장 자신 방어↓
-## focus 206
+## focus 210
 AbilityTrigger side=1 pokemon='P6' ability='drought' weather='sun'
 Action turn=1 side=1 attacker='P6' defender='P36' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=370
 SendOut turn=1 side=0 pokemon='P1024' member=1
@@ -10190,7 +10400,7 @@ turn 2 🔵 P1024 › 몸통박치기 → P6 74%
 turn 3 🔴 P6 › 인파이트 → P1024 12% 효과 별로 자신 방어↓
 turn 3 🔵 P1024 › 몸통박치기 → P6 43%
 turn 4 🔴 P6 › 인파이트 → P1024 💥 효과 별로 자신 방어↓
-## focus 207
+## focus 211
 AbilityTrigger side=1 pokemon='P6' ability='drought' weather='sun'
 Action turn=1 side=1 attacker='P6' defender='P36' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=370
 SendOut turn=1 side=0 pokemon='P1024' member=1
@@ -10221,7 +10431,7 @@ turn 2 🔵 P1024 › 몸통박치기 → P6 61% 급소
 turn 3 🔴 P6 › 인파이트 → P1024 4% 효과 별로 자신 방어↓
 turn 3 🔵 P1024 › 몸통박치기 → P6 32%
 turn 4 🔴 P6 › 인파이트 → P1024 💥 급소 효과 별로
-## focus 208
+## focus 212
 Action turn=1 side=1 attacker='P36' defender='P658' move='몸통박치기' defender_hp=84 move_id=33
 Action turn=1 side=0 attacker='P658' defender='P36' move='인파이트' multiplier=2.0 changes=(Change(side=0, pokemon='P658', kind='defense', stages=-1), Change(side=0, pokemon='P658', kind='special_defense', stages=-1)) defender_hp=30 attacker_hp=84 move_id=370
 Action turn=2 side=1 attacker='P36' defender='P658' move='몸통박치기' defender_hp=60 attacker_hp=30 move_id=33
@@ -10249,7 +10459,7 @@ turn 2 ↪ 🔴 P18 등장
 turn 3 🔵 P658 › 인파이트 → P18 1% 효과 굉장 자신 방어↓
 turn 3 🔴 P18 › 몸통박치기 → P658 23%
 turn 4 🔵 P658 › 인파이트 → P18 💥 효과 굉장 자신 방어↓
-## focus 209
+## focus 213
 Action turn=1 side=0 attacker='P658' defender='P36' move='인파이트' multiplier=2.0 changes=(Change(side=0, pokemon='P658', kind='defense', stages=-1), Change(side=0, pokemon='P658', kind='special_defense', stages=-1)) defender_hp=26 move_id=370
 Action turn=1 side=1 attacker='P36' defender='P658' move='몸통박치기' defender_hp=78 attacker_hp=26 move_id=33
 Action turn=2 side=0 attacker='P658' defender='P36' move='인파이트' multiplier=2.0 changes=(Change(side=0, pokemon='P658', kind='defense', stages=-1), Change(side=0, pokemon='P658', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=78 move_id=370
@@ -10270,7 +10480,7 @@ turn 2 🔵 P658 › 인파이트 → P36 💥 효과 굉장 자신 방어↓
 turn 2 🔵 P658 [유대변화] 공격↑ 특공↑ 스피드↑
 turn 2 ↪ 🔴 P18 등장
 turn 3 🔵 P658 › 인파이트 → P18 💥 효과 굉장 자신 방어↓
-## focus 210
+## focus 214
 Action turn=1 side=1 attacker='P6' defender='P10' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=74 move_id=370
 Action turn=1 side=0 attacker='P10' defender='P6' move='몸통박치기' defender_hp=87 attacker_hp=74 move_id=33
 Action turn=2 side=1 attacker='P6' defender='P10' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=49 attacker_hp=87 move_id=370
@@ -10294,7 +10504,7 @@ turn 2 🔵 P10 › 몸통박치기 → P6 69%
 turn 3 🔴 P6 › 인파이트 → P10 25% 효과 별로 자신 방어↓
 turn 3 🔵 P10 › 몸통박치기 → P6 47%
 turn 4 🔴 P6 › 인파이트 → P10 💥 효과 별로 자신 방어↓
-## focus 211
+## focus 215
 Action turn=1 side=1 attacker='P6' defender='P10' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=80 move_id=370
 Action turn=1 side=0 attacker='P10' defender='P6' move='몸통박치기' defender_hp=87 attacker_hp=80 move_id=33
 Action turn=2 side=1 attacker='P6' defender='P10' move='인파이트' multiplier=0.5 changes=(Change(side=1, pokemon='P6', kind='defense', stages=-1), Change(side=1, pokemon='P6', kind='special_defense', stages=-1)) defender_hp=60 attacker_hp=87 move_id=370
@@ -10323,7 +10533,7 @@ turn 3 🔵 P10 › 몸통박치기 → P6 54%
 turn 4 🔴 P6 › 인파이트 → P10 16% 효과 별로 자신 방어↓
 turn 4 🔵 P10 › 몸통박치기 → P6 29%
 turn 5 🔴 P6 › 인파이트 → P10 💥 효과 별로 자신 방어↓
-## focus 212
+## focus 216
 AbilityEntry side=0 pokemon='P18' ability='cloud-nine' effect='clears-weather'
 AbilityTrigger side=1 pokemon='P36' ability='drizzle' weather='rain' cleared_by='cloud-nine'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=67 move_id=33
@@ -10351,7 +10561,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 49%
 turn 3 🔵 P18 › 몸통박치기 → P36 7%
 turn 3 🔴 P36 › 몸통박치기 → P18 25%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 213
+## focus 217
 AbilityEntry side=0 pokemon='P18' ability='cloud-nine' effect='clears-weather'
 AbilityTrigger side=1 pokemon='P36' ability='drizzle' weather='rain' cleared_by='cloud-nine'
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=71 move_id=33
@@ -10379,7 +10589,7 @@ turn 2 🔴 P36 › 몸통박치기 → P18 34% 급소
 turn 3 🔵 P18 › 몸통박치기 → P36 13%
 turn 3 🔴 P36 › 몸통박치기 → P18 9%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 214
+## focus 218
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=66 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='맹독' changes=(Change(side=0, pokemon='P18', kind='toxic', stages=0),) attacker_hp=66 effect='inflict' move_id=92
 StatusDamage turn=1 side=0 pokemon='P18' hp=94 fainted=False kind='toxic'
@@ -10409,7 +10619,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 1%
 turn 3 🔴 P36 › 몸통박치기 → P18 30%
 turn 3 🔵 P18 [탈피] 상태 회복
 turn 4 🔵 P18 › 몸통박치기 → P36 💥
-## focus 215
+## focus 219
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=76 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='맹독' changes=(Change(side=0, pokemon='P18', kind='toxic', stages=0),) attacker_hp=76 effect='inflict' move_id=92
 StatusDamage turn=1 side=0 pokemon='P18' hp=94 fainted=False kind='toxic'
@@ -10439,7 +10649,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 11% 급소
 turn 3 🔴 P36 › 몸통박치기 → P18 20%
 turn 3 🔵 P18 ☠️ 1%
 turn 4 🔵 P18 › 몸통박치기 → P36 💥 급소
-## focus 216
+## focus 220
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=72 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=75 attacker_hp=72 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=46 attacker_hp=75 move_id=33
@@ -10472,7 +10682,7 @@ turn 4 🔵 P18 › 몸통박치기 → P36 42%
 turn 4 🔴 P36 › 몸통박치기 → P18 6%
 turn 5 🔵 P18 › 몸통박치기 → P36 17%
 turn 5 🔴 P36 › 몸통박치기 → P18 💥
-## focus 217
+## focus 221
 Action turn=1 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=72 move_id=33
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=72 attacker_hp=72 move_id=33
 Action turn=2 side=0 attacker='P18' defender='P36' move='몸통박치기' defender_hp=43 attacker_hp=72 move_id=33
@@ -10500,7 +10710,7 @@ turn 3 🔵 P18 › 몸통박치기 → P36 64%
 turn 3 🔴 P36 › 몸통박치기 → P18 7%
 turn 4 🔵 P18 › 몸통박치기 → P36 34%
 turn 4 🔴 P36 › 몸통박치기 → P18 💥 급소
-## focus 218
+## focus 222
 Action turn=1 side=0 attacker='P18' defender='P36' move='탁쳐서떨구기' defender_hp=49 move_id=282
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=70 attacker_hp=49 move_id=33
 ItemHeal turn=1 side=1 pokemon='P36' item='leftovers' hp=55
@@ -10523,7 +10733,7 @@ turn 2 🔵 P18 › 탁쳐서떨구기 → P36 7%
 turn 2 🔴 P36 › 몸통박치기 → P18 43%
 turn 2 🔴 P36 @먹다남은음식 13%
 turn 3 🔵 P18 › 탁쳐서떨구기 → P36 💥
-## focus 219
+## focus 223
 Action turn=1 side=0 attacker='P18' defender='P36' move='탁쳐서떨구기' defender_hp=59 move_id=282
 Action turn=1 side=1 attacker='P36' defender='P18' move='몸통박치기' defender_hp=74 attacker_hp=59 move_id=33
 ItemHeal turn=1 side=1 pokemon='P36' item='leftovers' hp=65
@@ -10546,7 +10756,7 @@ turn 2 🔵 P18 › 탁쳐서떨구기 → P36 22%
 turn 2 🔴 P36 › 몸통박치기 → P18 35% 급소
 turn 2 🔴 P36 @먹다남은음식 28%
 turn 3 🔵 P18 › 탁쳐서떨구기 → P36 💥
-## focus 220
+## focus 224
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 attacker_hp=93 move_id=33
 Action turn=2 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=87 attacker_hp=93 move_id=33
@@ -10698,7 +10908,7 @@ turn 26 🔴 P143 › 몸통박치기 → P143 36%
 turn 27 🔵 P143 › 몸통박치기 → P143 6%
 turn 27 🔴 P143 › 몸통박치기 → P143 29%
 turn 28 🔵 P143 › 몸통박치기 → P143 💥
-## focus 221
+## focus 225
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=94 move_id=33
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 attacker_hp=94 move_id=33
 Action turn=2 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=88 attacker_hp=93 move_id=33
@@ -10857,7 +11067,7 @@ turn 28 🔵 P143 › 몸통박치기 → P143 1%
 turn 28 🔴 P143 › 몸통박치기 → P143 💥
 turn 28 ↪ 🔵 P143 등장
 turn 29 🔵 P143 › 몸통박치기 → P143 💥
-## focus 222
+## focus 226
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=92 attacker_hp=93 move_id=33
 Action turn=2 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=85 attacker_hp=92 move_id=33
@@ -11010,7 +11220,7 @@ turn 27 🔴 P143 › 몸통박치기 → P143 67%
 turn 28 🔵 P143 › 몸통박치기 → P143 7%
 turn 28 🔴 P143 › 몸통박치기 → P143 61%
 turn 29 🔵 P143 › 몸통박치기 → P143 💥
-## focus 223
+## focus 227
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 attacker_hp=93 move_id=33
 Action turn=2 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=86 attacker_hp=93 move_id=33
@@ -11173,7 +11383,7 @@ turn 30 🔴 P143 › 몸통박치기 → P143 55%
 turn 30 🔵 P143 › 몸통박치기 → P143 2%
 turn 31 🔴 P143 › 몸통박치기 → P143 48%
 turn 31 🔵 P143 › 몸통박치기 → P143 💥
-## focus 224
+## focus 228
 Action turn=1 side=0 attacker='P36' defender='P101' move='몸통박치기' defender_hp=81 move_id=33
 Action turn=1 side=1 attacker='P101' defender='P36' move='전기자석파' changes=(Change(side=0, pokemon='P36', kind='paralysis', stages=0),) attacker_hp=81 effect='thunder-wave' move_id=86
 ItemEffect turn=1 side=0 pokemon='P36' item='cheri-berry' effect='cure'
@@ -11370,7 +11580,7 @@ turn 32 ↪ 🔵 P36 등장
 turn 33 🔵 P36 › 몸통박치기 → P36 5%
 turn 33 🔴 P36 › 냉동빔 → P36 62%
 turn 34 🔵 P36 › 몸통박치기 → P36 💥
-## focus 225
+## focus 229
 Action turn=1 side=0 attacker='P36' defender='P101' move='몸통박치기' defender_hp=84 move_id=33
 Action turn=1 side=1 attacker='P101' defender='P36' move='전기자석파' changes=(Change(side=0, pokemon='P36', kind='paralysis', stages=0),) attacker_hp=84 effect='thunder-wave' move_id=86
 ItemEffect turn=1 side=0 pokemon='P36' item='cheri-berry' effect='cure'
@@ -11574,7 +11784,7 @@ turn 31 🔵 P36 › 몸통박치기 → P36 74%
 turn 32 🔴 P36 › 냉동빔 → P36 18%
 turn 32 🔵 P36 › 몸통박치기 → P36 48%
 turn 33 🔴 P36 › 냉동빔 → P36 💥
-## focus 226
+## focus 230
 Action turn=1 side=1 attacker='P6' defender='P143' move='몸통박치기' defender_hp=89 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P6' move='불꽃세례' defender_hp=76 attacker_hp=89 move_id=52
 Action turn=2 side=1 attacker='P6' defender='P143' move='몸통박치기' defender_hp=78 attacker_hp=76 move_id=33
@@ -11743,7 +11953,7 @@ turn 27 🔵 P143 › 파도타기 → P143 💥 효과 별로
 turn 27 ↪ 🔴 P143 등장
 turn 28 🔵 P143 › 파도타기 → P143 84% 효과 별로 @타라프열매
 turn 28 🔴 P143 › 몸통박치기 → P143 💥
-## focus 227
+## focus 231
 Action turn=1 side=1 attacker='P6' defender='P143' move='몸통박치기' defender_hp=88 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P6' move='불꽃세례' defender_hp=73 attacker_hp=88 move_id=52
 Action turn=2 side=1 attacker='P6' defender='P143' move='몸통박치기' defender_hp=74 attacker_hp=73 move_id=33
@@ -11892,7 +12102,7 @@ turn 26 🔵 P143 › 몸통박치기 → P143 94%
 turn 26 🔴 P143 › 몸통박치기 → P143 5%
 turn 27 🔵 P143 › 몸통박치기 → P143 87%
 turn 27 🔴 P143 › 몸통박치기 → P143 💥
-## focus 228
+## focus 232
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=92 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=92 attacker_hp=92 move_id=33
 Action turn=2 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=85 attacker_hp=92 move_id=33
@@ -11972,7 +12182,7 @@ turn 13 🔴 P143 › 몸통박치기 → P143 56%
 turn 13 🔵 P143 › 몸통박치기 → P143 7%
 turn 14 🔴 P143 › 몸통박치기 → P143 49%
 turn 14 🔵 P143 › 몸통박치기 → P143 💥
-## focus 229
+## focus 233
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 attacker_hp=93 move_id=33
 Action turn=2 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=86 attacker_hp=93 move_id=33
@@ -12052,7 +12262,7 @@ turn 13 🔴 P143 › 몸통박치기 → P143 54%
 turn 13 🔵 P143 › 몸통박치기 → P143 2%
 turn 14 🔴 P143 › 몸통박치기 → P143 47%
 turn 14 🔵 P143 › 몸통박치기 → P143 💥
-## focus 230
+## focus 234
 Action turn=1 side=0 attacker='P6' defender='P143' move='냉동빔' multiplier=2.0 defender_hp=25 move_id=58
 Action turn=1 side=1 attacker='P143' defender='P6' move='몸통박치기' defender_hp=89 attacker_hp=25 move_id=33
 Action turn=2 side=0 attacker='P6' defender='P143' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=89 move_id=58
@@ -12066,7 +12276,7 @@ card log None = turn 2
 turn 1 🔵 P6 › 냉동빔 → P143 25% 효과 굉장
 turn 1 🔴 P143 › 몸통박치기 → P6 89%
 turn 2 🔵 P6 › 냉동빔 → P143 💥 효과 굉장
-## focus 231
+## focus 235
 Action turn=1 side=0 attacker='P6' defender='P143' move='냉동빔' multiplier=2.0 defender_hp=22 move_id=58
 Action turn=1 side=1 attacker='P143' defender='P6' move='몸통박치기' defender_hp=90 attacker_hp=22 move_id=33
 Action turn=2 side=0 attacker='P6' defender='P143' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=90 move_id=58
@@ -12080,7 +12290,7 @@ card log None = turn 2
 turn 1 🔵 P6 › 냉동빔 → P143 22% 효과 굉장
 turn 1 🔴 P143 › 몸통박치기 → P6 90%
 turn 2 🔵 P6 › 냉동빔 → P143 💥 효과 굉장
-## focus 232
+## focus 236
 Action turn=1 side=0 attacker='P143' defender='P143' move='불꽃세례' multiplier=0.5 changes=(Change(side=1, pokemon='P143', kind='burn', stages=0),) defender_hp=93 move_id=52
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=96 attacker_hp=93 move_id=33
 StatusDamage turn=1 side=1 pokemon='P143' hp=87 fainted=False
@@ -12194,7 +12404,7 @@ turn 16 🔵 P6 › 화염방사 → P36 23%
 turn 16 🔴 P36 › 몸통박치기 → P6 77%
 turn 16 🔴 P36 🔥 17%
 turn 17 🔵 P6 › 화염방사 → P36 💥
-## focus 233
+## focus 237
 Action turn=1 side=0 attacker='P143' defender='P143' move='불꽃세례' multiplier=0.5 defender_hp=93 move_id=52
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=94 attacker_hp=93 move_id=33
 Action turn=2 side=0 attacker='P143' defender='P143' move='불꽃세례' multiplier=0.5 defender_hp=87 attacker_hp=94 move_id=52
@@ -12305,7 +12515,7 @@ turn 18 🔵 P6 › 화염방사 → P36 17% 🔥화상
 turn 18 🔴 P36 › 몸통박치기 → P6 70%
 turn 18 🔴 P36 🔥 11%
 turn 19 🔵 P6 › 화염방사 → P36 💥
-## focus 234
+## focus 238
 Action turn=1 side=1 attacker='P129' defender='P801' move='몸통박치기' defender_hp=87 move_id=33
 Action turn=1 side=0 attacker='P801' defender='P129' move='화염방사' defender_hp=71 attacker_hp=87 move_id=53
 Action turn=2 side=1 attacker='P129' defender='P801' move='몸통박치기' defender_hp=74 attacker_hp=71 move_id=33
@@ -12354,7 +12564,7 @@ turn 6 🔵 P801 › 화염방사 → P129 26%
 turn 6 🔴 P129 🔥 20%
 turn 7 🔴 P129 › 몸통박치기 → P801 26%
 turn 7 🔵 P801 › 화염방사 → P129 💥
-## focus 235
+## focus 239
 Action turn=1 side=1 attacker='P129' defender='P801' move='몸통박치기' defender_hp=88 move_id=33
 Action turn=1 side=0 attacker='P801' defender='P129' move='화염방사' defender_hp=70 attacker_hp=88 move_id=53
 Action turn=2 side=1 attacker='P129' defender='P801' move='몸통박치기' defender_hp=75 attacker_hp=70 move_id=33
@@ -12399,7 +12609,7 @@ turn 6 🔴 P129 › 몸통박치기 → P801 23%
 turn 6 🔵 P801 › 화염방사 → P129 18%
 turn 7 🔴 P129 › 몸통박치기 → P801 12%
 turn 7 🔵 P801 › 화염방사 → P129 💥
-## focus 236
+## focus 240
 AbilityTrigger side=0 pokemon='P130' ability='intimidate' change=Change(side=1, pokemon='P143', kind='attack', stages=-1)
 ItemEffect turn=0 side=1 pokemon='P143' item='adrenaline-orb' effect='used' changes=(Change(side=1, pokemon='P143', kind='speed', stages=1),)
 Action turn=1 side=1 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -12470,7 +12680,7 @@ turn 11 🔴 P143 › 몸통박치기 → P130 무효
 turn 11 🔵 P130 › 몸통박치기 → P143 1%
 turn 12 🔴 P143 › 몸통박치기 → P130 무효
 turn 12 🔵 P130 › 몸통박치기 → P143 💥
-## focus 237
+## focus 241
 AbilityTrigger side=0 pokemon='P130' ability='intimidate' change=Change(side=1, pokemon='P143', kind='attack', stages=-1)
 ItemEffect turn=0 side=1 pokemon='P143' item='adrenaline-orb' effect='used' changes=(Change(side=1, pokemon='P143', kind='speed', stages=1),)
 Action turn=1 side=1 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -12546,7 +12756,7 @@ turn 12 🔴 P143 › 몸통박치기 → P130 무효
 turn 12 🔵 P130 › 몸통박치기 → P143 4%
 turn 13 🔴 P143 › 몸통박치기 → P130 무효
 turn 13 🔵 P130 › 몸통박치기 → P143 💥
-## focus 238
+## focus 242
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P143' move='전자포' multiplier=0.5 changes=(Change(side=1, pokemon='P143', kind='paralysis', stages=0),) defender_hp=77 attacker_hp=93 move_id=192
 Action turn=2 side=0 attacker='P143' defender='P143' move='전자포' missed=True multiplier=0.5 defender_hp=77 attacker_hp=93 move_id=192
@@ -12593,7 +12803,7 @@ turn 7 🔵 P143 › 발버둥 → P143 35% 반동
 turn 7 🔴 P143 › 몸통박치기 → P143 5%
 turn 8 🔵 P143 › 발버둥 → P143 26% 반동
 turn 8 💥 P143 쓰러짐
-## focus 239
+## focus 243
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=94 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P143' move='전자포' multiplier=0.5 changes=(Change(side=1, pokemon='P143', kind='paralysis', stages=0),) defender_hp=80 attacker_hp=94 move_id=192
 Action turn=2 side=0 attacker='P143' defender='P143' move='전자포' multiplier=0.5 defender_hp=61 attacker_hp=94 move_id=192
@@ -12640,7 +12850,7 @@ turn 7 🔵 P143 › 발버둥 → P143 28% 반동
 turn 7 🔴 P143 › 몸통박치기 → P143 2%
 turn 8 🔵 P143 › 발버둥 → P143 21% 반동
 turn 8 💥 P143 쓰러짐
-## focus 240
+## focus 244
 Action turn=1 side=0 attacker='P3' defender='P143' move='솔라빔' multiplier=0.5 defender_hp=88 move_id=76
 ItemEffect turn=1 side=0 pokemon='P3' item='power-herb' effect='charged'
 Action turn=1 side=1 attacker='P143' defender='P3' move='몸통박치기' defender_hp=90 attacker_hp=88 move_id=33
@@ -12708,7 +12918,7 @@ turn 11 🔵 P3 › 솔라빔 → P143 32% 효과 별로
 turn 11 🔴 P143 › 몸통박치기 → P3 5%
 turn 12 🔵 P3 › 솔라빔 ⏳힘을 모으는 중
 turn 12 🔴 P143 › 몸통박치기 → P3 💥
-## focus 241
+## focus 245
 Action turn=1 side=0 attacker='P3' defender='P143' move='솔라빔' multiplier=0.5 defender_hp=89 move_id=76
 ItemEffect turn=1 side=0 pokemon='P3' item='power-herb' effect='charged'
 Action turn=1 side=1 attacker='P143' defender='P3' move='몸통박치기' defender_hp=90 attacker_hp=89 move_id=33
@@ -12766,7 +12976,7 @@ turn 9 🔵 P3 › 솔라빔 → P143 33% 효과 별로
 turn 9 🔴 P143 › 몸통박치기 → P3 9%
 turn 10 🔵 P3 › 솔라빔 ⏳힘을 모으는 중
 turn 10 🔴 P143 › 몸통박치기 → P3 💥
-## focus 242
+## focus 246
 Action turn=1 side=0 attacker='P143' defender='P143' move='하이퍼보이스' defender_hp=63 move_id=304
 ItemEffect turn=1 side=0 pokemon='P143' item='throat-spray' effect='used' changes=(Change(side=0, pokemon='P143', kind='special_attack', stages=1),)
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 attacker_hp=63 move_id=33
@@ -12787,7 +12997,7 @@ turn 1 🔴 P143 › 몸통박치기 → P143 93%
 turn 2 🔵 P143 › 하이퍼보이스 → P143 11%
 turn 2 🔴 P143 › 몸통박치기 → P143 86%
 turn 3 🔵 P143 › 하이퍼보이스 → P143 💥
-## focus 243
+## focus 247
 Action turn=1 side=0 attacker='P143' defender='P143' move='하이퍼보이스' defender_hp=68 move_id=304
 ItemEffect turn=1 side=0 pokemon='P143' item='throat-spray' effect='used' changes=(Change(side=0, pokemon='P143', kind='special_attack', stages=1),)
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=91 attacker_hp=68 move_id=33
@@ -12810,7 +13020,7 @@ turn 2 🔴 P143 › 몸통박치기 → P143 84%
 turn 2 🔵 P143 › 하이퍼보이스 → P143 25%
 turn 3 🔴 P143 › 몸통박치기 → P143 77%
 turn 3 🔵 P143 › 하이퍼보이스 → P143 💥 급소
-## focus 244
+## focus 248
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=92 attacker_hp=93 move_id=33
 Action turn=2 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=85 attacker_hp=92 move_id=33
@@ -12892,7 +13102,7 @@ turn 12 🔵 P143 › 몸통박치기 → P143 38%
 turn 13 🔴 P143 › 몸통박치기 → P143 3%
 turn 13 🔵 P143 › 몸통박치기 → P143 31%
 turn 14 🔴 P143 › 몸통박치기 → P143 💥
-## focus 245
+## focus 249
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=94 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 attacker_hp=94 move_id=33
 Action turn=2 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=86 attacker_hp=93 move_id=33
@@ -12983,7 +13193,7 @@ turn 14 🔴 P143 › 몸통박치기 → P143 4%
 turn 14 🔵 P143 🚫사슬묶기로 못 씀
 turn 14 🔵 P143 🚫사슬묶기 끝
 turn 15 🔴 P143 › 몸통박치기 → P143 💥
-## focus 246
+## focus 250
 Action turn=1 side=1 attacker='P143' defender='P143' move='칼춤' changes=(Change(side=1, pokemon='P143', kind='attack', stages=2),) effect='swords-dance' move_id=14
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=2 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=86 attacker_hp=93 move_id=33
@@ -13069,7 +13279,7 @@ turn 15 🔴 P143 › 몸통박치기 → P143 39%
 turn 15 🔵 P143 › 몸통박치기 → P143 2%
 turn 16 🔴 P143 › 몸통박치기 → P143 36%
 turn 16 🔵 P143 › 몸통박치기 → P143 💥
-## focus 247
+## focus 251
 Action turn=1 side=1 attacker='P143' defender='P143' move='칼춤' changes=(Change(side=1, pokemon='P143', kind='attack', stages=2),) effect='swords-dance' move_id=14
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=94 move_id=33
 Action turn=2 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=85 attacker_hp=94 move_id=33
@@ -13145,7 +13355,7 @@ turn 13 🔴 P143 › 몸통박치기 → P143 39%
 turn 13 🔵 P143 › 몸통박치기 → P143 6%
 turn 14 🔴 P143 › 몸통박치기 → P143 35%
 turn 14 🔵 P143 › 몸통박치기 → P143 💥
-## focus 248
+## focus 252
 Action turn=1 side=1 attacker='P143' defender='P143' move='하품' effect='yawn' move_id=281
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=2 side=0 attacker='P143' defender='P143' move='트릭가드' defender_hp=93 effect='crafty-shield' move_id=578
@@ -13257,7 +13467,7 @@ turn 18 🔵 P143 💤자는 중
 turn 19 🔴 P143 › 몸통박치기 → P143 1%
 turn 19 🔵 P143 💤자는 중
 turn 20 🔴 P143 › 몸통박치기 → P143 💥
-## focus 249
+## focus 253
 Action turn=1 side=1 attacker='P143' defender='P143' move='하품' effect='yawn' move_id=281
 Action turn=1 side=0 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=2 side=0 attacker='P143' defender='P143' move='트릭가드' defender_hp=93 effect='crafty-shield' move_id=578
@@ -13364,7 +13574,7 @@ turn 17 🔵 P143 💤자는 중
 turn 18 🔴 P143 › 몸통박치기 → P143 4%
 turn 18 🔵 P143 💤자는 중
 turn 19 🔴 P143 › 몸통박치기 → P143 💥
-## focus 250
+## focus 254
 AbilityAct turn=1 side=0 pokemon='P984' ability='protosynthesis' effect='paradox' detail='speed'
 Action turn=1 side=0 attacker='P984' defender='P143' move='몸통박치기' defender_hp=88 move_id=33
 ItemEffect turn=0 side=0 pokemon='P984' item='booster-energy' effect='energized'
@@ -13419,7 +13629,7 @@ turn 7 🔴 P143 › 몸통박치기 → P984 67% 효과 별로
 turn 8 🔵 P984 › 몸통박치기 → P143 12%
 turn 8 🔴 P143 › 몸통박치기 → P984 63% 효과 별로
 turn 9 🔵 P984 › 몸통박치기 → P143 💥
-## focus 251
+## focus 255
 AbilityAct turn=1 side=0 pokemon='P984' ability='protosynthesis' effect='paradox' detail='attack'
 Action turn=1 side=0 attacker='P984' defender='P143' move='몸통박치기' defender_hp=88 move_id=33
 ItemEffect turn=0 side=0 pokemon='P984' item='booster-energy' effect='energized'
@@ -13469,7 +13679,7 @@ turn 6 🔴 P143 › 몸통박치기 → P984 70% 효과 별로
 turn 7 🔵 P984 › 몸통박치기 → P143 10%
 turn 7 🔴 P143 › 몸통박치기 → P984 66% 효과 별로
 turn 8 🔵 P984 › 몸통박치기 → P143 💥
-## focus 252
+## focus 256
 AbilityTrigger side=0 pokemon='P130' ability='intimidate'
 ItemEffect turn=0 side=1 pokemon='P143' item='clear-amulet' effect='guard'
 Action turn=1 side=1 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -13535,7 +13745,7 @@ turn 10 🔴 P143 › 몸통박치기 → P130 무효
 turn 10 🔵 P130 › 몸통박치기 → P143 8%
 turn 11 🔴 P143 › 몸통박치기 → P130 무효
 turn 11 🔵 P130 › 몸통박치기 → P143 💥
-## focus 253
+## focus 257
 AbilityTrigger side=0 pokemon='P130' ability='intimidate'
 ItemEffect turn=0 side=1 pokemon='P143' item='clear-amulet' effect='guard'
 Action turn=1 side=1 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
@@ -13611,7 +13821,7 @@ turn 12 🔴 P143 › 몸통박치기 → P130 무효
 turn 12 🔵 P130 › 몸통박치기 → P143 2%
 turn 13 🔴 P143 › 몸통박치기 → P130 무효
 turn 13 🔵 P130 › 몸통박치기 → P143 💥
-## focus 254
+## focus 258
 AbilityTrigger side=0 pokemon='P248' ability='sand-stream' weather='sandstorm'
 Action turn=1 side=1 attacker='P143' defender='P248' move='몸통박치기' defender_hp=91 move_id=33
 Action turn=1 side=0 attacker='P248' defender='P143' move='몸통박치기' defender_hp=94 attacker_hp=91 move_id=33
@@ -13704,7 +13914,7 @@ turn 13 🔴 P143 › 몸통박치기 → P1 49%
 turn 14 🔵 P1 › 몸통박치기 → P143 3%
 turn 14 🔴 P143 › 몸통박치기 → P1 37%
 turn 15 🔵 P1 › 몸통박치기 → P143 💥
-## focus 255
+## focus 259
 AbilityTrigger side=0 pokemon='P248' ability='sand-stream' weather='sandstorm'
 Action turn=1 side=1 attacker='P143' defender='P248' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P248' defender='P143' move='몸통박치기' defender_hp=94 attacker_hp=93 move_id=33
@@ -13792,7 +14002,7 @@ turn 12 🔴 P143 › 몸통박치기 → P1 73%
 turn 13 🔵 P1 › 몸통박치기 → P143 8%
 turn 13 🔴 P143 › 몸통박치기 → P1 60%
 turn 14 🔵 P1 › 몸통박치기 → P143 💥
-## focus 256
+## focus 260
 AbilityTrigger side=0 pokemon='P38' ability='drought' weather='sun'
 Action turn=1 side=0 attacker='P38' defender='P143' move='화염방사' multiplier=0.5 changes=(Change(side=1, pokemon='P143', kind='burn', stages=0),) defender_hp=91 move_id=53
 Action turn=1 side=1 attacker='P143' defender='P38' move='몸통박치기' defender_hp=94 attacker_hp=91 move_id=33
@@ -13854,7 +14064,7 @@ turn 7 🔵 P38 › 화염방사 → P143 7% 효과 별로
 turn 7 🔴 P143 › 몸통박치기 → P38 62%
 turn 7 🔴 P143 🔥 1%
 turn 8 🔵 P38 › 화염방사 → P143 💥 효과 별로
-## focus 257
+## focus 261
 AbilityTrigger side=0 pokemon='P38' ability='drought' weather='sun'
 Action turn=1 side=0 attacker='P38' defender='P143' move='화염방사' multiplier=0.5 defender_hp=92 move_id=53
 Action turn=1 side=1 attacker='P143' defender='P38' move='몸통박치기' defender_hp=90 attacker_hp=92 move_id=33
@@ -13921,7 +14131,7 @@ turn 10 🔵 P38 › 화염방사 → P143 8% 효과 별로
 turn 10 🔴 P143 › 몸통박치기 → P38 12%
 turn 10 🔴 P143 🔥 2%
 turn 11 🔵 P38 › 화염방사 → P143 💥 효과 별로
-## focus 258
+## focus 262
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=92 move_id=33
 Action turn=1 side=0 attacker='P143' defender='P143' move='누르기' defender_hp=84 attacker_hp=92 move_id=34
 Action turn=2 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=83 attacker_hp=84 move_id=33
@@ -13962,7 +14172,7 @@ turn 6 🔴 P143 › 몸통박치기 → P143 46% 급소
 turn 6 🔵 P143 › 누르기 → P143 12%
 turn 7 🔴 P143 › 몸통박치기 → P143 37%
 turn 7 🔵 P143 › 누르기 → P143 💥
-## focus 259
+## focus 263
 Action turn=1 side=0 attacker='P143' defender='P143' move='누르기' defender_hp=87 move_id=34
 Action turn=1 side=1 attacker='P143' defender='P143' move='몸통박치기' defender_hp=93 attacker_hp=87 move_id=33
 Action turn=2 side=0 attacker='P143' defender='P143' move='누르기' defender_hp=74 attacker_hp=93 move_id=34
@@ -14006,7 +14216,7 @@ turn 6 🔴 P143 › 몸통박치기 → P143 59%
 turn 7 🔵 P143 › 누르기 → P143 6%
 turn 7 🔴 P143 › 몸통박치기 → P143 51%
 turn 8 🔵 P143 › 누르기 → P143 💥
-## focus 260
+## focus 264
 FormShift turn=1 side=0 pokemon='P888' kind='crowned-sword' form_id=10188
 Action turn=1 side=0 attacker='P888' defender='P6' move='거수참' defender_hp=83 move_id=781
 Action turn=1 side=1 attacker='P6' defender='P888' move='화염방사' defender_hp=72 attacker_hp=83 move_id=53
@@ -14148,7 +14358,7 @@ turn 25 🔴 P143 › 전광석화 → P132 35%
 turn 25 🔵 P132 › 몸통박치기 → P143 5%
 turn 26 🔴 P143 › 전광석화 → P132 28%
 turn 26 🔵 P132 › 몸통박치기 → P143 💥
-## focus 261
+## focus 265
 FormShift turn=1 side=0 pokemon='P888' kind='crowned-sword' form_id=10188
 Action turn=1 side=0 attacker='P888' defender='P6' move='거수참' defender_hp=80 move_id=781
 Action turn=1 side=1 attacker='P6' defender='P888' move='화염방사' defender_hp=69 attacker_hp=80 move_id=53
@@ -14280,7 +14490,7 @@ turn 23 🔴 P143 › 전광석화 → P132 42%
 turn 23 🔵 P132 › 몸통박치기 → P143 2%
 turn 24 🔴 P143 › 전광석화 → P132 33%
 turn 24 🔵 P132 › 몸통박치기 → P143 💥
-## focus 262
+## focus 266
 Action turn=1 side=1 attacker='P143' defender='P68' move='몸통박치기' defender_hp=87 move_id=33
 Action turn=1 side=0 attacker='P68' defender='P143' move='안다리걸기' multiplier=0.5 defender_hp=92 attacker_hp=87 move_id=67
 ItemEffect turn=1 side=0 pokemon='P68' item='sticky-barb' effect='got'
@@ -14436,7 +14646,7 @@ turn 20 🔴 P25 › 10만볼트 → P94 64% 효과 별로
 turn 20 🔵 P94 › 김밥말이 → 빗나감
 turn 20 🔴 P25 🪢조이기 0%
 turn 20 💥 P25 쓰러짐
-## focus 263
+## focus 267
 Action turn=1 side=0 attacker='P68' defender='P143' move='안다리걸기' multiplier=0.5 defender_hp=92 move_id=67
 ItemEffect turn=1 side=0 pokemon='P68' item='sticky-barb' effect='got'
 Action turn=1 side=1 attacker='P143' defender='P68' move='몸통박치기' defender_hp=85 attacker_hp=92 move_id=33

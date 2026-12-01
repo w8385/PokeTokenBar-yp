@@ -42,7 +42,6 @@ KNOWN_GAPS = {}
 NO_HOOK_NEEDED = {
     ("moves", "flame-burst", "onAfterSubDamage"): "splashes the target's allies: doubles only",
     ("moves", "shell-side-arm", "onAfterSubDamage"): "only a hint line in Showdown's log",
-    ("moves", "relic-song", "onAfterMoveSecondarySelf"): "Meloetta does not change form here (entry note)",
     ("moves", "order-up", "onAfterMoveSecondarySelf"): "no Commander in this format (entry note)",
     ("moves", "sparkling-aria", "onAfterMove"): "the cure rides Showdown's secondary; the bot cures in `secondary`",
     ("moves", "bide", "condition:onDamage"): "Bide's `use` counts the HP its user lost",

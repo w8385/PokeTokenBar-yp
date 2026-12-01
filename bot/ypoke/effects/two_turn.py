@@ -9,6 +9,7 @@ from ypoke.effects.stats import arg, shift_all
 TWO_TURN_SHARE = 0.5
 RECHARGE_TURNS = 2
 RELEASED = "released"
+WEATHER_SHELTERS = ("underground", "underwater")
 
 
 @register("moves", "charge-turn")
@@ -51,13 +52,49 @@ class ChargeTurn(Handler):
 @register("moves", "semi-invulnerable")
 class SemiInvulnerable(ChargeTurn):
     """Hides for a turn (`args.where`: flying, underground, underwater, vanished), then hits. While hidden only a
-    move that reaches that place hits it (`reaches`)."""
+    move that reaches that place hits it (`reaches`). Underground or underwater the weather does not chip it."""
 
     def hides(self, name, move, holder):
         return hooks.move(move, "reaches", arg(holder.volatiles[name], "where"), default=0.0)
 
+    def blocks_weather_chip(self, name, holder):
+        return arg(holder.volatiles[name], "where") in WEATHER_SHELTERS
+
     def _shown(self, move) -> str:
         return arg(move, "where")
+
+
+@register("moves", "sky-drop")
+class SkyDrop(SemiInvulnerable):
+    """Lifts the foe into the sky with the user, then drops it on the next turn. The lift needs no accuracy draw and
+    Power Herb does not cut it short; it fails on a Substitute or a foe of `args.max_weight` hectograms or more. The
+    lifted foe cannot move until the user lets go, and a Flying foe takes nothing from the drop."""
+
+    def charges(self, move, user, side, weather):
+        user.memory.pop(RELEASED, None)
+        foe = user.arena.foe_of(user) if user.arena else None
+        if (foe is None or foe.hp == 0 or self.fails(move, user, foe) or battle._stopped(user, foe, move)
+                or battle._dodges(user, foe, move)):
+            return "", ()
+        user.volatiles[self.key] = move
+        battle._announce(user, hooks.ability(user, "before_move", move, user, side, user.arena.turn))
+        return self.key, ()
+
+    def fails(self, move, user, target):
+        released = user.memory.get(RELEASED)
+        if released is not None and released.id == move.id:
+            return "flying" in target.combatant.types
+        return "substitute" in target.volatiles or battle._weight(target) >= arg(move, "max_weight")
+
+    def bans_foe_move(self, name, move, fighter):
+        holder = fighter.arena.foe_of(fighter)
+        return name if holder is None or holder.hp > 0 else None
+
+    def score_share(self, move, weather, user):
+        return TWO_TURN_SHARE
+
+    def _shown(self, move) -> str:
+        return self.key
 
 
 @register("moves", "reaches-hidden")

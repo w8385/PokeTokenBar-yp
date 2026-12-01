@@ -7,9 +7,10 @@ import json
 from ypoke import abilities, battle, battle_data
 from ypoke.effects import Handler, hooks, register
 
-SHOWDOWN_SECONDARIES = frozenset(
-    int(move_id) for move_id, found in json.loads(
-        (battle_data.DATA_DIR / "showdown-events.json").read_text())["moves"].items() if found["secondaries"])
+SHOWDOWN_MOVES = json.loads((battle_data.DATA_DIR / "showdown-events.json").read_text())["moves"]
+SHOWDOWN_SECONDARIES = frozenset(int(move_id) for move_id, found in SHOWDOWN_MOVES.items() if found["secondaries"])
+SHEER_FORCE_BOOSTED = frozenset(int(move_id) for move_id, found in SHOWDOWN_MOVES.items()
+                                if found.get("sheer_force_boost"))
 
 
 @register("abilities", "flag-power")
@@ -67,10 +68,12 @@ class Reckless(Handler):
 
 @register("abilities", "sheer-force")
 class SheerForce(Handler):
-    """A damaging move with an added effect on the target, or one that raises the user, hits harder and loses it."""
+    """A damaging move with an added effect on the target, or one that raises the user, hits harder and loses it.
+    Electro Shot and Order Up hit harder and keep theirs."""
 
     def modify_power(self, name, move, power, user, target, weather):
-        return abilities.SHEER_FORCE_POWER if sheer_forced(move) else 1.0
+        boosted = sheer_forced(move) or move.damaging and move.id in SHEER_FORCE_BOOSTED
+        return abilities.SHEER_FORCE_POWER if boosted else 1.0
 
     def secondary_chance(self, name, move):
         return 0.0 if sheer_forced(move) else 1.0

@@ -2,17 +2,18 @@ import random
 
 import pytest
 from attacks import attack, duel, first_seed
-from status_moves import data_move, put, resolve
+from status_moves import data_move, put, resolve, weather
 from test_ability_forms import PREY, holder
 from test_battle import TACKLE, mon
 from test_status_switching import act as switch_act
 from test_status_switching import squad
 
-from ypoke import battle, effects
+from ypoke import abilities, battle, combatants, effects
 from ypoke.effects import hook_names, switching
 from ypoke.effects.ability_forms import FORM
 
-FLY, DIVE, SURF, CHLOROBLAST = attack(19), attack(291), attack(57), attack(835)
+FLY, DIG, DIVE, SURF, CHLOROBLAST = attack(19), attack(91), attack(291), attack(57), attack(835)
+TOXIC, RELIC_SONG, SKY_DROP = data_move(92), attack(547), attack(507)
 STUFF_CHEEKS, TEATIME, BATON_PASS = data_move(747), data_move(752), data_move(226)
 BERRY = "sitrus-berry"
 # Bot volatiles Baton Pass leaves behind: Showdown marks them noCopy, the user's own move ends them before Baton Pass
@@ -20,7 +21,7 @@ BERRY = "sitrus-berry"
 NOT_PASSED = frozenset({
     "destiny-bond", "disable", "encore", "foresight", "glaive-rush", "imprison", "lock-on", "miracle-eye",
     "nightmare", "salt-cure", "syrup-bomb", "torment",
-    "bide", "charge-turn", "grudge", "rage", "rampage", "recharge", "rollout", "semi-invulnerable", "uproar",
+    "bide", "charge-turn", "grudge", "rage", "rampage", "recharge", "rollout", "semi-invulnerable", "sky-drop", "uproar",
     "baneful-bunker", "burning-bulwark", "crafty-shield", "electrify", "endure", "flinch", "kings-shield",
     "magic-coat", "mat-block", "obstruct", "powder", "protect", "quick-guard", "roost", "silk-trap", "snatch",
     "spiky-shield",
@@ -153,3 +154,92 @@ def test_teatime_feeds_a_berry_past_unnerve(foe_ability, healed):
     user.hp = user.max_hp // 2
     assert resolve(user, foe, TEATIME, arena).effect == "teatime"
     assert user.item is None and (user.hp > user.max_hp // 2) == healed
+
+
+@pytest.mark.parametrize(("move", "chipped"), [(DIG, False), (DIVE, False), (FLY, True)])
+def test_digging_and_diving_shelter_the_user_from_sandstorm_but_flying_does_not(move, chipped):
+    user, foe, arena = duel()
+    armed(user, move)
+    arena.weather = weather("sandstorm")
+    act(user, foe, arena)
+    battle._weather_upkeep(1, (user, foe), arena.weather, [])
+    assert (user.hp < user.max_hp) == chipped
+
+
+@pytest.mark.parametrize(("types", "lands"), [(("poison",), True), (("normal",), False)])
+def test_toxic_from_a_poison_type_reaches_a_foe_up_in_the_sky(types, lands):
+    user, foe, arena = duel(user_types=types)
+    armed(foe, FLY)
+    act(foe, user, arena)
+    used = resolve(user, foe, TOXIC, arena)
+    assert (used.missed, foe.status) == (not lands, "toxic" if lands else None)
+
+
+@pytest.mark.parametrize(("move", "power", "chance"), [
+    (attack(905), abilities.SHEER_FORCE_POWER, 1.0), (attack(856), abilities.SHEER_FORCE_POWER, 1.0),
+    (TACKLE, 1.0, 1.0)])
+def test_sheer_force_powers_up_electro_shot_and_order_up_and_leaves_their_effects(move, power, chance):
+    user, foe, _ = duel()
+    user.combatant = battle.replace(user.combatant, ability="sheer-force")
+    assert battle.hooks.ability(user, "modify_power", move, move.power, user, foe, None) == power
+    assert battle.hooks.ability(user, "secondary_chance", move) == chance
+
+
+@pytest.mark.parametrize(("ability", "foe_types", "forms"), [
+    ("serene-grace", ("normal",), ["pirouette", "base"]), ("sheer-force", ("normal",), ["base", "base"]),
+    ("serene-grace", ("ghost",), ["base", "base"])])
+def test_relic_song_switches_meloetta_between_aria_and_pirouette_on_each_hit(ability, foe_types, forms):
+    assert combatants.MOVE_FORMS[648] == {"pirouette": 10018}
+    fighter, foe, arena = holder(ability, "pirouette", moves=(RELIC_SONG,))
+    foe.combatant = battle.replace(foe.combatant, types=foe_types)
+    seen = []
+    for turn in (1, 2):
+        act(fighter, foe, arena, seed=turn, turn=turn)
+        seen.append(fighter.memory.get(FORM, "base"))
+    assert seen == forms
+
+
+@pytest.mark.parametrize("item", [None, "power-herb"])
+def test_sky_drop_holds_the_foe_in_the_sky_until_it_drops_it(item):
+    user, foe, arena, lift = lifted(item=item)
+    assert (lift.effect, foe.hp, user.item) == ("sky-drop", foe.max_hp, item)
+    assert act(foe, user, arena).blocked == "sky-drop" and user.hp == user.max_hp
+    drop = act(user, foe, arena, turn=2)
+    assert not drop.failed and foe.hp < foe.max_hp
+    assert not act(foe, user, arena, turn=2).blocked
+
+
+def test_sky_drop_lets_go_of_the_foe_once_its_user_faints():
+    user, foe, arena, _ = lifted()
+    user.hp = 0
+    assert not act(foe, user, arena).blocked
+
+
+@pytest.mark.parametrize(("substitute", "weight", "lifts"), [(True, 0, False), (False, 2000, False), (False, 1999, True)])
+def test_sky_drop_cannot_lift_a_substitute_or_a_foe_of_200_kg(substitute, weight, lifts):
+    user, foe, arena = facing(weight=weight)
+    if substitute:
+        foe.volatiles["substitute"] = 1
+    used = act(user, foe, arena)
+    assert (used.effect == "sky-drop", used.failed) == (lifts, not lifts)
+    assert ("sky-drop" in user.volatiles) == lifts
+
+
+@pytest.mark.parametrize(("types", "hurt"), [(("flying",), False), (("normal",), True)])
+def test_sky_drop_does_nothing_to_a_flying_foe_when_it_drops_it(types, hurt):
+    user, foe, arena, _ = lifted(foe_types=types)
+    drop = act(user, foe, arena, turn=2)
+    assert (drop.failed, foe.hp < foe.max_hp) == (not hurt, hurt)
+
+
+def lifted(foe_types=("normal",), item=None):
+    user, foe, arena = facing(foe_types)
+    user.item = item
+    return user, foe, arena, act(user, foe, arena)
+
+
+def facing(foe_types=("normal",), **foe):
+    arena = battle._Arena()
+    arena.teams = (battle._Team((mon("사용자", ("normal",), moves=(SKY_DROP,)),), arena=arena),
+                   battle._Team((battle.replace(mon("상대", foe_types, moves=(TACKLE,)), **foe),), arena=arena, side=1))
+    return arena.teams[0].active, arena.teams[1].active, arena

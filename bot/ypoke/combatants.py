@@ -12,6 +12,8 @@ from ypoke.upload_server import IV_KEYS
 
 DEFAULT_IV = 15
 ITEM_TYPES = battle_data.args("moves", "item-type", "types")
+MOVE_FORMS = {int(species): kinds for entry in battle_data.table("moves").values()
+              for species, kinds in entry.get("args", {}).get("forms", {}).items()}
 
 
 def combatant(pokeapi: PokeAPIService, member: dict) -> Combatant:
@@ -55,9 +57,11 @@ def combatant(pokeapi: PokeAPIService, member: dict) -> Combatant:
 
 
 def _ability_forms(pokeapi: PokeAPIService, pokemon_id: int, ability: str | None, data: dict) -> tuple[MegaForm, ...]:
-    """The forms the Pokémon's ability can switch it to; none for a species the ability does not change."""
+    """The forms the Pokémon's ability or one of the battle's moves (Relic Song) can switch it to; none for a species
+    neither changes."""
     forms = []
-    for kind, form_id in abilities.FORMS.get(ability, {}).get(pokemon_id, {}).items():
+    kinds = {**abilities.FORMS.get(ability, {}).get(pokemon_id, {}), **MOVE_FORMS.get(pokemon_id, {})}
+    for kind, form_id in kinds.items():
         form = data if form_id is None else pokeapi.pokemon(form_id)
         forms.append(MegaForm(types=tuple(form["types"]), base=base_stats(form), form_id=form_id, kind=kind))
     return tuple(forms)

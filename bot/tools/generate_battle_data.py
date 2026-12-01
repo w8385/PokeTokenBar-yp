@@ -11,7 +11,8 @@ at `SHOWDOWN_COMMIT`, matching Showdown's `num` to the move id. Other flags stay
 `python3 tools/generate_battle_data.py --showdown-events <showdown data dir>` writes `data/battle/showdown-events.json`
 from that commit's `moves.ts`, `items.ts` and `abilities.ts`: for each entry here that Showdown has, which of
 `SHOWDOWN_EVENTS` its Showdown entry or its `condition` handles, and for each move whether it has a `secondary` or
-`secondaries` (what Sheer Force boosts and suppresses). `bot/tests/test_showdown_events.py` reads it.
+`secondaries` (what Sheer Force boosts and suppresses), and `sheer_force_boost` on a move Sheer Force boosts without
+one (`hasSheerForceBoost`). `bot/tests/test_showdown_events.py` reads it.
 """
 
 import json
@@ -216,6 +217,8 @@ def _showdown_events(kind: str, source: str) -> dict:
         }
         if kind == "moves":
             found["secondaries"] = bool(re.search(r"^\t\t(secondary: \{|secondaries: \[)", body, re.MULTILINE))
+            if re.search(r"^\t\thasSheerForceBoost: true,", body, re.MULTILINE):
+                found["sheer_force_boost"] = True
         showdown.setdefault(num.group(1) if kind == "moves" and num else showdown_id, found)
     entries = {}
     for name, entry in battle_data.read(kind).items():
