@@ -3,6 +3,7 @@ from dataclasses import replace
 
 import pytest
 from attacks import attack
+from status_moves import data_move, resolve
 from test_ability_damage import facing
 from test_held_items_more import FixedRng
 
@@ -10,6 +11,7 @@ from ypoke import battle, narration
 from ypoke.battle import AbilityEntry
 
 TACKLE, EARTHQUAKE, SURF, SELF_DESTRUCT = attack(33), attack(89), attack(57), attack(120)
+WORRY_SEED, GASTRO_ACID, SIMPLE_BEAM, CORE_ENFORCER = data_move(388), data_move(380), data_move(493), attack(687)
 MISSES = 0.5
 
 
@@ -48,6 +50,18 @@ def test_the_chooser_knows_mold_breaker_explodes_past_damp(user_ability, wasted)
 def test_neutralizing_gas_keeps_the_foes_entry_ability_quiet(foe_ability, lowered):
     scared, gas, arena = facing("intimidate", foe_ability)
     battle._enter_battle((scared, gas), arena.weather, random.Random(0))
+    assert gas.stages["attack"] == lowered
+
+
+@pytest.mark.parametrize(("move", "item", "lowered"), [
+    (WORRY_SEED, None, -1), (GASTRO_ACID, None, -1), (SIMPLE_BEAM, None, -1), (CORE_ENFORCER, None, -1),
+    (WORRY_SEED, "ability-shield", -1), (TACKLE, None, 0),
+])
+def test_a_foe_losing_its_neutralizing_gas_restarts_the_users_ability(move, item, lowered):
+    scared, gas, arena = facing("intimidate", "neutralizing-gas")
+    scared.item, gas.acted, gas.hp, gas.max_hp = item, True, 10_000, 10_000
+    battle._enter_battle((scared, gas), arena.weather, random.Random(0))
+    resolve(scared, gas, move, arena)
     assert gas.stages["attack"] == lowered
 
 

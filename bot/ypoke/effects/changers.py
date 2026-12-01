@@ -3,7 +3,7 @@ what it came in with). `user` and `foe` are `battle._Fighter`s."""
 
 from dataclasses import replace
 
-from ypoke import battle, battle_data, move_power, tera_forms
+from ypoke import abilities, battle, battle_data, move_power, tera_forms
 from ypoke import field_states as fs
 from ypoke.effects import hooks, loaded, register
 from ypoke.effects.conditions import reaches
@@ -107,9 +107,21 @@ def swap_abilities(source, target) -> None:
 
 def take_ability(fighter, ability: str | None, foe) -> None:
     """Showdown's setAbility: the fighter's ability becomes `ability`, which starts at once."""
+    lost = fighter.combatant.ability
+    if lost != ability:
+        reshape(fighter, ability=None)
+        restart_after_gas(fighter, lost, foe)
     reshape(fighter, ability=ability)
     for event in started(fighter, foe):
         battle._announce(fighter, event)
+
+
+def restart_after_gas(fighter, lost: str | None, foe) -> None:
+    """Once the fighter's Neutralizing Gas is gone, the foe's ability it kept quiet starts again."""
+    if (fighter.combatant.ability is None and hooks.call("abilities", lost, "suppresses_abilities", default=False)
+            and foe.hp > 0 and foe.combatant.ability not in abilities.UNSUPPRESSED and not shielded(foe)):
+        for event in started(foe, fighter):
+            battle._announce(foe, event)
 
 
 def started(fighter, foe) -> list:
