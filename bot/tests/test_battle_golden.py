@@ -401,6 +401,8 @@ FOCUS_CASES = {
     "battle-forms": (((10117, None, "battle-bond", [594]), (10017, None, "zen-mode", [53]),
                       (10187, None, "hunger-switch", [783]), (10140, None, "shields-down", [33])),
                      ((143, None, None, [92, 33]), (76, None, None, [89]))),
+    "doused": (((6, None, None, [52]),), ((382, None, "primordial-sea", [33]),)),
+    "suction-cups": (((149, None, None, [525]),), ((36, None, "suction-cups", [33]), (36, None, None, [33]))),
 }
 REPLAY_NAMES = [f"pvp-{start:03d}" for start in range(0, PVP_SCENARIOS, PVP_PER_FILE)] + ["focus"] + [
     f"gyms-{region.id}" for region in gyms.regions()]

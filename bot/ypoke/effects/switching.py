@@ -1,8 +1,10 @@
 """Status moves that switch their user out: the next member of its group comes in as after a pivot attack
-(`battle._pivot`); each fails with no member waiting. `user` and `foe` are `battle._Fighter`s."""
+(`battle._pivot`); each fails with no member waiting. Then the phazing moves, which drag the foe out for a random
+member of its side once the action ends (`battle._drag_out`), and Suction Cups, which holds its holder in.
+`user` and `foe` are `battle._Fighter`s."""
 
 from ypoke import battle
-from ypoke.effects import hooks, register
+from ypoke.effects import Handler, hooks, register
 from ypoke.effects.moves import StatusMove
 from ypoke.effects.stats import drop_wanted, shift_all
 
@@ -16,6 +18,7 @@ PASSED = frozenset({"aqua-ring", "binding", "charge", "curse", "embargo", "focus
 HARMFUL = ("binding", "curse", "embargo", "heal-block", "leech-seed", "octolock", "perish-song", "tar-shot",
            "throat-chop")
 PASS_WORTH = 2
+ANCHORED = "anchored"
 
 
 class SelfSwitch(StatusMove):
@@ -99,3 +102,73 @@ class BatonPass(SelfSwitch):
         fighter.stages, fighter.confusion_left = dict(stages), confusion
         fighter.volatiles.update(volatiles)
         return battle.VolatileTick(turn, side, fighter.combatant.name, name, fighter.hp_percent)
+
+
+@register("moves", "force-switch")
+class ForceSwitch(StatusMove):
+    """Roar and Whirlwind drag the foe out, past its Protect and Substitute. They fail with no member waiting on the
+    foe's side, and on a foe `anchor` holds in. Picked while the foe has at least two stages raised or a Substitute,
+    and a member waiting."""
+
+    hits_foe = True
+
+    def breaks_guard(self, move):
+        return True
+
+    def passes_substitute(self, move):
+        return True
+
+    def wanted(self, move, team, foes, side, arena, weather):
+        foe = foes.active
+        if not battle.draggable(foes) or anchor(foe):
+            return False
+        return sum(max(0, stage) for stage in foe.stages.values()) >= PASS_WORTH or "substitute" in foe.volatiles
+
+    def use(self, move, user, foe, side, turn, weather, arena, rng):
+        used = super().use(move, user, foe, side, turn, weather, arena, rng)
+        if used.get("failed") and not used.get("blocked") and _waiting(foe):
+            used["blocked"] = anchor(foe)
+        return used
+
+    def _apply(self, move, user, foe, side, turn, arena, rng):
+        if not _waiting(foe) or anchor(foe):
+            return "", ()
+        foe.memory[battle.DRAGGED] = True
+        return self.key, ()
+
+
+@register("moves", "drag-out")
+class DragOut(Handler):
+    """Dragon Tail and Circle Throw drag the foe out once a hit reached it, not its Substitute, even when the hit's
+    answer (Rocky Helmet) knocks the user out. Nothing happens with no member waiting; Suction Cups and Guard Dog
+    announce that they hold their holder in."""
+
+    def after_move(self, move, user, target, result):
+        if target.hp == 0 or not any(hit.reached for hit in result.hits) or not _waiting(target):
+            return ()
+        held = anchor(target)
+        if not held:
+            target.memory[battle.DRAGGED] = True
+        elif held == target.ability:
+            battle._announce(target, battle.AbilityAct(target.arena.turn, target.side, target.combatant.name, held,
+                                                       effect=ANCHORED))
+        return ()
+
+
+@register("abilities", "suction-cups")
+class SuctionCups(Handler):
+    def anchors(self, name):
+        return True
+
+
+def anchor(fighter) -> str:
+    """What holds `fighter` in against a phazing move, "" when nothing does: its ability (Suction Cups, Guard Dog,
+    unless the user's Mold Breaker leaves it out), then Ingrain."""
+    if hooks.ability(fighter, "anchors", default=False):
+        return fighter.ability
+    return "ingrain" if "ingrain" in fighter.volatiles else ""
+
+
+def _waiting(fighter) -> bool:
+    arena = fighter.arena
+    return arena is not None and arena.teams is not None and bool(battle.draggable(arena.teams[fighter.side]))

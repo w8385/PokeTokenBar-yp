@@ -35,7 +35,7 @@ STATUS_EFFECTS = (
     "conversion", "conversion-2", "camouflage", "reflect-type", "soak", "magic-powder", "trick-or-treat",
     "forests-curse", "gastro-acid", "simple-beam", "worry-seed", "entrainment", "skill-swap", "role-play", "doodle",
     "trick", "switcheroo", "bestow", "recycle", "corrosive-gas", "teatime", "stuff-cheeks", "magic-room", "wonder-room",
-    "teleport", "parting-shot", "chilly-reception",
+    "teleport", "parting-shot", "chilly-reception", "force-switch",
     "mirror-move", "copycat", "me-first", "nature-power", "mimic", "sketch",
     "stages", "growth", "stockpile", "charge", "no-retreat", "take-heart", "plus-minus", "grass-boost",
     "venom-drench", "acupressure", "psych-up", "topsy-turvy", "stage-swap", "stat-swap",
@@ -43,7 +43,7 @@ STATUS_EFFECTS = (
 )
 # Damaging moves the chooser may pick for their effect, like a status move.
 CHOSEN_DAMAGE_EFFECTS = ("rapid-spin", "mortal-spin")
-DAMAGE_EFFECTS = ("pivot", "self-ko", *CHOSEN_DAMAGE_EFFECTS)
+DAMAGE_EFFECTS = ("pivot", "drag-out", "self-ko", *CHOSEN_DAMAGE_EFFECTS)
 # Attacks whose damage is set rather than rolled from power (Showdown basePower 0).
 SET_DAMAGE_KEYS = ("fixed-hp", "level-damage", "psywave", "half-hp", "endeavor", "final-gambit", "retaliate", "ohko")
 # Keys found by the move's id rather than its `effect`.
