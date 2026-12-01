@@ -535,21 +535,22 @@ Action turn=6 side=1 attacker='P880' defender='P611' move='역린' changes=(Chan
 Action turn=6 side=0 attacker='P611' defender='P880' move='볼트태클' changes=(Change(side=1, pokemon='P880', kind='paralysis', stages=0),) recoil=True defender_hp=81 attacker_hp=30 move_id=344
 Action turn=7 side=0 attacker='P611' defender='P880' move='볼트태클' recoil=True defender_hp=62 attacker_hp=21 move_id=344
 Action turn=7 side=1 attacker='P880' defender='P611' move='' defender_hp=21 blocked='paralysis' attacker_hp=62
-Action turn=8 side=0 attacker='P611' defender='P880' move='볼트태클' recoil=True defender_hp=43 attacker_hp=13 move_id=344
-Action turn=8 side=1 attacker='P880' defender='P611' move='역린' changes=(Change(side=1, pokemon='P880', kind='rampage', stages=0),) defender_hp=0 knockout=True attacker_hp=43 move_id=200
+VolatileEnd turn=7 side=1 pokemon='P880' kind='rampage'
+Action turn=8 side=0 attacker='P611' defender='P880' move='볼트태클' recoil=True defender_hp=41 attacker_hp=12 move_id=344
+Action turn=8 side=1 attacker='P880' defender='P611' move='역린' changes=(Change(side=1, pokemon='P880', kind='rampage', stages=0),) defender_hp=0 knockout=True attacker_hp=41 move_id=200
 SendOut turn=8 side=0 pokemon='P379' member=3
-Action turn=9 side=0 attacker='P379' defender='P880' move='울음소리' changes=(Change(side=1, pokemon='P880', kind='attack', stages=-1),) defender_hp=43 effect='stages' move_id=45
-Action turn=9 side=1 attacker='P880' defender='P379' move='역린' defender_hp=65 attacker_hp=43 move_id=200
-Action turn=10 side=0 attacker='P379' defender='P880' move='울음소리' changes=(Change(side=1, pokemon='P880', kind='attack', stages=-1),) defender_hp=43 attacker_hp=65 effect='stages' move_id=45
-Action turn=10 side=1 attacker='P880' defender='P379' move='역린' changes=(Change(side=1, pokemon='P880', kind='fatigue', stages=0),) defender_hp=40 attacker_hp=43 move_id=200
-Action turn=11 side=0 attacker='P379' defender='P880' move='오버드라이브' defender_hp=28 attacker_hp=40 move_id=786
-Action turn=11 side=1 attacker='P880' defender='P379' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=28 move_id=89
-SendOut turn=11 side=0 pokemon='P486' member=4
-Action turn=12 side=0 attacker='P486' defender='P880' move='DD래리어트' defender_hp=20 move_id=663
-Action turn=12 side=1 attacker='P880' defender='P486' move='역린' critical=True changes=(Change(side=1, pokemon='P880', kind='rampage', stages=0),) defender_hp=15 attacker_hp=20 move_id=200
-Action turn=13 side=0 attacker='P486' defender='P880' move='DD래리어트' critical=True defender_hp=7 attacker_hp=15 move_id=663
-Action turn=13 side=1 attacker='P880' defender='P486' move='' defender_hp=15 blocked='confusion' attacker_hp=3
-Action turn=14 side=0 attacker='P486' defender='P880' move='DD래리어트' defender_hp=0 knockout=True attacker_hp=15 move_id=663
+Action turn=9 side=0 attacker='P379' defender='P880' move='울음소리' changes=(Change(side=1, pokemon='P880', kind='attack', stages=-1),) defender_hp=41 effect='stages' move_id=45
+Action turn=9 side=1 attacker='P880' defender='P379' move='' blocked='paralysis' attacker_hp=41
+Action turn=10 side=0 attacker='P379' defender='P880' move='울음소리' changes=(Change(side=1, pokemon='P880', kind='attack', stages=-1),) defender_hp=41 effect='stages' move_id=45
+Action turn=10 side=1 attacker='P880' defender='P379' move='지진' multiplier=2.0 defender_hp=63 attacker_hp=41 move_id=89
+Action turn=11 side=0 attacker='P379' defender='P880' move='오버드라이브' defender_hp=25 attacker_hp=63 move_id=786
+Action turn=11 side=1 attacker='P880' defender='P379' move='지진' multiplier=2.0 defender_hp=26 attacker_hp=25 move_id=89
+Action turn=12 side=0 attacker='P379' defender='P880' move='오버드라이브' defender_hp=9 attacker_hp=26 move_id=786
+Action turn=12 side=1 attacker='P880' defender='P379' move='지진' multiplier=2.0 defender_hp=0 knockout=True recovered=('confusion',) attacker_hp=9 move_id=89
+SendOut turn=12 side=0 pokemon='P486' member=4
+Action turn=13 side=0 attacker='P486' defender='P880' move='DD래리어트' defender_hp=2 move_id=663
+Action turn=13 side=1 attacker='P880' defender='P486' move='역린' changes=(Change(side=1, pokemon='P880', kind='rampage', stages=0),) defender_hp=48 attacker_hp=2 move_id=200
+Action turn=14 side=0 attacker='P486' defender='P880' move='DD래리어트' defender_hp=0 knockout=True attacker_hp=48 move_id=663
 SendOut turn=14 side=1 pokemon='P865' member=2
 Action turn=15 side=1 attacker='P865' defender='P486' move='엄청난힘' multiplier=2.0 changes=(Change(side=1, pokemon='P865', kind='attack', stages=-1), Change(side=1, pokemon='P865', kind='defense', stages=-1)) defender_hp=0 knockout=True move_id=276
 SendOut turn=15 side=0 pokemon='P706' member=5
@@ -571,7 +572,7 @@ SendOut turn=19 side=1 pokemon='P903' member=4
 Action turn=20 side=0 attacker='P706' defender='P903' move='아쿠아스텝' changes=(Change(side=0, pokemon='P706', kind='speed', stages=1),) defender_hp=51 attacker_hp=8 move_id=872
 Action turn=20 side=1 attacker='P903' defender='P706' move='지옥찌르기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=51 move_id=675
 result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 51, None)) statuses=((None, None, None, None, None, None), (None, 'paralysis', None, None, None, None))
-won=False carry=null body=e55ac58dceb0277ea0fcf2286ca5570176249d634293a5f7b919914da42994b9
+won=False carry=null body=bb297b959ddb8e996587656f047fe0902add615490f35b064b8b81d1f997e965
 ## galar-champion party 0 carried null
 MegaEvolution turn=1 side=0 pokemon='P36' ability='발끈' form_id=10278
 MegaEvolution turn=1 side=1 pokemon='P870' ability='델타스트림' form_id=10303
@@ -1565,6 +1566,7 @@ Action turn=10 side=1 attacker='P845' defender='P955' move='난동부리기' cha
 AbilityAct turn=10 side=0 pokemon='P955' ability='gooey' changes=(Change(side=1, pokemon='P845', kind='speed', stages=-1),)
 Action turn=11 side=0 attacker='P955' defender='P845' move='고스트다이브' defender_hp=28 attacker_hp=35 effect='vanished' move_id=566
 Action turn=11 side=1 attacker='P845' defender='P955' move='난동부리기' missed=True defender_hp=35 attacker_hp=28 move_id=37
+VolatileEnd turn=11 side=1 pokemon='P845' kind='rampage'
 Action turn=12 side=0 attacker='P955' defender='P845' move='고스트다이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=35 move_id=566
 SendOut turn=12 side=1 pokemon='P867' member=2
 Action turn=13 side=0 attacker='P955' defender='P867' move='핼러윈' attacker_hp=35 effect='trick-or-treat' move_id=567
@@ -1579,7 +1581,7 @@ Action turn=16 side=0 attacker='P807' defender='P867' move='울음소리' change
 StatusDamage turn=16 side=1 pokemon='P867' hp=88 fainted=False kind='poison'
 Action turn=17 side=1 attacker='P867' defender='P807' move='바디프레스' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=88 move_id=776
 result winner=1 turns=17 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 88, None, None, None)) statuses=((None, None, None, None, None, None), (None, None, 'poison', None, None, None))
-won=False carry=null body=8b1fb0af614c8a2642b2f6e9f5e878a7c0cf02be8fededffc9d14ee9ea35f249
+won=False carry=null body=a6e6612fa716ce2020e07a89a01a1521dc84c505c833f544dd049cf640643955
 ## galar-hideout-4 party 1 carried null
 Action turn=1 side=0 attacker='P93' defender='P823' move='껍질깨기' changes=(Change(side=0, pokemon='P93', kind='defense', stages=-1), Change(side=0, pokemon='P93', kind='special_defense', stages=-1), Change(side=0, pokemon='P93', kind='attack', stages=2), Change(side=0, pokemon='P93', kind='special_attack', stages=2), Change(side=0, pokemon='P93', kind='speed', stages=2)) effect='stages' move_id=504
 Action turn=1 side=1 attacker='P823' defender='P93' move='이판사판태클' recoil=True defender_hp=35 attacker_hp=82 move_id=38

@@ -123,21 +123,22 @@ Action turn=7 side=1 attacker='P357' defender='P65' move='역린' changes=(Chang
 SendOut turn=7 side=0 pokemon='P197' member=2
 Action turn=8 side=0 attacker='P197' defender='P357' move='신비의칼' multiplier=2.0 defender_hp=15 move_id=548
 Action turn=8 side=1 attacker='P357' defender='P197' move='역린' multiplier=0 attacker_hp=15 move_id=200
+VolatileEnd turn=8 side=1 pokemon='P357' kind='rampage'
 Action turn=9 side=0 attacker='P197' defender='P357' move='신비의칼' multiplier=2.0 defender_hp=0 knockout=True move_id=548
 SendOut turn=9 side=1 pokemon='P332' member=2
-Action turn=10 side=0 attacker='P197' defender='P332' move='신비의칼' multiplier=2.0 defender_hp=36 move_id=548
-Action turn=10 side=1 attacker='P332' defender='P197' move='독찌르기' multiplier=2.0 changes=(Change(side=0, pokemon='P197', kind='poison', stages=0),) defender_hp=60 attacker_hp=26 attacker_item='life-orb' move_id=398
-StatusDamage turn=10 side=0 pokemon='P197' hp=48 fainted=False kind='poison'
-Action turn=11 side=0 attacker='P197' defender='P332' move='신비의칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=48 move_id=548
-StatusDamage turn=11 side=0 pokemon='P197' hp=35 fainted=False kind='poison'
+Action turn=10 side=0 attacker='P197' defender='P332' move='신비의칼' multiplier=2.0 defender_hp=31 move_id=548
+Action turn=10 side=1 attacker='P332' defender='P197' move='독찌르기' multiplier=2.0 changes=(Change(side=0, pokemon='P197', kind='poison', stages=0),) defender_hp=62 attacker_hp=21 attacker_item='life-orb' move_id=398
+StatusDamage turn=10 side=0 pokemon='P197' hp=49 fainted=False kind='poison'
+Action turn=11 side=0 attacker='P197' defender='P332' move='신비의칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=49 move_id=548
+StatusDamage turn=11 side=0 pokemon='P197' hp=37 fainted=False kind='poison'
 SendOut turn=11 side=1 pokemon='P275' member=3
-Action turn=12 side=1 attacker='P275' defender='P197' move='리프스톰' multiplier=0.5 changes=(Change(side=1, pokemon='P275', kind='special_attack', stages=-2),) defender_hp=23 move_id=437
-Action turn=12 side=0 attacker='P197' defender='P275' move='신비의칼' multiplier=2.0 defender_hp=20 attacker_hp=23 move_id=548
+Action turn=12 side=1 attacker='P275' defender='P197' move='리프스톰' multiplier=0.5 changes=(Change(side=1, pokemon='P275', kind='special_attack', stages=-2),) defender_hp=24 move_id=437
+Action turn=12 side=0 attacker='P197' defender='P275' move='신비의칼' multiplier=2.0 defender_hp=25 attacker_hp=24 move_id=548
 StatusDamage turn=12 side=0 pokemon='P197' hp=11 fainted=False kind='poison'
-Action turn=13 side=1 attacker='P275' defender='P197' move='속임수' multiplier=0.5 defender_hp=2 attacker_hp=20 move_id=492
+Action turn=13 side=1 attacker='P275' defender='P197' move='속임수' multiplier=0.5 defender_hp=2 attacker_hp=25 move_id=492
 Action turn=13 side=0 attacker='P197' defender='P275' move='신비의칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=2 move_id=548
 result winner=0 turns=13 remaining=((0, 0, 2, None, None, None), (0, 0, 0, 0)) statuses=((None, None, 'poison', None, None, None), ('burn', None, None, None))
-won=True carry=null body=476790b6d9159cb42b960efc293ae16389af8207f8aa8260c42dd9ab7541cc0d
+won=True carry=null body=c65b11ebd50897fbaadc783a3533abb9d424d55501bc8662d0587891afb98102
 ## hoenn-5 party 0 carried null
 Action turn=1 side=1 attacker='P319' defender='P403' move='지진' multiplier=4.0 defender_hp=0 knockout=True move_id=89
 SendOut turn=1 side=0 pokemon='P65' member=1

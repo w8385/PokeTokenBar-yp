@@ -976,6 +976,8 @@ def _answer_hit(hit: "Hit", volley: _Volley) -> None:
         hooks.item(defender, "after_sub_damage", hit)
         return
     if defender.hp > 0:
+        struck = (hooks.key("moves", state, "struck", hit) for state in list(defender.volatiles))
+        volley.changes.extend(_answers(*struck))
         changes, blocked_by = _secondary_effects(hit.side, move, attacker, defender, hit.rng, added)
         volley.changes.extend(changes)
         volley.blocked_by = volley.blocked_by or blocked_by
@@ -1362,16 +1364,25 @@ def _chance_scale(move: Move, attacker: _Fighter, defender: _Fighter | None) -> 
     return hooks.ability(attacker, "secondary_chance", move, default=1.0)
 
 
-def _open_to(ailment: str, fighter: _Fighter, by_foe: bool = False, user: "_Fighter | None" = None) -> bool:
+def _open_to(ailment: str, fighter: _Fighter, by_foe: bool = False, user: "_Fighter | None" = None,
+             later: bool = False) -> bool:
     """Whether `fighter` can get `ailment` now. `by_foe`: a foe inflicts it and its side's guards (Safeguard) count.
-    `user`: the Pokémon whose move inflicts it, whose ability may reach past the type (Corrosion)."""
+    `user`: the Pokémon whose move inflicts it, whose ability may reach past the type (Corrosion). `later`: it would
+    set in at a later end of turn, which an Uproar now does not stop (Yawn)."""
     typed = not (user is not None and ailment in abilities.POISONS
                  and hooks.ability(user, "poisons_any_type", default=False))
     if typed and any(kind in fighter.combatant.types for kind in AILMENT_IMMUNE_TYPES[ailment]):
         return False
-    if any(_field(fighter, "guards_ailment", ailment, fighter, by_foe)):
+    if any(_field(fighter, "guards_ailment", ailment, fighter, by_foe)) or (not later and _hushed(ailment, fighter)):
         return False
     return fighter.confusion_left == 0 if ailment == "confusion" else fighter.status is None
+
+
+def _hushed(ailment: str, fighter: _Fighter) -> bool:
+    """Whether a state of either Pokémon still standing keeps every Pokémon from `ailment` (Uproar from sleep)."""
+    foe = fighter.arena.foe_of(fighter) if fighter.arena is not None else None
+    return any(hooks.key("moves", state, "guards_field_ailment", ailment, holder)
+               for holder in (fighter, foe) if holder is not None and holder.hp > 0 for state in holder.volatiles)
 
 
 def _stats_guarded(fighter: _Fighter, by_foe: bool = True) -> bool:
@@ -1459,7 +1470,7 @@ def _paralyzable(move: Move, fighter: _Fighter, by_foe: bool = True) -> bool:
 
 
 def _yawnable(fighter: _Fighter, by_foe: bool = True) -> bool:
-    return (_open_to("sleep", fighter, by_foe) and not fighter.drowsy_at
+    return (_open_to("sleep", fighter, by_foe, later=True) and not fighter.drowsy_at
             and not _blocks_ailment(fighter, "sleep"))
 
 

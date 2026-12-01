@@ -705,6 +705,7 @@ VolatileEnd turn=7 side=1 pokemon='P634' kind='binding'
 SendOut turn=7 side=0 pokemon='P737' member=2
 Action turn=8 side=1 attacker='P634' defender='P737' move='역린' multiplier=0 recovered=('confusion',) attacker_hp=39 move_id=200
 Action turn=8 side=0 attacker='P737' defender='P634' move='메탈클로' defender_hp=27 move_id=232
+VolatileEnd turn=8 side=1 pokemon='P634' kind='rampage'
 Action turn=9 side=1 attacker='P634' defender='P737' move='분함의발구르기' defender_hp=85 attacker_hp=27 move_id=707
 AbilityAct turn=9 side=0 pokemon='P737' ability='tangling-hair' changes=(Change(side=1, pokemon='P634', kind='speed', stages=-1),)
 Action turn=9 side=0 attacker='P737' defender='P634' move='메탈클로' defender_hp=15 attacker_hp=85 move_id=232
@@ -734,7 +735,7 @@ Action turn=19 side=1 attacker='P510' defender='P454' move='속임수' multiplie
 Action turn=19 side=0 attacker='P454' defender='P510' move='눈물그렁그렁' changes=(Change(side=1, pokemon='P510', kind='attack', stages=-1), Change(side=1, pokemon='P510', kind='special_attack', stages=-1)) defender_hp=53 attacker_hp=42 effect='stages' move_id=715
 Action turn=20 side=1 attacker='P510' defender='P454' move='속임수' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=53 move_id=492
 result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 53, None, None, None)) statuses=((None, 'burn', None, None, None, None), (None, None, None, None, None, None))
-won=False carry=null body=4ea68cfa5dcb99ab7731d1c06aaa0fc1e8b1de57c33499fa2d9138384009bff4
+won=False carry=null body=474e0757a04c264699227ca77cc3428b3ffdc644db2c7ccbc0b59b866d1f8e6c
 ## unova-hideout-3 party 0 carried null
 Action turn=1 side=1 attacker='P618' defender='P948' move='대지의힘' multiplier=2.0 defender_hp=5 move_id=414
 Action turn=1 side=0 attacker='P948' defender='P618' move='꽁꽁프로스트' defender_hp=81 attacker_hp=5 move_id=739

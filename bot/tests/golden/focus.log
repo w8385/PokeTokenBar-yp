@@ -4236,18 +4236,18 @@ result winner=1 turns=11 remaining=((0,), (9,)) statuses=((None,), (None,))
 side=0 P56 Lv50 ('water', 'fairy') item=None ability=None nature=None moves=[99] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=96 move_id=99
-Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=93 attacker_hp=96 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=90 attacker_hp=93 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=87 attacker_hp=90 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=83 attacker_hp=87 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=81 attacker_hp=83 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=74 attacker_hp=81 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=74 attacker_hp=74 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=64 attacker_hp=74 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=68 attacker_hp=64 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=53 attacker_hp=68 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=62 attacker_hp=53 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=39 attacker_hp=62 move_id=99
+Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=93 attacker_hp=96 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' defender_hp=90 attacker_hp=93 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=87 attacker_hp=90 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=83 attacker_hp=87 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=81 attacker_hp=83 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' defender_hp=74 attacker_hp=81 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=74 attacker_hp=74 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' defender_hp=64 attacker_hp=74 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=68 attacker_hp=64 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=53 attacker_hp=68 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=62 attacker_hp=53 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=39 attacker_hp=62 move_id=99
 Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=55 attacker_hp=39 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=25 attacker_hp=55 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=49 attacker_hp=25 move_id=33
@@ -4260,18 +4260,18 @@ side=0 P56 Lv50 ('water', 'fairy') item=None ability=None nature=None moves=[99]
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
 Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=93 move_id=33
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=96 attacker_hp=93 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=86 attacker_hp=96 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' critical=True changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=86 attacker_hp=86 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=80 attacker_hp=86 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=79 attacker_hp=80 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=72 attacker_hp=79 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' critical=True changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=66 attacker_hp=72 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=66 attacker_hp=66 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=54 attacker_hp=66 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=59 attacker_hp=54 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=41 attacker_hp=59 move_id=99
-Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=51 attacker_hp=41 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=26 attacker_hp=51 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=86 attacker_hp=96 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' critical=True defender_hp=86 attacker_hp=86 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=80 attacker_hp=86 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=79 attacker_hp=80 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=72 attacker_hp=79 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' critical=True defender_hp=66 attacker_hp=72 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=66 attacker_hp=66 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' defender_hp=54 attacker_hp=66 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=59 attacker_hp=54 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=41 attacker_hp=59 move_id=99
+Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=51 attacker_hp=41 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=26 attacker_hp=51 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=44 attacker_hp=26 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=11 attacker_hp=44 move_id=99
 Action turn=9 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=37 attacker_hp=11 move_id=33
@@ -4282,18 +4282,18 @@ side=0 P56 Lv50 ('water', 'fairy') item=None ability=None nature=None moves=[99]
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
 Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=94 move_id=33
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=96 attacker_hp=94 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=88 attacker_hp=96 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=90 attacker_hp=88 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=82 attacker_hp=90 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=82 attacker_hp=82 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=76 attacker_hp=82 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=73 attacker_hp=76 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=69 attacker_hp=73 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=62 attacker_hp=69 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=64 attacker_hp=62 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=49 attacker_hp=64 move_id=99
-Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=58 attacker_hp=49 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=34 attacker_hp=58 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=88 attacker_hp=96 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' defender_hp=90 attacker_hp=88 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=82 attacker_hp=90 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=82 attacker_hp=82 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=76 attacker_hp=82 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' defender_hp=73 attacker_hp=76 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=69 attacker_hp=73 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' defender_hp=62 attacker_hp=69 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=64 attacker_hp=62 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=49 attacker_hp=64 move_id=99
+Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=58 attacker_hp=49 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=34 attacker_hp=58 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=52 attacker_hp=34 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=18 attacker_hp=52 move_id=99
 Action turn=9 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=46 attacker_hp=18 move_id=33
@@ -4305,18 +4305,18 @@ result winner=0 turns=10 remaining=((40,), (0,)) statuses=((None,), (None,))
 side=0 P56 Lv50 ('water', 'fairy') item=None ability=None nature=None moves=[99] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=96 move_id=99
-Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=94 attacker_hp=96 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=89 attacker_hp=94 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=86 attacker_hp=89 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=81 attacker_hp=86 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=80 attacker_hp=81 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=73 attacker_hp=80 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=74 attacker_hp=73 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' critical=True changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=56 attacker_hp=74 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=67 attacker_hp=56 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=42 attacker_hp=67 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=60 attacker_hp=42 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=28 attacker_hp=60 move_id=99
+Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=94 attacker_hp=96 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' defender_hp=89 attacker_hp=94 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=86 attacker_hp=89 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=81 attacker_hp=86 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=80 attacker_hp=81 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' defender_hp=73 attacker_hp=80 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=74 attacker_hp=73 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' critical=True defender_hp=56 attacker_hp=74 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=67 attacker_hp=56 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=42 attacker_hp=67 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=60 attacker_hp=42 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=28 attacker_hp=60 move_id=99
 Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=53 attacker_hp=28 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=13 attacker_hp=53 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=47 attacker_hp=13 move_id=33
@@ -4326,18 +4326,18 @@ result winner=0 turns=9 remaining=((47,), (0,)) statuses=((None,), (None,))
 side=0 P56 Lv50 ('water', 'fairy') item=None ability=None nature=None moves=[99] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=96 move_id=99
-Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=94 attacker_hp=96 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=92 attacker_hp=94 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=87 attacker_hp=92 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=85 attacker_hp=87 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=80 attacker_hp=85 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=77 attacker_hp=80 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=73 attacker_hp=77 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=67 attacker_hp=73 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=65 attacker_hp=67 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=55 attacker_hp=65 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=58 attacker_hp=55 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=42 attacker_hp=58 move_id=99
+Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=94 attacker_hp=96 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' defender_hp=92 attacker_hp=94 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=87 attacker_hp=92 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=85 attacker_hp=87 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=80 attacker_hp=85 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' defender_hp=77 attacker_hp=80 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=73 attacker_hp=77 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' defender_hp=67 attacker_hp=73 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=65 attacker_hp=67 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=55 attacker_hp=65 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=58 attacker_hp=55 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=42 attacker_hp=58 move_id=99
 Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=51 attacker_hp=42 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=29 attacker_hp=51 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=44 attacker_hp=29 move_id=33
@@ -4351,18 +4351,18 @@ result winner=0 turns=11 remaining=((30,), (0,)) statuses=((None,), (None,))
 side=0 P56 Lv50 ('water', 'fairy') item=None ability=None nature=None moves=[99] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=97 move_id=99
-Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=94 attacker_hp=97 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=92 attacker_hp=94 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=88 attacker_hp=92 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=87 attacker_hp=88 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=82 attacker_hp=87 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=79 attacker_hp=82 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=76 attacker_hp=79 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' critical=True changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=65 attacker_hp=76 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=70 attacker_hp=65 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=55 attacker_hp=70 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=65 attacker_hp=55 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=42 attacker_hp=65 move_id=99
+Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=94 attacker_hp=97 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' defender_hp=92 attacker_hp=94 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=88 attacker_hp=92 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=87 attacker_hp=88 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=82 attacker_hp=87 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' defender_hp=79 attacker_hp=82 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=76 attacker_hp=79 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' critical=True defender_hp=65 attacker_hp=76 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=70 attacker_hp=65 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=55 attacker_hp=70 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=65 attacker_hp=55 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=42 attacker_hp=65 move_id=99
 Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=58 attacker_hp=42 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=30 attacker_hp=58 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=53 attacker_hp=30 move_id=33
@@ -4376,18 +4376,18 @@ result winner=0 turns=11 remaining=((40,), (0,)) statuses=((None,), (None,))
 side=0 P56 Lv50 ('water', 'fairy') item=None ability=None nature=None moves=[99] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=96 move_id=99
-Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' critical=True defender_hp=91 attacker_hp=96 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=90 attacker_hp=91 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' critical=True defender_hp=81 attacker_hp=90 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=83 attacker_hp=81 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=75 attacker_hp=83 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=74 attacker_hp=75 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=69 attacker_hp=74 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=64 attacker_hp=69 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=63 attacker_hp=64 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=53 attacker_hp=63 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=57 attacker_hp=53 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=39 attacker_hp=57 move_id=99
+Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' critical=True changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=91 attacker_hp=96 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' defender_hp=90 attacker_hp=91 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' critical=True changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=81 attacker_hp=90 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=83 attacker_hp=81 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=75 attacker_hp=83 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' defender_hp=74 attacker_hp=75 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=69 attacker_hp=74 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' defender_hp=64 attacker_hp=69 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=63 attacker_hp=64 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=53 attacker_hp=63 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=57 attacker_hp=53 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=39 attacker_hp=57 move_id=99
 Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=50 attacker_hp=39 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=27 attacker_hp=50 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=44 attacker_hp=27 move_id=33
@@ -4401,18 +4401,18 @@ result winner=0 turns=11 remaining=((32,), (0,)) statuses=((None,), (None,))
 side=0 P56 Lv50 ('water', 'fairy') item=None ability=None nature=None moves=[99] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
 Action turn=1 side=0 attacker='P56' defender='P143' move='분노' defender_hp=97 move_id=99
-Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=94 attacker_hp=97 move_id=33
-Action turn=2 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=92 attacker_hp=94 move_id=99
-Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=88 attacker_hp=92 move_id=33
-Action turn=3 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=86 attacker_hp=88 move_id=99
-Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=82 attacker_hp=86 move_id=33
-Action turn=4 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=78 attacker_hp=82 move_id=99
-Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=75 attacker_hp=78 move_id=33
-Action turn=5 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=68 attacker_hp=75 move_id=99
-Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=69 attacker_hp=68 move_id=33
-Action turn=6 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=57 attacker_hp=69 move_id=99
-Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=63 attacker_hp=57 move_id=33
-Action turn=7 side=0 attacker='P56' defender='P143' move='분노' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=45 attacker_hp=63 move_id=99
+Action turn=1 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=94 attacker_hp=97 move_id=33
+Action turn=2 side=0 attacker='P56' defender='P143' move='분노' defender_hp=92 attacker_hp=94 move_id=99
+Action turn=2 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=88 attacker_hp=92 move_id=33
+Action turn=3 side=0 attacker='P56' defender='P143' move='분노' defender_hp=86 attacker_hp=88 move_id=99
+Action turn=3 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=82 attacker_hp=86 move_id=33
+Action turn=4 side=0 attacker='P56' defender='P143' move='분노' defender_hp=78 attacker_hp=82 move_id=99
+Action turn=4 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=75 attacker_hp=78 move_id=33
+Action turn=5 side=0 attacker='P56' defender='P143' move='분노' defender_hp=68 attacker_hp=75 move_id=99
+Action turn=5 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=69 attacker_hp=68 move_id=33
+Action turn=6 side=0 attacker='P56' defender='P143' move='분노' defender_hp=57 attacker_hp=69 move_id=99
+Action turn=6 side=1 attacker='P143' defender='P56' move='몸통박치기' changes=(Change(side=0, pokemon='P56', kind='attack', stages=1),) defender_hp=63 attacker_hp=57 move_id=33
+Action turn=7 side=0 attacker='P56' defender='P143' move='분노' defender_hp=45 attacker_hp=63 move_id=99
 Action turn=7 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=56 attacker_hp=45 move_id=33
 Action turn=8 side=0 attacker='P56' defender='P143' move='분노' defender_hp=30 attacker_hp=56 move_id=99
 Action turn=8 side=1 attacker='P143' defender='P56' move='몸통박치기' defender_hp=51 attacker_hp=30 move_id=33

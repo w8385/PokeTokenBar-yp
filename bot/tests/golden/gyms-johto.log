@@ -913,9 +913,9 @@ SendOut turn=7 side=0 pokemon='P208' member=2
 Action turn=8 side=0 attacker='P208' defender='P164' move='해수스파우팅' multiplier=0.5 defender_hp=41 move_id=323
 Action turn=8 side=1 attacker='P164' defender='P208' move='소란피기' missed=True recovered=('confusion',) attacker_hp=41 move_id=253
 Action turn=9 side=0 attacker='P208' defender='P164' move='해수스파우팅' multiplier=0.5 defender_hp=23 move_id=323
-Action turn=9 side=1 attacker='P164' defender='P208' move='소란피기' changes=(Change(side=1, pokemon='P164', kind='uproar', stages=0),) defender_hp=59 attacker_hp=23 move_id=253
+Action turn=9 side=1 attacker='P164' defender='P208' move='소란피기' defender_hp=59 attacker_hp=23 move_id=253
 Action turn=10 side=0 attacker='P208' defender='P164' move='해수스파우팅' multiplier=0.5 defender_hp=14 attacker_hp=59 move_id=323
-Action turn=10 side=1 attacker='P164' defender='P208' move='소란피기' defender_hp=14 attacker_hp=14 move_id=253
+Action turn=10 side=1 attacker='P164' defender='P208' move='소란피기' changes=(Change(side=1, pokemon='P164', kind='uproar', stages=0),) defender_hp=14 attacker_hp=14 move_id=253
 Action turn=11 side=0 attacker='P208' defender='P164' move='해수스파우팅' multiplier=0.5 defender_hp=12 attacker_hp=14 move_id=323
 Action turn=11 side=1 attacker='P164' defender='P208' move='소란피기' defender_hp=0 knockout=True attacker_hp=12 move_id=253
 SendOut turn=11 side=0 pokemon='P859' member=3
@@ -938,7 +938,7 @@ SendOut turn=17 side=1 pokemon='P234' member=2
 Action turn=18 side=0 attacker='P740' defender='P234' move='사이코브레이크' defender_hp=53 attacker_hp=45 move_id=540
 Action turn=18 side=1 attacker='P234' defender='P740' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=53 move_id=89
 result winner=1 turns=18 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 53, None, None, None)) statuses=(('burn', None, None, None, None, None), (None, None, None, None, None, None))
-won=False carry=null body=d6a03bc600f81278cc86a95cd605d2eab3588cb638809a27eddd1f1f4161f2c8
+won=False carry=null body=045552ce95cca69ec3658ca87702168cebf94d2e16b79523c656c46e011ecf1d
 ## johto-8 party 1 carried null
 Action turn=1 side=0 attacker='P976' defender='P247' move='숟가락휘기' changes=(Change(side=1, pokemon='P247', kind='accuracy', stages=-1),) effect='stages' move_id=134
 Action turn=1 side=1 attacker='P247' defender='P976' move='깨물어부수기' missed=True multiplier=2.0 move_id=242
