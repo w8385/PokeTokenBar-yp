@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from ypoke import abilities, battle_data, items, tera_forms
 from ypoke.battle import BaseStats
 from ypoke.mega_stones import mega_form_id, move_mega_form_id
-from ypoke.move_effects import STATUS_MOVES, attacks, wants_status_moves
+from ypoke.move_effects import SET_DAMAGE_MOVES, STATUS_MOVES, attacks, wants_status_moves
 from ypoke.store import Store
 
 API_BASE = "https://pokeapi.co/api/v2"
@@ -182,7 +182,7 @@ class PokeAPIService:
         A move whose `data/battle/moves.json` entry fills meta PokéAPI lacks (`args.meta`) is read from there."""
         if "meta" in battle_data.table("moves").get(str(move_id), {}).get("args", {}):
             return data_move(move_id)
-        key = f"move-v4/{move_id}"
+        key = f"move-v5/{move_id}"
         cached = self._store.cached(key)
         if cached is not None:
             return cached
@@ -356,7 +356,7 @@ def _battle_move(move_id: int, name: str, kind: str, damage_class: str, move: di
         "id": move_id,
         "name": name,
         "type": kind,
-        "power": move["power"] or 0,
+        "power": 0 if move_id in SET_DAMAGE_MOVES else move["power"] or 0,
         "damage_class": damage_class,
         "accuracy": move["accuracy"],
         "priority": move["priority"],
