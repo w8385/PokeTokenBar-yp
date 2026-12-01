@@ -19,8 +19,8 @@ EXPLOSION, U_TURN, COUNTER, BELCH = data_move(153), data_move(369), data_move(68
 SOLAR_BEAM, ELECTRO_SHOT, HYPER_BEAM, THIEF = data_move(76), data_move(905), data_move(63), data_move(168)
 SHOWDOWN_METRONOME_POOL = 581
 # Splash and Happy Hour do nothing in a battle; Mean Look, Block and Fairy Lock only stop a switch by choice; Attract
-# needs a gender; Ally Switch, Aromatic Mist, Coaching and Dragon Cheer need an ally; Fling needs per-item power.
-METRONOME_INERT = {150, 603, 212, 335, 587, 213, 502, 597, 811, 913, 374}
+# needs a gender; Ally Switch, Aromatic Mist, Coaching and Dragon Cheer need an ally.
+METRONOME_INERT = {150, 603, 212, 335, 587, 213, 502, 597, 811, 913}
 
 
 def fighters(user_moves=(TACKLE,), foe_moves=(TACKLE,)):
@@ -56,7 +56,7 @@ def test_metronome_pool_is_showdowns_metronome_flag_in_the_current_games():
     assert not {140, 117} & pool
 
 
-def test_the_metronome_moves_that_do_nothing_here_are_only_those_with_no_singles_effect_or_fling():
+def test_the_metronome_moves_that_do_nothing_here_are_only_those_with_no_singles_effect():
     entries = battle_data.table("moves")
     inert = {move.id for move in callers.metronome_pool() if battle_data.is_inert(entries[str(move.id)])}
     assert inert == METRONOME_INERT

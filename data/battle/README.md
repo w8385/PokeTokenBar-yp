@@ -11,6 +11,7 @@ Gen 9 singles has one entry, and every entry says what the bot does with it.
 | `coverage-baseline.json` | kind | `bot/tests/test_battle_data.py`, `BattleDataCoverageTests` |
 | `showdown-events.json` | kind, then entry | `bot/tests/test_showdown_events.py` |
 | `showdown-moves.json` | move id | `bot/tests/test_move_fidelity.py` |
+| `showdown-fling.json` | item slug | `bot/ypoke/items.py` (Fling) |
 
 The bot reads these files through `bot/ypoke/battle_data.py`. Nothing reads PokéAPI for them at run time.
 
@@ -46,6 +47,8 @@ Showdown is MIT-licensed; its license is in `LICENSE-showdown`.
 `showdown-events.json` records, from the same Showdown commit, which hit events (onAfterSubDamage, onDamagingHit, onAfterHit, onAfterMoveSecondary[Self], onAfterMove, onDamage, onTryPrimaryHit) each entry and its condition handle, and whether each move has secondaries (what Sheer Force boosts). `bot/tools/generate_battle_data.py --showdown-events <showdown>/data` rewrites it; `test_showdown_events.py` checks the bot's hooks against it.
 
 `showdown-moves.json` holds each move's raw Showdown entry from the same commit (functions as `"<fn>"`, without text and Z/Max data). `bot/tools/generate_battle_data.py --showdown-moves` rewrites it from the recorder's Showdown build (`bot/tools/showdown`). `test_move_fidelity.py` checks that every move a battle can field has Showdown's generic data and a key for each special Showdown field; its `BY_DESIGN` list holds the doubles, voluntary-switch and Tera moves, and its `KNOWN_GAPS` list may only shrink.
+
+`showdown-fling.json` holds Showdown's `fling` entry (power, and the status, flinch or `"<fn>"` effect it brings) for each item here that Fling can throw, matched by slug or English name. `bot/tools/generate_battle_data.py --showdown-fling` rewrites it from the same build. An item it does not list makes Fling fail.
 
 Hand-set fields, kept on regeneration: `effect`, `args`, `flags` (`["punch"]`), `note`, `bot_name` (the bot's Korean
 name when it differs from the official one), `pokeapi` (the PokéAPI slug when it differs from the key; `null` for an
