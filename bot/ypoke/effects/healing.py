@@ -4,20 +4,22 @@ picked at half HP or below when it heals more than the foe's best hit takes away
 
 from dataclasses import replace
 
-from ypoke import battle, move_power
+from ypoke import battle, battle_data, move_power
 from ypoke.effects import hooks, register
 from ypoke.effects.moves import StatusMove
-from ypoke.effects.stats import Stages, arg, shift
+from ypoke.effects.stats import Stages, arg, guarded, shift
 
 LOW_HP = 2
 LAST_RESORT = 4
-TWO_THIRDS = (2, 3)
-WEATHER_WEAK = 4
+HALF = 0.5
+TWO_THIRDS = 0.667
+WEATHER_WEAK = 0.25
 RING_SHARE = 16
-SWALLOW_SHARES = {1: 4, 2: 2, 3: 1}
+SWALLOW_SHARES = {1: 0.25, 2: 0.5, 3: 1}
 REST_TURNS = 2
-WISH_TURNS = 2
 REFRESHED = ("burn", "poison", "toxic", "paralysis")
+MODIFIER_BASE = 4096
+HEALING_WISH, LUNAR_DANCE = 1, 2
 
 
 class Heal(StatusMove):
@@ -40,7 +42,20 @@ class Heal(StatusMove):
         return "heal", cured
 
     def _amount(self, move, user, foe, arena) -> int:
-        return user.max_hp // arg(move, "share", LOW_HP)
+        share = arg(move, "share", LOW_HP)
+        if arg(move, "cure"):
+            return modify(user.max_hp, 1 / share)
+        return (2 * user.max_hp + share) // (2 * share)
+
+
+def modify(value: int, factor: float) -> int:
+    """Showdown's `modify`: `value` times `factor` as a 4096ths fixed point, rounded half down."""
+    return (int(value * int(factor * MODIFIER_BASE)) + MODIFIER_BASE // 2 - 1) // MODIFIER_BASE
+
+
+def rooted(fighter, amount: int) -> int:
+    """The HP a drain, Leech Seed, Ingrain, Aqua Ring or Strength Sap gives back after the healer's item."""
+    return hooks.item(fighter, "modify_drain", amount, default=amount)
 
 
 def worth_healing(user, foe, amount: int, weather) -> bool:
@@ -75,10 +90,10 @@ class WeatherHeal(Heal):
     def _amount(self, move, user, foe, arena):
         kind = arena.weather.kind
         if kind == arg(move, "strong"):
-            return user.max_hp * TWO_THIRDS[0] // TWO_THIRDS[1]
+            return modify(user.max_hp, TWO_THIRDS)
         if kind and kind != battle.STRONG_WINDS and arg(move, "weak", True):
-            return user.max_hp // WEATHER_WEAK
-        return user.max_hp // LOW_HP
+            return modify(user.max_hp, WEATHER_WEAK)
+        return modify(user.max_hp, HALF)
 
 
 @register("moves", "roost")
@@ -102,49 +117,52 @@ class Roost(Heal):
 
 @register("moves", "swallow")
 class Swallow(Heal):
-    """Spends the Stockpile count: a quarter, half or all of the HP, and the Defense and Sp. Def it raised."""
+    """Spends the Stockpile count, even at full HP: a quarter, half or all of the HP, and the Defense and Sp. Def it
+    raised."""
 
     def wanted(self, move, team, foes, side, arena, weather):
         return team.active.memory.get("stockpile", 0) > 0 and super().wanted(move, team, foes, side, arena, weather)
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
         count = user.memory.get("stockpile", 0)
-        if not count or user.hp == user.max_hp:
+        if not count:
             return "", ()
-        restore(user, self._amount(move, user, foe, arena))
+        healed = user.hp < user.max_hp
+        if healed:
+            restore(user, self._amount(move, user, foe, arena))
         del user.memory["stockpile"]
-        return "heal", tuple(change for key in ("defense", "special_defense")
-                             if (change := shift(user, side, key, -count)) is not None)
+        return ("heal" if healed else ""), tuple(change for key in ("defense", "special_defense")
+                                                 if (change := shift(user, side, key, -count)) is not None)
 
     def _amount(self, move, user, foe, arena):
         count = user.memory.get("stockpile", 0)
-        return user.max_hp // SWALLOW_SHARES[count] if count else 0
+        return modify(user.max_hp, SWALLOW_SHARES[count]) if count else 0
 
 
 @register("moves", "wish")
 class Wish(Heal):
-    """Heals half of the user's max HP at the end of the next turn, if it is still in."""
+    """At the end of the next turn, whoever then stands in the user's place gets half the user's max HP."""
 
     def wanted(self, move, team, foes, side, arena, weather):
         user = team.active
-        return (self.key not in user.volatiles and user.hp * LOW_HP <= user.max_hp
+        return (self.key not in arena.pending[side] and user.hp * LOW_HP <= user.max_hp
                 and foe_hit(user, foes.active, weather) < user.hp)
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
-        if self.key in user.volatiles:
+        if self.key in arena.pending[side]:
             return "", ()
-        user.volatiles[self.key] = [WISH_TURNS, user.max_hp // LOW_HP]
+        arena.pending[side][self.key] = (turn + 1, user.max_hp // LOW_HP)
         return self.key, ()
 
-    def volatile_end(self, name, fighter, side, turn, rng):
-        wish = fighter.volatiles[name]
-        wish[0] -= 1
-        if wish[0] > 0:
+    def end_of_turn(self, name, fighter, side, turn, rng):
+        pending = fighter.arena.pending[side]
+        due, amount = pending[name]
+        if turn < due:
             return None
-        del fighter.volatiles[name]
-        if fighter.hp == fighter.max_hp:
+        del pending[name]
+        if turn > due or fighter.hp == fighter.max_hp:
             return None
-        restore(fighter, wish[1])
+        restore(fighter, amount)
         return battle.VolatileTick(turn, side, fighter.combatant.name, name, fighter.hp_percent)
 
 
@@ -160,8 +178,8 @@ class HealFoe(Heal):
     def _apply(self, move, user, foe, side, turn, arena, rng):
         if foe.hp == foe.max_hp:
             return "", ()
-        share = TWO_THIRDS if arena.terrain and arena.terrain == arg(move, "terrain") else (1, LOW_HP)
-        restore(foe, foe.max_hp * share[0] // share[1])
+        boosted = arena.terrain and arena.terrain == arg(move, "terrain")
+        restore(foe, modify(foe.max_hp, TWO_THIRDS) if boosted else half_up(foe.max_hp))
         return "heal-foe", ()
 
 
@@ -178,30 +196,40 @@ class Purify(Heal):
         cured = cure(foe, 1 - side)
         if not cured:
             return "", ()
-        restore(user, user.max_hp // LOW_HP)
+        restore(user, half_up(user.max_hp))
         return "heal", cured
+
+
+def half_up(value: int) -> int:
+    return -(-value // LOW_HP)
 
 
 @register("moves", "strength-sap")
 class StrengthSap(Heal):
-    """Heals by the foe's Attack (with its stage) and lowers it; fails at -6."""
+    """Heals by the foe's Attack stat at its stage, without abilities or items, and lowers it. Heals even when the
+    drop is blocked; fails at -6, or when the drop is blocked and the user is at full HP."""
 
     hits_foe = True
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
-        amount = self._amount(move, user, foe, arena)
-        dropped = shift(foe, 1 - side, "attack", -1, by=user)
-        if dropped is None:
+        if foe.stages["attack"] == -battle.MAX_STAGE:
             return "", ()
+        amount = rooted(user, self._amount(move, user, foe, arena))
+        dropped = shift(foe, 1 - side, "attack", -1, guarded=guarded(user, foe), by=user)
+        changes = () if dropped is None else (dropped,)
         if hooks.ability(foe, "inverts_drain", default=False):
             user.hp = max(0, user.hp - (0 if battle._chip_free(user) else max(1, amount)))
             arena.log.append(battle.AbilityAct(turn, 1 - side, foe.combatant.name, foe.ability))
-            return "oozed", (dropped,)
+            return "oozed", changes
+        if user.hp == user.max_hp:
+            return ("heal" if changes else ""), changes
         restore(user, amount)
-        return "heal", (dropped,)
+        return "heal", changes
 
     def _amount(self, move, user, foe, arena):
-        return int(foe.stat("attack", arena.weather.kind))
+        stage = foe.stages["attack"]
+        raw = foe.stats["attack"]
+        return raw * (2 + stage) // 2 if stage >= 0 else raw * 2 // (2 - stage)
 
 
 @register("moves", "pain-split")
@@ -262,7 +290,7 @@ class Ring(StatusMove):
     def volatile_end(self, name, fighter, side, turn, rng):
         if fighter.hp == fighter.max_hp:
             return None
-        restore(fighter, fighter.max_hp // RING_SHARE)
+        restore(fighter, rooted(fighter, max(1, fighter.max_hp // RING_SHARE)))
         return battle.VolatileTick(turn, side, fighter.combatant.name, name, fighter.hp_percent)
 
     def grounds(self, name):
@@ -314,8 +342,9 @@ class Refresh(StatusMove):
 
 @register("moves", "healing-wish")
 class HealingWish(StatusMove):
-    """The user faints and the next member to come in is fully healed and cured (Healing Wish, Lunar Dance); fails
-    with no member to come. It waits on the side as a hazard that goes once it acts."""
+    """The user faints and the next member to come in that is hurt or has a status is fully healed and cured;
+    Lunar Dance also counts and restores spent PP. Fails with no member to come. It waits on the side as a hazard
+    that goes once it acts."""
 
     def wanted(self, move, team, foes, side, arena, weather):
         return team.has_next and last_stand(team.active, foes.active, weather)
@@ -325,13 +354,23 @@ class HealingWish(StatusMove):
         if team is None or not team.has_next:
             return "", ()
         user.hp = 0
-        arena.hazards[side][self.key] = 1
+        slug = (battle_data.table("moves").get(str(move.id)) or {}).get("slug")
+        arena.hazards[side][self.key] = LUNAR_DANCE if slug == "lunar-dance" else HEALING_WISH
         return self.key, ()
 
-    def hazard(self, name, layers, fighter, side, turn, rng):
+    def hazard(self, name, kind, fighter, side, turn, rng):
+        restores_pp = kind == LUNAR_DANCE
+        if fighter.hp == fighter.max_hp and fighter.status is None and not (restores_pp and spent_pp(fighter)):
+            return None
         del fighter.arena.hazards[side][name]
         fighter.hp, fighter.status, fighter.toxic_ticks, fighter.sleep_left = fighter.max_hp, None, 0, 0
+        if restores_pp:
+            fighter.pp = [move.pp for move in fighter.combatant.moves]
         return battle.VolatileTick(turn, side, fighter.combatant.name, name, fighter.hp_percent)
+
+
+def spent_pp(fighter) -> bool:
+    return any(left < move.pp for left, move in zip(fighter.pp, fighter.combatant.moves))
 
 
 def last_stand(user, foe, weather) -> bool:

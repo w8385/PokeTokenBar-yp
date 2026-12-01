@@ -884,89 +884,45 @@ Action turn=18 side=1 attacker='P323' defender='P703' move='묵사발' defender_
 Action turn=19 side=1 attacker='P323' defender='P703' move='질풍신뢰' defender_hp=28 attacker_hp=86 move_id=909
 Action turn=19 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=72 attacker_hp=28 move_id=396
 Action turn=20 side=1 attacker='P323' defender='P703' move='질풍신뢰' defender_hp=28 failed=True attacker_hp=72 move_id=909
-Action turn=20 side=0 attacker='P703' defender='P323' move='날개쉬기' defender_hp=72 attacker_hp=78 effect='heal' move_id=355
-Action turn=21 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=58 attacker_hp=78 move_id=396
-Action turn=21 side=1 attacker='P323' defender='P703' move='묵사발' defender_hp=43 attacker_hp=58 move_id=462
-Action turn=22 side=1 attacker='P323' defender='P703' move='질풍신뢰' defender_hp=43 failed=True attacker_hp=58 move_id=909
-Action turn=22 side=0 attacker='P703' defender='P323' move='날개쉬기' defender_hp=58 attacker_hp=92 effect='heal' move_id=355
-Action turn=23 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=42 attacker_hp=92 move_id=396
+Action turn=20 side=0 attacker='P703' defender='P323' move='날개쉬기' defender_hp=72 attacker_hp=79 effect='heal' move_id=355
+Action turn=21 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=58 attacker_hp=79 move_id=396
+Action turn=21 side=1 attacker='P323' defender='P703' move='묵사발' defender_hp=44 attacker_hp=58 move_id=462
+Action turn=22 side=1 attacker='P323' defender='P703' move='질풍신뢰' defender_hp=44 failed=True attacker_hp=58 move_id=909
+Action turn=22 side=0 attacker='P703' defender='P323' move='날개쉬기' defender_hp=58 attacker_hp=94 effect='heal' move_id=355
+Action turn=23 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=42 attacker_hp=94 move_id=396
 Action turn=23 side=1 attacker='P323' defender='P703' move='묵사발' defender_hp=50 attacker_hp=42 move_id=462
-Action turn=24 side=1 attacker='P323' defender='P703' move='질풍신뢰' defender_hp=50 failed=True attacker_hp=42 move_id=909
-Action turn=24 side=0 attacker='P703' defender='P323' move='날개쉬기' defender_hp=42 attacker_hp=99 effect='heal' move_id=355
-Action turn=25 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=26 attacker_hp=99 move_id=396
-Action turn=25 side=1 attacker='P323' defender='P703' move='묵사발' defender_hp=56 attacker_hp=26 move_id=462
-Action turn=26 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=11 attacker_hp=56 move_id=396
-Action turn=26 side=1 attacker='P323' defender='P703' move='묵사발' defender_hp=31 attacker_hp=11 move_id=462
-Action turn=27 side=1 attacker='P323' defender='P703' move='질풍신뢰' defender_hp=7 attacker_hp=11 move_id=909
-Action turn=27 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=0 knockout=True attacker_hp=7 move_id=396
+Action turn=24 side=1 attacker='P323' defender='P703' move='질풍신뢰' defender_hp=24 attacker_hp=42 move_id=909
+Action turn=24 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=28 attacker_hp=24 move_id=396
+Action turn=25 side=1 attacker='P323' defender='P703' move='질풍신뢰' defender_hp=24 failed=True attacker_hp=28 move_id=909
+Action turn=25 side=0 attacker='P703' defender='P323' move='날개쉬기' defender_hp=28 attacker_hp=74 effect='heal' move_id=355
+Action turn=26 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=13 attacker_hp=74 move_id=396
+Action turn=26 side=1 attacker='P323' defender='P703' move='묵사발' defender_hp=40 attacker_hp=13 move_id=462
+Action turn=27 side=0 attacker='P703' defender='P323' move='파동탄' defender_hp=0 knockout=True attacker_hp=40 move_id=396
 SendOut turn=27 side=1 pokemon='P384' member=3
-Action turn=28 side=0 attacker='P703' defender='P384' move='날개쉬기' attacker_hp=56 effect='heal' move_id=355
-Action turn=28 side=1 attacker='P384' defender='P703' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=15 move_id=620
-Action turn=29 side=0 attacker='P703' defender='P384' move='날개쉬기' attacker_hp=64 effect='heal' move_id=355
-Action turn=29 side=1 attacker='P384' defender='P703' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=25 move_id=620
-Action turn=30 side=0 attacker='P703' defender='P384' move='트릭플라워' critical=True defender_hp=18 attacker_hp=25 move_id=870
-Action turn=30 side=1 attacker='P384' defender='P703' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=18 move_id=620
-SendOut turn=30 side=0 pokemon='P384' member=3
-MegaEvolution turn=31 side=0 pokemon='P384' ability='철가시' form_id=10079
-Action turn=31 side=0 attacker='P384' defender='P384' move='투닥투닥프렌드타임' multiplier=2.0 defender_hp=0 knockout=True move_id=726
-SendOut turn=31 side=1 pokemon='P203' member=4
-Action turn=32 side=1 attacker='P203' defender='P384' move='눈보라' multiplier=2.0 defender_hp=45 move_id=59
-Action turn=32 side=0 attacker='P384' defender='P203' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=56 attacker_hp=45 move_id=620
+Action turn=28 side=0 attacker='P703' defender='P384' move='날개쉬기' attacker_hp=91 effect='heal' move_id=355
+Action turn=28 side=1 attacker='P384' defender='P703' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=55 move_id=620
+Action turn=29 side=0 attacker='P703' defender='P384' move='트릭플라워' critical=True defender_hp=29 attacker_hp=55 move_id=870
+Action turn=29 side=1 attacker='P384' defender='P703' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=18 attacker_hp=29 move_id=620
+Action turn=30 side=0 attacker='P703' defender='P384' move='트릭플라워' critical=True defender_hp=0 knockout=True attacker_hp=18 move_id=870
+SendOut turn=30 side=1 pokemon='P203' member=4
+Action turn=31 side=0 attacker='P703' defender='P203' move='날개쉬기' attacker_hp=69 effect='heal' move_id=355
+Action turn=31 side=1 attacker='P203' defender='P703' move='발꿈치찍기' multiplier=0.5 defender_hp=44 move_id=853
+Action turn=32 side=0 attacker='P703' defender='P203' move='파동탄' multiplier=2.0 defender_hp=30 attacker_hp=44 move_id=396
 AbilityAct turn=32 side=1 pokemon='P203' ability='seed-sower' effect='terrain' detail='grassy-terrain'
-TerrainHeal turn=32 side=0 pokemon='P384' hp=51
-TerrainHeal turn=32 side=1 pokemon='P203' hp=61
-Action turn=33 side=1 attacker='P203' defender='P384' move='눈보라' missed=True multiplier=2.0 defender_hp=51 attacker_hp=61 move_id=59
-Action turn=33 side=0 attacker='P384' defender='P203' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=13 attacker_hp=51 move_id=620
-TerrainHeal turn=33 side=0 pokemon='P384' hp=56
-TerrainHeal turn=33 side=1 pokemon='P203' hp=19
-Action turn=34 side=1 attacker='P203' defender='P384' move='눈보라' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=19 move_id=59
-TerrainHeal turn=34 side=1 pokemon='P203' hp=25
-SendOut turn=34 side=0 pokemon='P736' member=4
-Action turn=35 side=1 attacker='P203' defender='P736' move='회복지령' attacker_hp=75 effect='heal' move_id=456
-Action turn=35 side=0 attacker='P736' defender='P203' move='금제' defender_hp=75 effect='embargo' move_id=373
-TerrainHeal turn=35 side=1 pokemon='P203' hp=81
-Action turn=36 side=1 attacker='P203' defender='P736' move='발꿈치찍기' defender_hp=72 attacker_hp=81 move_id=853
-Action turn=36 side=0 attacker='P736' defender='P203' move='다크파이어' defender_hp=61 attacker_hp=72 move_id=10008
-TerrainHeal turn=36 side=0 pokemon='P736' hp=78
-TerrainHeal turn=36 side=1 pokemon='P203' hp=67
-FieldEnd turn=36 kind='grassy-terrain'
-Action turn=37 side=1 attacker='P203' defender='P736' move='발꿈치찍기' defender_hp=50 attacker_hp=67 move_id=853
-Action turn=37 side=0 attacker='P736' defender='P203' move='승부굳히기' defender_hp=50 attacker_hp=50 move_id=372
-AbilityAct turn=37 side=1 pokemon='P203' ability='seed-sower' effect='terrain' detail='grassy-terrain'
-TerrainHeal turn=37 side=0 pokemon='P736' hp=56
-TerrainHeal turn=37 side=1 pokemon='P203' hp=56
-Action turn=38 side=1 attacker='P203' defender='P736' move='발꿈치찍기' missed=True changes=(Change(side=1, pokemon='P203', kind='crash', stages=0),) defender_hp=56 attacker_hp=6 move_id=853
-Action turn=38 side=0 attacker='P736' defender='P203' move='승부굳히기' defender_hp=0 knockout=True attacker_hp=56 move_id=372
-TerrainHeal turn=38 side=0 pokemon='P736' hp=62
-SendOut turn=38 side=1 pokemon='P797' member=5
-Action turn=39 side=1 attacker='P797' defender='P736' move='손톱갈기' changes=(Change(side=1, pokemon='P797', kind='attack', stages=1), Change(side=1, pokemon='P797', kind='accuracy', stages=1)) defender_hp=62 effect='stages' move_id=468
-Action turn=39 side=0 attacker='P736' defender='P797' move='금제' attacker_hp=62 effect='embargo' move_id=373
-TerrainHeal turn=39 side=0 pokemon='P736' hp=67
-Action turn=40 side=1 attacker='P797' defender='P736' move='가드셰어' defender_hp=67 effect='stat-swap' move_id=470
-Action turn=40 side=0 attacker='P736' defender='P797' move='승부굳히기' defender_hp=80 attacker_hp=67 move_id=372
-TerrainHeal turn=40 side=0 pokemon='P736' hp=73
-TerrainHeal turn=40 side=1 pokemon='P797' hp=86
-Action turn=41 side=1 attacker='P797' defender='P736' move='불릿펀치' multiplier=0.5 critical=True defender_hp=63 attacker_hp=86 move_id=418
-Action turn=41 side=0 attacker='P736' defender='P797' move='승부굳히기' defender_hp=64 attacker_hp=63 move_id=372
-TerrainHeal turn=41 side=0 pokemon='P736' hp=69
-TerrainHeal turn=41 side=1 pokemon='P797' hp=70
-FieldEnd turn=41 kind='grassy-terrain'
-Action turn=42 side=1 attacker='P797' defender='P736' move='불릿펀치' multiplier=0.5 defender_hp=62 attacker_hp=70 move_id=418
-Action turn=42 side=0 attacker='P736' defender='P797' move='승부굳히기' defender_hp=50 attacker_hp=62 move_id=372
-Action turn=43 side=1 attacker='P797' defender='P736' move='불릿펀치' multiplier=0.5 defender_hp=54 attacker_hp=50 move_id=418
-Action turn=43 side=0 attacker='P736' defender='P797' move='승부굳히기' defender_hp=30 attacker_hp=54 move_id=372
-VolatileEnd turn=43 side=1 pokemon='P797' kind='embargo'
-Action turn=44 side=1 attacker='P797' defender='P736' move='불릿펀치' multiplier=0.5 defender_hp=47 attacker_hp=30 move_id=418
-Action turn=44 side=0 attacker='P736' defender='P797' move='금제' defender_hp=30 attacker_hp=47 effect='embargo' move_id=373
-Action turn=45 side=1 attacker='P797' defender='P736' move='불릿펀치' multiplier=0.5 defender_hp=39 attacker_hp=30 move_id=418
-Action turn=45 side=0 attacker='P736' defender='P797' move='승부굳히기' defender_hp=9 attacker_hp=39 move_id=372
-Action turn=46 side=1 attacker='P797' defender='P736' move='불릿펀치' multiplier=0.5 defender_hp=32 attacker_hp=9 move_id=418
-Action turn=46 side=0 attacker='P736' defender='P797' move='승부굳히기' defender_hp=0 knockout=True attacker_hp=32 move_id=372
-result winner=0 turns=46 remaining=((0, 0, 0, 0, 32), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, 'paralysis', None, None, None, None))
-header 🏆 A 승 · 5:6 · 46턴
-column '🔵 *A*\nP39 @그래스시드 💥\nP903 Lv41 @끈기갈고리손톱 💥\nP703 Lv43 💥\nP384(메가) 💥\nP736 Lv46 @땅주얼 ▰▰▰▱▱▱▱▱▱▱ 32%'
+Action turn=32 side=1 attacker='P203' defender='P703' move='발꿈치찍기' missed=True multiplier=0.5 changes=(Change(side=1, pokemon='P203', kind='crash', stages=0),) defender_hp=44 attacker_fainted=True attacker_hp=0 move_id=853
+TerrainHeal turn=32 side=0 pokemon='P703' hp=50
+SendOut turn=32 side=1 pokemon='P797' member=5
+Action turn=33 side=0 attacker='P703' defender='P797' move='트릭플라워' multiplier=2.0 critical=True defender_hp=28 attacker_hp=50 move_id=870
+Action turn=33 side=1 attacker='P797' defender='P703' move='손톱갈기' changes=(Change(side=1, pokemon='P797', kind='attack', stages=1), Change(side=1, pokemon='P797', kind='accuracy', stages=1)) defender_hp=50 attacker_hp=28 effect='stages' move_id=468
+TerrainHeal turn=33 side=0 pokemon='P703' hp=56
+TerrainHeal turn=33 side=1 pokemon='P797' hp=34
+Action turn=34 side=1 attacker='P797' defender='P703' move='불릿펀치' multiplier=0.5 defender_hp=46 attacker_hp=34 move_id=418
+Action turn=34 side=0 attacker='P703' defender='P797' move='트릭플라워' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=46 move_id=870
+result winner=0 turns=34 remaining=((0, 0, 46, None, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, 'paralysis', None, None, None, None))
+header 🏆 A 승 · 5:6 · 34턴
+column '🔵 *A*\nP39 @그래스시드 💥\nP903 Lv41 @끈기갈고리손톱 💥\nP703 Lv43 ▰▰▰▰▰▱▱▱▱▱ 46%\nP384 대기\nP736 Lv46 @땅주얼 대기'
 column '🔴 *B*\nP554 @하반열매 💥\nP682 @딱딱한돌 💥\nP323(메가) 💥\nP384 Lv47 @뜨거운바위 💥\nP203 @통굽부츠 💥\nP797 @파야열매 💥'
-card title='🏆 A 승' detail='5:6 · 46턴' highlights=('💥 결정타 P736 승부굳히기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/736.png', 'P736')
+card title='🏆 A 승' detail='5:6 · 34턴' highlights=('💥 결정타 P703 트릭플라워',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/703.png', 'P703')
 card log Matchup(left=Portrait(form_id=39, shiny=False, name='P39'), right=Portrait(form_id=554, shiny=False, name='P554')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -988,28 +944,19 @@ card log Matchup(left=Portrait(form_id=703, shiny=False, name='P703'), right=Por
 card log None = turn 19
 card log None = turn 20
 card log None = turn 21
-card log None '⋯ 4턴 생략'
+card log None = turn 22
+card log None = turn 23
+card log None = turn 24
+card log None = turn 25
 card log None = turn 26
 card log None = turn 27
 card log Matchup(left=Portrait(form_id=703, shiny=False, name='P703'), right=Portrait(form_id=384, shiny=False, name='P384')) = turn 28
 card log None = turn 29
 card log None = turn 30
-card log Matchup(left=Portrait(form_id=10079, shiny=False, name='P384'), right=Portrait(form_id=384, shiny=False, name='P384')) = turn 31
-card log Matchup(left=Portrait(form_id=10079, shiny=False, name='P384'), right=Portrait(form_id=203, shiny=False, name='P203')) = turn 32
-card log None = turn 33
+card log Matchup(left=Portrait(form_id=703, shiny=False, name='P703'), right=Portrait(form_id=203, shiny=False, name='P203')) = turn 31
+card log None = turn 32
+card log Matchup(left=Portrait(form_id=703, shiny=False, name='P703'), right=Portrait(form_id=797, shiny=False, name='P797')) = turn 33
 card log None = turn 34
-card log Matchup(left=Portrait(form_id=736, shiny=False, name='P736'), right=Portrait(form_id=203, shiny=False, name='P203')) = turn 35
-card log None = turn 36
-card log None = turn 37
-card log None = turn 38
-card log Matchup(left=Portrait(form_id=736, shiny=False, name='P736'), right=Portrait(form_id=797, shiny=False, name='P797')) = turn 39
-card log None = turn 40
-card log None = turn 41
-card log None = turn 42
-card log None = turn 43
-card log None = turn 44
-card log None = turn 45
-card log None = turn 46
 turn 1 🔵 P39 › 드레인키스 → P554 58% 효과 굉장 흡수
 turn 1 🔴 P554 › 고민씨 → P39 😟특성이 불면이 됐다
 turn 2 🔵 P39 › 드레인키스 → P554 14% 효과 굉장 흡수
@@ -1051,83 +998,41 @@ turn 18 🔴 P323 › 묵사발 → P703 53%
 turn 19 🔴 P323 › 질풍신뢰 → P703 28%
 turn 19 🔵 P703 › 파동탄 → P323 72%
 turn 20 🔴 P323 › 질풍신뢰 → 실패
-turn 20 🔵 P703 › 날개쉬기 💚78%
+turn 20 🔵 P703 › 날개쉬기 💚79%
 turn 21 🔵 P703 › 파동탄 → P323 58%
-turn 21 🔴 P323 › 묵사발 → P703 43%
+turn 21 🔴 P323 › 묵사발 → P703 44%
 turn 22 🔴 P323 › 질풍신뢰 → 실패
-turn 22 🔵 P703 › 날개쉬기 💚92%
+turn 22 🔵 P703 › 날개쉬기 💚94%
 turn 23 🔵 P703 › 파동탄 → P323 42%
 turn 23 🔴 P323 › 묵사발 → P703 50%
-turn 24 🔴 P323 › 질풍신뢰 → 실패
-turn 24 🔵 P703 › 날개쉬기 💚99%
-turn 25 🔵 P703 › 파동탄 → P323 26%
-turn 25 🔴 P323 › 묵사발 → P703 56%
-turn 26 🔵 P703 › 파동탄 → P323 11%
-turn 26 🔴 P323 › 묵사발 → P703 31%
-turn 27 🔴 P323 › 질풍신뢰 → P703 7%
+turn 24 🔴 P323 › 질풍신뢰 → P703 24%
+turn 24 🔵 P703 › 파동탄 → P323 28%
+turn 25 🔴 P323 › 질풍신뢰 → 실패
+turn 25 🔵 P703 › 날개쉬기 💚74%
+turn 26 🔵 P703 › 파동탄 → P323 13%
+turn 26 🔴 P323 › 묵사발 → P703 40%
 turn 27 🔵 P703 › 파동탄 → P323 💥
 turn 27 ↪ 🔴 P384 등장
-turn 28 🔵 P703 › 날개쉬기 💚56%
-turn 28 🔴 P384 › 화룡점정 → P703 15% 자신 방어↓ 자신 특방↓
-turn 29 🔵 P703 › 날개쉬기 💚64%
-turn 29 🔴 P384 › 화룡점정 → P703 25% 자신 방어↓ 자신 특방↓
-turn 30 🔵 P703 › 트릭플라워 → P384 18% 급소
-turn 30 🔴 P384 › 화룡점정 → P703 💥 자신 방어↓ 자신 특방↓
-turn 30 ↪ 🔵 P384 등장 메가진화 [철가시]
-turn 31 🔵 P384 › 투닥투닥프렌드타임 → P384 💥 효과 굉장
-turn 31 ↪ 🔴 P203 등장
-turn 32 🔴 P203 › 눈보라 → P384 45% 효과 굉장
-turn 32 🔵 P384 › 화룡점정 → P203 56% 자신 방어↓ 자신 특방↓
+turn 28 🔵 P703 › 날개쉬기 💚91%
+turn 28 🔴 P384 › 화룡점정 → P703 55% 자신 방어↓ 자신 특방↓
+turn 29 🔵 P703 › 트릭플라워 → P384 29% 급소
+turn 29 🔴 P384 › 화룡점정 → P703 18% 자신 방어↓ 자신 특방↓
+turn 30 🔵 P703 › 트릭플라워 → P384 💥 급소
+turn 30 ↪ 🔴 P203 등장
+turn 31 🔵 P703 › 날개쉬기 💚69%
+turn 31 🔴 P203 › 발꿈치찍기 → P703 44% 효과 별로
+turn 32 🔵 P703 › 파동탄 → P203 30% 효과 굉장
 turn 32 🔴 P203 [넘치는씨] 🌿그래스필드
-turn 32 🔵 P384 🌿그래스필드 51%
-turn 32 🔴 P203 🌿그래스필드 61%
-turn 33 🔴 P203 › 눈보라 → 빗나감
-turn 33 🔵 P384 › 화룡점정 → P203 13% 자신 방어↓ 자신 특방↓
-turn 33 🔵 P384 🌿그래스필드 56%
-turn 33 🔴 P203 🌿그래스필드 19%
-turn 34 🔴 P203 › 눈보라 → P384 💥 효과 굉장
-turn 34 🔴 P203 🌿그래스필드 25%
-turn 34 ↪ 🔵 P736 등장
-turn 35 🔴 P203 › 회복지령 💚75%
-turn 35 🔵 P736 › 금제 → P203 🚫도구를 막았다
-turn 35 🔴 P203 🌿그래스필드 81%
-turn 36 🔴 P203 › 발꿈치찍기 → P736 72%
-turn 36 🔵 P736 › 다크파이어 → P203 61%
-turn 36 🔵 P736 🌿그래스필드 78%
-turn 36 🔴 P203 🌿그래스필드 67%
-turn 36 🌿그래스필드 끝
-turn 37 🔴 P203 › 발꿈치찍기 → P736 50%
-turn 37 🔵 P736 › 승부굳히기 → P203 50%
-turn 37 🔴 P203 [넘치는씨] 🌿그래스필드
-turn 37 🔵 P736 🌿그래스필드 56%
-turn 37 🔴 P203 🌿그래스필드 56%
-turn 38 🔴 P203 › 발꿈치찍기 → 빗나감 자신 💥크래시 데미지
-turn 38 🔵 P736 › 승부굳히기 → P203 💥
-turn 38 🔵 P736 🌿그래스필드 62%
-turn 38 ↪ 🔴 P797 등장
-turn 39 🔴 P797 › 손톱갈기 → 자신 공격↑ 자신 명중↑
-turn 39 🔵 P736 › 금제 → P797 🚫도구를 막았다
-turn 39 🔵 P736 🌿그래스필드 67%
-turn 40 🔴 P797 › 가드셰어 🔁능력치가 바뀌었다
-turn 40 🔵 P736 › 승부굳히기 → P797 80%
-turn 40 🔵 P736 🌿그래스필드 73%
-turn 40 🔴 P797 🌿그래스필드 86%
-turn 41 🔴 P797 › 불릿펀치 → P736 63% 급소 효과 별로
-turn 41 🔵 P736 › 승부굳히기 → P797 64%
-turn 41 🔵 P736 🌿그래스필드 69%
-turn 41 🔴 P797 🌿그래스필드 70%
-turn 41 🌿그래스필드 끝
-turn 42 🔴 P797 › 불릿펀치 → P736 62% 효과 별로
-turn 42 🔵 P736 › 승부굳히기 → P797 50%
-turn 43 🔴 P797 › 불릿펀치 → P736 54% 효과 별로
-turn 43 🔵 P736 › 승부굳히기 → P797 30%
-turn 43 🔴 P797 🚫금제 끝
-turn 44 🔴 P797 › 불릿펀치 → P736 47% 효과 별로
-turn 44 🔵 P736 › 금제 → P797 🚫도구를 막았다
-turn 45 🔴 P797 › 불릿펀치 → P736 39% 효과 별로
-turn 45 🔵 P736 › 승부굳히기 → P797 9%
-turn 46 🔴 P797 › 불릿펀치 → P736 32% 효과 별로
-turn 46 🔵 P736 › 승부굳히기 → P797 💥
+turn 32 🔴 P203 › 발꿈치찍기 → 빗나감 자신 💥크래시 데미지
+turn 32 💥 P203 쓰러짐
+turn 32 🔵 P703 🌿그래스필드 50%
+turn 32 ↪ 🔴 P797 등장
+turn 33 🔵 P703 › 트릭플라워 → P797 28% 급소 효과 굉장
+turn 33 🔴 P797 › 손톱갈기 → 자신 공격↑ 자신 명중↑
+turn 33 🔵 P703 🌿그래스필드 56%
+turn 33 🔴 P797 🌿그래스필드 34%
+turn 34 🔴 P797 › 불릿펀치 → P703 46% 효과 별로
+turn 34 🔵 P703 › 트릭플라워 → P797 💥 급소 효과 굉장
 ## pvp-040 6
 Action turn=1 side=0 attacker='P958' defender='P210' move='집게해머' multiplier=2.0 defender_hp=71 move_id=152
 Action turn=1 side=1 attacker='P210' defender='P958' move='고드름떨구기' multiplier=2.0 defender_hp=8 attacker_hp=71 move_id=556

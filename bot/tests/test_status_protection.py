@@ -162,7 +162,9 @@ def test_the_chooser_guards_only_when_a_turn_of_stalling_pays_and_never_twice_in
     teams[0].active.memory["guard"] = (arena.turn - 1, 1)
     assert choose(teams, arena) == 1
     teams, arena = pair((PROTECT, TACKLE))
-    teams[0].active.volatiles["wish"] = [1, 10]
+    arena.pending[0]["wish"] = (arena.turn + 1, 10)
+    assert choose(teams, arena) == 1
+    arena.pending[0]["wish"] = (arena.turn, 10)
     assert choose(teams, arena) == 0
 
 

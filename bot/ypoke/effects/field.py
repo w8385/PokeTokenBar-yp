@@ -337,10 +337,12 @@ class CourtChange(StatusMove):
         return (team.has_next or foes.has_next) and mine > theirs
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
-        if not any(arena.sides) and not any(arena.hazards):
+        laid = [_laid(arena, 0), _laid(arena, 1)]
+        if not any(arena.sides) and not any(laid):
             return "", ()
         arena.sides.reverse()
-        arena.hazards.reverse()
+        arena.hazards = [{**{key: value for key, value in states.items() if key not in laid[side]}, **laid[1 - side]}
+                         for side, states in enumerate(arena.hazards)]
         return self.key, ()
 
 
@@ -351,7 +353,7 @@ class TidyUp(StatusMove):
 
     def wanted(self, move, team, foes, side, arena, weather):
         user = team.active
-        return (team.has_next and bool(arena.hazards[side])) or (
+        return (team.has_next and bool(_laid(arena, side))) or (
             not user.danced and user.hp * 2 > user.max_hp and user.stages["attack"] < battle.MAX_STAGE)
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
@@ -368,7 +370,7 @@ class RapidSpin(Handler):
     """Picked while hazards lie on its side and a member is still to come; its Speed raise is PokéAPI's."""
 
     def wanted(self, move, team, foes, side, arena, weather):
-        return team.has_next and bool(arena.hazards[side]) and battle._multiplier(move, foes.active, weather) > 0
+        return team.has_next and bool(_laid(arena, side)) and battle._multiplier(move, foes.active, weather) > 0
 
     def after_hit(self, move, user, target, hit):
         if hit.reached:
@@ -583,7 +585,12 @@ def _lay(arena, side, hazard):
 
 
 def _layers(arena, side):
-    return sum(arena.hazards[side].values())
+    return sum(_laid(arena, side).values())
+
+
+def _laid(arena, side) -> dict[str, int]:
+    """The entry hazards on `side`, without a Healing Wish waiting there."""
+    return {key: layers for key, layers in arena.hazards[side].items() if key in fs.HAZARDS}
 
 
 def _spun_free(user, move):

@@ -4,6 +4,7 @@
 from ypoke import battle, items, moves, tera_forms
 from ypoke.effects import Handler, elsewhere, hooks, register
 from ypoke.effects.changers import reshape
+from ypoke.effects.healing import modify
 from ypoke.move_effects import PUNCH_MOVES
 
 CHOICE_STATS = {"choice-scarf": "speed", "choice-band": "attack", "choice-specs": "special_attack"}
@@ -259,7 +260,7 @@ class RockyHelmet(Handler):
 @register("items", "big-root")
 class BigRoot(Handler):
     def modify_drain(self, name, healed):
-        return int(healed * items.BIG_ROOT_MULTIPLIER)
+        return modify(healed, items.BIG_ROOT_MULTIPLIER)
 
 
 @register("items", "shell-bell")

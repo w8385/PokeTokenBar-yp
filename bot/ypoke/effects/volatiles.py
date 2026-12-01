@@ -6,7 +6,7 @@ end of the turn it reaches 0; a move it tracks sits in `fighter.memory[key]`. `u
 from ypoke import battle
 from ypoke.effects import hooks, register
 from ypoke.effects.conditions import reaches
-from ypoke.effects.healing import foe_hit
+from ypoke.effects.healing import foe_hit, rooted
 from ypoke.effects.moves import StatusMove
 from ypoke.effects.protection import attacking, last_move
 from ypoke.effects.stats import Stages, guarded, shift_all
@@ -115,7 +115,7 @@ class LeechSeed(State):
                                              foe_fainted=healer.hp == 0)
         if healer is None or healer.hp == 0 or healer.hp == healer.max_hp:
             return seeded
-        healer.hp = min(healer.max_hp, healer.hp + drained)
+        healer.hp = min(healer.max_hp, healer.hp + rooted(healer, drained))
         return seeded, ticked(healer, 1 - side, turn, "leech-seed-heal")
 
 

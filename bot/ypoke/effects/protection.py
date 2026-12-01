@@ -59,7 +59,9 @@ def guarded_last_turn(user, arena) -> bool:
 
 def stalling(user, foe) -> bool:
     """A turn of guarding gains something: the user's Wish lands, or the foe takes damage at the end of it."""
-    return (user.volatiles.get("wish", (0,))[0] == 1 or foe.status in TICKING_STATUSES
+    arena = user.arena
+    wish_lands = arena is not None and arena.pending[user.side].get("wish", (None,))[0] == arena.turn
+    return (wish_lands or foe.status in TICKING_STATUSES
             or any(state in foe.volatiles for state in TICKING_STATES))
 
 
