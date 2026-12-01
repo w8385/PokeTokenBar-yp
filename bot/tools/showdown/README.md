@@ -10,6 +10,9 @@ Re-record after changing a scenario or the Showdown pin:
 cd bot/tools/showdown && npm ci && npm run build-showdown && npm run record
 ```
 
+`moves.mjs` prints Showdown's move table for `python3 tools/generate_battle_data.py --showdown-moves` (run from `bot/`
+after the build), which writes `data/battle/showdown-moves.json`.
+
 Showdown is pinned to the commit in `package.json`, the same one as `SHOWDOWN_COMMIT` in
 `bot/tools/generate_battle_data.py`. Move both together.
 

@@ -14,10 +14,15 @@ from that commit's `moves.ts`, `items.ts` and `abilities.ts`: for each entry her
 `SHOWDOWN_EVENTS` its Showdown entry or its `condition` handles, and for each move whether it has a `secondary` or
 `secondaries` (what Sheer Force boosts and suppresses), and `sheer_force_boost` on a move Sheer Force boosts without
 one (`hasSheerForceBoost`). `bot/tests/test_showdown_events.py` reads it.
+
+`python3 tools/generate_battle_data.py --showdown-moves` writes `data/battle/showdown-moves.json`: the raw Showdown entry
+(functions as `"<fn>"`, without text and Z/Max data) of every move here, from the recorder's build in `tools/showdown`
+(`npm ci && npm run build-showdown` there first). `bot/tests/test_move_fidelity.py` reads it.
 """
 
 import json
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -42,6 +47,7 @@ SHOWDOWN_EVENTS = (
     "onTryPrimaryHit", "onAfterSubDamage", "onDamage", "onDamagingHit", "onSourceDamagingHit", "onAfterHit",
     "onAfterMoveSecondary", "onAfterMoveSecondarySelf", "onAfterMove",
 )
+SHOWDOWN_MOVE_DROPPED = ("num", "desc", "shortDesc", "contestType", "zMove", "maxMove")
 SHOWDOWN_HANDLER = re.compile(r"^\t\t(on[A-Za-z]+)\(", re.MULTILINE)
 SHOWDOWN_CONDITION = re.compile(r"^\t\tcondition: \{\n(.*?)\n\t\t\},?$", re.MULTILINE | re.DOTALL)
 SHOWDOWN_CONDITION_HANDLER = re.compile(r"^\t\t\t(on[A-Za-z]+)\(", re.MULTILINE)
@@ -161,6 +167,9 @@ def main() -> None:
     if sys.argv[1] == "--showdown-events":
         _write_events(Path(sys.argv[2]))
         return
+    if sys.argv[1] == "--showdown-moves":
+        _write_showdown_moves()
+        return
     store = Store(sys.argv[1])
     for kind, build in (("items", _items), ("abilities", _abilities), ("moves", _moves)):
         old = battle_data.read(kind) if battle_data.path(kind).exists() else {}
@@ -224,6 +233,24 @@ def _write_events(showdown_data: Path) -> None:
         sections.append(f"{json.dumps(kind)}: {{\n" + ",\n".join(lines) + "\n}")
         print(f"{kind}: {len(entries)} entries", file=sys.stderr)
     (battle_data.DATA_DIR / "showdown-events.json").write_text("{\n" + ",\n".join(sections) + "\n}\n")
+
+
+def _write_showdown_moves() -> None:
+    recorder = Path(__file__).with_name("showdown")
+    pinned = json.loads((recorder / "package.json").read_text())["dependencies"]["pokemon-showdown"].rsplit("/", 1)[1]
+    if pinned != SHOWDOWN_COMMIT:
+        sys.exit(f"tools/showdown/package.json pins {pinned}, not SHOWDOWN_COMMIT {SHOWDOWN_COMMIT}")
+    dump = subprocess.run(["node", str(recorder / "moves.mjs")], check=True, capture_output=True, text=True).stdout
+    by_num: dict[str, dict] = {}
+    for showdown_id, body in json.loads(dump).items():
+        if body.get("num", 0) > 0 and not body.get("isZ") and not body.get("isMax"):
+            by_num.setdefault(str(body["num"]), {"id": showdown_id, **{key: value for key, value in body.items()
+                                                                       if key not in SHOWDOWN_MOVE_DROPPED}})
+    moves = {move_id: by_num[move_id] for move_id in battle_data.read("moves") if move_id in by_num}
+    lines = [f"{json.dumps(move_id)}: {json.dumps(body, ensure_ascii=False)}" for move_id, body in moves.items()]
+    (battle_data.DATA_DIR / "showdown-moves.json").write_text(
+        f'{{\n"commit": {json.dumps(SHOWDOWN_COMMIT)},\n"moves": {{\n' + ",\n".join(lines) + "\n}\n}\n")
+    print(f"moves: {len(moves)} entries", file=sys.stderr)
 
 
 def _showdown_events(kind: str, source: str) -> dict:
