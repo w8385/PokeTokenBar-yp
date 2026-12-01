@@ -11,7 +11,7 @@ from functools import cache
 
 from ypoke import battle, battle_data, moves
 from ypoke.effects import Handler, register
-from ypoke.effects.changers import reshape
+from ypoke.effects.changers import reshape, started
 from ypoke.effects.moves import StatusMove
 from ypoke.effects.protection import last_move
 
@@ -219,6 +219,8 @@ class Transform(StatusMove):
 
 
 def transform(user, foe) -> None:
+    """The user copies the foe; the copied ability starts unless the user already had it."""
+    had = user.combatant.ability
     user.entered_stats = user.entered_stats or dict(user.stats)
     user.entered_pp = user.entered_pp or list(user.pp)
     reshape(user, types=foe.combatant.types, ability=foe.ability, moves=foe.combatant.moves)
@@ -226,6 +228,9 @@ def transform(user, foe) -> None:
     user.pp = [min(TRANSFORM_PP, known.pp) for known in foe.combatant.moves]
     user.volatiles["transform"] = True
     user.locked = None
+    if user.combatant.ability != had:
+        for event in started(user, foe):
+            battle._announce(user, event)
 
 
 def worth(called, user, foe, weather) -> bool:

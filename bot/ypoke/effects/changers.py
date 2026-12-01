@@ -36,6 +36,8 @@ FAIL_SKILL_SWAP = frozenset({
     "protosynthesis", "quark-drive", "rks-system", "schooling", "shields-down", "stance-change", "tera-shell",
     "tera-shift", "teraform-zero", "wonder-guard", "zen-mode", "zero-to-hero",
 })
+# Showdown runs Imposter on switch-in only, and Air Lock and Cloud Nine announce themselves only then.
+SWITCH_IN_ONLY = frozenset({"imposter", "air-lock", "cloud-nine"})
 
 
 @register("moves", "conversion", "conversion-2", "camouflage", "reflect-type")
@@ -91,16 +93,28 @@ def exposure(types: tuple[str, ...], foe) -> float:
                 if known.damaging and known.type and pp > 0), default=1.0)
 
 
-def swap_abilities(source, target, side: int) -> None:
-    """Skill Swap and Wandering Spirit: both abilities change first, then a Trace either one got starts and copies
-    the other's new ability, the target's first. `side` is the source's."""
+def swap_abilities(source, target) -> None:
+    """Skill Swap and Wandering Spirit: both abilities change first, then each starts, the target's first."""
     theirs = target.combatant.ability
     reshape(target, ability=source.combatant.ability)
     reshape(source, ability=theirs)
-    for gainer, foe, gainer_side in ((target, source, 1 - side), (source, target, side)):
-        if gainer.combatant.ability == "trace":
-            weather = gainer.arena.weather if gainer.arena is not None else None
-            battle._announce(gainer, hooks.ability(gainer, "on_entry", gainer, foe, gainer_side, weather))
+    for gainer, foe in ((target, source), (source, target)):
+        for event in started(gainer, foe):
+            battle._announce(gainer, event)
+
+
+def take_ability(fighter, ability: str | None, foe) -> None:
+    """Showdown's setAbility: the fighter's ability becomes `ability`, which starts at once."""
+    reshape(fighter, ability=ability)
+    for event in started(fighter, foe):
+        battle._announce(fighter, event)
+
+
+def started(fighter, foe) -> list:
+    """The events of the Start of an ability the fighter just got, empty for one Showdown runs only on switch-in."""
+    if fighter.ability in SWITCH_IN_ONLY or fighter.arena is None:
+        return []
+    return battle._start(fighter, foe, fighter.side, fighter.arena.weather)
 
 
 def reshape(fighter, **fields) -> None:
@@ -191,13 +205,13 @@ class Ability(StatusMove):
         if after is None:
             return "", ()
         if self.key == "skill-swap":
-            swap_abilities(user, foe, side)
+            swap_abilities(user, foe)
             return self.key, ()
         mine, theirs = after
         if mine != user.ability:
-            reshape(user, ability=mine)
+            take_ability(user, mine, foe)
         if theirs != foe.ability:
-            reshape(foe, ability=theirs)
+            take_ability(foe, theirs, user)
         if theirs == "insomnia" and foe.status == "sleep":
             foe.status, foe.sleep_left = None, 0
         return self.key, ()

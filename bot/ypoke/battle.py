@@ -483,13 +483,23 @@ def _enter_battle(fighters: tuple[_Fighter, _Fighter], weather: _Weather, rng: r
         order = (0, 1) if speeds[0] > speeds[1] or (speeds[0] == speeds[1] and rng.random() < 0.5) else (1, 0)
     triggers: list = []
     for side in order:
-        trigger = hooks.ability(fighters[side], "on_entry", fighters[side], fighters[1 - side], side, weather)
-        if trigger is not None:
-            triggers.append(trigger)
+        triggers.extend(_start(fighters[side], fighters[1 - side], side, weather))
         log = fighters[side].arena.log if fighters[side].arena is not None else []
         triggers.extend(log)
         log.clear()
     return triggers
+
+
+def _start(fighter: _Fighter, foe: _Fighter, side: int, weather: _Weather) -> list[Event]:
+    """Showdown's Start of the fighter's ability, as it enters or gets the ability: the event its `on_entry` returns,
+    then the events that set off (an answer to Intimidate), taken out of the arena's log."""
+    log = fighter.arena.log if fighter.arena is not None else []
+    at = len(log)
+    started: list[Event] = []
+    _append(started, hooks.ability(fighter, "on_entry", fighter, foe, side, weather))
+    started += log[at:]
+    del log[at:]
+    return started
 
 
 def _entry_takes_turns(fighter: _Fighter) -> bool:

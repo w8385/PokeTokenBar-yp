@@ -62,7 +62,11 @@ class Unburden(Handler):
 
 @register("abilities", "truant")
 class Truant(Handler):
-    """Acts, then loafs the next turn it would act; entering starts it on an acting turn."""
+    """Acts, then loafs the next turn it would act; entering starts it on an acting turn, and getting the ability after
+    acting this turn on a loafing one."""
+
+    def on_entry(self, name, fighter, foe, side, weather):
+        fighter.memory[name] = fighter.acted
 
     def skips_turn(self, name, fighter):
         loafing = fighter.memory.pop(name, False)
