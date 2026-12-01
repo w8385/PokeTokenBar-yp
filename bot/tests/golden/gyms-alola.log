@@ -3,27 +3,34 @@ Action turn=1 side=0 attacker='P670' defender='P783' move='작아지기' changes
 Action turn=1 side=1 attacker='P783' defender='P670' move='역린' changes=(Change(side=1, pokemon='P783', kind='rampage', stages=0),) defender_hp=34 move_id=200
 Action turn=2 side=0 attacker='P670' defender='P783' move='씨폭탄' multiplier=0.5 defender_hp=88 attacker_hp=34 move_id=402
 Action turn=2 side=1 attacker='P783' defender='P670' move='역린' missed=True defender_hp=34 attacker_hp=88 move_id=200
-Action turn=3 side=0 attacker='P670' defender='P783' move='씨폭탄' multiplier=0.5 critical=True defender_hp=70 attacker_hp=34 move_id=402
-Action turn=3 side=1 attacker='P783' defender='P670' move='역린' changes=(Change(side=1, pokemon='P783', kind='rampage', stages=0),) defender_hp=0 knockout=True attacker_hp=70 move_id=200
-SendOut turn=3 side=0 pokemon='P66' member=1
-Action turn=4 side=1 attacker='P783' defender='P66' move='역린' changes=(Change(side=1, pokemon='P783', kind='fatigue', stages=0),) defender_hp=69 attacker_hp=70 defender_item='kee-berry' move_id=200
-Action turn=4 side=0 attacker='P66' defender='P783' move='기어체인지' changes=(Change(side=0, pokemon='P66', kind='attack', stages=1), Change(side=0, pokemon='P66', kind='speed', stages=2)) defender_hp=70 attacker_hp=69 effect='stages' move_id=508
-Action turn=5 side=0 attacker='P66' defender='P783' move='아쿠아브레이크' critical=True defender_hp=16 attacker_hp=69 move_id=710
-Action turn=5 side=1 attacker='P783' defender='P66' move='' defender_hp=69 blocked='confusion' attacker_hp=3
-Action turn=6 side=0 attacker='P66' defender='P783' move='아쿠아브레이크' defender_hp=0 knockout=True attacker_hp=69 move_id=710
-SendOut turn=6 side=1 pokemon='P740' member=1
-Action turn=7 side=0 attacker='P66' defender='P740' move='사이코커터' defender_hp=39 attacker_hp=69 move_id=427
-Action turn=7 side=1 attacker='P740' defender='P66' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P740', kind='defense', stages=-1), Change(side=1, pokemon='P740', kind='special_defense', stages=-1)) defender_hp=33 attacker_hp=30 attacker_item='life-orb' move_id=370
-Action turn=8 side=0 attacker='P66' defender='P740' move='사이코커터' defender_hp=0 knockout=True attacker_hp=33 move_id=427
-SendOut turn=8 side=1 pokemon='P766' member=2
-Action turn=9 side=0 attacker='P66' defender='P766' move='아쿠아브레이크' multiplier=2.0 changes=(Change(side=1, pokemon='P766', kind='defense', stages=-1),) defender_hp=36 attacker_hp=33 move_id=710
-Action turn=9 side=1 attacker='P766' defender='P66' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P766', kind='defense', stages=-1), Change(side=1, pokemon='P766', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=36 move_id=370
-SendOut turn=9 side=0 pokemon='P957' member=2
-Action turn=10 side=1 attacker='P766' defender='P957' move='지진' multiplier=2.0 defender_hp=42 attacker_hp=36 move_id=89
-Action turn=10 side=0 attacker='P957' defender='P766' move='문라이트블래스터' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=42 move_id=725
-AbilityAct turn=10 side=0 pokemon='P957' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P957', kind='special_attack', stages=1),)
-result winner=0 turns=10 remaining=((0, 0, 42, None, None, None), (0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None))
-won=True carry=null body=ae8b670db5cb0193dc1746daffc954775340b99fd72f5f6ceff85f673bbb9e03
+VolatileEnd turn=2 side=1 pokemon='P783' kind='rampage'
+Action turn=3 side=0 attacker='P670' defender='P783' move='씨폭탄' multiplier=0.5 defender_hp=76 attacker_hp=34 move_id=402
+Action turn=3 side=1 attacker='P783' defender='P670' move='역린' missed=True defender_hp=34 attacker_hp=76 move_id=200
+Action turn=4 side=0 attacker='P670' defender='P783' move='씨폭탄' multiplier=0.5 defender_hp=65 attacker_hp=34 move_id=402
+Action turn=4 side=1 attacker='P783' defender='P670' move='역린' changes=(Change(side=1, pokemon='P783', kind='rampage', stages=0),) defender_hp=0 knockout=True recovered=('confusion',) attacker_hp=65 move_id=200
+SendOut turn=4 side=0 pokemon='P66' member=1
+Action turn=5 side=1 attacker='P783' defender='P66' move='역린' changes=(Change(side=1, pokemon='P783', kind='fatigue', stages=0),) defender_hp=66 attacker_hp=65 defender_item='kee-berry' move_id=200
+Action turn=5 side=0 attacker='P66' defender='P783' move='기어체인지' changes=(Change(side=0, pokemon='P66', kind='attack', stages=1), Change(side=0, pokemon='P66', kind='speed', stages=2)) defender_hp=65 attacker_hp=66 effect='stages' move_id=508
+Action turn=6 side=0 attacker='P66' defender='P783' move='아쿠아브레이크' defender_hp=29 attacker_hp=66 move_id=710
+Action turn=6 side=1 attacker='P783' defender='P66' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P783', kind='defense', stages=-1), Change(side=1, pokemon='P783', kind='special_defense', stages=-1)) defender_hp=19 attacker_hp=29 move_id=370
+Action turn=7 side=0 attacker='P66' defender='P783' move='아쿠아브레이크' defender_hp=0 knockout=True attacker_hp=19 move_id=710
+SendOut turn=7 side=1 pokemon='P740' member=1
+Action turn=8 side=0 attacker='P66' defender='P740' move='사이코커터' defender_hp=47 attacker_hp=19 move_id=427
+Action turn=8 side=1 attacker='P740' defender='P66' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P740', kind='defense', stages=-1), Change(side=1, pokemon='P740', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=37 attacker_item='life-orb' move_id=370
+SendOut turn=8 side=0 pokemon='P957' member=2
+Action turn=9 side=1 attacker='P740' defender='P957' move='지진' multiplier=2.0 defender_hp=53 attacker_hp=27 attacker_item='life-orb' move_id=89
+Action turn=9 side=0 attacker='P957' defender='P740' move='문라이트블래스터' defender_hp=0 knockout=True attacker_hp=53 move_id=725
+AbilityAct turn=9 side=0 pokemon='P957' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P957', kind='special_attack', stages=1),)
+SendOut turn=9 side=1 pokemon='P766' member=2
+Action turn=10 side=1 attacker='P766' defender='P957' move='지진' multiplier=2.0 defender_hp=0 knockout=True move_id=89
+SendOut turn=10 side=0 pokemon='P6' member=3
+MegaEvolution turn=11 side=0 pokemon='P6' ability='페어리오라' form_id=10034
+Action turn=11 side=0 attacker='P6' defender='P766' move='더블윙' defender_hp=75 hits=2 move_id=814
+Action turn=11 side=1 attacker='P766' defender='P6' move='인파이트' multiplier=2.0 changes=(Change(side=1, pokemon='P766', kind='defense', stages=-1), Change(side=1, pokemon='P766', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=75 move_id=370
+SendOut turn=11 side=0 pokemon='P774' member=4
+Action turn=12 side=0 attacker='P774' defender='P766' move='성묘' multiplier=2.0 defender_hp=0 knockout=True move_id=854
+result winner=0 turns=12 remaining=((0, 0, 0, 0, 100, None), (0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None))
+won=True carry=null body=10212b5610e07b24b79a272e3e664503299e4d6da76613844021923243c0c5b4
 ## alola-2 party 0 carried null
 Action turn=1 side=0 attacker='P670' defender='P726' move='플라잉프레스' missed=True multiplier=2.0 move_id=560
 Action turn=1 side=1 attacker='P726' defender='P670' move='플레어드라이브' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=79 move_id=394
@@ -1525,13 +1532,14 @@ Action turn=12 side=0 attacker='P585' defender='P727' move='그림자분신' cha
 Action turn=12 side=1 attacker='P727' defender='P585' move='역린' defender_hp=12 move_id=200
 Action turn=13 side=0 attacker='P585' defender='P727' move='뇌격' defender_hp=30 attacker_hp=12 move_id=550
 Action turn=13 side=1 attacker='P727' defender='P585' move='역린' missed=True defender_hp=12 attacker_hp=30 move_id=200
+VolatileEnd turn=13 side=1 pokemon='P727' kind='rampage'
 Action turn=14 side=0 attacker='P585' defender='P727' move='뇌격' defender_hp=0 knockout=True attacker_hp=12 move_id=550
 SendOut turn=14 side=1 pokemon='P785' member=4
 HazardDamage turn=14 side=1 pokemon='P785' hp=88 fainted=False
 Action turn=15 side=0 attacker='P585' defender='P785' move='브레이크클로' defender_hp=71 attacker_hp=12 move_id=306
 Action turn=15 side=1 attacker='P785' defender='P585' move='와일드볼트' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=69 move_id=528
 result winner=1 turns=15 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 69, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None, None))
-won=False carry=null body=11bc260e8d3ba3c0fdd5a5a6bb2cd649e6785fb41aa8373e60c1fcc0d862bfa0
+won=False carry=null body=89c770980ee1d89c10b8dd4f5900fc930157ff2adbc4859413ddc67ee8c1f882
 ## alola-hideout-1 party 1 carried null
 Action turn=1 side=1 attacker='P735' defender='P20' move='와일드볼트' multiplier=2.0 recoil=True defender_hp=16 attacker_hp=77 move_id=528
 Action turn=1 side=0 attacker='P20' defender='P735' move='기어체인지' changes=(Change(side=0, pokemon='P20', kind='attack', stages=1), Change(side=0, pokemon='P20', kind='speed', stages=2)) defender_hp=77 attacker_hp=16 effect='stages' move_id=508
