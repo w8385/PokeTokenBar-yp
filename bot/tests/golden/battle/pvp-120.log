@@ -3453,39 +3453,41 @@ Action turn=19 side=1 attacker='P384' defender='P160' move='화룡점정' change
 SendOut turn=19 side=0 pokemon='P911' member=3
 Action turn=20 side=1 attacker='P384' defender='P911' move='문어굳히기' attacker_hp=48 effect='octolock' move_id=753
 Action turn=20 side=0 attacker='P911' defender='P384' move='블리자드랜스' multiplier=2.0 defender_hp=0 knockout=True move_id=824
-VolatileTick turn=20 side=0 pokemon='P911' kind='octolock'
 SendOut turn=20 side=1 pokemon='P420' member=3
-Action turn=21 side=1 attacker='P420' defender='P911' move='퀵턴' multiplier=2.0 defender_hp=72 pivoted=True move_id=812
+Action turn=21 side=1 attacker='P420' defender='P911' move='퀵턴' multiplier=2.0 defender_hp=81 pivoted=True move_id=812
 SendOut turn=21 side=1 pokemon='P384' member=4
 AbilityEntry side=1 pokemon='P384' ability='teravolt' effect='breaks'
-Action turn=21 side=0 attacker='P911' defender='P384' move='블리자드랜스' defender_hp=43 attacker_hp=72 move_id=824
-VolatileTick turn=21 side=0 pokemon='P911' kind='octolock' hp=72
-Action turn=22 side=1 attacker='P384' defender='P911' move='화룡점정' multiplier=2.0 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=43 move_id=620
-SendOut turn=22 side=0 pokemon='P171' member=4
-Action turn=23 side=0 attacker='P171' defender='P384' move='거수참' defender_hp=3 move_id=781
-Action turn=23 side=1 attacker='P384' defender='P171' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=46 attacker_hp=3 move_id=620
-Action turn=24 side=0 attacker='P171' defender='P384' move='거수참' defender_hp=0 knockout=True attacker_hp=46 move_id=781
-SendOut turn=24 side=1 pokemon='P836' member=5
-Action turn=25 side=0 attacker='P171' defender='P836' move='거수참' multiplier=2.0 defender_hp=59 attacker_hp=46 move_id=781
-Action turn=25 side=1 attacker='P836' defender='P171' move='아쿠아브레이크' defender_hp=18 attacker_hp=59 move_id=710
-Action turn=26 side=0 attacker='P171' defender='P836' move='거수참' multiplier=2.0 defender_hp=13 attacker_hp=18 move_id=781
-Action turn=26 side=1 attacker='P836' defender='P171' move='아쿠아브레이크' defender_hp=0 knockout=True attacker_hp=13 move_id=710
-SendOut turn=26 side=0 pokemon='P844' member=5
-Action turn=27 side=1 attacker='P836' defender='P844' move='아쿠아브레이크' changes=(Change(side=0, pokemon='P844', kind='defense', stages=-1),) defender_hp=78 attacker_hp=13 move_id=710
-Action turn=27 side=0 attacker='P844' defender='P836' move='트랩셸' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=78 move_id=704
-SendOut turn=27 side=1 pokemon='P420' member=3
-Action turn=28 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=55 move_id=812
-Action turn=28 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=85 attacker_hp=55 move_id=704
-Action turn=29 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=30 attacker_hp=85 move_id=812
-Action turn=29 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=69 attacker_hp=30 move_id=704
-Action turn=30 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=7 attacker_hp=69 move_id=812
-Action turn=30 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=55 attacker_hp=7 move_id=704
-Action turn=31 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=0 knockout=True attacker_hp=55 move_id=812
-result winner=1 turns=31 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 55, 0, 0)) statuses=((None, None, None, None, None, None), ('burn', 'paralysis', None, None, None, None))
-header 🏆 B 승 · 6:6 · 31턴
-column '🔵 *A*\nP284 Lv41 @푸른하늘플레이트 💥\nP172 Lv45 @보송보송바위 💥\nP160(메가) 💥\nP911 @부드러운모래 💥\nP171 Lv41 💥\nP844 Lv43 @저주의부적 💥'
-column '🔴 *B*\nP981 @물방울플레이트 💥\nP312 Lv40 @원령플레이트 💥\nP384(메가) @스타열매 💥\nP420 @강철주얼 ▰▰▰▰▰▰▱▱▱▱ 55%\nP384(메가) @스틸메모리 💥\nP836 Lv41 💥'
-card title='🏆 B 승' detail='6:6 · 31턴' highlights=('💥 결정타 P420 퀵턴',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/420.png', 'P420')
+Action turn=21 side=0 attacker='P911' defender='P384' move='블리자드랜스' defender_hp=43 attacker_hp=81 move_id=824
+Action turn=22 side=1 attacker='P384' defender='P911' move='화룡점정' multiplier=2.0 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=18 attacker_hp=43 move_id=620
+Action turn=22 side=0 attacker='P911' defender='P384' move='블리자드랜스' defender_hp=0 knockout=True attacker_hp=18 move_id=824
+SendOut turn=22 side=1 pokemon='P836' member=5
+Action turn=23 side=0 attacker='P911' defender='P836' move='미스트버스트' defender_hp=39 attacker_fainted=True attacker_hp=0 move_id=802
+SendOut turn=23 side=0 pokemon='P171' member=4
+Action turn=24 side=0 attacker='P171' defender='P836' move='거수참' multiplier=2.0 defender_hp=0 knockout=True move_id=781
+SendOut turn=24 side=1 pokemon='P420' member=3
+Action turn=25 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=74 move_id=812
+Action turn=25 side=0 attacker='P171' defender='P420' move='거수참' critical=True defender_hp=77 attacker_hp=74 move_id=781
+AbilityAct turn=25 side=1 pokemon='P420' ability='tangling-hair' changes=(Change(side=0, pokemon='P171', kind='speed', stages=-1),)
+Action turn=26 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=52 attacker_hp=77 move_id=812
+Action turn=26 side=0 attacker='P171' defender='P420' move='거수참' defender_hp=62 attacker_hp=52 move_id=781
+AbilityAct turn=26 side=1 pokemon='P420' ability='tangling-hair' changes=(Change(side=0, pokemon='P171', kind='speed', stages=-1),)
+Action turn=27 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=28 attacker_hp=62 move_id=812
+Action turn=27 side=0 attacker='P171' defender='P420' move='거수참' defender_hp=45 attacker_hp=28 move_id=781
+AbilityAct turn=27 side=1 pokemon='P420' ability='tangling-hair' changes=(Change(side=0, pokemon='P171', kind='speed', stages=-1),)
+Action turn=28 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=4 attacker_hp=45 move_id=812
+Action turn=28 side=0 attacker='P171' defender='P420' move='거수참' defender_hp=29 attacker_hp=4 move_id=781
+AbilityAct turn=28 side=1 pokemon='P420' ability='tangling-hair' changes=(Change(side=0, pokemon='P171', kind='speed', stages=-1),)
+Action turn=29 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=0 knockout=True attacker_hp=29 move_id=812
+SendOut turn=29 side=0 pokemon='P844' member=5
+Action turn=30 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=82 attacker_hp=29 move_id=812
+Action turn=30 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=15 attacker_hp=82 move_id=704
+Action turn=31 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=66 attacker_hp=15 move_id=812
+Action turn=31 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=0 knockout=True attacker_hp=66 move_id=704
+result winner=0 turns=31 remaining=((0, 0, 0, 0, 0, 66), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), ('burn', 'paralysis', None, None, None, None))
+header 🏆 A 승 · 6:6 · 31턴
+column '🔵 *A*\nP284 Lv41 @푸른하늘플레이트 💥\nP172 Lv45 @보송보송바위 💥\nP160(메가) 💥\nP911 @부드러운모래 💥\nP171 Lv41 💥\nP844 Lv43 @저주의부적 ▰▰▰▰▰▰▰▱▱▱ 66%'
+column '🔴 *B*\nP981 @물방울플레이트 💥\nP312 Lv40 @원령플레이트 💥\nP384(메가) @스타열매 💥\nP420 @강철주얼 💥\nP384(메가) @스틸메모리 💥\nP836 Lv41 💥'
+card title='🏆 A 승' detail='6:6 · 31턴' highlights=('💥 결정타 P844 트랩셸',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/844.png', 'P844')
 card log Matchup(left=Portrait(form_id=284, shiny=False, name='P284'), right=Portrait(form_id=981, shiny=False, name='P981')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -3508,14 +3510,14 @@ card log None = turn 19
 card log Matchup(left=Portrait(form_id=911, shiny=False, name='P911'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 20
 card log Matchup(left=Portrait(form_id=911, shiny=False, name='P911'), right=Portrait(form_id=420, shiny=False, name='P420')) = turn 21
 card log Matchup(left=Portrait(form_id=911, shiny=False, name='P911'), right=Portrait(form_id=384, shiny=False, name='P384')) = turn 22
-card log Matchup(left=Portrait(form_id=171, shiny=False, name='P171'), right=Portrait(form_id=384, shiny=False, name='P384')) = turn 23
-card log None = turn 24
-card log Matchup(left=Portrait(form_id=171, shiny=False, name='P171'), right=Portrait(form_id=836, shiny=False, name='P836')) = turn 25
+card log Matchup(left=Portrait(form_id=911, shiny=False, name='P911'), right=Portrait(form_id=836, shiny=False, name='P836')) = turn 23
+card log Matchup(left=Portrait(form_id=171, shiny=False, name='P171'), right=Portrait(form_id=836, shiny=False, name='P836')) = turn 24
+card log Matchup(left=Portrait(form_id=171, shiny=False, name='P171'), right=Portrait(form_id=420, shiny=False, name='P420')) = turn 25
 card log None = turn 26
-card log Matchup(left=Portrait(form_id=844, shiny=False, name='P844'), right=Portrait(form_id=836, shiny=False, name='P836')) = turn 27
-card log Matchup(left=Portrait(form_id=844, shiny=False, name='P844'), right=Portrait(form_id=420, shiny=False, name='P420')) = turn 28
+card log None = turn 27
+card log None = turn 28
 card log None = turn 29
-card log None = turn 30
+card log Matchup(left=Portrait(form_id=844, shiny=False, name='P844'), right=Portrait(form_id=420, shiny=False, name='P420')) = turn 30
 card log None = turn 31
 turn 1 🔴 P981 › 눈물그렁그렁 → 공격↓ 특공↓
 turn 1 🔵 P284 › 비밀이야기 → 특공↓
@@ -3568,33 +3570,36 @@ turn 19 🔴 P384 › 화룡점정 → P160 💥 자신 방어↓ 자신 특방�
 turn 19 ↪ 🔵 P911 등장
 turn 20 🔴 P384 › 문어굳히기 → P911 🐙문어굳히기
 turn 20 🔵 P911 › 블리자드랜스 → P384 💥 효과 굉장
-turn 20 🔵 P911 🐙문어굳히기 방어·특방↓ 100%
 turn 20 ↪ 🔴 P420 등장
-turn 21 🔴 P420 › 퀵턴 → P911 72% 효과 굉장 ↩교체
+turn 21 🔴 P420 › 퀵턴 → P911 81% 효과 굉장 ↩교체
 turn 21 ↪ 🔴 P384 등장 [테라볼티지] 상대 특성을 무시한다
 turn 21 🔵 P911 › 블리자드랜스 → P384 43%
-turn 21 🔵 P911 🐙문어굳히기 방어·특방↓ 72%
-turn 22 🔴 P384 › 화룡점정 → P911 💥 효과 굉장 자신 방어↓
-turn 22 ↪ 🔵 P171 등장
-turn 23 🔵 P171 › 거수참 → P384 3%
-turn 23 🔴 P384 › 화룡점정 → P171 46% 자신 방어↓ 자신 특방↓
-turn 24 🔵 P171 › 거수참 → P384 💥
-turn 24 ↪ 🔴 P836 등장
-turn 25 🔵 P171 › 거수참 → P836 59% 효과 굉장
-turn 25 🔴 P836 › 아쿠아브레이크 → P171 18%
-turn 26 🔵 P171 › 거수참 → P836 13% 효과 굉장
-turn 26 🔴 P836 › 아쿠아브레이크 → P171 💥
-turn 26 ↪ 🔵 P844 등장
-turn 27 🔴 P836 › 아쿠아브레이크 → P844 78% 방어↓
-turn 27 🔵 P844 › 트랩셸 → P836 💥 효과 굉장
-turn 27 ↪ 🔴 P420 등장
-turn 28 🔴 P420 › 퀵턴 → P844 55%
-turn 28 🔵 P844 › 트랩셸 → P420 85%
-turn 29 🔴 P420 › 퀵턴 → P844 30%
-turn 29 🔵 P844 › 트랩셸 → P420 69%
-turn 30 🔴 P420 › 퀵턴 → P844 7%
-turn 30 🔵 P844 › 트랩셸 → P420 55%
-turn 31 🔴 P420 › 퀵턴 → P844 💥
+turn 22 🔴 P384 › 화룡점정 → P911 18% 효과 굉장 자신 방어↓
+turn 22 🔵 P911 › 블리자드랜스 → P384 💥
+turn 22 ↪ 🔴 P836 등장
+turn 23 🔵 P911 › 미스트버스트 → P836 39%
+turn 23 💥 P911 쓰러짐
+turn 23 ↪ 🔵 P171 등장
+turn 24 🔵 P171 › 거수참 → P836 💥 효과 굉장
+turn 24 ↪ 🔴 P420 등장
+turn 25 🔴 P420 › 퀵턴 → P171 74%
+turn 25 🔵 P171 › 거수참 → P420 77% 급소
+turn 25 🔴 P420 [컬리헤어] → P171 스피드↓
+turn 26 🔴 P420 › 퀵턴 → P171 52%
+turn 26 🔵 P171 › 거수참 → P420 62%
+turn 26 🔴 P420 [컬리헤어] → P171 스피드↓
+turn 27 🔴 P420 › 퀵턴 → P171 28%
+turn 27 🔵 P171 › 거수참 → P420 45%
+turn 27 🔴 P420 [컬리헤어] → P171 스피드↓
+turn 28 🔴 P420 › 퀵턴 → P171 4%
+turn 28 🔵 P171 › 거수참 → P420 29%
+turn 28 🔴 P420 [컬리헤어] → P171 스피드↓
+turn 29 🔴 P420 › 퀵턴 → P171 💥
+turn 29 ↪ 🔵 P844 등장
+turn 30 🔴 P420 › 퀵턴 → P844 82%
+turn 30 🔵 P844 › 트랩셸 → P420 15%
+turn 31 🔴 P420 › 퀵턴 → P844 66%
+turn 31 🔵 P844 › 트랩셸 → P420 💥
 ## pvp-120 31
 MegaEvolution turn=1 side=0 pokemon='P687' ability='무희' form_id=10297
 Action turn=1 side=0 attacker='P687' defender='P902' move='덩굴채찍' multiplier=2.0 defender_hp=71 move_id=22

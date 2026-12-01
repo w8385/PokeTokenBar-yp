@@ -23,6 +23,7 @@ SPORT_POWER = 1 / 3
 TAR_WEAKNESS = 2.0
 OCTOLOCK_DROP = (("defense", -1), ("special_defense", -1))
 TAR_DROP = (("speed", -1),)
+SOURCE = "-source"
 
 
 class State(StatusMove):
@@ -488,13 +489,28 @@ class Bounce(State):
 
 @register("moves", "octolock")
 class Octolock(State):
-    """The foe loses a Defense and a Special Defense stage at the end of each turn. Picked on a foe above half HP."""
+    """The foe loses a Defense and a Special Defense stage at the end of each turn, a drop by the user, until the
+    user leaves the field; Ghost types are immune. Picked on a foe above half HP."""
+
+    def _ready(self, move, user, foe, arena):
+        return "ghost" not in foe.combatant.types
 
     def _worth(self, move, user, foe, team, foes, weather):
         return foe.hp * 2 > foe.max_hp
 
+    def _start(self, move, user, foe, side, turn):
+        mark_source(user, foe, self.key)
+        return ()
+
+    def volatile_end(self, name, fighter, side, turn, rng):
+        if not source_in(fighter, side, name):
+            del fighter.volatiles[name]
+            return None
+        return super().volatile_end(name, fighter, side, turn, rng)
+
     def _tick(self, name, fighter, side, turn):
-        if not shift_all(fighter, side, OCTOLOCK_DROP):
+        by = fighter.arena.foe_of(fighter) if fighter.arena is not None else None
+        if not shift_all(fighter, side, OCTOLOCK_DROP, guarded=battle._stats_guarded(fighter), by=by):
             return None
         return ticked(fighter, side, turn, name)
 
@@ -572,3 +588,18 @@ class FocusEnergy(State):
 
     def crit_stage(self, name):
         return len(battle.CRITICAL_CHANCES) - 1 if name == "laser-focus" else FOCUS_STAGES
+
+
+def mark_source(user, target, key: str) -> None:
+    """Ties the state `key` on `target` to `user`, for `source_in`."""
+    user.memory[key + SOURCE] = target.memory[key] = object()
+
+
+def source_in(fighter, side: int, key: str) -> bool:
+    """Whether the foe that left `key` on `fighter` is still in: the foe facing it carries the same token."""
+    teams = fighter.arena.teams if fighter.arena is not None else None
+    if not teams:
+        return True
+    source = teams[1 - side].active
+    token = fighter.memory.get(key)
+    return token is not None and source.hp > 0 and source.memory.get(key + SOURCE) is token

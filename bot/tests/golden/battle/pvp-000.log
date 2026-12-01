@@ -2638,7 +2638,6 @@ Action turn=13 side=0 attacker='P997' defender='P547' move='문어굳히기' att
 VolatileTick turn=13 side=1 pokemon='P547' kind='octolock'
 Action turn=14 side=1 attacker='P547' defender='P997' move='발꿈치찍기' defender_hp=0 knockout=True move_id=853
 AbilityAct turn=14 side=0 pokemon='P997' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
-VolatileTick turn=14 side=1 pokemon='P547' kind='octolock'
 SendOut turn=14 side=0 pokemon='P233' member=3
 AbilityEntry side=0 pokemon='P233' ability='turboblaze' effect='breaks'
 Action turn=15 side=1 attacker='P547' defender='P233' move='발꿈치찍기' multiplier=0.5 defender_hp=73 move_id=853
@@ -2715,7 +2714,6 @@ turn 13 🔵 P997 › 문어굳히기 → P547 🐙문어굳히기
 turn 13 🔴 P547 🐙문어굳히기 방어·특방↓ 100%
 turn 14 🔴 P547 › 발꿈치찍기 → P997 💥
 turn 14 🔵 P997 [독치장] 상대 쪽에 ☠️독압정 깔림
-turn 14 🔴 P547 🐙문어굳히기 방어·특방↓ 100%
 turn 14 ↪ 🔵 P233 등장 [터보블레이즈] 상대 특성을 무시한다
 turn 15 🔴 P547 › 발꿈치찍기 → P233 73% 효과 별로
 turn 15 🔵 P233 › 분함의발구르기 → P547 💥 효과 굉장
@@ -3447,19 +3445,20 @@ VolatileTick turn=15 side=1 pokemon='P455' kind='leech-seed' hp=0 fainted=True
 SendOut turn=15 side=0 pokemon='P803' member=3
 HazardDamage turn=15 side=0 pokemon='P803' hp=88 fainted=False
 SendOut turn=15 side=1 pokemon='P499' member=3
-Action turn=16 side=0 attacker='P803' defender='P499' move='문어굳히기' attacker_hp=88 effect='octolock' move_id=753
-Action turn=16 side=1 attacker='P499' defender='P803' move='농성' changes=(Change(side=1, pokemon='P499', kind='defense', stages=2),) defender_hp=88 effect='stages' move_id=842
-VolatileTick turn=16 side=1 pokemon='P499' kind='octolock'
-Action turn=17 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=93 attacker_hp=88 move_id=754
-Action turn=17 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 critical=True defender_hp=35 attacker_hp=93 move_id=136
-VolatileTick turn=17 side=1 pokemon='P499' kind='octolock' hp=93
-Action turn=18 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=84 attacker_hp=35 move_id=754
-Action turn=18 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=84 move_id=136
-result winner=1 turns=18 remaining=((0, 0, 0, 0), (0, 0, 0, 84)) statuses=((None, 'burn', None, None), (None, None, None, None))
-header 🏆 B 승 · 4:4 · 18턴
+Action turn=16 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=90 attacker_hp=88 move_id=754
+Action turn=16 side=1 attacker='P499' defender='P803' move='농성' changes=(Change(side=1, pokemon='P499', kind='defense', stages=2),) defender_hp=88 attacker_hp=90 effect='stages' move_id=842
+Action turn=17 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=84 attacker_hp=88 move_id=754
+Action turn=17 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 defender_hp=52 attacker_hp=84 move_id=136
+Action turn=18 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=78 attacker_hp=52 move_id=754
+Action turn=18 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 defender_hp=9 attacker_hp=78 move_id=136
+ItemHeal turn=18 side=0 pokemon='P803' item='mago-berry' hp=42
+Action turn=19 side=0 attacker='P803' defender='P499' move='전격부리' multiplier=0.5 defender_hp=74 attacker_hp=42 move_id=754
+Action turn=19 side=1 attacker='P499' defender='P803' move='무릎차기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=74 move_id=136
+result winner=1 turns=19 remaining=((0, 0, 0, 0), (0, 0, 0, 74)) statuses=((None, 'burn', None, None), (None, None, None, None))
+header 🏆 B 승 · 4:4 · 19턴
 column '🔵 *A*\nP807(메가) 💥\nP899 @교정깁스 💥\nP363 @자석 💥\nP803 @마고열매 💥'
-column '🔴 *B*\nP473 Lv48 @멘탈허브 💥\nP626 @금속코트 💥\nP455 💥\nP499 @메트로놈 ▰▰▰▰▰▰▰▰▱▱ 84%'
-card title='🏆 B 승' detail='4:4 · 18턴' highlights=('💥 결정타 P499 무릎차기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/499.png', 'P499')
+column '🔴 *B*\nP473 Lv48 @멘탈허브 💥\nP626 @금속코트 💥\nP455 💥\nP499 @메트로놈 ▰▰▰▰▰▰▰▱▱▱ 74%'
+card title='🏆 B 승' detail='4:4 · 19턴' highlights=('💥 결정타 P499 무릎차기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/499.png', 'P499')
 card log Matchup(left=Portrait(form_id=10319, shiny=False, name='P807'), right=Portrait(form_id=473, shiny=False, name='P473')) = turn 1
 card log None = turn 2
 card log Matchup(left=Portrait(form_id=10319, shiny=False, name='P807'), right=Portrait(form_id=626, shiny=False, name='P626')) = turn 3
@@ -3478,6 +3477,7 @@ card log None = turn 15
 card log Matchup(left=Portrait(form_id=803, shiny=False, name='P803'), right=Portrait(form_id=499, shiny=False, name='P499')) = turn 16
 card log None = turn 17
 card log None = turn 18
+card log None = turn 19
 turn 1 🔵 P807 메가진화 [페어리오라]
 turn 1 🔴 P473 › 불꽃춤 → P807 83% 자신 특공↑
 turn 1 🔵 P807 › 트랩셸 → 🐚트랩이 터지지 않았다
@@ -3529,14 +3529,15 @@ turn 15 💥 P455 쓰러짐
 turn 15 ↪ 🔵 P803 등장
 turn 15 🔵 P803 🪨스텔스록 88%
 turn 15 ↪ 🔴 P499 등장
-turn 16 🔵 P803 › 문어굳히기 → P499 🐙문어굳히기
+turn 16 🔵 P803 › 전격부리 → P499 90% 효과 별로
 turn 16 🔴 P499 › 농성 → 자신 방어↑↑
-turn 16 🔴 P499 🐙문어굳히기 방어·특방↓ 100%
-turn 17 🔵 P803 › 전격부리 → P499 93% 효과 별로
-turn 17 🔴 P499 › 무릎차기 → P803 35% 급소 효과 별로
-turn 17 🔴 P499 🐙문어굳히기 방어·특방↓ 93%
-turn 18 🔵 P803 › 전격부리 → P499 84% 효과 별로
-turn 18 🔴 P499 › 무릎차기 → P803 💥 효과 별로
+turn 17 🔵 P803 › 전격부리 → P499 84% 효과 별로
+turn 17 🔴 P499 › 무릎차기 → P803 52% 효과 별로
+turn 18 🔵 P803 › 전격부리 → P499 78% 효과 별로
+turn 18 🔴 P499 › 무릎차기 → P803 9% 효과 별로
+turn 18 🔵 P803 @마고열매 42%
+turn 19 🔵 P803 › 전격부리 → P499 74% 효과 별로
+turn 19 🔴 P499 › 무릎차기 → P803 💥 효과 별로
 ## pvp-000 30
 MegaEvolution turn=1 side=0 pokemon='P384' ability='철가시' form_id=10079
 Action turn=1 side=0 attacker='P384' defender='P169' move='카타스트로피' defender_hp=50 move_id=877

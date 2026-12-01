@@ -1750,35 +1750,37 @@ Action turn=19 side=1 attacker='P384' defender='P160' move='화룡점정' change
 SendOut turn=19 side=0 pokemon='P911' member=3
 Action turn=20 side=1 attacker='P384' defender='P911' move='문어굳히기' attacker_hp=48 effect='octolock' move_id=753
 Action turn=20 side=0 attacker='P911' defender='P384' move='블리자드랜스' multiplier=2.0 defender_hp=0 knockout=True move_id=824
-VolatileTick turn=20 side=0 pokemon='P911' kind='octolock'
 SendOut turn=20 side=1 pokemon='P420' member=3
-Action turn=21 side=1 attacker='P420' defender='P911' move='퀵턴' multiplier=2.0 defender_hp=72 pivoted=True move_id=812
+Action turn=21 side=1 attacker='P420' defender='P911' move='퀵턴' multiplier=2.0 defender_hp=81 pivoted=True move_id=812
 SendOut turn=21 side=1 pokemon='P384' member=4
 AbilityEntry side=1 pokemon='P384' ability='teravolt' effect='breaks'
-Action turn=21 side=0 attacker='P911' defender='P384' move='블리자드랜스' defender_hp=43 attacker_hp=72 move_id=824
-VolatileTick turn=21 side=0 pokemon='P911' kind='octolock' hp=72
-Action turn=22 side=1 attacker='P384' defender='P911' move='화룡점정' multiplier=2.0 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=43 move_id=620
-SendOut turn=22 side=0 pokemon='P171' member=4
-Action turn=23 side=0 attacker='P171' defender='P384' move='거수참' defender_hp=3 move_id=781
-Action turn=23 side=1 attacker='P384' defender='P171' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=46 attacker_hp=3 move_id=620
-Action turn=24 side=0 attacker='P171' defender='P384' move='거수참' defender_hp=0 knockout=True attacker_hp=46 move_id=781
-SendOut turn=24 side=1 pokemon='P836' member=5
-Action turn=25 side=0 attacker='P171' defender='P836' move='거수참' multiplier=2.0 defender_hp=59 attacker_hp=46 move_id=781
-Action turn=25 side=1 attacker='P836' defender='P171' move='아쿠아브레이크' defender_hp=18 attacker_hp=59 move_id=710
-Action turn=26 side=0 attacker='P171' defender='P836' move='거수참' multiplier=2.0 defender_hp=13 attacker_hp=18 move_id=781
-Action turn=26 side=1 attacker='P836' defender='P171' move='아쿠아브레이크' defender_hp=0 knockout=True attacker_hp=13 move_id=710
-SendOut turn=26 side=0 pokemon='P844' member=5
-Action turn=27 side=1 attacker='P836' defender='P844' move='아쿠아브레이크' changes=(Change(side=0, pokemon='P844', kind='defense', stages=-1),) defender_hp=78 attacker_hp=13 move_id=710
-Action turn=27 side=0 attacker='P844' defender='P836' move='트랩셸' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=78 move_id=704
-SendOut turn=27 side=1 pokemon='P420' member=3
-Action turn=28 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=55 move_id=812
-Action turn=28 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=85 attacker_hp=55 move_id=704
-Action turn=29 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=30 attacker_hp=85 move_id=812
-Action turn=29 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=69 attacker_hp=30 move_id=704
-Action turn=30 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=7 attacker_hp=69 move_id=812
-Action turn=30 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=55 attacker_hp=7 move_id=704
-Action turn=31 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=0 knockout=True attacker_hp=55 move_id=812
-result winner=1 turns=31 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 55, 0, 0)) statuses=((None, None, None, None, None, None), ('burn', 'paralysis', None, None, None, None))
+Action turn=21 side=0 attacker='P911' defender='P384' move='블리자드랜스' defender_hp=43 attacker_hp=81 move_id=824
+Action turn=22 side=1 attacker='P384' defender='P911' move='화룡점정' multiplier=2.0 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=18 attacker_hp=43 move_id=620
+Action turn=22 side=0 attacker='P911' defender='P384' move='블리자드랜스' defender_hp=0 knockout=True attacker_hp=18 move_id=824
+SendOut turn=22 side=1 pokemon='P836' member=5
+Action turn=23 side=0 attacker='P911' defender='P836' move='미스트버스트' defender_hp=39 attacker_fainted=True attacker_hp=0 move_id=802
+SendOut turn=23 side=0 pokemon='P171' member=4
+Action turn=24 side=0 attacker='P171' defender='P836' move='거수참' multiplier=2.0 defender_hp=0 knockout=True move_id=781
+SendOut turn=24 side=1 pokemon='P420' member=3
+Action turn=25 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=74 move_id=812
+Action turn=25 side=0 attacker='P171' defender='P420' move='거수참' critical=True defender_hp=77 attacker_hp=74 move_id=781
+AbilityAct turn=25 side=1 pokemon='P420' ability='tangling-hair' changes=(Change(side=0, pokemon='P171', kind='speed', stages=-1),)
+Action turn=26 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=52 attacker_hp=77 move_id=812
+Action turn=26 side=0 attacker='P171' defender='P420' move='거수참' defender_hp=62 attacker_hp=52 move_id=781
+AbilityAct turn=26 side=1 pokemon='P420' ability='tangling-hair' changes=(Change(side=0, pokemon='P171', kind='speed', stages=-1),)
+Action turn=27 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=28 attacker_hp=62 move_id=812
+Action turn=27 side=0 attacker='P171' defender='P420' move='거수참' defender_hp=45 attacker_hp=28 move_id=781
+AbilityAct turn=27 side=1 pokemon='P420' ability='tangling-hair' changes=(Change(side=0, pokemon='P171', kind='speed', stages=-1),)
+Action turn=28 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=4 attacker_hp=45 move_id=812
+Action turn=28 side=0 attacker='P171' defender='P420' move='거수참' defender_hp=29 attacker_hp=4 move_id=781
+AbilityAct turn=28 side=1 pokemon='P420' ability='tangling-hair' changes=(Change(side=0, pokemon='P171', kind='speed', stages=-1),)
+Action turn=29 side=1 attacker='P420' defender='P171' move='퀵턴' defender_hp=0 knockout=True attacker_hp=29 move_id=812
+SendOut turn=29 side=0 pokemon='P844' member=5
+Action turn=30 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=82 attacker_hp=29 move_id=812
+Action turn=30 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=15 attacker_hp=82 move_id=704
+Action turn=31 side=1 attacker='P420' defender='P844' move='퀵턴' defender_hp=66 attacker_hp=15 move_id=812
+Action turn=31 side=0 attacker='P844' defender='P420' move='트랩셸' defender_hp=0 knockout=True attacker_hp=66 move_id=704
+result winner=0 turns=31 remaining=((0, 0, 0, 0, 0, 66), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), ('burn', 'paralysis', None, None, None, None))
 ## pvp 151
 side=0 P687 Lv42 ('electric',) item=malamarite ability=transistor nature=adamant moves=[813, 815, 22, 789] mega=('mega', 10297, 'dancer')
 side=0 P446 Lv50 ('dragon', 'bug') item=sticky-barb ability=unburden nature=timid moves=[827, 829, 183, 17] mega=None

@@ -15,7 +15,9 @@ THROAT_CHOP, PSYCHIC_NOISE, SALT_CURE, SYRUP_BOMB = attack(675), attack(917), at
 EERIE_SPELL, SPARKLING_ARIA, BURNING_JEALOUSY, ALLURING_VOICE = attack(826), attack(664), attack(807), attack(914)
 SMELLING_SALTS, WAKE_UP_SLAP, INCINERATE, SMACK_DOWN = attack(265), attack(358), attack(510), attack(479)
 THOUSAND_ARROWS, SPECTRAL_THIEF = attack(614), attack(712)
-MAGNET_RISE = data_move(393)
+MAGNET_RISE, PSYCH_UP, OCTOLOCK = data_move(393), data_move(244), data_move(753)
+RAISED = {"burning-jealousy": (BURNING_JEALOUSY, lambda foe: foe.status == "burn"),
+          "alluring-voice": (ALLURING_VOICE, lambda foe: foe.confusion_left > 0)}
 
 
 def _primed_eerie(foe):
@@ -23,8 +25,7 @@ def _primed_eerie(foe):
 
 
 def _raised(foe):
-    foe.turn_stages = dict(foe.stages)
-    foe.stages["attack"] = 1
+    foe.raised = True
 
 
 def _burnt(foe):
@@ -163,15 +164,110 @@ def test_syrup_bomb_drop_counts_as_a_foes_so_mist_stops_it():
     assert foe.stages["speed"] == 0
 
 
+@pytest.mark.parametrize("name", sorted(RAISED))
+def test_raised_this_turn_ignores_a_psych_up_copy_as_showdown_does(name):
+    move, landed = RAISED[name]
+    user, foe, arena = duel()
+    user.stages["attack"] = 2
+    assert not resolve(foe, user, PSYCH_UP, arena).failed and foe.stages["attack"] == 2
+    hit(user, foe, move, arena)
+    assert not landed(foe)
+
+
+@pytest.mark.parametrize("name", sorted(RAISED))
+def test_raised_this_turn_counts_a_raise_lowered_again_the_same_turn(name):
+    move, landed = RAISED[name]
+    user, foe, arena = duel()
+    battle.shift_stage(foe, 1, "attack", 1)
+    battle.shift_stage(foe, 1, "attack", -1)
+    assert foe.stages["attack"] == 0
+    hit(user, foe, move, arena)
+    assert landed(foe)
+
+
+@pytest.mark.parametrize("turn, kept", [(1, True), (2, False)])
+def test_a_raise_made_on_entry_still_counts_on_turn_1_but_not_on_later_turns(turn, kept):
+    teams, _, foe = _teams()
+    battle.shift_stage(foe, 1, "attack", 1)
+    foe.arena.turn = turn
+    teams[1].start_turn()
+    assert foe.raised is kept
+
+
+def test_a_raise_does_not_follow_a_pokemon_that_switches_out():
+    _, _, foe = _teams()
+    battle.shift_stage(foe, 1, "attack", 1)
+    foe.leave()
+    assert not foe.raised
+
+
+def test_octolock_fails_on_a_ghost_type():
+    teams, user, foe = _teams(foe_types=("ghost",))
+    assert resolve(user, foe, OCTOLOCK, foe.arena).failed and "octolock" not in foe.volatiles
+
+
+def test_octolock_drops_defense_and_special_defense_each_turn_while_its_user_stays_in():
+    teams, _, foe = _octolock_duel()
+    _upkeep(teams, 2)
+    assert (foe.stages["defense"], foe.stages["special_defense"]) == (-2, -2) and "octolock" in foe.volatiles
+
+
+@pytest.mark.parametrize("leaves", ["switches-out", "faints"])
+def test_octolock_ends_once_its_user_leaves(leaves):
+    teams, user, foe = _octolock_duel()
+    _upkeep(teams, 1)
+    if leaves == "faints":
+        user.hp = 0
+    else:
+        teams[0].bench_active()
+        teams[0].send_next()
+    _upkeep(teams, 2)
+    assert foe.stages["defense"] == -1 and "octolock" not in foe.volatiles
+
+
+def test_octolock_ends_when_its_user_leaves_even_if_the_target_locks_the_newcomer():
+    teams, _, foe = _octolock_duel()
+    teams[0].bench_active()
+    teams[0].send_next()
+    newcomer = teams[0].active
+    assert not resolve(foe, newcomer, OCTOLOCK, foe.arena).failed and "octolock" in newcomer.volatiles
+    _upkeep(teams, 1)
+    assert "octolock" not in foe.volatiles and foe.stages["defense"] == 0
+    assert newcomer.stages["defense"] == -1
+
+
+def test_octolock_drop_counts_as_the_users_so_clear_body_stops_it():
+    teams, _, foe = _octolock_duel(foe_ability="clear-body")
+    _upkeep(teams, 1)
+    assert foe.stages["defense"] == 0
+
+
+def test_octolock_drop_counts_as_a_foes_so_mist_stops_it():
+    teams, _, foe = _octolock_duel()
+    foe.arena.sides[1]["mist"] = 5
+    _upkeep(teams, 1)
+    assert foe.stages["defense"] == 0
+
+
 def _syrup_duel(foe_ability=None):
-    arena = _Arena()
-    teams = (_Team((mon("사용자", ("normal",)), mon("교대", ("normal",))), arena=arena),
-             _Team((replace(mon("상대", ("normal",)), ability=foe_ability),), arena=arena, side=1))
-    arena.teams = teams
-    user, foe = teams[0].active, teams[1].active
-    hit(user, foe, SYRUP_BOMB, arena)
+    teams, user, foe = _teams(foe_ability)
+    hit(user, foe, SYRUP_BOMB, foe.arena)
     assert "syrup-bomb" in foe.volatiles
     return teams, user, foe
+
+
+def _octolock_duel(foe_ability=None):
+    teams, user, foe = _teams(foe_ability)
+    assert not resolve(user, foe, OCTOLOCK, foe.arena).failed and "octolock" in foe.volatiles
+    return teams, user, foe
+
+
+def _teams(foe_ability=None, foe_types=("normal",)):
+    arena = _Arena()
+    teams = (_Team((mon("사용자", ("normal",)), mon("교대", ("normal",))), arena=arena),
+             _Team((replace(mon("상대", foe_types), ability=foe_ability),), arena=arena, side=1))
+    arena.teams = teams
+    return teams, teams[0].active, teams[1].active
 
 
 def _upkeep(teams, turns):
