@@ -37,8 +37,9 @@ from ypoke.type_chart import effectiveness
 
 STAB_MULTIPLIER = 1.5
 STELLAR_TYPE = "stellar"
-# Terapagos' Stellar form never uses up its Stellar boost, so a Stellar move always gets it.
+# Terapagos' Stellar form never uses up its Stellar boost, so every move it uses gets it.
 STELLAR_STAB = 4915 / 4096
+STELLAR_OWN_STAB = 2.0
 CRITICAL_MULTIPLIER = 1.5
 DAMAGE_DIVISOR = 50
 LOWEST_ROLL = 0.85
@@ -1896,9 +1897,10 @@ def _expected_stab(attacker: _Fighter, move: Move) -> float:
 
 
 def _stab(attacker: _Fighter, move: Move) -> float:
-    if move.type == STELLAR_TYPE:
-        return STELLAR_STAB
-    if move.type not in attacker.combatant.types:
+    own = move.type in attacker.combatant.types
+    if attacker.form_id == tera_forms.STELLAR_FORM:
+        return STELLAR_OWN_STAB if own else STELLAR_STAB
+    if not own:
         return 1.0
     return hooks.ability(attacker, "modify_stab", default=STAB_MULTIPLIER)
 

@@ -394,6 +394,15 @@ def test_stellar_terapagos_casts_tera_starstorm_as_a_stellar_move_from_its_highe
     assert battle._stab(fighter, move) == (battle.STELLAR_STAB if form_id else battle.STAB_MULTIPLIER)
 
 
+@pytest.mark.parametrize(("form_id", "move_type", "stab"), [
+    (STELLAR_TERAPAGOS, "normal", 2.0), (STELLAR_TERAPAGOS, "ice", 4915 / 4096), (None, "normal", 1.5), (None, "ice", 1.0),
+])
+def test_stellar_terapagos_boosts_every_move_twice_on_its_own_type_and_a_fifth_on_any_other(form_id, move_type, stab):
+    fighter, _, _ = holder(None)
+    fighter.form_id = form_id
+    assert battle._stab(fighter, replace(TACKLE, type=move_type)) == stab
+
+
 def test_color_change_keeps_its_type_against_a_stellar_move():
     fighter, foe, arena = holder("color-change")
     foe.form_id = STELLAR_TERAPAGOS
