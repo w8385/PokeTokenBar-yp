@@ -48,7 +48,7 @@ BLOCKED_TAG = {
     "taunt": "😤도발 때문에 못 씀", "disable": "🚫사슬묶기로 못 씀", "torment": "😈트집 때문에 연달아 못 씀",
     "heal-block": "🚫회복봉인으로 못 씀", "imprison": "🔒봉인되어 못 씀", "powder": "💥분진이 터졌다",
     "flinch": "😖풀죽어서 못 움직임", "throat-chop": "🤐소리 기술을 못 씀", "recharge": "😮‍💨반동으로 못 움직임",
-    "lost-focus": "😵집중이 흐트러졌다", "shell-trap": "🐚트랩이 터지지 않았다",
+    "sky-drop": "🪂하늘에 붙잡혀 못 움직임", "lost-focus": "😵집중이 흐트러졌다", "shell-trap": "🐚트랩이 터지지 않았다",
     "magic-coat": "🪞매직코트로 되받아쳤다", "snatch": "🫳가로채기에 빼앗겼다",
 }
 RECOVERED_TAG = {"sleep": "💤깸", "freeze": "🧊풀림", "confusion": "💫풀림"}
@@ -58,6 +58,7 @@ FORM_CAPTION = {
     "blade": "블레이드폼", "core": "코어의모습", "complete": "퍼펙트폼", "busted": "탈이 벗겨진 모습",
     "noice": "나이스페이스", "ice-face": "아이스페이스", "gulping": "찌로꼬를 문 모습", "gorging": "피카츄를 문 모습",
     "hangry": "배고픈모양", "sunny": "태양의모습", "rainy": "빗방울의모습", "snowy": "설운의모습", "sunshine": "포지폼",
+    "pirouette": "스텝폼",
     "hero": "마이티폼", **{slug: f"{ITEM_NAMES[slug]} 모습" for slug in FORM_BOUND},
 }
 ITEM_EFFECT_TEXT = {
@@ -106,6 +107,7 @@ EFFECT_TEXT = {
     "chilly-reception": "❄️눈을 부르고 물러났다", "chilly-reception-dry": "🥶썰렁한 농담을 하고 물러났다",
     "mimic": "🪞상대의 기술을 따라 배웠다", "sketch": "✏️상대의 기술을 스케치했다", "transform": "🔄상대로 변신했다",
     "charge-turn": "⏳힘을 모으는 중", "flying": "🕊️하늘 높이 날아올랐다", "underground": "⛏️땅속으로 파고들었다",
+    "sky-drop": "🪂상대를 붙잡고 하늘 높이 날아올랐다",
     "underwater": "🌊물속으로 숨었다", "vanished": "👻모습을 감췄다", "bide": "😤참는 중",
     "delayed-hit": "🔮미래로 공격을 보냈다",
 }

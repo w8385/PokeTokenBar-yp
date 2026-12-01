@@ -1,6 +1,6 @@
 """Abilities that change their holder's form or type. A form ability acts only on the species it has forms for
 (`Combatant.forms`, from `abilities.FORMS`); the others retype any holder. `fighter` and `holder` are
-`battle._Fighter`s; a `hit` is a `battle.Hit`."""
+`battle._Fighter`s; a `hit` is a `battle.Hit`. Relic Song changes Meloetta's form the same way."""
 
 from dataclasses import replace
 
@@ -13,6 +13,7 @@ from ypoke.effects.two_turn import RELEASED
 FORM = "form"
 BASE = "base"
 MIMICRY = "mimicry"
+PIROUETTE = "pirouette"
 ITEM_TYPES = battle_data.args("moves", "item-type", "types")
 
 
@@ -293,6 +294,19 @@ class TeraformZero(Handler):
         if arena is not None:
             arena.terrain, arena.terrain_turns = None, 0
         return battle.AbilityEntry(side, fighter.combatant.name, name, effect="zero")
+
+
+@register("moves", "relic-song")
+class RelicSong(Handler):
+    """Once it hits past a Substitute, Meloetta switches between its Aria and Pirouette forms until it leaves; Sheer
+    Force stops it."""
+
+    by_id = True
+
+    def after_move_secondary_self(self, move, user, target, result):
+        if result.reached and user.hp > 0:
+            battle._announce(user, _turned(user, BASE if user.memory.get(FORM, BASE) == PIROUETTE else PIROUETTE))
+        return ()
 
 
 elsewhere("abilities", "combatants and battle._enter_forms: Terapagos enters in its Terastal form", "tera-shift")

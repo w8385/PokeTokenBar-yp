@@ -244,6 +244,8 @@ FOCUS_CASES = {
     "syrup-bomb": (((25, None, None, [903]),), ((143, None, None, [33]),)),
     "rage": (((56, None, None, [99]),), ((143, None, None, [33]),)),
     "stone-axe": (((900, None, None, [830]),), ((143, None, None, [33]),)),
+    "ceaseless-edge": (((903, None, None, [845]),), ((143, None, None, [33]),)),
+    "salt-cure": (((934, None, None, [864]),), ((143, None, None, [33]),)),
     "sappy-seed": (((1, None, None, [738]),), ((143, None, None, [33]),)),
     "assist": (((52, None, None, [274]), (25, None, None, [85])), ((143, None, None, [33]),)),
     "baton-pass": (((133, None, None, [14, 226, 33]), (143, None, None, [33])), ((143, None, None, [33]),)),

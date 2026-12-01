@@ -578,7 +578,8 @@ def _chipped_by(fighter: _Fighter, weather: str | None) -> bool:
     immune = WEATHER_CHIP_IMMUNE_TYPES.get(weather)
     return (immune is not None and not immune.intersection(fighter.combatant.types) and not _chip_free(fighter)
             and not hooks.ability(fighter, "blocks_weather_chip", weather, default=False)
-            and not hooks.item(fighter, "blocks_weather_chip", default=False))
+            and not hooks.item(fighter, "blocks_weather_chip", default=False)
+            and not any(_field(fighter, "blocks_weather_chip", fighter)))
 
 
 def _act(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: int | None, weather: _Weather,
@@ -1781,7 +1782,8 @@ def _accuracy_stages(attacker: _Fighter, defender: _Fighter, move: Move | None =
 
 def _dodges(attacker: _Fighter, defender: _Fighter, move: Move) -> bool:
     aimed = move.damaging or hooks.move(move, "targets_foe", default=False)
-    return aimed and _hidden(defender, move) == 0 and not _sure_hit(attacker, defender)
+    return (aimed and _hidden(defender, move) == 0 and not _sure_hit(attacker, defender)
+            and not hooks.move(move, "never_misses", attacker, default=False))
 
 
 def _hidden(defender: _Fighter, move: Move) -> float:
