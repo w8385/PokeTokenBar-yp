@@ -2,9 +2,10 @@
 sun and rain off its holder, and a Mega Sol mover's moves act in sun whatever the item. Accuracy reads the target's
 weather (Hurricane, Thunder, the three storms), power, type, healing and stages the user's (Solar Beam, Solar Blade,
 Weather Ball, Morning Sun, Synthesis, Moonlight, Growth), Hydro Steam's sun boost the user's and the Fire and Water
-boost the target's. Values are pinned to Showdown at `SHOWDOWN_COMMIT`."""
+boost the target's, and sun keeps the target from freezing. Values are pinned to Showdown at `SHOWDOWN_COMMIT`."""
 
 import pytest
+from attacks import first_seed
 from status_moves import put, resolve, weather
 from test_battle import mon
 
@@ -18,6 +19,7 @@ BLEAKWIND_STORM, WILDBOLT_STORM, SANDSEAR_STORM = from_data(846), from_data(847)
 SOLAR_BEAM, SOLAR_BLADE, WEATHER_BALL, HYDRO_STEAM = from_data(76), from_data(669), from_data(311), from_data(876)
 MORNING_SUN, SYNTHESIS, MOONLIGHT, GROWTH = from_data(234), from_data(235), from_data(236), from_data(74)
 STORMS = (BLEAKWIND_STORM, WILDBOLT_STORM, SANDSEAR_STORM)
+ICE_BEAM = from_data(58)
 
 
 def facing(kind=None, user_item=None, foe_item=None, user_ability=None):
@@ -139,6 +141,19 @@ def test_a_mega_sol_umbrella_holder_heals_two_thirds_in_rain():
 def test_hydro_steam_takes_its_sun_boost_from_the_users_weather(kind, user_item, foe_item, boost):
     user, foe, _ = facing(kind, user_item=user_item, foe_item=foe_item)
     assert battle._weather_boost(HYDRO_STEAM, kind, user, foe) == boost
+
+
+@pytest.mark.parametrize(("kind", "foe_item", "frozen"), [
+    (None, None, True), ("sun", None, False), ("sun", UMBRELLA, True), ("rain", None, True)])
+def test_sun_keeps_a_pokemon_from_freezing_unless_it_holds_an_umbrella(kind, foe_item, frozen):
+    seed = first_seed(lambda seed: freezes(None, None, seed))
+    assert freezes(kind, foe_item, seed) is frozen
+
+
+def freezes(kind, foe_item, seed):
+    user, foe, arena = facing(kind, foe_item=foe_item)
+    resolve(user, foe, ICE_BEAM, arena, seed=seed)
+    return foe.status == "freeze"
 
 
 @pytest.mark.parametrize(("item", "stages"), [(None, 2), (UMBRELLA, 1)])
