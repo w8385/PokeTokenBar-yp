@@ -316,11 +316,11 @@ def test_lash_out_doubles_after_a_stat_drop_this_turn(used, user_speed, expected
     assert _powers(used, move_power.LASH_OUT)[0] == expected
 
 
-def test_lash_out_ignores_an_intimidate_from_before_the_turn(used):
+def test_lash_out_counts_an_intimidate_on_entry_on_turn_1_only(used):
     user = mon("A", ("normal",), moves=(attack(move_power.LASH_OUT, "dark", 75),), speed=200)
     foe = replace(mon("B", ("normal",), moves=(TACKLE,), hp=255, defense=255, speed=100), ability="intimidate")
     simulate((user, foe), seed=0)
-    assert _powers(used, move_power.LASH_OUT)[0] == 75
+    assert _powers(used, move_power.LASH_OUT)[:2] == [150, 75]
 
 
 @pytest.mark.parametrize("move_id", [move_power.STOMPING_TANTRUM, move_power.TEMPER_FLARE])
