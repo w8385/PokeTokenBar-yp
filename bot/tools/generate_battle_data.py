@@ -58,7 +58,7 @@ HELD_CATEGORIES = (
 APP_ITEMS = (
     "shiny-charm", "auspicious-armor", "galarica-cuff", "galarica-wreath", "scroll-of-darkness", "scroll-of-waters",
     "ability-capsule", "ability-patch", "bottle-cap", "gold-bottle-cap", "reveal-glass", "dna-splicers",
-    "reins-of-unity",
+    "reins-of-unity", "prison-bottle",
 )
 INERT_ITEM_CATEGORIES = {
     "z-crystals": "Z-Crystal: Z-Moves are not in this format",
