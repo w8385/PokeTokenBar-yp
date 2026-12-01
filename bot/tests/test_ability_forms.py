@@ -142,7 +142,7 @@ def test_a_hit_endured_at_one_hp_neither_drains_nor_recoils(move):
     assert fighter.hp == 1 and foe.hp == foe.max_hp // 2
 
 
-@pytest.mark.parametrize(("move", "share"), [(GIGA_DRAIN, lambda doll: doll // 2),
+@pytest.mark.parametrize(("move", "share"), [(GIGA_DRAIN, lambda doll: (doll + 1) // 2),
                                              (DOUBLE_EDGE, lambda doll: -(doll * 33 // 100))])
 def test_drain_and_recoil_count_what_a_substitute_took_up_to_its_hp(move, share):
     fighter, foe, arena = holder(None)

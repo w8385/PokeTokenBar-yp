@@ -1058,7 +1058,7 @@ def _recoil_or_drain(turn: int, side: int, attacker: _Fighter, defender: _Fighte
         attacker.hp = max(0, attacker.hp - max(1, dealt * -move.drain // 100))
         recoil = True
     elif drained:
-        healed = max(1, dealt * move.drain // 100)
+        healed = max(1, (dealt * move.drain + 50) // 100)
         healed = hooks.item(attacker, "modify_drain", healed, default=healed)
         if hooks.ability(defender, "inverts_drain", default=False):
             drained = False

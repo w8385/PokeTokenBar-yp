@@ -418,8 +418,8 @@ Action turn=2 side=1 attacker='P554' defender='P39' move='달려들기' changes=
 Action turn=3 side=1 attacker='P554' defender='P39' move='달려들기' changes=(Change(side=0, pokemon='P39', kind='speed', stages=-1),) defender_hp=51 attacker_hp=14 move_id=884
 Action turn=3 side=0 attacker='P39' defender='P554' move='드레인키스' multiplier=2.0 defender_hp=0 knockout=True drained=True attacker_hp=60 move_id=577
 SendOut turn=3 side=1 pokemon='P682' member=1
-Action turn=4 side=1 attacker='P682' defender='P39' move='악의파동' defender_hp=44 move_id=399
-Action turn=4 side=0 attacker='P39' defender='P682' move='' blocked='flinch' attacker_hp=44
+Action turn=4 side=1 attacker='P682' defender='P39' move='악의파동' defender_hp=45 move_id=399
+Action turn=4 side=0 attacker='P39' defender='P682' move='' blocked='flinch' attacker_hp=45
 Action turn=5 side=1 attacker='P682' defender='P39' move='악의파동' defender_hp=31 move_id=399
 Action turn=5 side=0 attacker='P39' defender='P682' move='' blocked='flinch' attacker_hp=31
 Action turn=6 side=1 attacker='P682' defender='P39' move='악의파동' defender_hp=16 move_id=399
@@ -1625,7 +1625,7 @@ Action turn=9 side=0 attacker='P913' defender='P984' move='사이코웨이브' d
 Action turn=10 side=1 attacker='P984' defender='P913' move='휘적휘적포' multiplier=0.5 defender_hp=44 drained=True attacker_hp=46 move_id=902
 Action turn=10 side=0 attacker='P913' defender='P984' move='사이코웨이브' defender_hp=21 attacker_hp=44 move_id=149
 ItemEffect turn=10 side=1 pokemon='P984' item='liechi-berry' effect='eaten' changes=(Change(side=1, pokemon='P984', kind='attack', stages=1),)
-Action turn=11 side=1 attacker='P984' defender='P913' move='휘적휘적포' multiplier=0.5 defender_hp=25 drained=True attacker_hp=28 move_id=902
+Action turn=11 side=1 attacker='P984' defender='P913' move='휘적휘적포' multiplier=0.5 defender_hp=25 drained=True attacker_hp=29 move_id=902
 Action turn=11 side=0 attacker='P913' defender='P984' move='사이코웨이브' defender_hp=0 knockout=True attacker_hp=25 move_id=149
 SendOut turn=11 side=1 pokemon='P913' member=2
 Action turn=12 side=0 attacker='P913' defender='P913' move='화염탄' multiplier=2.0 defender_hp=52 attacker_hp=25 move_id=545
@@ -1988,14 +1988,14 @@ Action turn=21 side=1 attacker='P1012' defender='P960' move='전격부리' defen
 Action turn=21 side=0 attacker='P960' defender='P1012' move='열사의대지' multiplier=0.5 changes=(Change(side=1, pokemon='P1012', kind='burn', stages=0),) defender_hp=96 attacker_hp=21 move_id=815
 StatusDamage turn=21 side=1 pokemon='P1012' hp=90 fainted=False
 Action turn=22 side=1 attacker='P1012' defender='P960' move='휘적휘적포' defender_hp=0 knockout=True drained=True attacker_hp=99 move_id=902
-StatusDamage turn=22 side=1 pokemon='P1012' hp=93 fainted=False
+StatusDamage turn=22 side=1 pokemon='P1012' hp=94 fainted=False
 SendOut turn=22 side=0 pokemon='P381' member=2
 Action turn=23 side=0 attacker='P381' defender='P1012' move='그림자꿰매기' multiplier=2.0 defender_hp=68 move_id=662
-Action turn=23 side=1 attacker='P1012' defender='P381' move='휘적휘적포' defender_hp=46 drained=True attacker_hp=73 defender_item='rowap-berry' move_id=902
-StatusDamage turn=23 side=1 pokemon='P1012' hp=67 fainted=False
-Action turn=24 side=0 attacker='P381' defender='P1012' move='그림자꿰매기' multiplier=2.0 defender_hp=39 attacker_hp=46 move_id=662
-Action turn=24 side=1 attacker='P1012' defender='P381' move='휘적휘적포' defender_hp=0 knockout=True drained=True attacker_hp=55 move_id=902
-result winner=1 turns=24 remaining=((0, 0, 0), (0, 0, 55, None)) statuses=((None, None, None), (None, 'burn', 'burn', None))
+Action turn=23 side=1 attacker='P1012' defender='P381' move='휘적휘적포' defender_hp=46 drained=True attacker_hp=74 defender_item='rowap-berry' move_id=902
+StatusDamage turn=23 side=1 pokemon='P1012' hp=68 fainted=False
+Action turn=24 side=0 attacker='P381' defender='P1012' move='그림자꿰매기' multiplier=2.0 defender_hp=41 attacker_hp=46 move_id=662
+Action turn=24 side=1 attacker='P1012' defender='P381' move='휘적휘적포' defender_hp=0 knockout=True drained=True attacker_hp=56 move_id=902
+result winner=1 turns=24 remaining=((0, 0, 0), (0, 0, 56, None)) statuses=((None, None, None), (None, 'burn', 'burn', None))
 ## pvp 73
 side=0 P628 Lv50 ('steel', 'poison') item=shuca-berry ability=magic-guard nature=None moves=[35, 37, 909, 813] mega=None
 side=0 P127 Lv50 ('fire', 'psychic') item=silk-scarf ability=mega-sol nature=quiet moves=[48, 49, 304, 250] mega=None

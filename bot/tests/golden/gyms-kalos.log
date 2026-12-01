@@ -1731,12 +1731,12 @@ Action turn=12 side=0 attacker='P379' defender='P717' move='플레어드라이�
 Action turn=12 side=1 attacker='P717' defender='P379' move='악의파동' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=50 attacker_item='life-orb' move_id=399
 WeatherDamage turn=12 side=1 pokemon='P717' hp=44 fainted=False weather='sandstorm'
 SendOut turn=12 side=0 pokemon='P668' member=4
-Action turn=13 side=1 attacker='P717' defender='P668' move='데스윙' defender_hp=80 drained=True attacker_hp=46 attacker_item='life-orb' move_id=613
-Action turn=13 side=0 attacker='P668' defender='P717' move='아가미물기' defender_hp=24 attacker_hp=80 move_id=755
+Action turn=13 side=1 attacker='P717' defender='P668' move='데스윙' defender_hp=80 drained=True attacker_hp=47 attacker_item='life-orb' move_id=613
+Action turn=13 side=0 attacker='P668' defender='P717' move='아가미물기' defender_hp=25 attacker_hp=80 move_id=755
 WeatherDamage turn=13 side=0 pokemon='P668' hp=74 fainted=False weather='sandstorm'
-WeatherDamage turn=13 side=1 pokemon='P717' hp=18 fainted=False weather='sandstorm'
+WeatherDamage turn=13 side=1 pokemon='P717' hp=19 fainted=False weather='sandstorm'
 WeatherEnd turn=13 weather='sandstorm'
-Action turn=14 side=1 attacker='P717' defender='P668' move='데스윙' defender_hp=56 drained=True attacker_hp=19 attacker_item='life-orb' move_id=613
+Action turn=14 side=1 attacker='P717' defender='P668' move='데스윙' defender_hp=56 drained=True attacker_hp=21 attacker_item='life-orb' move_id=613
 Action turn=14 side=0 attacker='P668' defender='P717' move='아가미물기' defender_hp=0 knockout=True attacker_hp=56 move_id=755
 SendOut turn=14 side=1 pokemon='P716' member=5
 Action turn=15 side=1 attacker='P716' defender='P668' move='10만볼트' multiplier=2.0 defender_hp=11 move_id=85
@@ -1757,4 +1757,4 @@ Action turn=21 side=1 attacker='P658' defender='P955' move='파도타기' multip
 Action turn=21 side=0 attacker='P955' defender='P658' move='다크엔드' missed=True attacker_hp=16 move_id=10007
 Action turn=22 side=1 attacker='P658' defender='P955' move='파도타기' multiplier=2.0 defender_hp=0 knockout=True move_id=57
 result winner=1 turns=22 remaining=((0, 0, 0, 0, 0, 0), (100, 0, 0, 0, 0, 0, None, None)) statuses=((None, None, None, None, None, 'paralysis'), (None, None, None, None, None, None, None, None))
-won=False carry=null body=15093cfa019490845063580ab75cc6179e8e931e447ee1aa2566b27cd534fc08
+won=False carry=null body=4b7164f2dd8465909895402c39870de5fb44bf1e6141bbe36ba461ea139dbe7b

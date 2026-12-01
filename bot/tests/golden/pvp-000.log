@@ -1490,7 +1490,7 @@ SendOut turn=16 side=0 pokemon='P853' member=4
 SendOut turn=16 side=1 pokemon='P384' member=3
 MegaEvolution turn=17 side=1 pokemon='P384' ability='철가시' form_id=10079
 Action turn=17 side=1 attacker='P384' defender='P853' move='히트스탬프' multiplier=2.0 defender_hp=12 move_id=535
-Action turn=17 side=0 attacker='P853' defender='P384' move='드레인펀치' multiplier=0.5 defender_hp=94 drained=True attacker_hp=3 ability='iron-barbs' move_id=409
+Action turn=17 side=0 attacker='P853' defender='P384' move='드레인펀치' multiplier=0.5 defender_hp=94 drained=True attacker_hp=4 ability='iron-barbs' move_id=409
 Action turn=18 side=1 attacker='P384' defender='P853' move='히트스탬프' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=94 move_id=535
 SendOut turn=18 side=0 pokemon='P787' member=5
 Action turn=19 side=1 attacker='P384' defender='P787' move='화룡점정' multiplier=2.0 critical=True changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=94 move_id=620
@@ -1918,19 +1918,19 @@ WeatherEnd turn=8 weather='rain'
 Action turn=9 side=1 attacker='P339' defender='P999' move='10만볼트' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=80 move_id=85
 SendOut turn=9 side=0 pokemon='P221' member=2
 Action turn=10 side=1 attacker='P339' defender='P221' move='10만볼트' multiplier=2.0 defender_hp=72 attacker_hp=80 move_id=85
-Action turn=10 side=0 attacker='P221' defender='P339' move='우드혼' defender_hp=54 drained=True attacker_hp=84 move_id=532
+Action turn=10 side=0 attacker='P221' defender='P339' move='우드혼' defender_hp=54 drained=True attacker_hp=85 move_id=532
 Action turn=11 side=1 attacker='P339' defender='P221' move='10만볼트' multiplier=2.0 defender_hp=57 attacker_hp=54 move_id=85
-Action turn=11 side=0 attacker='P221' defender='P339' move='우드혼' critical=True defender_hp=16 drained=True attacker_hp=75 move_id=532
-Action turn=12 side=1 attacker='P339' defender='P221' move='자폭' defender_hp=39 attacker_fainted=True attacker_hp=0 move_id=120
+Action turn=11 side=0 attacker='P221' defender='P339' move='우드혼' critical=True defender_hp=16 drained=True attacker_hp=76 move_id=532
+Action turn=12 side=1 attacker='P339' defender='P221' move='자폭' defender_hp=40 attacker_fainted=True attacker_hp=0 move_id=120
 SendOut turn=12 side=1 pokemon='P99' member=2
-Action turn=13 side=0 attacker='P221' defender='P99' move='구슬던지기' missed=True attacker_hp=39 move_id=140
-Action turn=13 side=1 attacker='P99' defender='P221' move='전자포' missed=True multiplier=2.0 defender_hp=39 move_id=192
-Action turn=14 side=1 attacker='P99' defender='P221' move='전자포' missed=True multiplier=2.0 defender_hp=39 move_id=192
-Action turn=14 side=0 attacker='P221' defender='P99' move='구슬던지기' defender_hp=86 hits=2 attacker_hp=39 move_id=140
-Action turn=15 side=1 attacker='P99' defender='P221' move='전자포' missed=True multiplier=2.0 defender_hp=39 attacker_hp=86 move_id=192
-Action turn=15 side=0 attacker='P221' defender='P99' move='구슬던지기' defender_hp=73 hits=2 attacker_hp=39 move_id=140
-Action turn=16 side=1 attacker='P99' defender='P221' move='전자포' missed=True multiplier=2.0 defender_hp=39 attacker_hp=73 move_id=192
-Action turn=16 side=0 attacker='P221' defender='P99' move='구슬던지기' missed=True defender_hp=73 attacker_hp=39 move_id=140
+Action turn=13 side=0 attacker='P221' defender='P99' move='구슬던지기' missed=True attacker_hp=40 move_id=140
+Action turn=13 side=1 attacker='P99' defender='P221' move='전자포' missed=True multiplier=2.0 defender_hp=40 move_id=192
+Action turn=14 side=1 attacker='P99' defender='P221' move='전자포' missed=True multiplier=2.0 defender_hp=40 move_id=192
+Action turn=14 side=0 attacker='P221' defender='P99' move='구슬던지기' defender_hp=86 hits=2 attacker_hp=40 move_id=140
+Action turn=15 side=1 attacker='P99' defender='P221' move='전자포' missed=True multiplier=2.0 defender_hp=40 attacker_hp=86 move_id=192
+Action turn=15 side=0 attacker='P221' defender='P99' move='구슬던지기' defender_hp=73 hits=2 attacker_hp=40 move_id=140
+Action turn=16 side=1 attacker='P99' defender='P221' move='전자포' missed=True multiplier=2.0 defender_hp=40 attacker_hp=73 move_id=192
+Action turn=16 side=0 attacker='P221' defender='P99' move='구슬던지기' missed=True defender_hp=73 attacker_hp=40 move_id=140
 Action turn=17 side=1 attacker='P99' defender='P221' move='전자포' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=73 move_id=192
 result winner=1 turns=17 remaining=((0, 0, 0), (0, 0, 73)) statuses=((None, None, None), ('paralysis', None, None))
 ## pvp 33
