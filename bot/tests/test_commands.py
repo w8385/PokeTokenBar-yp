@@ -29,6 +29,7 @@ from ypoke.commands import (
 )
 from ypoke.battle import simulate
 from ypoke.store import Record, Store
+from ypoke.upload_server import MAX_PARTY_SIZE
 
 SPECIES = {
     25: {"name_ko": "피카츄", "types": ["electric"],
@@ -57,6 +58,7 @@ MOVES = {
     7: [move(33, "몸통박치기", "normal", 40, 1, "physical"), move(55, "물대포", "water", 40, 3)],
 }
 WILD_MOVES = [move(1, "막치기", "normal", 40, 1, "physical")]
+SEED = 99
 # Six species that fight like Pikachu and six like Squirtle: a lineup takes one Pokémon per species.
 PIKACHU_LIKE = {25: "피카츄", 26: "라이츄", 172: "피츄", 417: "파치리스", 587: "에몽가", 702: "데덴네"}
 SQUIRTLE_LIKE = {7: "꼬부기", 8: "어니부기", 9: "거북왕", 54: "고라파덕", 60: "발챙이", 118: "콘치"}
@@ -91,7 +93,8 @@ def store(tmp_path):
 
 
 def handler(store, fail=False, public_url=None, now=lambda: NOW, pokeapi=None):
-    return CommandHandler(store, pokeapi or FakePokeAPI(fail), public_url, now=now, bot_user_id="UBOT")
+    return CommandHandler(store, pokeapi or FakePokeAPI(fail), public_url, now=now, bot_user_id="UBOT",
+                          new_seed=lambda: SEED)
 
 
 def member(pokemon_id, level):
@@ -557,13 +560,12 @@ def test_when_neither_side_has_uploaded_both_get_a_dm_and_only_the_challenger_is
     assert len(handler(store).run_pending("UB")) == 1
 
 
-def test_practice_without_an_upload_waits_and_runs_on_the_first_upload(store, monkeypatch):
+def test_practice_without_an_upload_waits_and_runs_on_the_first_upload(store):
     reply = handler(store).handle("UA", "<@UBOT>", BATTLE_COMMAND, CHANNEL)
     assert not reply.in_channel
     [dm] = reply.direct_messages
     assert dm.blocks[0]["text"]["text"] == "<@UBOT>과(와)의 대결이 기다리고 있어요."
     upload(store, "UA", 25, 42)
-    monkeypatch.setattr("ypoke.commands.secrets.randbits", lambda bits: 1234)
     [delivery] = handler(store).run_pending("UA")
     assert delivery.reply.summary.endswith(" · 연습 대결")
     assert store.records_since(datetime(2000, 1, 1, tzinfo=UTC)) == {}
@@ -716,9 +718,8 @@ def test_ranking_shows_top_ten(store):
     (BATTLE_COMMAND, "<@UBOT|ypoke>", False),
     (None, "<@UBOT> 대결", True),
 ])
-def test_bot_battle_is_practice_and_writes_nothing(store, monkeypatch, command, text, mention):
+def test_bot_battle_is_practice_and_writes_nothing(store, command, text, mention):
     upload(store, "UA", 25, 42)
-    monkeypatch.setattr("ypoke.commands.secrets.randbits", lambda bits: 1234)
     pokeapi = FakePokeAPI()
     bot = handler(store, pokeapi=pokeapi)
     reply = bot.handle_mention("UA", text) if mention else bot.handle("UA", text, command)
@@ -726,7 +727,7 @@ def test_bot_battle_is_practice_and_writes_nothing(store, monkeypatch, command, 
     assert re.fullmatch(r"🏆 <@\w+> 승 · 1:1 · \d+턴 · 연습 대결", reply.summary)
     assert lineups(reply)[1][0].startswith("야생몬 Lv42")
     assert reply.card.columns[1].startswith("🔴 *<@UBOT>*")
-    assert bot_entry(1234, 1)[0] in pokeapi.requested
+    assert bot_entry(SEED, 1)[0] in pokeapi.requested
     assert store.record("UA") == Record(0, 0)
     assert store.records_since(datetime(2000, 1, 1, tzinfo=UTC)) == {}
 
@@ -817,14 +818,17 @@ def test_bot_entry_is_seeded_distinct_and_spans_the_national_dex():
     assert len({entry[0] for entry in picks}) > 250
 
 
-def test_bot_practice_brings_as_many_random_pokemon_as_the_challenger_at_each_level(store, monkeypatch):
+def test_the_fixed_seed_never_draws_a_species_the_fake_names_so_the_bot_side_stays_wild():
+    assert all(set(bot_entry(SEED, size)).isdisjoint(SPECIES) for size in range(1, MAX_PARTY_SIZE + 1))
+
+
+def test_bot_practice_brings_as_many_random_pokemon_as_the_challenger_at_each_level(store):
     store.issue_token("UA")
     store.save_party("UA", [member(25, 42), member(7, 10), member(26, 70), member(8, 99)])
-    monkeypatch.setattr("ypoke.commands.secrets.randbits", lambda bits: 99)
     pokeapi = FakePokeAPI()
     reply = handler(store, pokeapi=pokeapi).handle("UA", "<@UBOT> 3", BATTLE_COMMAND)
     assert [len(side) for side in lineups(reply)] == [3, 3]
     assert lineups(reply)[0][0].startswith("피카츄 Lv42")
     assert [line.split()[0:2] for line in lineups(reply)[1]][0] == ["야생몬", "Lv42"]
-    assert set(bot_entry(99, 3)) <= set(pokeapi.requested)
+    assert set(bot_entry(SEED, 3)) <= set(pokeapi.requested)
     assert store.record("UA") == Record(0, 0)

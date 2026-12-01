@@ -1,3 +1,4 @@
+import secrets
 import threading
 import time
 
@@ -5,11 +6,17 @@ import pytest
 from fixed_clock import fixed_now
 
 THREAD_BUDGET = 10
+PINNED_SEED = 7
 
 
 @pytest.fixture
 def clock():
     return fixed_now
+
+
+@pytest.fixture(autouse=True)
+def every_default_seed_is_pinned(monkeypatch):
+    monkeypatch.setattr(secrets, "randbits", lambda bits: PINNED_SEED)
 
 
 @pytest.fixture(autouse=True)
