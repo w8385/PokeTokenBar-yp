@@ -21,15 +21,46 @@ class StatSource(Handler):
 
 @register("moves", "best-category")
 class BestCategory(Handler):
-    """Shell Side Arm hits physically when the user's Attack over the target's Defense beats its Special Attack over
-    Special Defense."""
+    """Shell Side Arm is physical, and then makes contact, when Showdown's damage estimate from the user's Attack and
+    the target's Defense beats the special one, and on a tie half the time; Photon Geyser (`args.user_only`) when the
+    user's Attack beats its Special Attack. Stats count their stages but no item or ability. A use takes its class in
+    `category`; the chooser's estimate calls a tie special."""
 
     by_id = True
 
+    def category(self, move, user, target, rng):
+        return self._physical(move, user, target, lambda: rng.random() < 0.5)
+
     def stat_source(self, move, user, target, weather):
-        physical = (user.stat("attack", weather) / max(1, target.stat("defense", weather))
-                    > user.stat("special_attack", weather) / max(1, target.stat("special_defense", weather)))
-        return user, *battle.STAT_PAIRS[physical]
+        return user, *battle.STAT_PAIRS[move.physical or self._physical(move, user, target, lambda: False)]
+
+    def contact(self, move, user):
+        return move.physical and not arg(move, "user_only", False)
+
+    def _physical(self, move, user, target, tie) -> bool:
+        if arg(move, "user_only", False):
+            return _staged(user, "attack") > _staged(user, "special_attack")
+        return _beats(move, user, target, tie)
+
+
+def _beats(move, user, target, tie) -> bool:
+    physical = _estimate(move, user, target, "attack", "defense")
+    special = _estimate(move, user, target, "special_attack", "special_defense")
+    return physical > special or physical == special and tie()
+
+
+def _estimate(move, user, target, attack: str, defense: str) -> int:
+    level = 2 * user.combatant.level // 5 + 2
+    return level * move.power * _staged(user, attack) // max(1, _staged(target, defense)) // 50
+
+
+def _staged(fighter, key: str) -> int:
+    """Showdown's getStat(key, unboosted=false, unmodified=true): under Wonder Room the stat keeps its own value but
+    takes the other defense's stage."""
+    raw = fighter.stats[key]
+    stage = fighter.stages[next(iter(battle._field(fighter, "swaps_stat", key)), key)]
+    multiplier = (2 + abs(stage)) / 2
+    return int(raw * multiplier) if stage >= 0 else int(raw / multiplier)
 
 
 @register("moves", "ignores-stages")

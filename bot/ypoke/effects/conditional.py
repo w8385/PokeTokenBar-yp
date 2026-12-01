@@ -4,12 +4,13 @@ move chooser runs before this turn's picks, so there `target.choice` is the foe'
 that judges a hit taken this turn does so in `use`, and `wasted` is the chooser's guess at it. `user` and `target`
 are `battle._Fighter`s."""
 
-from ypoke import battle
+from ypoke import battle, move_power
 from ypoke.effects import Handler, register
 from ypoke.effects.stats import arg
+from ypoke.effects.two_turn import RECHARGE_TURNS
 
-GLAIVE_RUSH_TURNS = 2
 GLAIVE_RUSH_DAMAGE = 2.0
+ME_FIRST = 382
 
 
 class Condition(Handler):
@@ -18,20 +19,25 @@ class Condition(Handler):
 
 @register("moves", "first-turn")
 class FirstTurn(Condition):
-    """Fake Out and First Impression: only before the user used any move since it came in."""
+    """Fake Out and First Impression: only on the user's first turn since it came in, even if it could not move on an
+    earlier one (Showdown's activeMoveActions)."""
 
     def fails(self, move, user, target):
-        return user.last_used is not None
+        return user.last_used is not None or user.arena is not None and user.arena.turn > user.entered_turn + 1
 
 
 @register("moves", "foe-attacking")
 class FoeAttacking(Condition):
-    """Sucker Punch and Thunderclap: only against a target that is about to use a damaging move; Upper Hand
-    (`args.priority`) also needs that move to have raised priority."""
+    """Sucker Punch and Thunderclap: only against a target that is about to use a damaging move or Me First; Upper
+    Hand (`args.priority`) needs a damaging move with raised priority. A target that must recharge uses no move."""
 
     def fails(self, move, user, target):
+        if target.acted or recharging(target):
+            return True
         picked = picked_move(target)
-        return target.acted or not picked.damaging or (arg(move, "priority", False) and picked.priority <= 0)
+        if arg(move, "priority", False):
+            return not picked.damaging or picked.priority <= 0
+        return not picked.damaging and picked.id != ME_FIRST
 
 
 @register("moves", "focus-punch")
@@ -42,7 +48,7 @@ class FocusPunch(Condition):
         return {"failed": True, "blocked": "lost-focus"} if user.hit_by_foe else None
 
     def wasted(self, move, user, target):
-        return "substitute" not in user.volatiles and picked_move(target).damaging
+        return "substitute" not in user.volatiles and not recharging(target) and picked_move(target).damaging
 
 
 @register("moves", "shell-trap")
@@ -54,18 +60,18 @@ class ShellTrap(Condition):
 
     def wasted(self, move, user, target):
         picked = picked_move(target)
-        return not (picked.damaging and picked.physical)
+        return recharging(target) or not (picked.damaging and picked.physical)
 
 
 @register("moves", "beak-blast")
 class BeakBlast(Condition):
-    """Burns a foe whose contact hit struck the user this turn before the beak went off."""
+    """Burns each foe whose contact hit strikes the user this turn before the beak goes off, even when the user then
+    cannot move."""
 
-    def after_move(self, move, user, target, result):
-        if (user.hurt is None or not user.hurt.contact or target.hp == 0 or not battle._open_to("burn", target, True)
-                or battle._blocks_ailment(target, "burn")):
+    def contact_taken(self, move, user, attacker):
+        if user.acted or not battle._open_to("burn", attacker, True) or battle._blocks_ailment(attacker, "burn"):
             return ()
-        return (battle._inflict("burn", target, target.side, None, user),)
+        return (battle._inflict("burn", attacker, attacker.side, None, user),)
 
 
 @register("moves", "last-resort")
@@ -95,10 +101,10 @@ class SharesType(Condition):
 
 @register("moves", "target-item")
 class TargetItem(Condition):
-    """Poltergeist: only on a target holding an item."""
+    """Poltergeist: only on a target holding an item, one the battle does not model too."""
 
     def fails(self, move, user, target):
-        return target.item is None
+        return not move_power.holds_item(target)
 
 
 @register("moves", "target-asleep")
@@ -130,10 +136,11 @@ class NoRepeat(Condition):
 
 @register("moves", "glaive-rush")
 class GlaiveRush(Condition):
-    """Once it hits, moves on the user never miss and deal double damage through the end of the next turn."""
+    """Once it hits, moves on the user never miss and deal double damage until the user tries its next move, or the
+    end of the next turn when it gets none. The state holds the turn it hit."""
 
     def after_move(self, move, user, target, result):
-        user.volatiles[self.key] = GLAIVE_RUSH_TURNS
+        user.volatiles[self.key] = _turn(user)
         return ()
 
     def sure_hit(self, name, attacker):
@@ -142,12 +149,24 @@ class GlaiveRush(Condition):
     def takes_more(self, name, attacker):
         return GLAIVE_RUSH_DAMAGE
 
+    def after_own_move(self, name, holder, move):
+        if _turn(holder) > holder.volatiles[name]:
+            del holder.volatiles[name]
+
     def volatile_end(self, name, fighter, side, turn, rng):
-        fighter.volatiles[name] -= 1
-        if not fighter.volatiles[name]:
+        if turn > fighter.volatiles[name]:
             del fighter.volatiles[name]
+
+
+def recharging(fighter) -> bool:
+    """It rests this turn after Hyper Beam (Showdown's mustrecharge)."""
+    return 0 < fighter.volatiles.get("recharge", 0) < RECHARGE_TURNS
 
 
 def picked_move(fighter):
     """The move `fighter` picked: this turn's once the turn is under way, the last turn's while moves are chosen."""
     return battle.STRUGGLE if fighter.choice is None else fighter.combatant.moves[fighter.choice]
+
+
+def _turn(fighter) -> int:
+    return fighter.arena.turn if fighter.arena is not None else 0

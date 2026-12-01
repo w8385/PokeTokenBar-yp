@@ -148,6 +148,10 @@ HOOKS = {
     "ignores_burn": "ability, move: a burn does not halve the user's Attack",
     "base_power": "move: the move's power in this battle state",
     "draws": "move: draws what its hits use once it lands, before `fixed_damage` and the hits (Magnitude)",
+    "contact": "move: it touches the target this use although its data has no contact flag (Shell Side Arm when "
+               "physical)",
+    "category": "move: True or False makes this use physical or special, whatever its data says (Shell Side Arm, "
+                "Photon Geyser; Showdown's onModifyMove); drawn once as its user tries it",
     "fixed_damage": "move: the damage each hit deals, with no roll, critical hit or modifier (Seismic Toss); the "
                     "mean when the rng is None",
     "stat_source": "move: the Pokémon whose attack stat it uses and the stats, in place of the user's and its class's "
@@ -236,6 +240,10 @@ HOOKS = {
                       "(Showdown's onAfterMove and onMoveAborted: Charge ends)",
     "after_sub_damage": "move, item: acts when a hit landed on the target's Substitute (Showdown's onAfterSubDamage: "
                         "Rapid Spin, Air Balloon)",
+    "contact_taken": "move: the move its holder picked this turn answers each contact hit on the holder itself, before "
+                     "the hit's added effects (Beak Blast); returns the changes",
+    "tries": "move: acts as its user tries it, after PP and before it can fail or miss (Showdown's onTryMove: "
+             "Echoed Voice)",
     "pays_hp": "move: its user pays HP once the move is used, hit or miss (Steel Beam); returns the change",
     "faints_user":"move: its user faints once it is used",
     "prevents_self_ko": "ability: a foe's self-KO move fails on its holder and does not faint its user (Damp)",
