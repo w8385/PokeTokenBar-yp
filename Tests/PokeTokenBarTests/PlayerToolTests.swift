@@ -106,6 +106,7 @@ final class PlayerToolTests: XCTestCase {
         (.revealGlass, 905, ["therian", "incarnate"]),
         (.dnaSplicers, 646, ["black", "white", "normal"]),
         (.reinsOfUnity, 898, ["ice", "shadow", "normal"]),
+        (.prisonBottle, 720, ["unbound", "confined"]),
     ]
 
     func testEachFormToolTogglesEveryFormAndTheUploadCarriesTheFormPokemonID() async throws {
@@ -158,7 +159,7 @@ final class PlayerToolTests: XCTestCase {
         let prices: [ItemKind: Int] = [
             .abilityCapsule: 5_000_000, .abilityPatch: 20_000_000, .bottleCap: 5_000_000,
             .goldBottleCap: 30_000_000, .revealGlass: 15_000_000, .dnaSplicers: 15_000_000,
-            .reinsOfUnity: 15_000_000, .mint: 2_000_000,
+            .reinsOfUnity: 15_000_000, .prisonBottle: 15_000_000, .mint: 2_000_000,
         ]
         let s = try await store([], inventory: [:], species: [])
         for (kind, price) in prices {
@@ -171,7 +172,7 @@ final class PlayerToolTests: XCTestCase {
 
     func testKeyItemsAreBoughtOnceAndConsumablesStack() async throws {
         let s = try await store([], inventory: [:], species: [])
-        for tool in [ItemKind.revealGlass, .dnaSplicers, .reinsOfUnity] {
+        for tool in [ItemKind.revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle] {
             XCTAssertTrue(tool.isKeyItem)
             XCTAssertEqual(s.maxBuyCount(tool), 1)
             XCTAssertTrue(s.buy(tool))

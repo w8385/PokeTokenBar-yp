@@ -35,6 +35,7 @@ enum FormTool {
         case .revealGlass: [641, 642, 645, 905]
         case .dnaSplicers: [646]
         case .reinsOfUnity: [898]
+        case .prisonBottle: [720]
         default: nil
         }
     }
@@ -58,6 +59,7 @@ extension ItemKind {
         case .revealGlass: "reveal-glass"
         case .dnaSplicers: "dna-splicers"
         case .reinsOfUnity: "reins-of-unity"
+        case .prisonBottle: "prison-bottle"
         case .mirrorHerb: "mirror-herb"
         default: nil
         }
@@ -115,6 +117,7 @@ struct FormBattleData: Sendable, Equatable {
         10020: .init(["electric", "flying"], [79, 105, 70, 145, 80, 101], ability: "volt-absorb"),
         10021: .init(["ground", "flying"], [89, 145, 90, 105, 80, 91], ability: "intimidate"),
         10249: .init(["fairy", "flying"], [74, 115, 110, 135, 100, 46], ability: "overcoat"),
+        10086: .init(["psychic", "dark"], [80, 160, 60, 170, 130, 80], ability: "magician"),
         10022: .init(["dragon", "ice"], [125, 170, 100, 120, 90, 95], ability: "teravolt"),
         10023: .init(["dragon", "ice"], [125, 120, 90, 170, 100, 95], ability: "turboblaze"),
         10191: .init(["fighting", "water"], [100, 130, 100, 63, 60, 97], ability: "unseen-fist"),

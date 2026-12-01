@@ -219,7 +219,7 @@ enum RemoteTrain {
               Set(machine).isSubset(of: moves), Set(egg).isSubset(of: moves) else { return Reason.invalid }
         guard Set(machine).isSubset(of: MachineMove.ownedIDs(in: store.state.inventory)) else { return Reason.noMachine }
         guard egg.isEmpty || individual.profile.mirrorHerb == true else { return Reason.noHerb }
-        let current = battleEntry.moveChoices[payload.id].flatMap { $0.pokemonID == payload.pokemonID ? $0 : nil }
+        let current = battleEntry.moveChoices[payload.id]?.carried(to: payload.pokemonID)
         let next = moves.isEmpty ? nil : MoveChoice(pokemonID: payload.pokemonID, moves: moves, machine: machine)
         guard next != current else { return Reason.unchanged }
         battleEntry.setMoves(next, for: payload.id)

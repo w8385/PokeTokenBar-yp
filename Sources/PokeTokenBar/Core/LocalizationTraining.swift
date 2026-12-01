@@ -25,6 +25,9 @@ extension L {
         case .reinsOfUnity:
             t("유대의고삐", "Reins of Unity", "キズナのタヅナ", "Riendas Unión", "Rênes de l’Unité", "Rédeas da União",
               "Zügel des Bundes", "Поводья единства")
+        case .prisonBottle:
+            t("굴레의항아리", "Prison Bottle", "いましめのツボ", "Vasija Castigo", "Vase Scellé", "Vaso da Prisão",
+              "Banngefäß", "Сосуд заточения")
         case .mirrorHerb: mirrorHerbName
         default: nil
         }
@@ -105,6 +108,15 @@ extension L {
               "Troca Calyrex entre a forma normal, Cavaleiro Glacial e Cavaleiro Espectral. Nunca se gasta.",
               "Wechselt Coronospa zwischen normaler Form, Schimmel- und Rappenreiter. Wird nicht verbraucht.",
               "Переключает Каляйрекса между обычной формой, Ледяным и Теневым всадником. Не расходуется.")
+        case .prisonBottle:
+            t("후파를 굴레에 빠진 모습과 굴레를 벗어난 모습 사이에서 바꿔요. 이차원홀과 이차원러시도 같이 바뀌어요. 쓰지 않아도 없어지지 않아요.",
+              "Switches Hoopa between Confined and Unbound. Hyperspace Hole and Hyperspace Fury swap with it. Never used up.",
+              "フーパをいましめられしすがたとときはなたれしすがたの間で変えます。いじげんホールといじげんラッシュも入れかわります。なくなりません。",
+              "Cambia a Hoopa entre Hoopa Contenido y Desatado. Paso Dimensional y Cerco Dimensión se intercambian. No se gasta.",
+              "Fait passer Hoopa de Enchaîné à Déchaîné. TrouDimensionnel et Furie Dimension s’échangent. Jamais consommé.",
+              "Troca Hoopa entre Aprisionado e Libertado. Seus golpes Hyperspace Hole e Hyperspace Fury trocam junto. Nunca se gasta.",
+              "Wechselt Hoopa zwischen gebannt und entfesselt. Dimensionsloch und Dimensionswahn tauschen mit. Wird nicht verbraucht.",
+              "Переключает Хупу между скованной и освобождённой формой. Hyperspace Hole и Hyperspace Fury меняются вместе с ней. Не расходуется.")
         case .mirrorHerb: mirrorHerbEffect
         default: nil
         }

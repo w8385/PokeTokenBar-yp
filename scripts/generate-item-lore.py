@@ -56,7 +56,7 @@ ITEMS = [
     "earth-plate", "sky-plate", "mind-plate", "insect-plate", "stone-plate", "spooky-plate", "draco-plate",
     "dread-plate", "iron-plate", "pixie-plate",
     "ability-capsule", "ability-patch", "bottle-cap", "gold-bottle-cap",
-    "reveal-glass", "dna-splicers", "reins-of-unity", "mirror-herb",
+    "reveal-glass", "dna-splicers", "reins-of-unity", "prison-bottle", "mirror-herb",
     "ability-shield", "absorb-bulb", "adamant-orb", "adrenaline-orb", "aguav-berry", "air-balloon", "apicot-berry",
     "aspear-berry", "binding-band", "blunder-policy", "booster-energy", "bug-gem", "bug-memory", "burn-drive",
     "cell-battery", "cheri-berry", "chesto-berry", "chill-drive", "clear-amulet", "covert-cloak", "custap-berry",
