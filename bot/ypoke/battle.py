@@ -46,6 +46,7 @@ CRITICAL_CHANCES = (1 / 24, 1 / 8, 1 / 2, 1.0)
 FULL_PARALYSIS_CHANCE = 0.25
 STRUGGLE_RECOIL_FRACTION = 4
 MAX_STAGE = 6
+MIN_WEIGHT = 1
 TURN_LIMIT = 300
 BATTLE_LEVEL = 50
 WEATHER_TURNS = 5
@@ -663,6 +664,9 @@ def _act_with(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: 
         if paid is not None:
             action = replace(action, changes=(*action.changes, paid), attacker_hp=fighters[side].hp_percent,
                              attacker_fainted=fighters[side].hp == 0)
+        spent = hooks.move(acting, "once_used", fighters[side])
+        if spent:
+            action = replace(action, changes=(*action.changes, *spent))
         worked = not (action.failed or action.missed or action.multiplier == 0)
         _announce(fighters[side], hooks.item(fighters[side], "after_use", fighters[side], used, worked))
         if _self_ko(acting) and not damped:
@@ -942,7 +946,7 @@ def _aim(attacker: _Fighter, defender: _Fighter, move: Move, weather: _Weather) 
         accuracy = _accuracy(attacker, defender, move, aimed)
     attacker.primed = None
     checks = (move.accuracy is not None and not hooks.move(move, "skips_accuracy", aimed, default=False)
-              and not _sure_hit(attacker, defender))
+              and not _sure_hit(attacker, defender) and not _sure_hit_by(defender, move))
     return _Aim(multiplier, accuracy, checks)
 
 
@@ -1227,8 +1231,13 @@ def _weather_of(fighter: "_Fighter") -> str | None:
 
 
 def _weight(fighter: "_Fighter") -> float:
-    return (fighter.combatant.weight * hooks.ability(fighter, "modify_weight", default=1.0)
+    return (base_weight(fighter) * hooks.ability(fighter, "modify_weight", default=1.0)
             * hooks.item(fighter, "modify_weight", default=1.0))
+
+
+def base_weight(fighter: "_Fighter") -> int:
+    """The weight in hectograms before the ability and item, less what the fighter's states cut (Autotomize)."""
+    return max(MIN_WEIGHT, fighter.combatant.weight - sum(_field(fighter, "lightens", fighter)))
 
 
 def _retyped(attacker: _Fighter, move: Move) -> Move:
@@ -1332,7 +1341,7 @@ def _unrolled_damage(attacker: _Fighter, defender: _Fighter, move: Move, multipl
     return (
         damage * _stab(attacker, move) * multiplier * _weather_boost(move, weather, attacker, defender)
         * _damage_taken(attacker, defender, move, multiplier, critical) * _item_boost(attacker, move, multiplier)
-        * _screen(attacker, defender, move, critical) * _exposed(attacker, defender)
+        * _screen(attacker, defender, move, critical) * _exposed(attacker, defender, move)
     )
 
 
@@ -1345,8 +1354,8 @@ def _screen(attacker: _Fighter, defender: _Fighter, move: Move, critical: bool) 
     return min(screens)
 
 
-def _exposed(attacker: _Fighter, defender: _Fighter) -> float:
-    return 1.0 if attacker is defender else math.prod(_field(defender, "takes_more", attacker))
+def _exposed(attacker: _Fighter, defender: _Fighter, move: Move) -> float:
+    return 1.0 if attacker is defender else math.prod(_field(defender, "takes_more", attacker, move))
 
 
 def _infiltrates(fighter: _Fighter) -> bool:
@@ -1637,7 +1646,7 @@ def _surely_finishes(attacker: _Fighter, defender: _Fighter, move: Move, weather
     move = move_power.typed(move, weather, attacker)
     aimed = move_power.weather_on(defender, attacker, weather)
     never_misses = (_base_accuracy(move, aimed) in (None, 100)
-                    or hooks.move(move, "skips_accuracy", aimed, default=False))
+                    or hooks.move(move, "skips_accuracy", aimed, default=False) or _sure_hit_by(defender, move))
     multiplier = _multiplier(move, defender, weather)
     fixed = hooks.move(move, "fixed_damage", attacker, defender, None)
     if fixed is None:
@@ -1699,7 +1708,8 @@ def _move_score(attacker: _Fighter, defender: _Fighter, move: Move, weather: str
 def _damage_score(attacker: _Fighter, defender: _Fighter, move: Move, weather: str | None) -> float:
     attack, defense = _stats_for(attacker, defender, move, weather)
     aimed = move_power.weather_on(defender, attacker, weather)
-    skips = move.accuracy is None or hooks.move(move, "skips_accuracy", aimed, default=False)
+    skips = (move.accuracy is None or hooks.move(move, "skips_accuracy", aimed, default=False)
+             or _sure_hit_by(defender, move))
     accuracy = 100 if skips else hooks.move(move, "own_accuracy", attacker, defender,
                                             default=_base_accuracy(move, aimed))
     multiplier = _multiplier(move, defender, weather)
@@ -1712,7 +1722,8 @@ def _damage_score(attacker: _Fighter, defender: _Fighter, move: Move, weather: s
         * _weather_boost(move, weather, attacker, defender)
         * _damage_taken(attacker, defender, move, multiplier, False)
         * _item_boost(attacker, move, multiplier)
-        * accuracy * attack / max(1, defense) * _screen(attacker, defender, move, False) * _exposed(attacker, defender)
+        * accuracy * attack / max(1, defense) * _screen(attacker, defender, move, False)
+        * _exposed(attacker, defender, move)
     )
 
 
@@ -1908,6 +1919,12 @@ def _sure_hit(attacker: _Fighter, defender: _Fighter) -> bool:
     either side."""
     return (any(_field(defender, "sure_hit", attacker)) or hooks.ability(attacker, "sure_hits", default=False)
             or hooks.ability(defender, "sure_hits", default=False))
+
+
+def _sure_hit_by(defender: _Fighter, move: Move) -> bool:
+    """A state on the target makes this move hit without a draw, though it still cannot reach a hidden target
+    (Minimize on Stomp)."""
+    return any(_field(defender, "sure_hit_by", move))
 
 
 def _stopped(attacker: _Fighter, defender: _Fighter, move: Move) -> str:

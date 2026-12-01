@@ -7,7 +7,7 @@ from dataclasses import replace
 from ypoke import battle
 from ypoke.effects import Handler, register
 from ypoke.effects.healing import restore
-from ypoke.effects.stats import arg, shift
+from ypoke.effects.stats import arg, spend_stockpile
 
 TARGET_WEIGHT_POWER = ((100, 20), (250, 40), (500, 60), (1000, 80), (2000, 100))
 HEAVIEST_TARGET_POWER = 120
@@ -141,8 +141,8 @@ class Punishment(Handler):
 
 @register("moves", "spit-up")
 class SpitUp(Handler):
-    """Spends the Stockpile count like Swallow: its power per count, and the Defense and Sp. Def it raised. Fails
-    with no count."""
+    """Spends the Stockpile count like Swallow once used, hit, miss or blocked: its power per count, and the stages
+    its layers raised. Fails with no count."""
 
     by_id = True
 
@@ -152,10 +152,8 @@ class SpitUp(Handler):
     def base_power(self, move, power, scene):
         return STOCKPILE_POWER * scene.user.memory.get("stockpile", 0)
 
-    def after_move(self, move, user, target, result):
-        count = user.memory.pop("stockpile", 0)
-        return tuple(change for key in ("defense", "special_defense")
-                     if (change := shift(user, user.side, key, -count)) is not None)
+    def once_used(self, move, user):
+        return spend_stockpile(user, user.side)
 
 
 @register("moves", "hidden-power")

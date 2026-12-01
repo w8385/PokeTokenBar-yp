@@ -73,7 +73,8 @@ def test_roost_lands_a_flying_user_until_the_end_of_the_turn():
 def test_swallow_heals_by_the_stockpile_count_and_gives_its_stages_back():
     user, foe, arena = fighters()
     assert resolve(user, foe, SWALLOW, arena).failed
-    user.memory["stockpile"], user.stages["defense"], user.stages["special_defense"] = 2, 2, 2
+    for _ in range(2):
+        resolve(user, foe, data_move(254), arena)
     before = hurt(user)
     used = resolve(user, foe, SWALLOW, arena)
     assert user.hp == before + user.max_hp // 2 and "stockpile" not in user.memory

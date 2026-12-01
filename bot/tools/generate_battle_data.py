@@ -34,7 +34,7 @@ SHOWDOWN_COMMIT = "5b88c476113d51a939bddbcd00b5cd182a5d8058"
 SHOWDOWN_FLAGS = (
     "contact", "protect", "reflectable", "snatch", "mirror", "bypasssub", "powder", "defrost",
     "metronome", "nosleeptalk", "noassist", "failcopycat", "failmefirst", "failmimic", "nosketch",
-    "charge", "futuremove", "noparentalbond",
+    "charge", "futuremove", "noparentalbond", "minimize",
 )
 SHOWDOWN_ENTRY = re.compile(r"\n\t[a-z0-9]+: \{\n(.*?)\n\t\},?(?=\n)", re.DOTALL)
 SHOWDOWN_NAMED_ENTRY = re.compile(r"\n\t([a-z0-9]+): \{\n(.*?)\n\t\},?(?=\n)", re.DOTALL)

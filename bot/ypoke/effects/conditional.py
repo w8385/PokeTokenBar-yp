@@ -150,7 +150,7 @@ class GlaiveRush(Condition):
     def sure_hit(self, name, attacker):
         return True
 
-    def takes_more(self, name, attacker):
+    def takes_more(self, name, attacker, move):
         return GLAIVE_RUSH_DAMAGE
 
     def after_own_move(self, name, holder, move):

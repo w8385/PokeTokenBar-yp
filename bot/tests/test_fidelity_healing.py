@@ -15,6 +15,7 @@ MORNING_SUN, MOONLIGHT, SHORE_UP, HEAL_PULSE = data_move(234), data_move(236), d
 FLORAL_HEALING, AQUA_RING, INGRAIN, LEECH_SEED = data_move(666), data_move(392), data_move(275), data_move(73)
 STRENGTH_SAP, WISH, U_TURN, HEALING_WISH = data_move(668), data_move(273), data_move(369), data_move(361)
 LUNAR_DANCE, COURT_CHANGE, RAPID_SPIN, DEFOG = data_move(461), data_move(756), data_move(229), data_move(432)
+STOCKPILE = data_move(254)
 HALF_HEALS = (RECOVER, ROOST, SLACK_OFF, MILK_DRINK, SOFT_BOILED, HEAL_ORDER)
 
 
@@ -42,16 +43,17 @@ def test_purify_heals_half_rounded_up(max_hp, healed):
 @pytest.mark.parametrize(("max_hp", "count", "healed"), ((103, 1, 26), (103, 2, 51), (235, 1, 59), (235, 2, 117)))
 def test_swallow_heals_its_share_rounded_half_down(max_hp, count, healed):
     user, foe, arena = _duel(max_hp)
-    user.memory["stockpile"] = count
+    for _ in range(count):
+        resolve(user, foe, STOCKPILE, arena)
     assert resolve(user, foe, SWALLOW, arena).effect == "heal"
     assert user.hp - 1 == healed and "stockpile" not in user.memory
 
 
 def test_swallow_at_full_hp_fails_but_still_spends_the_stockpile_and_its_defenses():
     user, foe, arena = _duel(235)
+    for _ in range(2):
+        resolve(user, foe, STOCKPILE, arena)
     user.hp = user.max_hp
-    user.memory["stockpile"] = 2
-    user.stages["defense"] = user.stages["special_defense"] = 2
     used = resolve(user, foe, SWALLOW, arena)
     assert used.failed and "stockpile" not in user.memory
     assert (user.stages["defense"], user.stages["special_defense"]) == (0, 0)

@@ -1,10 +1,10 @@
 """Status moves that change stat stages or swap stats. A move's `args` give its `changes` ([stage key, stages]), its
-`target` ("user" or "foe") and `cost`, the share of its max HP the user pays (2: half). `user`, `foe` and `fighter`
+`target` ("user" or "foe") and `cost`, the percent of its max HP the user pays (50: half). `user`, `foe` and `fighter`
 are `battle._Fighter`s."""
 
 from ypoke import battle, battle_data, move_power
 from ypoke.battle import shift_stage as shift
-from ypoke.effects import hooks, register
+from ypoke.effects import hooks, loaded, register
 from ypoke.effects.moves import StatusMove
 
 FOE_DROP_FLOOR = -2
@@ -15,6 +15,12 @@ STOCKPILE_MAX = 3
 ACUPRESSURE_STAGES = 2
 CHARGE_POWER = 2.0
 PLUS_MINUS = ("plus", "minus")
+CRIT_STATES = ("focus-energy", "laser-focus")
+STOCKPILED = "stockpile-raised"
+STOCKPILE_STATS = ("defense", "special_defense")
+MINIMIZE_DAMAGE = 2.0
+DEFENSE_CURL_POWER = 2
+AUTOTOMIZE_CUT = 1000
 SUNS = ("sun",)
 OFFENSES = ("attack", "special_attack")
 DEFENSES = ("defense", "special_defense")
@@ -35,8 +41,7 @@ class Stages(StatusMove):
         user, foe = team.active, foes.active
         if self.targets_foe(move):
             return self._ready(move, user, foe) and drop_wanted(arg(move, "changes"), user, foe, weather)
-        cost = arg(move, "cost", 0)
-        floor = user.max_hp // (cost or 2)
+        floor = user.max_hp * (arg(move, "cost", 0) or 50) / 100
         return (not user.danced and user.hp > floor and self._ready(move, user, foe)
                 and boost_wanted(self._changes(move, user, arena), user, foe, weather)
                 and battle._safe_to_boost(user, foe, weather))
@@ -49,15 +54,16 @@ class Stages(StatusMove):
             landed = shift_all(foe, 1 - side, arg(move, "changes"), guarded=guarded, by=user)
             return ("stages" if landed else ""), landed
         cost = arg(move, "cost", 0)
-        if cost and user.hp <= user.max_hp // cost:
+        if cost and (user.hp * 100 <= user.max_hp * cost or user.max_hp == 1):
             return "", ()
         landed = shift_all(user, side, self._changes(move, user, arena))
-        if not landed:
+        acted, also = self._after(move, user, side, landed)
+        if not landed and not acted:
             return "", ()
-        user.danced = True
+        user.danced = self._done(user)
         if cost:
-            user.pay_hp(user.max_hp // cost)
-        return "stages", (*landed, *self._after(move, user, side))
+            user.pay_hp(user.max_hp * cost // 100)
+        return "stages", (*landed, *also)
 
     def _ready(self, move, user, foe) -> bool:
         return True
@@ -65,8 +71,13 @@ class Stages(StatusMove):
     def _changes(self, move, user, arena):
         return arg(move, "changes")
 
-    def _after(self, move, user, side) -> tuple:
-        return ()
+    def _after(self, move, user, side, landed) -> tuple[bool, tuple]:
+        """What the move does beside the stages, which `landed`: whether that alone makes it work, and its changes."""
+        return False, ()
+
+    def _done(self, user) -> bool:
+        """Whether the AI stops picking the move for the rest of the entry once it worked."""
+        return True
 
 
 def arg(move, field: str, default=None):
@@ -126,15 +137,29 @@ class Growth(Stages):
 
 @register("moves", "stockpile")
 class Stockpile(Stages):
-    """Up to three times per entry; Swallow spends the count."""
+    """Up to three times per entry, a layer even when no stage moves; Swallow and Spit Up spend the count and take
+    back one stage per layer from each stat that layer moved."""
 
     def _ready(self, move, user, foe):
         return user.memory.get("stockpile", 0) < STOCKPILE_MAX
 
-    def _after(self, move, user, side):
+    def _after(self, move, user, side, landed):
         user.memory["stockpile"] = user.memory.get("stockpile", 0) + 1
-        user.danced = user.memory["stockpile"] >= STOCKPILE_MAX
-        return ()
+        raised = user.memory.setdefault(STOCKPILED, dict.fromkeys(STOCKPILE_STATS, 0))
+        for change in landed:
+            raised[change.kind] += 1
+        return True, ()
+
+    def _done(self, user):
+        return user.memory["stockpile"] >= STOCKPILE_MAX
+
+
+def spend_stockpile(user, side: int) -> tuple:
+    """Ends the user's Stockpile: the stage changes that take back what its layers moved."""
+    user.memory.pop("stockpile", None)
+    raised = user.memory.pop(STOCKPILED, {})
+    return tuple(change for key, layers in raised.items()
+                 if layers and (change := shift(user, side, key, -layers)) is not None)
 
 
 @register("moves", "charge")
@@ -147,9 +172,9 @@ class Charge(Stages):
         return super().wanted(move, team, foes, side, arena, weather) and any(
             other.damaging and other.type == "electric" for other in user.combatant.moves)
 
-    def _after(self, move, user, side):
+    def _after(self, move, user, side, landed):
         user.volatiles[self.key] = True
-        return ()
+        return True, ()
 
     def field_power(self, name, move, user, target):
         return CHARGE_POWER if move.type == "electric" else None
@@ -166,20 +191,65 @@ class NoRetreat(Stages):
     def _ready(self, move, user, foe):
         return not user.memory.get(self.key)
 
-    def _after(self, move, user, side):
+    def _after(self, move, user, side, landed):
         user.memory[self.key] = True
-        return ()
+        return True, ()
 
 
 @register("moves", "take-heart")
 class TakeHeart(Stages):
-    """Also cures the user's status."""
+    """Also cures the user's status, even with both stats at +6."""
 
-    def _after(self, move, user, side):
+    def _after(self, move, user, side, landed):
         if user.status is None:
-            return ()
+            return False, ()
         user.status, user.toxic_ticks, user.sleep_left = None, 0, 0
-        return (battle.Change(side, user.combatant.name, "cure"),)
+        return True, (battle.Change(side, user.combatant.name, "cure"),)
+
+
+@register("moves", "minimize")
+class Minimize(Stages):
+    """Also leaves the user minimized until it leaves: moves with Showdown's `minimize` flag (Stomp) deal it double
+    damage and skip the accuracy draw, though not while it hides (Fly)."""
+
+    def _after(self, move, user, side, landed):
+        return _mark(user, self.key), ()
+
+    def sure_hit_by(self, name, move):
+        return move.flagged("minimize")
+
+    def takes_more(self, name, attacker, move):
+        return MINIMIZE_DAMAGE if move.flagged("minimize") else 1.0
+
+
+@register("moves", "defense-curl")
+class DefenseCurl(Stages):
+    """Also leaves the user curled until it leaves, which doubles its Rollout and Ice Ball."""
+
+    def _after(self, move, user, side, landed):
+        return _mark(user, self.key), ()
+
+
+@register("moves", "autotomize")
+class Autotomize(Stages):
+    """Also cuts 100 kg off the user's weight each time its Speed rises, down to 0.1 kg, until it leaves; at +6
+    Speed it fails and cuts nothing."""
+
+    def _after(self, move, user, side, landed):
+        if not landed or battle.base_weight(user) <= battle.MIN_WEIGHT:
+            return False, ()
+        user.volatiles[self.key] = user.volatiles.get(self.key, 0) + AUTOTOMIZE_CUT
+        return False, (battle.Change(side, user.combatant.name, self.key),)
+
+    def lightens(self, name, holder):
+        return holder.volatiles[name]
+
+
+def _mark(user, key: str) -> bool:
+    """Puts the state `key` on the user; whether it was not there yet."""
+    fresh = key not in user.volatiles
+    user.volatiles[key] = True
+    return fresh
 
 
 @register("moves", "plus-minus")
@@ -242,16 +312,19 @@ class Acupressure(Stages):
 
 @register("moves", "psych-up")
 class PsychUp(StatusMove):
-    """Copies the foe's stages, accuracy and evasion included."""
+    """Copies the foe's stages, accuracy and evasion included, and its critical-hit states in place of the user's
+    own (Focus Energy, Laser Focus anew); it works even when nothing changes."""
 
     def wanted(self, move, team, foes, side, arena, weather):
         user, foe = team.active, foes.active
         return sum(foe.stages.values()) - sum(user.stages.values()) >= SWAP_GAIN
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
-        if user.stages == foe.stages:
-            return "", ()
         user.stages = dict(foe.stages)
+        for key in CRIT_STATES:
+            user.volatiles.pop(key, None)
+            if key in foe.volatiles:
+                user.volatiles[key] = loaded()["moves"][key]._turns(user, foe)
         return self.key, ()
 
 

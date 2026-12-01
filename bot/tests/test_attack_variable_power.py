@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 from attacks import attack, duel, hit
-from status_moves import data_move, put, resolve
+from status_moves import act, data_move, put, resolve
 from test_battle import IVS, TACKLE, mon
 
 from ypoke import battle, battle_data, move_effects, move_power, narration
@@ -93,7 +93,7 @@ def test_spit_up_fails_without_a_stockpile_and_spends_it_with_the_defenses_it_ra
         resolve(user, foe, STOCKPILE, arena)
     assert (user.stages["defense"], user.stages["special_defense"]) == (2, 2)
     assert power(SPIT_UP, user, foe) == 200
-    action = hit(user, foe, SPIT_UP, arena)
+    action = act(user, foe, SPIT_UP, arena)
     assert foe.hp < foe.max_hp and "stockpile" not in user.memory
     assert (user.stages["defense"], user.stages["special_defense"]) == (0, 0)
     assert {change.kind for change in action.changes} == {"defense", "special_defense"}

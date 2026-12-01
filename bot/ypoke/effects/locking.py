@@ -6,7 +6,7 @@ its target at each end of turn (Wrap).
 
 from ypoke import battle
 from ypoke.effects import Handler, hooks, register
-from ypoke.effects.stats import shift
+from ypoke.effects.stats import DEFENSE_CURL_POWER, shift
 from ypoke.effects.volatiles import due, hurt, ticked
 
 RAMPAGE_USES = (2, 3)
@@ -118,7 +118,7 @@ class Uproar(Handler):
 
 @register("moves", "rollout")
 class Rollout(Lock):
-    """Five turns, doubling its power with each hit in a row."""
+    """Five turns, doubling its power with each hit in a row, and again while the user is curled (Defense Curl)."""
 
     def _uses(self, rng):
         return ROLLOUT_USES
@@ -126,9 +126,10 @@ class Rollout(Lock):
     def base_power(self, move, power, scene):
         memory = scene.user.memory.get(self.key)
         landed = memory[2] if memory else 0
+        curled = DEFENSE_CURL_POWER if "defense-curl" in scene.user.volatiles else 1
         if scene.hit is not None:
-            return power * 2 ** max(0, landed - 1)
-        return power * 2 ** landed if self.key in scene.user.volatiles else power
+            return power * 2 ** max(0, landed - 1) * curled
+        return power * (2 ** landed if self.key in scene.user.volatiles else 1) * curled
 
 
 @register("moves", "bide")
