@@ -143,6 +143,7 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
             events.extend(arena.log)
             arena.log.clear()
             events.extend(_danced(turn, side, fighters, action, choices[side], weather, rng, arena))
+            _fainted(fighters)
             events.extend(arena.log)
             arena.log.clear()
             loser = _exhausted(teams, (side, 1 - side) if _self_ko(acting) else (1 - side, side))
@@ -285,6 +286,9 @@ def _replace_fainted(teams: tuple["_Team", "_Team"], turn: int, arena: "_Arena",
             foe = teams[1 - side].active
             if foe.hp > 0:
                 _append(events, hooks.ability(foe, "on_foe_fainted", foe))
+        _fainted(tuple(teams[side].active for side in entering))
+        events.extend(arena.log)
+        arena.log.clear()
         standing = {side: before for side in entering
                     if (before := _send_in(teams[side], side, turn, arena, events, rng)) is not None}
         if standing:
@@ -294,6 +298,13 @@ def _replace_fainted(teams: tuple["_Team", "_Team"], turn: int, arena: "_Arena",
             events.extend(arena.log)
             arena.log.clear()
             _item_triggers(turn, (teams[0].active, teams[1].active), events)
+
+
+def _fainted(fighters: tuple["_Fighter", ...]) -> None:
+    """The ability of each fainted fighter acts once on the way out (Neutralizing Gas lifting)."""
+    for fighter in fighters:
+        if fighter.hp == 0:
+            hooks.ability(fighter, "on_faint", fighter)
 
 
 def _send_in(team: "_Team", side: int, turn: int, arena: "_Arena", events: list[Event], rng: random.Random,

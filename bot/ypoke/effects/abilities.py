@@ -12,6 +12,8 @@ PROTEAN = "protean"
 @register("abilities", "intimidate")
 class Intimidate(Handler):
     def on_entry(self, name, fighter, foe, side, weather):
+        if foe.hp == 0:
+            return None
         lowers = hooks.ability(foe, "stage_factor", default=1) > 0
         if lowers and battle._stats_guarded(foe):
             return None

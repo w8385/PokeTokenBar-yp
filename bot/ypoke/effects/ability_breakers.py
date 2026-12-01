@@ -4,7 +4,9 @@ off (Neutralizing Gas) or copying the foe's (Trace). `fighter` and `foe` are
 
 from ypoke import battle
 from ypoke.effects import Handler, register
-from ypoke.effects.changers import CANT_SUPPRESS, FAIL_ROLE_PLAY, SUPPRESSED, reshape, shielded, started
+from ypoke.effects.changers import (
+    CANT_SUPPRESS, FAIL_ROLE_PLAY, SUPPRESSED, reshape, restart_after_gas, shielded, started,
+)
 
 # Showdown's `notrace` list is its `failroleplay` list without Wonder Guard.
 UNTRACEABLE = FAIL_ROLE_PLAY - {"wonder-guard"} | CANT_SUPPRESS
@@ -23,13 +25,27 @@ class MoldBreaker(Handler):
 
 @register("abilities", "neutralizing-gas")
 class NeutralizingGas(Handler):
-    """The foe's abilities do nothing while the holder is out, but the ones bound to a form (`UNSUPPRESSED`)."""
+    """The foe's abilities do nothing while the holder is out, but the ones bound to a form (`UNSUPPRESSED`). Once
+    the holder switches out or faints, the foe's ability starts again."""
 
     def on_entry(self, name, fighter, foe, side, weather):
         return battle.AbilityEntry(side, fighter.combatant.name, name, effect="gas")
 
     def suppresses_abilities(self, name):
         return True
+
+    def on_switch_out(self, name, fighter, side):
+        _gas_gone(name, fighter)
+
+    def on_faint(self, name, fighter):
+        _gas_gone(name, fighter)
+
+
+def _gas_gone(name, fighter):
+    foe = fighter.arena.foe_of(fighter) if fighter.arena is not None else None
+    if foe is not None:
+        reshape(fighter, ability=None)
+        restart_after_gas(fighter, name, foe)
 
 
 @register("abilities", "trace")
