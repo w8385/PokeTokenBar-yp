@@ -21,7 +21,8 @@ final class HeldItemFormTests: XCTestCase {
         for (slug, args, effects) in try formeRows() where !effects.isDisjoint(with: ["primal-orb", "ultra-burst", "form-item"]) {
             let kind = try XCTUnwrap(ItemKind.allCases.first { $0.heldItemSlug == slug }, slug)
             let species = try XCTUnwrap(args["species"] as? Int, slug)
-            let form = try XCTUnwrap(HeldItemForm.of(kind, speciesID: species), slug)
+            let holder = (args["holders"] as? [String: Int])?.keys.compactMap { Int($0) }.min()
+            let form = try XCTUnwrap(HeldItemForm.of(kind, speciesID: species, pokemonID: holder), slug)
             XCTAssertEqual(form.pokemonID, args["form"] as? Int, slug)
             XCTAssertEqual(form.takesMegaSlot, !effects.contains("form-item"), slug)
             bound.insert(kind)
@@ -59,9 +60,27 @@ final class HeldItemFormTests: XCTestCase {
         XCTAssertNil(HeldItemForm.of(.douseDrive, speciesID: 493))
         XCTAssertNil(HeldItemForm.of(.leftovers, speciesID: 493))
         XCTAssertEqual(HeldItemForm.of(.blueOrb, speciesID: 382)?.kind, .primal)
-        XCTAssertEqual(HeldItemForm.of(.ultranecroziumZ, speciesID: 800)?.kind, .ultra)
+        XCTAssertEqual(HeldItemForm.of(.ultranecroziumZ, speciesID: 800, pokemonID: 10155)?.kind, .ultra)
         XCTAssertEqual(HeldItemForm.of(.griseousCore, speciesID: 487)?.kind, .origin)
         XCTAssertEqual(HeldItemForm.of(.rustedShield, speciesID: 889)?.kind, .crowned)
+    }
+
+    func testUltranecroziumZUltraBurstsOnlyDuskManeAndDawnWings() {
+        XCTAssertNil(HeldItemForm.of(.ultranecroziumZ, speciesID: 800))
+        XCTAssertNil(HeldItemForm.of(.ultranecroziumZ, speciesID: 800, pokemonID: 10157))
+        XCTAssertEqual(HeldItemForm.of(.ultranecroziumZ, speciesID: 800, pokemonID: 10155)?.pokemonID, 10157)
+        XCTAssertEqual(HeldItemForm.of(.ultranecroziumZ, speciesID: 800, pokemonID: 10156)?.pokemonID, 10157)
+    }
+
+    func testBaseNecrozmaWithUltranecroziumZStaysBaseAndLeavesTheMegaSlot() async throws {
+        let members: [Member] = [("necrozma", 800, .ultranecroziumZ), ("kyogre", 382, .blueOrb)]
+        let store = try await store(members)
+        let lineup = try members.map { try candidate($0.id, in: store) }
+
+        XCTAssertNil(store.heldItemForm(of: "necrozma", speciesID: 800))
+        XCTAssertEqual(BattleStatPreview.types(for: lineup[0], speciesID: 800, in: store), ["psychic"])
+        XCTAssertFalse(BattleStatPreview.takesMegaSlot(lineup[0], in: store))
+        XCTAssertEqual(BattleStatPreview.megaSlotHolder(in: lineup, benched: [], store: store), "kyogre")
     }
 
     func testTheOldOrbsKeepTheBaseForme() {
@@ -75,7 +94,7 @@ final class HeldItemFormTests: XCTestCase {
     func testVarietyFormesDrawTheirVarietyAndCatalogFormesDrawByName() {
         XCTAssertEqual(HeldItemForm.of(.blueOrb, speciesID: 382)?.spriteID, 10077)
         XCTAssertEqual(HeldItemForm.of(.redOrb, speciesID: 383)?.spriteID, 10078)
-        XCTAssertEqual(HeldItemForm.of(.ultranecroziumZ, speciesID: 800)?.spriteID, 10157)
+        XCTAssertEqual(HeldItemForm.of(.ultranecroziumZ, speciesID: 800, pokemonID: 10156)?.spriteID, 10157)
         XCTAssertEqual(HeldItemForm.of(.adamantCrystal, speciesID: 483)?.spriteID, 10245)
         XCTAssertEqual(HeldItemForm.of(.lustrousGlobe, speciesID: 484)?.spriteID, 10246)
         XCTAssertEqual(HeldItemForm.of(.rustedSword, speciesID: 888)?.spriteID, 10188)
@@ -127,11 +146,11 @@ final class HeldItemFormTests: XCTestCase {
         XCTAssertNil(PokemonForm.resolved(speciesID: HeldItemForm.silvally, form: PokemonForm("douse")))
     }
 
-    func testMegaZygardeDrawsItsOwnSprite() async throws {
+    func testMegaZygardeHasASpriteButBaseZygardeStaysBase() async throws {
         let zygardite = try XCTUnwrap(MegaStone.stone(slug: "zygardite"))
         let store = try await store([("zygarde", 718, nil)], held: ["zygarde": zygardite.inventoryKey])
 
-        XCTAssertEqual(store.megaSpriteID(instanceID: "zygarde", speciesID: 718), 10301)
+        XCTAssertNil(store.megaSpriteID(instanceID: "zygarde", speciesID: 718), "only Zygarde-Complete Mega Evolves")
         XCTAssertEqual(SpriteStore.spriteURL(speciesID: 10301, animated: false, shiny: false).lastPathComponent,
                        "10301.png")
     }
@@ -164,7 +183,6 @@ final class HeldItemFormTests: XCTestCase {
         let rows: [(Member, [String])] = [
             (("kyogre", 382, .blueOrb), ["water"]),
             (("groudon", 383, .redOrb), ["ground", "fire"]),
-            (("necrozma", 800, .ultranecroziumZ), ["psychic", "dragon"]),
             (("dialga", 483, .adamantCrystal), ["steel", "dragon"]),
             (("palkia", 484, .lustrousGlobe), ["water", "dragon"]),
             (("giratina", 487, .griseousCore), ["ghost", "dragon"]),

@@ -172,15 +172,71 @@ final class MegaStoneTests: XCTestCase {
         XCTAssertEqual(store.representativeSubject.spriteSpeciesID, 6)
     }
 
-    func testMegaZygardeShowsItsOwnSprite() throws {
+    func testZygarditeMegaEvolvesOnlyCompleteForme() throws {
         let zygardite = MegaStone.stone(slug: "zygardite")!
         let store = try store(state(inventory: [zygardite.inventoryKey: 1]))
         store.setRepresentativeSpeciesID(718)
 
         store.equip(zygardite, to: "zygarde")
 
-        XCTAssertEqual(store.representativeSubject.megaSpriteID, 10301)
-        XCTAssertEqual(store.representativeSubject.spriteSpeciesID, 10301)
+        XCTAssertNil(store.representativeSubject.megaSpriteID)
+        XCTAssertEqual(store.representativeSubject.spriteSpeciesID, 718)
+        XCTAssertEqual(MegaStone.form(speciesID: 718, heldKey: zygardite.inventoryKey, moves: [], pokemonID: 10120)?.megaID,
+                       10301)
+        XCTAssertEqual(zygardite.requiredVarietyID, 10120)
+    }
+
+    func testFemaleMeowsticDrawsItsOwnMega() throws {
+        let meowsticite = MegaStone.stone(slug: "meowsticite")!
+        var state = state(inventory: [meowsticite.inventoryKey: 2])
+        for (id, gender) in [("female", PokemonGender.female), ("male", .male)] {
+            var entry = entry(678, id: id)
+            entry.profile?.gender = gender
+            state.dex.append(entry)
+        }
+        let store = try store(state)
+
+        store.equip(meowsticite, to: "female")
+        store.equip(meowsticite, to: "male")
+
+        XCTAssertEqual(store.megaForm(of: "female", speciesID: 678)?.megaID, 10326)
+        XCTAssertEqual(store.megaForm(of: "male", speciesID: 678)?.megaID, 10314)
+        XCTAssertNil(meowsticite.requiredVarietyID, "both genders can use it")
+    }
+
+    func testVarietyMegasMatchShowdownInItemsJSON() throws {
+        let data = try Data(contentsOf: BattleData.url("items.json"))
+        let items = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: [String: Any]])
+        var holders: [String: [Int: Int]] = [:]
+        for (slug, item) in items {
+            guard let raw = (item["args"] as? [String: Any])?["holders"] as? [String: Int] else { continue }
+            holders[slug] = Dictionary(uniqueKeysWithValues: raw.map { (Int($0.key)!, $0.value) })
+        }
+        let ultra = holders.removeValue(forKey: "ultranecrozium-z")
+
+        XCTAssertEqual(holders, MegaStone.varietyHolders)
+        XCTAssertEqual(ultra.map { Set($0.keys) }, HeldItemForm.ultraBurstHolderIDs)
+        XCTAssertEqual(ultra.map { Set($0.values) }, [HeldItemForm.varietyIDs[.ultranecroziumZ]!])
+    }
+
+    func testShopAndBoxNameTheFormeAStoneNeedsInEveryLanguage() {
+        let needy = Set(MegaStone.all.filter { L(.en).megaStoneNeedsForm($0) != nil }.map(\.slug))
+        XCTAssertEqual(needy, ["zygardite", "floettite"])
+        for language in AppLanguage.allCases {
+            let note = L(language).megaStoneAppNote(MegaStone.stone(slug: "zygardite")!)
+            XCTAssertTrue(note.contains(L(language).megaStoneNeedsForm(MegaStone.stone(slug: "zygardite")!)!), "\(language)")
+        }
+        XCTAssertTrue(L(.en).heldItemEffect(.ultranecroziumZ).hasPrefix("Only Dusk Mane or Dawn Wings Necrozma"))
+        XCTAssertTrue(L(.ko).heldItemEffect(.ultranecroziumZ).hasPrefix("황혼의 갈기·새벽의 날개 네크로즈마만"))
+    }
+
+    func testStonesOutsideVarietyHoldersStaySpeciesOnly() {
+        for stone in MegaStone.all where MegaStone.varietyHolders[stone.slug] == nil {
+            XCTAssertEqual(MegaStone.form(speciesID: stone.speciesID, heldKey: stone.inventoryKey, moves: [],
+                                          pokemonID: 99_999), stone, stone.slug)
+        }
+        let tatsugirinite = MegaStone.stone(slug: "tatsugirinite")!
+        XCTAssertNil(MegaStone.form(speciesID: 978, heldKey: tatsugirinite.inventoryKey, moves: [], pokemonID: 99_999))
     }
 
     func testTheRaisedPokemonShowsTheMegaFormAtHome() throws {

@@ -46,7 +46,7 @@ enum BattleStatPreview {
         let held = store.heldItem(of: fighter.id)
         return store.megaForm(of: fighter.id, speciesID: id) != nil
             || (held == .stellarCrystal && store.teraForm(of: fighter.id, speciesID: id) != nil)
-            || (held.map(ItemKind.megaSlotItems.contains) == true && held?.holderSpeciesID == id)
+            || store.heldItemForm(of: fighter.id, speciesID: id)?.takesMegaSlot == true
     }
 
     /// The fighter that gets the side's one Mega Evolution, as the bot gives it: the first in send-in order whose

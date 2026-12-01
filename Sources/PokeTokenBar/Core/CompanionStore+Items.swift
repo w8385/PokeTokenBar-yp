@@ -103,8 +103,17 @@ extension CompanionStore {
 
     /// The Mega form this individual battles and is drawn in: its stone, or Rayquaza's through Dragon Ascent.
     func megaForm(of instanceID: String, speciesID: Int) -> MegaStone? {
-        MegaStone.form(speciesID: speciesID, heldKey: state.heldItems[instanceID],
-                       moves: battleMoves(of: instanceID, speciesID: speciesID))
+        let heldKey = state.heldItems[instanceID]
+        let pokemonID = heldKey.flatMap(MegaStone.stone(inventoryKey:)).flatMap { MegaStone.varietyHolders[$0.slug] }
+            .flatMap { _ in varietyID(of: instanceID, speciesID: speciesID) }
+        return MegaStone.form(speciesID: speciesID, heldKey: heldKey,
+                              moves: battleMoves(of: instanceID, speciesID: speciesID), pokemonID: pokemonID)
+    }
+
+    /// The PokéAPI variety the individual uploads as (Meowstic ♀ is 10025), or nil for the species itself.
+    func varietyID(of instanceID: String, speciesID: Int) -> Int? {
+        guard let entry = boxIndividual(id: instanceID)?.entry else { return nil }
+        return PokemonForm.varietyID(speciesID: speciesID, form: entry.form, gender: entry.profile?.gender)
     }
 
     /// The bag plus every Pokémon holding it. The shop sells a stone only while this is zero.
@@ -169,7 +178,9 @@ extension CompanionStore {
 
     /// The forme this individual's held item gives it in battle.
     func heldItemForm(of instanceID: String, speciesID: Int) -> HeldItemForm? {
-        HeldItemForm.of(heldItem(of: instanceID), speciesID: speciesID)
+        let item = heldItem(of: instanceID)
+        return HeldItemForm.of(item, speciesID: speciesID,
+                               pokemonID: item == .ultranecroziumZ ? varietyID(of: instanceID, speciesID: speciesID) : nil)
     }
 
     private func battleMoves(of instanceID: String, speciesID: Int) -> [Int] {
