@@ -4,7 +4,7 @@ off (Neutralizing Gas) or copying the foe's (Trace). `fighter` and `foe` are
 
 from ypoke import battle
 from ypoke.effects import Handler, register
-from ypoke.effects.changers import CANT_SUPPRESS, FAIL_ROLE_PLAY, reshape, shielded, started
+from ypoke.effects.changers import CANT_SUPPRESS, FAIL_ROLE_PLAY, SUPPRESSED, reshape, shielded, started
 
 # Showdown's `notrace` list is its `failroleplay` list without Wonder Guard.
 UNTRACEABLE = FAIL_ROLE_PLAY - {"wonder-guard"} | CANT_SUPPRESS
@@ -34,7 +34,8 @@ class NeutralizingGas(Handler):
 
 @register("abilities", "trace")
 class Trace(Handler):
-    """Copies the foe's ability, which then starts (a traced Intimidate). One that finds nothing to copy keeps looking,
+    """Copies the foe's ability, which then starts (a traced Intimidate), also one Gastro Acid or Core Enforcer took
+    away. One that finds nothing to copy keeps looking,
     and copies the next foe that comes in, unless an Ability Shield stopped it when it started."""
 
     def on_entry(self, name, fighter, foe, side, weather):
@@ -46,8 +47,8 @@ class Trace(Handler):
 
 
 def _traced(name, fighter, foe, side):
-    if not fighter.memory.get(name) or foe is None or foe.hp == 0 or foe.ability in (None, *UNTRACEABLE):
+    copied = None if foe is None else foe.ability or foe.memory.get(SUPPRESSED)
+    if copied in (None, *UNTRACEABLE) or not fighter.memory.get(name) or foe.hp == 0:
         return None
-    copied = foe.ability
     reshape(fighter, ability=copied)
     return battle.AbilityEntry(side, fighter.combatant.name, name, effect="trace", detail=copied), *started(fighter, foe)

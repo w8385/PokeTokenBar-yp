@@ -3,8 +3,9 @@ from dataclasses import replace
 
 import pytest
 from attacks import attack
-from status_moves import data_move, resolve
+from status_moves import data_move, put, resolve
 from test_ability_damage import facing
+from test_battle import mon
 from test_held_items_more import FixedRng
 
 from ypoke import battle, narration
@@ -63,6 +64,17 @@ def test_a_foe_losing_its_neutralizing_gas_restarts_the_users_ability(move, item
     battle._enter_battle((scared, gas), arena.weather, random.Random(0))
     resolve(scared, gas, move, arena)
     assert gas.stages["attack"] == lowered
+
+
+@pytest.mark.parametrize(("move", "copied"), [
+    (GASTRO_ACID, "intimidate"), (CORE_ENFORCER, "intimidate"), (WORRY_SEED, "insomnia"), (TACKLE, "intimidate")])
+def test_trace_copies_an_ability_gastro_acid_or_core_enforcer_took_away(move, copied):
+    user, foe, arena = facing(None, "intimidate")
+    foe.acted, foe.hp, foe.max_hp = True, 10_000, 10_000
+    resolve(user, foe, move, arena)
+    tracer = put(mon("트레이서", ("normal",)), arena, ability="trace")
+    battle._enter_battle((tracer, foe), arena.weather, random.Random(0), entering=(0,))
+    assert tracer.combatant.ability == copied
 
 
 @pytest.mark.parametrize(("ability", "kept"), [("levitate", None), ("zen-mode", "zen-mode")])
