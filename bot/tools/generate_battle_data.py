@@ -31,7 +31,7 @@ from ypoke.store import Store  # noqa: E402
 HAND_FIELDS = ("effect", "args", "flags", "note", "bot_name", "pokeapi", "names_extra")
 SHOWDOWN_COMMIT = "5b88c476113d51a939bddbcd00b5cd182a5d8058"
 SHOWDOWN_FLAGS = (
-    "contact", "protect", "reflectable", "snatch", "mirror", "bypasssub", "powder",
+    "contact", "protect", "reflectable", "snatch", "mirror", "bypasssub", "powder", "defrost",
     "metronome", "nosleeptalk", "noassist", "failcopycat", "failmefirst", "failmimic", "nosketch",
     "charge", "futuremove", "noparentalbond",
 )
