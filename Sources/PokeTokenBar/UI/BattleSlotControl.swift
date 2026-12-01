@@ -49,8 +49,10 @@ struct BattleSlotControl: View {
         let dex = holder.flatMap { store.dexEntry(for: $0) }
         return ZStack {
             if let holder, let dex {
-                SpriteView(speciesID: dex.finalID, size: 26, shiny: holder.member.shiny, form: dex.form,
-                           female: dex.profile?.gender == .female)
+                let sprite = store.drawnSprite(instanceID: holder.id, speciesID: dex.finalID, form: dex.form,
+                                               female: dex.profile?.gender == .female)
+                SpriteView(speciesID: sprite.speciesID, size: 26, shiny: holder.member.shiny, form: sprite.form,
+                           female: sprite.female)
                     .frame(width: 26, height: 26)
             }
         }

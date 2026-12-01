@@ -155,6 +155,12 @@ struct BattleEntrySection: View {
                     }
                     if let ability = mega?.abilityName(in: companion.language) {
                         Text("\(l.megaAbilityLabel): \(ability)")
+                    } else if forms.held?.takesMegaSlot == true,
+                              let ability = forms.held?.battleData?.abilities.first?.name {
+                        HStack(spacing: 0) {
+                            Text("\(l.megaAbilityLabel): ")
+                            PokemonNameLabel(.ability, ability, language: companion.language)
+                        }
                     }
                     if losesMega {
                         Text(l.megaOncePerBattle).foregroundStyle(.orange)

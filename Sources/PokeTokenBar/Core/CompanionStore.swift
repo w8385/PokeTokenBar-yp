@@ -317,7 +317,7 @@ final class CompanionStore {
                 isShiny: state.ownsShinySpecies(selected, form: state.representativeForm),
                 form: PokemonForm.resolved(speciesID: selected, form: state.representativeForm),
                 isFemale: state.newestIndividualIsFemale(selected, form: state.representativeForm),
-                megaSpriteID: megaSpriteID(forSpecies: selected))
+                megaSpriteID: megaSpriteID(forSpecies: selected), heldForm: heldForm(forSpecies: selected))
         } else {
             next = RepresentativeSubject(speciesID: currentSpeciesID, isShiny: currentIsShiny,
                                          form: currentForm, isFemale: currentIsFemale,
@@ -332,7 +332,7 @@ final class CompanionStore {
     func setRepresentativeSpeciesID(_ id: Int?, form: PokemonForm? = nil) -> Bool {
         if let id, !state.ownsSpecies(id, form: form) { return false }
         state.representativeSpeciesID = id
-        state.representativeForm = PokemonForm.resolved(speciesID: id ?? 0, form: form)
+        state.representativeForm = PokemonForm.storedForm(speciesID: id ?? 0, form: form)
         save()
         return true
     }

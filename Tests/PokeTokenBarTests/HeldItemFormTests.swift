@@ -170,6 +170,44 @@ final class HeldItemFormTests: XCTestCase {
         XCTAssertNil(silvally.megaSpriteID)
     }
 
+    func testAPinnedRepresentativeIsDrawnInTheFormeItsHolderGets() async throws {
+        let store = try await store([("arceus", 493, .flamePlate), ("kyogre", 382, .blueOrb)])
+
+        XCTAssertTrue(store.setRepresentativeSpeciesID(493))
+        XCTAssertEqual(store.representativeSubject.spriteForm, PokemonForm("fire"))
+        XCTAssertTrue(store.setRepresentativeSpeciesID(382))
+        XCTAssertEqual(store.representativeSubject.spriteSpeciesID, 10077)
+        XCTAssertNil(store.representativeSubject.spriteForm)
+    }
+
+    func testAPinnedRepresentativeWithoutItsItemKeepsItsOwnLook() async throws {
+        let store = try await store([("arceus", 493, .leftovers)])
+
+        XCTAssertTrue(store.setRepresentativeSpeciesID(493))
+        XCTAssertNil(store.representativeSubject.spriteForm)
+        XCTAssertEqual(store.representativeSubject.spriteSpeciesID, 493)
+    }
+
+    func testTheSlotStripDrawsEachHolderInItsForme() async throws {
+        let store = try await store([("arceus", 493, .flamePlate), ("kyogre", 382, .blueOrb),
+                                     ("plain", 493, .leftovers)])
+
+        XCTAssertTrue(store.drawnSprite(instanceID: "arceus", speciesID: 493, form: nil, female: false)
+            == (493, PokemonForm("fire"), false))
+        XCTAssertTrue(store.drawnSprite(instanceID: "kyogre", speciesID: 382, form: nil, female: true)
+            == (10077, nil, false))
+        XCTAssertTrue(store.drawnSprite(instanceID: "plain", speciesID: 493, form: nil, female: false)
+            == (493, nil, false))
+    }
+
+    func testAPrimalFormeNamesTheAbilityItFightsWith() throws {
+        XCTAssertEqual(HeldItemForm.of(.blueOrb, speciesID: 382)?.battleData?.abilities.first?.name, "primordial-sea")
+        XCTAssertEqual(HeldItemForm.of(.redOrb, speciesID: 383)?.battleData?.abilities.first?.name, "desolate-land")
+        XCTAssertEqual(HeldItemForm.of(.ultranecroziumZ, speciesID: 800, pokemonID: 10155)?.battleData?.abilities
+            .first?.name, "neuroforce")
+        XCTAssertNil(HeldItemForm.of(.flamePlate, speciesID: 493)?.battleData, "a plate keeps Multitype")
+    }
+
     func testARaisedPokemonWithoutItsItemKeepsItsOwnForm() async throws {
         let store = try await store([("arceus", 493, .leftovers)], raised: "arceus")
 
