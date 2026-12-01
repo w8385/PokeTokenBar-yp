@@ -236,7 +236,7 @@ FOCUS_CASES = {
                  (18, None, None, [366, 432, 89])),
                 ((18, None, None, [89]), (7, None, None, [866, 89]), (54, "heavy-duty-boots", "screen-cleaner",
                                                                          [756, 89]))),
-    "ceaseless-edge": (((503, None, None, [845]),), ((143, None, None, [33]), (6, None, None, [53]))),
+    "ceaseless-edge-samurott": (((503,None, None, [845]),), ((143, None, None, [33]), (6, None, None, [53]))),
     "boost-rest": (((143, None, None, [74, 156, 34]), (3, None, None, [74, 156, 75])),
                    ((68, None, None, [2, 7]), (59, None, None, [53, 44]))),
     "thaw-moves": (((131, None, None, [58]), (87, None, None, [58]), (124, None, None, [58])),
