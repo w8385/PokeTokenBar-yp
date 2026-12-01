@@ -130,12 +130,13 @@ def test_beak_blast_burns_a_contact_hitter_while_heating_up_even_if_its_user_the
     user.status = "paralysis"
     full = first_seed(lambda seed: random.Random(seed).random() < 0.25)
     assert act(user, foe, arena, seed=full).defender_hp == 100
-    for blocked in ("acted", "surf"):
+    for blocked in ("used", "surf"):
         user, foe, arena = duel()
         armed(user, BEAK_BLAST)
         user.choice = 0
         armed(foe, SURF if blocked == "surf" else TACKLE)
-        user.acted = blocked == "acted"
+        if blocked == "used":
+            act(user, foe, arena)
         act(foe, user, arena)
         assert foe.status is None, blocked
 

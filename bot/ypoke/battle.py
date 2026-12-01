@@ -696,6 +696,7 @@ def _danced(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], action: A
             or not hooks.ability(dancer, "copies_dance", default=False)):
         return ()
     held = set(dancer.volatiles)
+    dancer.copied_dance = True
     with _ability_ignored(dancer, user, move):
         copied = _strike(turn, 1 - side, dancer, user, _retyped(dancer, move_power.typed(move, weather.kind, dancer)),
                          (), weather, rng, arena)

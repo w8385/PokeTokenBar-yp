@@ -20,10 +20,10 @@ class Condition(Handler):
 @register("moves", "first-turn")
 class FirstTurn(Condition):
     """Fake Out and First Impression: only on the user's first turn since it came in, even if it could not move on an
-    earlier one (Showdown's activeMoveActions)."""
+    earlier one, and not after a dance it copied (Showdown's activeMoveActions)."""
 
     def fails(self, move, user, target):
-        return user.last_used is not None or user.arena is not None and user.arena.turn > user.entered_turn + 1
+        return first_action_spent(user)
 
 
 @register("moves", "foe-attacking")
@@ -36,7 +36,7 @@ class FoeAttacking(Condition):
             return True
         picked = picked_move(target)
         if arg(move, "priority", False):
-            return not picked.damaging or picked.priority <= 0
+            return not picked.damaging or battle._move_priority(target, picked) <= 0
         return not picked.damaging and picked.id != ME_FIRST
 
 
@@ -65,11 +65,15 @@ class ShellTrap(Condition):
 
 @register("moves", "beak-blast")
 class BeakBlast(Condition):
-    """Burns each foe whose contact hit strikes the user this turn before the beak goes off, even when the user then
-    cannot move."""
+    """Burns each foe whose contact hit strikes the user this turn until the beak is used; a user stopped before using
+    it (asleep, fully paralyzed) stays heated for the rest of the turn, and one recharging never heats up."""
+
+    def tries(self, move, user, arena):
+        user.memory[self.key] = _turn(user)
 
     def contact_taken(self, move, user, attacker):
-        if user.acted or not battle._open_to("burn", attacker, True) or battle._blocks_ailment(attacker, "burn"):
+        if (recharging(user) or user.memory.get(self.key) == _turn(user)
+                or not battle._open_to("burn", attacker, True) or battle._blocks_ailment(attacker, "burn")):
             return ()
         return (battle._inflict("burn", attacker, attacker.side, None, user),)
 
@@ -156,6 +160,13 @@ class GlaiveRush(Condition):
     def volatile_end(self, name, fighter, side, turn, rng):
         if turn > fighter.volatiles[name]:
             del fighter.volatiles[name]
+
+
+def first_action_spent(fighter) -> bool:
+    """It tried a move or copied a dance since it came in, or a turn went by without it acting (Showdown's
+    activeMoveActions)."""
+    return (fighter.copied_dance or fighter.last_used is not None
+            or fighter.arena is not None and fighter.arena.turn > fighter.entered_turn + 1)
 
 
 def recharging(fighter) -> bool:
