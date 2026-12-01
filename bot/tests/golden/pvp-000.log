@@ -155,16 +155,13 @@ AbilityAct turn=37 side=1 pokemon='P600' ability='lingering-aroma' foe='P915' ef
 Action turn=37 side=1 attacker='P600' defender='P915' move='도깨비불' changes=(Change(side=0, pokemon='P915', kind='burn', stages=0),) defender_hp=38 attacker_hp=39 effect='inflict' move_id=261
 StatusDamage turn=37 side=0 pokemon='P915' hp=31 fainted=False
 ItemHeal turn=37 side=0 pokemon='P915' item='black-sludge' hp=19
-Action turn=38 side=0 attacker='P915' defender='P600' move='텍스처2' defender_hp=39 attacker_hp=19 effect='conversion-2' move_id=176
-Action turn=38 side=1 attacker='P600' defender='P915' move='10만볼트' multiplier=0.5 defender_hp=13 attacker_hp=39 move_id=85
-StatusDamage turn=38 side=0 pokemon='P915' hp=7 fainted=False
-ItemHeal turn=38 side=0 pokemon='P915' item='black-sludge' hp=0 fainted=True
+Action turn=38 side=0 attacker='P915' defender='P600' move='바둥바둥' defender_hp=17 attacker_hp=19 move_id=175
+Action turn=38 side=1 attacker='P600' defender='P915' move='10만볼트' defender_hp=6 attacker_hp=17 move_id=85
+StatusDamage turn=38 side=0 pokemon='P915' hp=0 fainted=True
 SendOut turn=38 side=0 pokemon='P43' member=4
-Action turn=39 side=1 attacker='P600' defender='P43' move='10만볼트' defender_hp=83 attacker_hp=39 move_id=85
-Action turn=39 side=0 attacker='P43' defender='P600' move='거품광선' defender_hp=8 attacker_hp=83 move_id=61
-Action turn=40 side=1 attacker='P600' defender='P43' move='10만볼트' defender_hp=67 attacker_hp=8 move_id=85
-Action turn=40 side=0 attacker='P43' defender='P600' move='거품광선' defender_hp=0 knockout=True attacker_hp=67 move_id=61
-result winner=0 turns=40 remaining=((0, 0, 0, 0, 67), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, 'burn', None), (None, None, None, None, None, None))
+Action turn=39 side=1 attacker='P600' defender='P43' move='10만볼트' defender_hp=84 attacker_hp=17 move_id=85
+Action turn=39 side=0 attacker='P43' defender='P600' move='거품광선' critical=True defender_hp=0 knockout=True attacker_hp=84 move_id=61
+result winner=0 turns=39 remaining=((0, 0, 0, 0, 84), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, 'burn', None), (None, None, None, None, None, None))
 ## pvp 2
 side=0 P142 Lv48 ('steel', 'poison') item=aerodactylite ability=magic-guard nature=adamant moves=[269, 271, 517, 16] mega=('mega', 10042, 'fluffy')
 side=0 P868 Lv41 ('grass', 'ghost') item=charti-berry ability=mega-sol nature=adamant moves=[278, 279, 329, 243] mega=None

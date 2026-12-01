@@ -3,7 +3,7 @@ what it came in with). `user` and `foe` are `battle._Fighter`s."""
 
 from dataclasses import replace
 
-from ypoke import battle_data
+from ypoke import battle_data, tera_forms
 from ypoke import field_states as fs
 from ypoke.effects import hooks, loaded, register
 from ypoke.effects.conditions import reaches
@@ -13,7 +13,30 @@ from ypoke.move_effects import POWDER_MOVES
 from ypoke.type_chart import TYPE_NAMES_KO, effectiveness
 
 ADDED_TYPE = "added-type"
-# Abilities no move copies, swaps, replaces or suppresses: form changers and ones that copy or hide themselves.
+SILVALLY = 773
+# Showdown's setType leaves these species' types alone.
+TYPE_LOCKED = frozenset({tera_forms.ARCEUS, SILVALLY})
+# Showdown `abilities.ts` flags; its four Embody Aspect forms are the one `embody-aspect` here.
+CANT_SUPPRESS = frozenset({
+    "as-one-glastrier", "as-one-spectrier", "battle-bond", "comatose", "disguise", "gulp-missile", "ice-face",
+    "multitype", "power-construct", "rks-system", "schooling", "shields-down", "stance-change", "tera-shift",
+    "zen-mode", "zero-to-hero",
+})
+FAIL_ROLE_PLAY = frozenset({
+    "as-one-glastrier", "as-one-spectrier", "battle-bond", "comatose", "commander", "disguise", "embody-aspect",
+    "flower-gift", "forecast", "hunger-switch", "ice-face", "illusion", "imposter", "multitype", "neutralizing-gas",
+    "poison-puppeteer", "power-construct", "power-of-alchemy", "protosynthesis", "quark-drive", "receiver",
+    "rks-system", "schooling", "shields-down", "stance-change", "tera-shell", "tera-shift", "teraform-zero", "trace",
+    "wonder-guard", "zen-mode", "zero-to-hero",
+})
+NO_ENTRAIN = FAIL_ROLE_PLAY
+FAIL_SKILL_SWAP = frozenset({
+    "as-one-glastrier", "as-one-spectrier", "battle-bond", "comatose", "commander", "disguise", "embody-aspect",
+    "hunger-switch", "ice-face", "illusion", "multitype", "neutralizing-gas", "poison-puppeteer", "power-construct",
+    "protosynthesis", "quark-drive", "rks-system", "schooling", "shields-down", "stance-change", "tera-shell",
+    "tera-shift", "teraform-zero", "wonder-guard", "zen-mode", "zero-to-hero",
+})
+# Abilities Mummy, Wandering Spirit, Trace and Pickpocket's taker leave alone.
 FIXED_ABILITIES = frozenset({
     "as-one-glastrier", "as-one-spectrier", "battle-bond", "comatose", "commander", "disguise", "flower-gift",
     "forecast", "gulp-missile", "hunger-switch", "ice-face", "illusion", "imposter", "multitype", "neutralizing-gas",
@@ -25,43 +48,49 @@ FIXED_ABILITIES = frozenset({
 
 @register("moves", "conversion", "conversion-2", "camouflage", "reflect-type")
 class OwnType(StatusMove):
-    """The user's type becomes that of its first move (Conversion), the type that best resists the foe's last move
-    (Conversion 2), the terrain's or Normal (Camouflage), or the foe's (Reflect Type). Picked when the foe's attacks
-    would hit the new type less hard."""
+    """The user's type becomes that of its first move unless it has it already (Conversion), a random type it lacks
+    that resists the foe's last move (Conversion 2), the terrain's or Normal (Camouflage), or the foe's (Reflect
+    Type). Picked when the foe's attacks would hit the new type less hard; for Conversion 2, every type it may pick."""
 
     def wanted(self, move, team, foes, side, arena, weather):
         user, foe = team.active, foes.active
-        types = self._types(user, foe, arena)
+        types = self._types(user, foe, arena, lambda options: max(options, key=lambda kind: exposure(kind, foe)))
         return types is not None and exposure(types, foe) < exposure(user.combatant.types, foe)
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
-        types = self._types(user, foe, arena)
+        types = self._types(user, foe, arena, rng.choice)
         if types is None:
             return "", ()
         reshape(user, types=types)
         return self.key, ()
 
-    def _types(self, user, foe, arena) -> tuple[str, ...] | None:
-        """The user's new types, None when the move fails."""
-        if user.combatant.tera:
+    def _types(self, user, foe, arena, pick) -> tuple[str, ...] | None:
+        """The user's new types, None when the move fails; `pick` chooses among Conversion 2's types."""
+        if not retypable(user):
             return None
         if self.key == "conversion":
             kind = user.combatant.moves[0].type
-            types = (kind,) if kind else None
-        elif self.key == "conversion-2":
-            types = resisting(last_move(foe), user, foe)
-        elif self.key == "camouflage":
+            return (kind,) if kind and kind not in user.combatant.types else None
+        if self.key == "conversion-2":
+            options = resisting(last_move(foe), user)
+            return pick(options) if options else None
+        if self.key == "camouflage":
             types = (fs.TERRAIN_TYPES.get(arena.terrain, "normal"),)
-        else:
-            types = foe.combatant.types
-        return None if types == user.combatant.types else types
+            return None if types == user.combatant.types else types
+        return foe.combatant.types
 
 
-def resisting(last, user, foe) -> tuple[str, ...] | None:
+def retypable(fighter) -> bool:
+    """Whether a move can set the fighter's types: not once it terastallized, never Arceus' or Silvally's."""
+    return not fighter.combatant.tera and fighter.combatant.pokemon_id not in TYPE_LOCKED
+
+
+def resisting(last, user) -> list[tuple[str, ...]]:
+    """The types the user lacks that resist or ignore the type of `last`."""
     if last is None or not last.type:
-        return None
-    kinds = [kind for kind in TYPE_NAMES_KO if effectiveness(last.type, (kind,)) < 1]
-    return min(((kind,) for kind in kinds), key=lambda types: (exposure(types, foe), types), default=None)
+        return []
+    return [(kind,) for kind in TYPE_NAMES_KO
+            if kind not in user.combatant.types and effectiveness(last.type, (kind,)) < 1]
 
 
 def exposure(types: tuple[str, ...], foe) -> float:
@@ -77,7 +106,8 @@ def reshape(fighter, **fields) -> None:
 
 @register("moves", "soak", "magic-powder", "trick-or-treat", "forests-curse")
 class FoeType(StatusMove):
-    """The foe becomes pure Water (Soak) or Psychic (Magic Powder, a powder Grass types ignore), or gains Ghost
+    """The foe becomes pure Water (Soak) or Psychic (Magic Powder, a powder Grass types ignore) unless `retypable`
+    says no, or gains Ghost
     (Trick-or-Treat) or Grass (Forest's Curse) in place of a type one of those added before. Picked when the user's
     attacks would hit the new type harder."""
 
@@ -105,6 +135,8 @@ class FoeType(StatusMove):
         if foe.combatant.tera or move.id in POWDER_MOVES and "grass" in types:
             return None
         if self.key in self.BECOMES:
+            if not retypable(foe):
+                return None
             changed = (self.BECOMES[self.key],)
         else:
             added = self.ADDS[self.key]
@@ -123,10 +155,21 @@ def offense(user, types: tuple[str, ...]) -> float:
 class Ability(StatusMove):
     """The user copies the foe's ability (Role Play, Doodle), the two swap (Skill Swap), the foe gets the user's
     (Entrainment), Simple (Simple Beam) or Insomnia, which wakes it (Worry Seed), or loses its own (Gastro Acid).
-    None of them moves a `FIXED_ABILITIES` one. Picked when the foe's ability does something in battle; a move that
-    hands the user the foe's or the foe the user's only when the user's own does nothing."""
+    Each fails on the foe's and the user's abilities Showdown's flags name (`FOE_BLOCKS`, `USER_BLOCKS`). Picked when
+    the foe's ability does something in battle; a move that hands the user the foe's or the foe the user's only when
+    the user's own does nothing."""
 
     GIVES = {"simple-beam": "simple", "worry-seed": "insomnia", "gastro-acid": None}
+    FOE_BLOCKS = {
+        "role-play": FAIL_ROLE_PLAY | CANT_SUPPRESS, "doodle": FAIL_ROLE_PLAY | CANT_SUPPRESS,
+        "skill-swap": FAIL_SKILL_SWAP, "entrainment": CANT_SUPPRESS | {"truant"},
+        "simple-beam": CANT_SUPPRESS | {"truant"}, "worry-seed": CANT_SUPPRESS | {"truant"},
+        "gastro-acid": CANT_SUPPRESS,
+    }
+    USER_BLOCKS = {
+        "role-play": CANT_SUPPRESS, "doodle": CANT_SUPPRESS, "skill-swap": FAIL_SKILL_SWAP,
+        "entrainment": NO_ENTRAIN | CANT_SUPPRESS,
+    }
 
     def wanted(self, move, team, foes, side, arena, weather):
         user, foe = team.active, foes.active
@@ -154,17 +197,17 @@ class Ability(StatusMove):
 
     def _after(self, user, foe) -> tuple[str | None, str | None] | None:
         """The user's and the foe's abilities after the move, None when it fails."""
-        if foe.ability in FIXED_ABILITIES or shielded(foe) and self.targets_foe(None):
+        if foe.ability in self.FOE_BLOCKS[self.key] or shielded(foe) and self.targets_foe(None):
             return None
         if self.key in self.GIVES:
             given = self.GIVES[self.key]
             return None if foe.ability == given else (user.ability, given)
-        if user.ability in FIXED_ABILITIES or user.ability == foe.ability:
-            return None
-        if shielded(user) and self.key != "entrainment":
+        if user.ability in self.USER_BLOCKS[self.key] or shielded(user) and self.key != "entrainment":
             return None
         if self.key == "skill-swap":
             return foe.ability, user.ability
+        if user.ability == foe.ability:
+            return None
         if self.key == "entrainment":
             return (user.ability, user.ability) if user.ability else None
         return (foe.ability, foe.ability) if foe.ability else None
