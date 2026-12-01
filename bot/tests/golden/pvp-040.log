@@ -426,17 +426,17 @@ Action turn=4 side=1 attacker='P997' defender='P987' move='소울비트' defende
 Action turn=5 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=0 knockout=True attacker_hp=73 move_id=776
 SendOut turn=5 side=1 pokemon='P1014' member=2
 Action turn=6 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=30 attacker_hp=86 move_id=344
-Action turn=6 side=0 attacker='P987' defender='P1014' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P987', kind='defense', stages=-1), Change(side=0, pokemon='P987', kind='special_defense', stages=-1)) defender_hp=44 attacker_hp=30 move_id=620
-Action turn=7 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=0 knockout=True attacker_hp=34 move_id=344
+Action turn=6 side=0 attacker='P987' defender='P1014' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P987', kind='defense', stages=-1), Change(side=0, pokemon='P987', kind='special_defense', stages=-1)) defender_hp=45 attacker_hp=30 move_id=620
+Action turn=7 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=0 knockout=True attacker_hp=35 move_id=344
 SendOut turn=7 side=0 pokemon='P112' member=1
 AbilityTrigger side=0 pokemon='P112' ability='drizzle' weather='rain'
-Action turn=8 side=1 attacker='P1014' defender='P112' move='고스트다이브' attacker_hp=34 effect='vanished' move_id=566
-Action turn=8 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=34 move_id=413
-Action turn=9 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=20 attacker_hp=34 move_id=566
-Action turn=9 side=0 attacker='P112' defender='P1014' move='암석포' multiplier=0.5 defender_hp=26 attacker_hp=20 move_id=439
-Action turn=10 side=1 attacker='P1014' defender='P112' move='고스트다이브' defender_hp=20 attacker_hp=26 effect='vanished' move_id=566
-Action turn=10 side=0 attacker='P112' defender='P1014' move='' defender_hp=26 blocked='recharge' attacker_hp=20
-Action turn=11 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=26 move_id=566
+Action turn=8 side=1 attacker='P1014' defender='P112' move='고스트다이브' attacker_hp=35 effect='vanished' move_id=566
+Action turn=8 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=35 move_id=413
+Action turn=9 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=20 attacker_hp=35 move_id=566
+Action turn=9 side=0 attacker='P112' defender='P1014' move='암석포' multiplier=0.5 defender_hp=27 attacker_hp=20 move_id=439
+Action turn=10 side=1 attacker='P1014' defender='P112' move='고스트다이브' defender_hp=20 attacker_hp=27 effect='vanished' move_id=566
+Action turn=10 side=0 attacker='P112' defender='P1014' move='' defender_hp=27 blocked='recharge' attacker_hp=20
+Action turn=11 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=27 move_id=566
 SendOut turn=11 side=0 pokemon='P802' member=2
 AbilityField side=0 pokemon='P802' ability='electric-surge' terrain='electric-terrain'
 Action turn=12 side=0 attacker='P802' defender='P1014' move='신통력' multiplier=2.0 defender_hp=0 knockout=True move_id=326
@@ -2095,22 +2095,25 @@ side=1 P88 Lv42 ('steel', 'poison') item=clear-amulet ability=marvel-scale natur
 side=1 P524 Lv50 ('water', 'fairy') item=coba-berry ability=misty-surge nature=adamant moves=[134, 750, 584, 324] mega=None
 side=1 P386 Lv50 ('ground', 'ice') item=colbur-berry ability=mummy nature=timid moves=[139, 776, 914, 802] mega=None
 side=1 P692 Lv50 ('ground', 'ice') item=None ability=oblivious nature=None moves=[148, 794, 709, 793] mega=None
-Action turn=1 side=0 attacker='P701' defender='P88' move='지오컨트롤' changes=(Change(side=0, pokemon='P701', kind='special_attack', stages=2), Change(side=0, pokemon='P701', kind='special_defense', stages=2), Change(side=0, pokemon='P701', kind='speed', stages=2)) effect='stages' move_id=601
+Action turn=1 side=0 attacker='P701' defender='P88' move='지오컨트롤' effect='charge-turn' move_id=601
 Action turn=1 side=1 attacker='P88' defender='P701' move='포톤가이저' defender_hp=73 move_id=722
-Action turn=2 side=0 attacker='P701' defender='P88' move='불대문자' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=73 move_id=126
-SendOut turn=2 side=1 pokemon='P524' member=1
+Action turn=2 side=0 attacker='P701' defender='P88' move='지오컨트롤' changes=(Change(side=0, pokemon='P701', kind='special_attack', stages=2), Change(side=0, pokemon='P701', kind='special_defense', stages=2), Change(side=0, pokemon='P701', kind='speed', stages=2)) attacker_hp=73 effect='stages' move_id=601
+Action turn=2 side=1 attacker='P88' defender='P701' move='포톤가이저' defender_hp=44 move_id=722
+Action turn=3 side=0 attacker='P701' defender='P88' move='불대문자' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=44 move_id=126
+SendOut turn=3 side=1 pokemon='P524' member=1
 AbilityField side=1 pokemon='P524' ability='misty-surge' terrain='misty-terrain'
-Action turn=3 side=0 attacker='P701' defender='P524' move='번개' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=73 move_id=87
-SendOut turn=3 side=1 pokemon='P386' member=2
-Action turn=4 side=0 attacker='P701' defender='P386' move='불대문자' multiplier=2.0 defender_hp=6 attacker_hp=73 move_id=126
-Action turn=4 side=1 attacker='P386' defender='P701' move='매혹의보이스' multiplier=2.0 defender_hp=42 attacker_hp=6 move_id=914
-Action turn=5 side=0 attacker='P701' defender='P386' move='불대문자' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=42 move_id=126
+Action turn=4 side=0 attacker='P701' defender='P524' move='번개' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=44 move_id=87
+SendOut turn=4 side=1 pokemon='P386' member=2
+Action turn=5 side=0 attacker='P701' defender='P386' move='불대문자' multiplier=2.0 defender_hp=4 attacker_hp=44 move_id=126
+Action turn=5 side=1 attacker='P386' defender='P701' move='미스트버스트' multiplier=2.0 defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 move_id=802
+SendOut turn=5 side=0 pokemon='P384' member=1
 SendOut turn=5 side=1 pokemon='P692' member=3
-Action turn=6 side=0 attacker='P701' defender='P692' move='불대문자' multiplier=2.0 defender_hp=15 attacker_hp=42 move_id=126
-Action turn=6 side=1 attacker='P692' defender='P701' move='플래시' changes=(Change(side=0, pokemon='P701', kind='accuracy', stages=-1),) defender_hp=42 attacker_hp=15 effect='stages' move_id=148
-Action turn=7 side=0 attacker='P701' defender='P692' move='불대문자' missed=True multiplier=2.0 defender_hp=15 attacker_hp=42 move_id=126
-Action turn=7 side=1 attacker='P692' defender='P701' move='플래시' changes=(Change(side=0, pokemon='P701', kind='accuracy', stages=-1),) defender_hp=42 attacker_hp=15 effect='stages' move_id=148
-FieldEnd turn=7 kind='misty-terrain'
-Action turn=8 side=1 attacker='P692' defender='P701' move='액셀록' defender_hp=29 attacker_hp=15 move_id=709
-Action turn=8 side=0 attacker='P701' defender='P692' move='따라가때리기' defender_hp=0 knockout=True attacker_hp=29 move_id=228
-result winner=0 turns=8 remaining=((29, None, None, None, None), (0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None))
+MegaEvolution turn=6 side=0 pokemon='P384' ability='메탈프로텍트' form_id=10079
+Action turn=6 side=0 attacker='P384' defender='P692' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=58 move_id=620
+Action turn=6 side=1 attacker='P692' defender='P384' move='플래시' failed=True attacker_hp=58 move_id=148
+AbilityAct turn=6 side=0 pokemon='P384' ability='full-metal-body' effect='guard'
+Action turn=7 side=0 attacker='P384' defender='P692' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=15 move_id=620
+Action turn=7 side=1 attacker='P692' defender='P384' move='플래시' failed=True attacker_hp=15 move_id=148
+AbilityAct turn=7 side=0 pokemon='P384' ability='full-metal-body' effect='guard'
+Action turn=8 side=0 attacker='P384' defender='P692' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=620
+result winner=0 turns=8 remaining=((0, 100, None, None, None), (0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None))
