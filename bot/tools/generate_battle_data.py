@@ -4,9 +4,9 @@ Run from `bot/`: `python3 tools/generate_battle_data.py <cache.db>`. The cache i
 database); a rerun reads PokéAPI bodies from it. Hand-set fields (`HAND_FIELDS`) of an existing entry are kept as they
 are; a new entry gets an effect from `_default_effect` (inert by rule, plain damage by rule, else "todo").
 
-PokéAPI has no contact flag. `python3 tools/generate_battle_data.py --showdown-contact <moves.ts>` sets the "contact"
-flag of every move from Pokémon Showdown's `data/moves.ts` (`flags.contact`, MIT, `data/battle/LICENSE-showdown`) at
-`SHOWDOWN_COMMIT`, matching Showdown's `num` to the move id.
+PokéAPI has no move flags. `python3 tools/generate_battle_data.py --showdown-flags <moves.ts>` sets the
+`SHOWDOWN_FLAGS` of every move from Pokémon Showdown's `data/moves.ts` (`flags`, MIT, `data/battle/LICENSE-showdown`)
+at `SHOWDOWN_COMMIT`, matching Showdown's `num` to the move id. Other flags stay as they are.
 
 `python3 tools/generate_battle_data.py --showdown-events <showdown data dir>` writes `data/battle/showdown-events.json`
 from that commit's `moves.ts`, `items.ts` and `abilities.ts`: for each entry here that Showdown has, which of
@@ -29,6 +29,10 @@ from ypoke.store import Store  # noqa: E402
 
 HAND_FIELDS = ("effect", "args", "flags", "note", "bot_name", "pokeapi", "names_extra")
 SHOWDOWN_COMMIT = "5b88c476113d51a939bddbcd00b5cd182a5d8058"
+SHOWDOWN_FLAGS = (
+    "contact", "protect", "reflectable", "snatch", "mirror", "bypasssub", "powder",
+    "metronome", "nosleeptalk", "noassist", "failcopycat", "failmefirst", "failmimic", "nosketch",
+)
 SHOWDOWN_ENTRY = re.compile(r"\n\t[a-z0-9]+: \{\n(.*?)\n\t\},?(?=\n)", re.DOTALL)
 SHOWDOWN_NAMED_ENTRY = re.compile(r"\n\t([a-z0-9]+): \{\n(.*?)\n\t\},?(?=\n)", re.DOTALL)
 SHOWDOWN_EVENTS = (
@@ -148,8 +152,8 @@ PLAIN_DAMAGE_SUMMARIES = frozenset({
 
 
 def main() -> None:
-    if sys.argv[1] == "--showdown-contact":
-        _set_contact(Path(sys.argv[2]).read_text())
+    if sys.argv[1] == "--showdown-flags":
+        _set_flags(Path(sys.argv[2]).read_text())
         return
     if sys.argv[1] == "--showdown-events":
         _write_events(Path(sys.argv[2]))
@@ -162,29 +166,30 @@ def main() -> None:
         print(f"{kind}: {len(fresh)} entries", file=sys.stderr)
 
 
-def _set_contact(showdown_moves: str) -> None:
-    contact = _showdown_contact(showdown_moves)
+def _set_flags(showdown_moves: str) -> None:
+    showdown = _showdown_flags(showdown_moves)
     moves = battle_data.read("moves")
     for move_id, entry in moves.items():
-        flags = [flag for flag in entry.get("flags", ()) if flag != "contact"]
-        flags += ["contact"] if int(move_id) in contact else []
+        flags = [flag for flag in entry.get("flags", ()) if flag not in SHOWDOWN_FLAGS]
+        flags += [flag for flag in SHOWDOWN_FLAGS if flag in showdown.get(int(move_id), ())]
         if flags:
             entry["flags"] = flags
         else:
             entry.pop("flags", None)
     battle_data.write("moves", moves)
-    print(f"moves: {sum(int(move_id) in contact for move_id in moves)} make contact", file=sys.stderr)
+    for flag in SHOWDOWN_FLAGS:
+        print(f"moves: {sum(flag in entry.get('flags', ()) for entry in moves.values())} {flag}", file=sys.stderr)
 
 
-def _showdown_contact(showdown_moves: str) -> set[int]:
-    """The move ids (Showdown `num`) whose `flags` have `contact`."""
-    contact = set()
+def _showdown_flags(showdown_moves: str) -> dict[int, set[str]]:
+    """The `flags` of each move id (Showdown `num`), the first entry of a num winning."""
+    flags_by_id: dict[int, set[str]] = {}
     for body in SHOWDOWN_ENTRY.findall(showdown_moves):
         num = re.search(r"^\t\tnum: (\d+),", body, re.MULTILINE)
         flags = re.search(r"^\t\tflags: \{([^}]*)\}", body, re.MULTILINE)
-        if num and flags and re.search(r"\bcontact: 1\b", flags.group(1)):
-            contact.add(int(num.group(1)))
-    return contact
+        if num and flags:
+            flags_by_id.setdefault(int(num.group(1)), set(re.findall(r"\b([a-z]+): 1\b", flags.group(1))))
+    return flags_by_id
 
 
 def _write_events(showdown_data: Path) -> None:

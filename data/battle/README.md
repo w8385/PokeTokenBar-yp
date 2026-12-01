@@ -36,8 +36,10 @@ least one entry. Keys shared by a group take their parameters from `args` (`"typ
 Fields from PokéAPI, rewritten on regeneration: `names` (app languages PokéAPI has), `category`, `summary`, and for
 moves `slug`, `type`, `class`, `power`, `accuracy`, `priority`, `pp` and `meta`.
 
-The `"contact"` move flag comes from Pokémon Showdown's `data/moves.ts` (`flags.contact`), because PokéAPI has none:
-`bot/tools/generate_battle_data.py --showdown-contact <moves.ts>` sets it from the commit in `SHOWDOWN_COMMIT`.
+The move flags in `SHOWDOWN_FLAGS` (`contact`, `protect`, `reflectable`, `snatch`, `bypasssub`, `powder`, the caller
+flags and others) come from Pokémon Showdown's `data/moves.ts` (`flags`), because PokéAPI has none:
+`bot/tools/generate_battle_data.py --showdown-flags <moves.ts>` sets them from the commit in `SHOWDOWN_COMMIT` and
+keeps the other flags.
 Showdown is MIT-licensed; its license is in `LICENSE-showdown`.
 
 `showdown-events.json` records, from the same Showdown commit, which hit events (onAfterSubDamage, onDamagingHit, onAfterHit, onAfterMoveSecondary[Self], onAfterMove, onDamage, onTryPrimaryHit) each entry and its condition handle, and whether each move has secondaries (what Sheer Force boosts). `bot/tools/generate_battle_data.py --showdown-events <showdown>/data` rewrites it; `test_showdown_events.py` checks the bot's hooks against it.
