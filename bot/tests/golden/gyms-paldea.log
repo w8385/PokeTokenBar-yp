@@ -405,7 +405,7 @@ Action turn=13 side=1 attacker='P979' defender='P164' move='지진' defender_hp=
 Action turn=13 side=0 attacker='P164' defender='P979' move='철벽' changes=(Change(side=0, pokemon='P164', kind='defense', stages=2),) defender_hp=83 attacker_hp=57 effect='stages' move_id=334
 Action turn=14 side=1 attacker='P979' defender='P164' move='지진' defender_hp=34 attacker_hp=83 move_id=89
 ItemHeal turn=14 side=0 pokemon='P164' item='sitrus-berry' hp=59
-Action turn=14 side=0 attacker='P164' defender='P979' move='절대영도' multiplier=0.5 changes=(Change(side=1, pokemon='P979', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=59 move_id=329
+Action turn=14 side=0 attacker='P164' defender='P979' move='절대영도' changes=(Change(side=1, pokemon='P979', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=59 move_id=329
 SendOut turn=14 side=1 pokemon='P1019' member=5
 Action turn=15 side=1 attacker='P1019' defender='P164' move='리프스톰' multiplier=2.0 changes=(Change(side=1, pokemon='P1019', kind='special_attack', stages=-2),) defender_hp=0 knockout=True move_id=437
 SendOut turn=15 side=0 pokemon='P354' member=5
@@ -413,7 +413,7 @@ Action turn=16 side=1 attacker='P1019' defender='P354' move='리프스톰' multi
 Action turn=16 side=0 attacker='P354' defender='P1019' move='엑셀브레이크' multiplier=0.5 defender_hp=84 attacker_hp=38 move_id=878
 Action turn=17 side=1 attacker='P1019' defender='P354' move='리프스톰' multiplier=2.0 changes=(Change(side=1, pokemon='P1019', kind='special_attack', stages=-2),) defender_hp=0 knockout=True attacker_hp=84 move_id=437
 result winner=1 turns=17 remaining=((0, 0, 0, 0, 0, 0), (0, 90, 0, 0, 0, 84)) statuses=((None, None, None, None, None, None), (None, 'toxic', 'toxic', 'toxic', None, None))
-won=False carry=null body=30fdf92a42707c7a2e7744d67e434c3c15ab93988bb2ccd06dc5c5eb3d9b6aee
+won=False carry=null body=986914be193c9e61a33f35f3b18ed65f3f6f7b1591a0963780ab52683c28863b
 ## paldea-elite-2 party 0 carried null
 Action turn=1 side=1 attacker='P959' defender='P192' move='속임수' defender_hp=63 move_id=492
 AbilityAct turn=1 side=0 pokemon='P192' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
@@ -697,9 +697,9 @@ StatusDamage turn=20 side=1 pokemon='P931' hp=52 fainted=False kind='toxic'
 Action turn=21 side=0 attacker='P164' defender='P931' move='절대영도' missed=True multiplier=2.0 defender_hp=52 attacker_hp=63 move_id=329
 Action turn=21 side=1 attacker='P931' defender='P164' move='이판사판태클' recoil=True defender_hp=52 attacker_hp=48 move_id=38
 StatusDamage turn=21 side=1 pokemon='P931' hp=24 fainted=False kind='toxic'
-Action turn=22 side=0 attacker='P164' defender='P931' move='절대영도' multiplier=2.0 changes=(Change(side=1, pokemon='P931', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=52 move_id=329
+Action turn=22 side=0 attacker='P164' defender='P931' move='절대영도' changes=(Change(side=1, pokemon='P931', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=52 move_id=329
 result winner=0 turns=22 remaining=((0, 0, 0, 0, 52, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, 'toxic', 'toxic', 'toxic', 'toxic', None))
-won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 52, "status": null}, {"hp": 100, "status": null}] body=3757db4204b7e5a8161a92f011df2f9ca3a967e8f35982c782080b9666df1e47
+won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 52, "status": null}, {"hp": 100, "status": null}] body=b77c1bc930e248be7b278653ec8ce4ecdaa1f4a2a6bd96cfb443ef0e902d9d23
 ## paldea-hideout-3 party 0 carried [{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 52, "status": null}, {"hp": 100, "status": null}]
 Action turn=1 side=0 attacker='P164' defender='P954' move='하이퍼드릴' defender_hp=74 attacker_hp=52 move_id=887
 Action turn=1 side=1 attacker='P954' defender='P164' move='에너지볼' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=74 move_id=412

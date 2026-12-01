@@ -1424,11 +1424,11 @@ MegaEvolution turn=14 side=0 pokemon='P6' ability='필터' form_id=10035
 Action turn=14 side=1 attacker='P637' defender='P6' move='오버히트' defender_hp=83 move_id=315
 Action turn=14 side=0 attacker='P6' defender='P637' move='성장' changes=(Change(side=0, pokemon='P6', kind='attack', stages=1), Change(side=0, pokemon='P6', kind='special_attack', stages=1)) attacker_hp=83 effect='stages' move_id=74
 Action turn=15 side=1 attacker='P637' defender='P6' move='오버히트' defender_hp=66 move_id=315
-Action turn=15 side=0 attacker='P6' defender='P637' move='분노의앞니' multiplier=0.5 defender_hp=50 attacker_hp=66 move_id=162
+Action turn=15 side=0 attacker='P6' defender='P637' move='분노의앞니' defender_hp=50 attacker_hp=66 move_id=162
 Action turn=16 side=1 attacker='P637' defender='P6' move='사이코키네시스' defender_hp=56 attacker_hp=50 move_id=94
-Action turn=16 side=0 attacker='P6' defender='P637' move='분노의앞니' multiplier=0.5 defender_hp=25 attacker_hp=56 move_id=162
+Action turn=16 side=0 attacker='P6' defender='P637' move='분노의앞니' defender_hp=25 attacker_hp=56 move_id=162
 Action turn=17 side=1 attacker='P637' defender='P6' move='사이코키네시스' defender_hp=46 attacker_hp=25 move_id=94
-Action turn=17 side=0 attacker='P6' defender='P637' move='분노의앞니' multiplier=0.5 defender_hp=12 attacker_hp=46 move_id=162
+Action turn=17 side=0 attacker='P6' defender='P637' move='분노의앞니' defender_hp=12 attacker_hp=46 move_id=162
 Action turn=18 side=1 attacker='P637' defender='P6' move='사이코키네시스' defender_hp=36 attacker_hp=12 move_id=94
 Action turn=18 side=0 attacker='P6' defender='P637' move='강철날개' multiplier=0.5 changes=(Change(side=0, pokemon='P6', kind='defense', stages=1),) defender_hp=4 attacker_hp=36 move_id=211
 Action turn=19 side=1 attacker='P637' defender='P6' move='사이코키네시스' defender_hp=27 attacker_hp=4 move_id=94
@@ -1436,7 +1436,7 @@ Action turn=19 side=0 attacker='P6' defender='P637' move='강철날개' multipli
 SendOut turn=19 side=1 pokemon='P534' member=4
 Action turn=20 side=1 attacker='P534' defender='P6' move='스톤에지' multiplier=2.0 defender_hp=0 knockout=True move_id=444
 result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 100, None, None)) statuses=((None, None, None, None, None, None), ('paralysis', None, None, None, None, None, None))
-won=False carry=null body=e21633ecd2e10134e5a6a9ee6714a4017aeeb8db454eb0a1cb5b2f4d2b0fb8b2
+won=False carry=null body=3b7cb9f85ad18d5062e2f3f79512e7ae421e404cdf2a6f59137d80e867ed8bf1
 ## unova-hideout-1 party 1 carried null
 Action turn=1 side=1 attacker='P505' defender='P373' move='화염방사' multiplier=2.0 defender_hp=44 move_id=53
 Action turn=1 side=0 attacker='P373' defender='P505' move='뱀눈초리' changes=(Change(side=1, pokemon='P505', kind='paralysis', stages=0),) attacker_hp=44 effect='inflict' move_id=137

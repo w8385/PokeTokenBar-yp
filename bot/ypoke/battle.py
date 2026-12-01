@@ -758,9 +758,11 @@ class _Volley:
     """The hits of one move (`result`) and what the Action logs of them: the `changes` they made; `endured` names the
     item that held the defender on, `answered` the one that answered a hit, `berry` the one it ate between hits,
     `resisted` its resist berry; `contact` the ability that hit back at a contact hit, `blocked_by` the one that
-    stopped an ailment, and `lessened` the one that weakened a hit taken at full HP (Multiscale)."""
+    stopped an ailment, and `lessened` the one that weakened a hit taken at full HP (Multiscale). `multiplier` is the
+    effectiveness the hits show, neutral for set damage (Night Shade)."""
 
     result: MoveResult
+    multiplier: float = 1.0
     changes: list[Change] = field(default_factory=list)
     sturdy: bool = False
     barbed: bool = False
@@ -794,7 +796,7 @@ def _strike(turn: int, side: int, attacker: _Fighter, defender: _Fighter, move: 
         return whiffed
     volley = _land_hits(turn, side, attacker, defender, move, aim, weather, rng, result)
     hit = _hit(side, turn, attacker, defender, move, result, result.hits[-1] if result.landed else HitResult(),
-               aim.multiplier, rng)
+               volley.multiplier, rng)
     changes, ability = _after_hits(turn, side, attacker, defender, move, volley)
     added = not result.sheer_forced
     recoil, drained = _recoil_or_drain(turn, side, attacker, defender, move, result.total_damage + result.absorbed)
@@ -811,7 +813,7 @@ def _strike(turn: int, side: int, attacker: _Fighter, defender: _Fighter, move: 
     with _ability_ignored(attacker, defender, move):
         changes = (*changes, *_answers(hooks.move(move, "after_move", attacker, defender, result)))
     action = Action(
-        turn, side, *names, move.name, multiplier=aim.multiplier, critical=result.critical, changes=changes,
+        turn, side, *names, move.name, multiplier=volley.multiplier, critical=result.critical, changes=changes,
         recoil=recoil, defender_hp=defender.hp_percent, knockout=defender.hp == 0, attacker_fainted=attacker.hp == 0,
         recovered=recovered, hits=len(result.hits), drained=drained, attacker_hp=attacker.hp_percent, ability=ability,
         attacker_item=attacker_item, defender_item=defender_item,
@@ -895,9 +897,9 @@ def _land_hits(turn: int, side: int, attacker: _Fighter, defender: _Fighter, mov
                weather: _Weather, rng: random.Random, result: MoveResult) -> _Volley:
     """Each hit rolls its critical hit and damage, then lands on the defender, its Substitute or an ability that takes
     it (Disguise). A move that rolls each hit stops at its first miss; any move stops once either side faints."""
-    volley = _Volley(result)
     hooks.move(move, "draws", attacker, rng)
     fixed = hooks.move(move, "fixed_damage", attacker, defender, rng)
+    volley = _Volley(result, aim.multiplier if fixed is None else 1.0)
     volley.resisted = defender.item if fixed is None and hooks.item(defender, "resists", move.type, aim.multiplier,
                                                                     default=False) else ""
     crit_stage = (hooks.move(move, "crit_stage", default=move.crit_stage) + hooks.item(attacker, "crit_stage", default=0)
@@ -921,14 +923,15 @@ def _land_hits(turn: int, side: int, attacker: _Fighter, defender: _Fighter, mov
             hit_critical = rng.random() < CRITICAL_CHANCES[min(crit_stage, len(CRITICAL_CHANCES) - 1)] and not no_crit
             damage = _damage(attacker, defender, move, aim.multiplier, hit_critical, weather.kind, rng, hit)
         else:
-            hit_critical, damage = False, fixed
+            hit_critical = False
+            damage = fixed if hit == 0 else hooks.move(move, "fixed_damage", attacker, defender, rng)
         if volley.resisted and hit == 0:
             ripened = hooks.ability(defender, "berry_factor", default=1)
             damage = max(1, int(damage * items.RESIST_BERRY_MULTIPLIER / ripened))
             use_berry(defender)
         current = _lands(attacker, defender, move, damage, hit_critical, lessening, rng, volley)
         result.hits.append(current)
-        _answer_hit(_hit(side, turn, attacker, defender, move, result, current, aim.multiplier, rng), volley)
+        _answer_hit(_hit(side, turn, attacker, defender, move, result, current, volley.multiplier, rng), volley)
         if defender.hp == 0 or attacker.hp == 0:
             break
         held = defender.item
@@ -938,7 +941,7 @@ def _land_hits(turn: int, side: int, attacker: _Fighter, defender: _Fighter, mov
     if spent is not None:
         attacker.primed = None
     if result.total_damage > 0:
-        defender.hurt = Hurt(move.physical, result.total_damage, makes_contact(attacker, move))
+        defender.hurt = Hurt(move.physical, result.hits[-1].damage, makes_contact(attacker, move))
     return volley
 
 

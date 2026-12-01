@@ -170,7 +170,7 @@ StatusDamage turn=10 side=0 pokemon='P322' hp=75 fainted=False
 Action turn=11 side=0 attacker='P322' defender='P199' move='오버드라이브' defender_hp=0 knockout=True attacker_hp=75 move_id=786
 StatusDamage turn=11 side=0 pokemon='P322' hp=70 fainted=False
 SendOut turn=11 side=1 pokemon='P196' member=4
-Action turn=12 side=0 attacker='P322' defender='P196' move='죽기살기' multiplier=0.5 defender_hp=57 attacker_hp=70 move_id=283
+Action turn=12 side=0 attacker='P322' defender='P196' move='죽기살기' defender_hp=57 attacker_hp=70 move_id=283
 Action turn=12 side=1 attacker='P196' defender='P322' move='사이코키네시스' defender_hp=50 attacker_hp=57 move_id=94
 AbilityAct turn=12 side=0 pokemon='P322' ability='electromorphosis' effect='charge'
 StatusDamage turn=12 side=0 pokemon='P322' hp=44 fainted=False
@@ -181,7 +181,7 @@ StatusDamage turn=13 side=0 pokemon='P322' hp=20 fainted=False
 WeatherEnd turn=13 weather='snow'
 Action turn=14 side=0 attacker='P322' defender='P196' move='오버드라이브' defender_hp=0 knockout=True attacker_hp=20 move_id=786
 result winner=0 turns=14 remaining=((0, 60, 20, None, None, None), (0, 0, 0, 0, 0)) statuses=((None, None, 'burn', None, None, None), (None, None, None, None, None))
-won=True carry=null body=65921002e1e0592548fb0073de7afedba14a412805c1972ac8711210aea9b086
+won=True carry=null body=e586ecd83d45140d4e13e260943dc6a2fa3fd5edd22a4d602e891cf7d2dad2e5
 ## johto-7 party 0 carried null
 MegaEvolution turn=1 side=0 pokemon='P384' ability='철가시' form_id=10079
 Action turn=1 side=0 attacker='P384' defender='P164' move='라이트닝드라이브' multiplier=2.0 defender_hp=13 move_id=879
@@ -1131,10 +1131,10 @@ ItemHeal turn=3 side=0 pokemon='P343' item='sticky-barb' hp=65
 Action turn=4 side=0 attacker='P343' defender='P176' move='겁나는얼굴' changes=(Change(side=1, pokemon='P176', kind='speed', stages=-2),) attacker_hp=65 effect='stages' move_id=184
 Action turn=4 side=1 attacker='P176' defender='P343' move='' defender_hp=65 blocked='confusion' attacker_hp=93
 ItemHeal turn=4 side=0 pokemon='P343' item='sticky-barb' hp=52
-Action turn=5 side=0 attacker='P343' defender='P176' move='용의분노' multiplier=2.0 defender_hp=64 attacker_hp=52 move_id=82
+Action turn=5 side=0 attacker='P343' defender='P176' move='용의분노' defender_hp=64 attacker_hp=52 move_id=82
 Action turn=5 side=1 attacker='P176' defender='P343' move='제비반환' defender_hp=28 attacker_hp=64 move_id=332
 ItemHeal turn=5 side=0 pokemon='P343' item='sticky-barb' hp=16
-Action turn=6 side=0 attacker='P343' defender='P176' move='용의분노' multiplier=2.0 defender_hp=35 attacker_hp=16 move_id=82
+Action turn=6 side=0 attacker='P343' defender='P176' move='용의분노' defender_hp=35 attacker_hp=16 move_id=82
 Action turn=6 side=1 attacker='P176' defender='P343' move='제비반환' defender_hp=0 knockout=True attacker_hp=35 move_id=332
 SendOut turn=6 side=0 pokemon='P208' member=2
 Action turn=7 side=0 attacker='P208' defender='P176' move='해수스파우팅' multiplier=0.5 defender_hp=26 move_id=323
@@ -1166,7 +1166,7 @@ Action turn=17 side=0 attacker='P740' defender='P210' move='나쁜음모' change
 VolatileEnd turn=17 side=1 pokemon='P210' kind='heal-block'
 Action turn=18 side=1 attacker='P210' defender='P740' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=47 attacker_item='life-orb' move_id=89
 result winner=1 turns=18 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 47, None, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
-won=False carry=null body=5fa2277f9782558d9f37bf0d30dee6df0ee95b2f0a9856f5dd12e4284f1f039f
+won=False carry=null body=7222a0f553d743467eabeba15146f27641e05ae12ad188e3ad4e9cf113e95167
 ## johto-champion party 1 carried null
 MegaEvolution turn=1 side=1 pokemon='P181' ability='퍼코트' form_id=10045
 Action turn=1 side=1 attacker='P181' defender='P976' move='매지컬샤인' defender_hp=76 move_id=605

@@ -55,12 +55,16 @@ class HalfHP(Handler):
 
 @register("moves", "endeavor")
 class Endeavor(Handler):
-    """Endeavor: brings the target's HP down to the user's; fails when the target has no more HP than the user."""
+    """Endeavor: brings the target's HP down to the user's; fails when the target has no more HP than the user. It hits
+    once even with Parental Bond."""
 
     by_id = True
 
     def fails(self, move, user, target):
         return target.hp <= user.hp
+
+    def hit_count(self, move, user):
+        return 1
 
     def fixed_damage(self, move, user, target, rng):
         return max(0, target.hp - user.hp)
@@ -68,9 +72,12 @@ class Endeavor(Handler):
 
 @register("moves", "final-gambit")
 class FinalGambit(Handler):
-    """Final Gambit: the user's HP, and the user faints once it hits."""
+    """Final Gambit: the user's HP, and the user faints once it hits. It hits once even with Parental Bond."""
 
     by_id = True
+
+    def hit_count(self, move, user):
+        return 1
 
     def fixed_damage(self, move, user, target, rng):
         return user.hp
@@ -82,8 +89,8 @@ class FinalGambit(Handler):
 
 @register("moves", "retaliate")
 class Retaliate(Handler):
-    """Counter, Mirror Coat, Metal Burst and Comeuppance: `args.share` percent of the damage the user took from the
-    foe's last attack this turn, of `args.category` (physical, special, or either when absent). Fails without one."""
+    """Counter, Mirror Coat, Metal Burst and Comeuppance: `args.share` percent of the damage the last hit of the foe's
+    last attack this turn dealt, of `args.category` (physical, special, or either when absent). Fails without one."""
 
     by_id = True
 
