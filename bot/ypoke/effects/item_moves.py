@@ -144,42 +144,69 @@ class CorrosiveGas(StatusMove):
 
 @register("moves", "teatime")
 class Teatime(StatusMove):
-    """Every Pokémon in battle eats its berry, whatever the berry waits for; fails when none holds one. Picked when
-    the user's berry would help it and the foe's would not help the foe."""
+    """Every Pokémon in battle eats its berry as Stuff Cheeks does, but a foe hiding out of reach (Fly) keeps its
+    own; fails when none holds one. Picked when the user's berry would help it and the foe's would not help
+    the foe."""
 
     def wanted(self, move, team, foes, side, arena, weather):
-        return craves(team.active) and not craves(foes.active)
+        foe = foes.active
+        return craves(team.active) and not (craves(foe) and in_reach(foe, move))
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
-        eaten = [event for event in (eat(user, side, turn), eat(foe, 1 - side, turn)) if event is not None]
-        arena.log.extend(eaten)
-        return (self.key if eaten else ""), ()
+        eaters = [(fighter, at) for fighter, at in ((user, side), (foe, 1 - side))
+                  if edible(fighter) and (fighter is user or in_reach(fighter, move))]
+        arena.log.extend(filter(None, (forced_eat(fighter, at, turn) for fighter, at in eaters)))
+        return (self.key if eaters else ""), ()
+
+
+def in_reach(fighter, move) -> bool:
+    return battle._hidden(fighter, move) != 0
 
 
 def craves(fighter) -> bool:
     return hooks.item(fighter, "craves", fighter, default=False)
 
 
-def eat(fighter, side: int, turn: int):
-    return hooks.item(fighter, "eaten", fighter, side, turn)
-
-
 @register("moves", "stuff-cheeks")
 class StuffCheeks(StatusMove):
-    """The user eats its berry, whatever the berry waits for, then raises its Defense by 2; fails without a berry.
-    Picked while it holds a berry that it wants to eat or its Defense can still rise usefully."""
+    """The user raises its Defense by 2, then eats its berry, whatever the berry waits for and past Unnerve; a berry
+    left idle (Klutz, Embargo, Magic Room) is used up to no effect. Fails without a berry, and keeps the berry when
+    the Defense cannot rise. Picked while it holds a berry that it wants to eat or its Defense can still rise
+    usefully."""
 
     snatchable = True
 
     def wanted(self, move, team, foes, side, arena, weather):
         user = team.active
-        edible = hooks.has("items", user.item, "eaten") and not any(battle._field(user, "suppresses_items"))
-        return edible and (craves(user) or boost_wanted(CHEEKS_BOOST, user, foes.active, weather))
+        return (edible(user) and rises(user)
+                and (craves(user) or boost_wanted(CHEEKS_BOOST, user, foes.active, weather)))
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
-        event = eat(user, side, turn)
-        if event is None:
+        if not edible(user):
             return "", ()
-        arena.log.append(event)
         changes = tuple(change for key, stages in CHEEKS_BOOST if (change := shift(user, side, key, stages)))
+        if not changes:
+            return "", ()
+        arena.log.extend(filter(None, (forced_eat(user, side, turn),)))
         return self.key, changes
+
+
+def edible(fighter) -> bool:
+    return hooks.has("items", fighter.item, "eaten")
+
+
+def forced_eat(fighter, side: int, turn: int):
+    berry = fighter.item
+    idle = any(battle._field(fighter, "suppresses_items")) or hooks.call("abilities", fighter.ability, "idles_item",
+                                                                        default=False)
+    if not idle:
+        return hooks.call("items", berry, "eaten", fighter, side, turn)
+    battle.use_berry(fighter)
+    return battle.ItemEffect(turn, side, fighter.combatant.name, berry, "eaten")
+
+
+def rises(fighter) -> bool:
+    """The Defense stage can still move the way the boost pushes it (down under Contrary)."""
+    factor = hooks.ability(fighter, "stage_factor", default=1)
+    stage = fighter.stages["defense"]
+    return stage < battle.MAX_STAGE if factor > 0 else stage > -battle.MAX_STAGE

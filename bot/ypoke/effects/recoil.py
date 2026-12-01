@@ -37,19 +37,19 @@ class HPCost(Handler):
 
 @register("moves", "hp-cost-on-hit")
 class HPCostOnHit(Handler):
-    """Chloroblast: half the user's max HP, rounded up, once it hits."""
+    """Chloroblast: half the user's max HP, rounded up, once it hits. It is recoil, so Rock Head blocks it too."""
 
     by_id = True
 
     def hp_paid(self, move, user):
-        return half_max_hp(user)
+        return 0 if battle._recoil_free(user) else half_max_hp(user)
 
     def after_move(self, move, user, target, result):
-        return (pay(user, half_max_hp(user), "hp-cost"),)
+        return (pay(user, half_max_hp(user), "hp-cost", free=battle._recoil_free(user)),)
 
 
-def pay(user, hp: int, kind: str):
-    if not battle._chip_free(user):
+def pay(user, hp: int, kind: str, free: bool | None = None):
+    if not (battle._chip_free(user) if free is None else free):
         user.hp = max(0, user.hp - max(1, hp))
     return battle.Change(user.side, user.combatant.name, kind)
 
