@@ -123,7 +123,7 @@ def test_weather_heals_read_the_weather_on_the_user(move, kind, plain, umbrella)
         user, foe, arena = facing(kind, user_item=item)
         user.hp = 1
         resolve(user, foe, move, arena)
-        assert user.hp == 1 + user.max_hp * part // whole
+        assert user.hp == 1 + (2 * user.max_hp * part + whole - 1) // (2 * whole)
 
 
 def test_a_mega_sol_umbrella_holder_heals_two_thirds_in_rain():
