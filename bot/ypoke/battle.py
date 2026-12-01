@@ -122,11 +122,11 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
                 continue
             fighters[side].fresh = False
             choices = _overridden(fighters[side], choices, side)
-            action = _act(turn, side, fighters, choices[side], weather, rng, arena)
+            action, acting = _act_with(turn, side, fighters, choices[side], weather, rng, arena)
             fighters[side].acted = True
             fighters[side].flopped = bool(action.move) and (action.missed or action.failed or action.multiplier == 0)
             _note_effect(teams[side], action)
-            if action.move and _pivots(teams[side], action, choices[side]):
+            if action.move and _pivots(teams[side], action, acting):
                 action = replace(action, pivoted=True)
             events.append(action)
             events.extend(arena.log)
@@ -134,7 +134,7 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
             events.extend(_danced(turn, side, fighters, action, choices[side], weather, rng, arena))
             events.extend(arena.log)
             arena.log.clear()
-            loser = _exhausted(teams, (side, 1 - side) if _self_ko(teams[side].active, choices[side]) else (1 - side, side))
+            loser = _exhausted(teams, (side, 1 - side) if _self_ko(acting) else (1 - side, side))
             if loser is not None:
                 break
             if action.pivoted:
@@ -305,11 +305,10 @@ def _pivot(teams: tuple["_Team", "_Team"], side: int, turn: int, arena: "_Arena"
     return _exhausted(teams, (side,))
 
 
-def _pivots(team: "_Team", action: Action, index: int | None) -> bool:
+def _pivots(team: "_Team", action: Action, move: Move) -> bool:
     """A pivot move that hit switches its user out when a healthy member of its group is waiting."""
-    if index is None or action.missed or action.failed or action.multiplier == 0 or action.attacker_fainted:
+    if action.missed or action.failed or action.multiplier == 0 or action.attacker_fainted:
         return False
-    move = team.active.combatant.moves[index]
     return hooks.move(move, "switches_user_out", default=False) and team.pivot_target() is not None
 
 
@@ -599,9 +598,15 @@ def _chipped_by(fighter: _Fighter, weather: str | None) -> bool:
 
 def _act(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: int | None, weather: _Weather,
          rng: random.Random, arena: _Arena | None = None) -> Action:
-    """One Pokémon's turn. A self-KO move (Explosion) faints its user once used, hit, miss or immune target, and an
-    HP-cost move (Steel Beam) takes its share then too."""
-    action = _resolve(turn, side, fighters, index, weather, rng, arena)
+    return _act_with(turn, side, fighters, index, weather, rng, arena)[0]
+
+
+def _act_with(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: int | None, weather: _Weather,
+              rng: random.Random, arena: _Arena | None = None) -> tuple[Action, Move]:
+    """One Pokémon's turn, and the move that acted: the one a caller (Metronome) called, else the picked one. A
+    self-KO move (Explosion) faints its user once used, hit, miss or immune target, and an HP-cost move (Steel Beam)
+    takes its share then too."""
+    action, acting = _resolve_with(turn, side, fighters, index, weather, rng, arena)
     user = fighters[side]
     tried = STRUGGLE if index is None else user.combatant.moves[index]
     _field(user, "after_own_move", user, _retyped(user, move_power.typed(tried, weather.kind, user)))
@@ -610,23 +615,23 @@ def _act(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: int |
         action = replace(action, move_id=used.id)
         fighters[side].last_used = index
         if arena is not None:
-            arena.last_move, arena.last_move_turn = used, turn
-        damped = _damped(fighters[side], used)
-        paid = hooks.move(used, "pays_hp", fighters[side]) if (
+            arena.last_move, arena.last_move_turn = acting, turn
+        damped = _damped(fighters[side], acting)
+        paid = hooks.move(acting, "pays_hp", fighters[side]) if (
             not action.failed or action.blocked) and not damped else None
         if paid is not None:
             action = replace(action, changes=(*action.changes, paid), attacker_hp=fighters[side].hp_percent,
                              attacker_fainted=fighters[side].hp == 0)
         worked = not (action.failed or action.missed or action.multiplier == 0)
         _announce(fighters[side], hooks.item(fighters[side], "after_use", fighters[side], used, worked))
-        if _self_ko(fighters[side], index) and not damped:
+        if _self_ko(acting) and not damped:
             fighters[side].hp = 0
-            return replace(action, attacker_hp=0, attacker_fainted=True)
-    return action
+            return replace(action, attacker_hp=0, attacker_fainted=True), acting
+    return action, acting
 
 
-def _self_ko(fighter: _Fighter, index: int | None) -> bool:
-    return index is not None and hooks.move(fighter.combatant.moves[index], "faints_user", default=False)
+def _self_ko(move: Move) -> bool:
+    return hooks.move(move, "faints_user", default=False)
 
 
 def _damped(fighter: _Fighter, move: Move) -> bool:
@@ -663,7 +668,13 @@ def _danced(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], action: A
 
 def _resolve(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: int | None, weather: _Weather,
              rng: random.Random, arena: _Arena | None = None) -> Action:
-    """A move charged on the last turn (Solar Beam) comes out now with no PP paid, unless the user cannot act."""
+    return _resolve_with(turn, side, fighters, index, weather, rng, arena)[0]
+
+
+def _resolve_with(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: int | None, weather: _Weather,
+                  rng: random.Random, arena: _Arena | None = None) -> tuple[Action, Move]:
+    """The action and the move that acted (the called one after a caller). A move charged on the last turn (Solar
+    Beam) comes out now with no PP paid, unless the user cannot act."""
     attacker, defender = fighters[side], fighters[1 - side]
     names = (attacker.combatant.name, defender.combatant.name)
     readied = next(iter(_field(attacker, "readied", attacker)), None)
@@ -677,7 +688,7 @@ def _resolve(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: i
         return Action(
             turn, side, *names, move="", defender_hp=defender.hp_percent, blocked=blocked, recovered=recovered,
             attacker_hp=attacker.hp_percent, attacker_fainted=attacker.hp == 0,
-        )
+        ), move
     if index is not None and readied is None:
         attacker.pp[index] -= 1
         extra = hooks.ability(defender, "pp_cost", move, default=0)
@@ -689,21 +700,22 @@ def _resolve(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: i
     called = hooks.move(move, "calls", attacker, defender, side, stage, rng, default=move)
     if called is None:
         return Action(turn, side, *names, move.name, failed=True, recovered=recovered, defender_hp=defender.hp_percent,
-                      attacker_hp=attacker.hp_percent)
+                      attacker_hp=attacker.hp_percent), move
     effect, charged = (None if readied else hooks.move(called, "charges", attacker, side, _sheltered(
         attacker, _move_weather(attacker, weather.kind)))) or ("", ())
     if effect:
         return Action(turn, side, *names, called.name, effect=effect, changes=charged, recovered=recovered,
-                      defender_hp=defender.hp_percent, attacker_hp=attacker.hp_percent)
+                      defender_hp=defender.hp_percent, attacker_hp=attacker.hp_percent), called
     hooks.move(called, "tries", attacker, stage)
     physical = hooks.move(called, "category", attacker, defender, rng)
     classed = called if physical is None else replace(called, physical=physical)
+    struck = hooks.move(move, "boosts_call", classed, default=classed)
     with _ability_ignored(attacker, defender, called):
         action = _strike(turn, side, attacker, defender,
-                         _retyped(attacker, move_power.typed(classed, weather.kind, attacker)), recovered, weather,
+                         _retyped(attacker, move_power.typed(struck, weather.kind, attacker)), recovered, weather,
                          rng, stage)
     action = replace(action, changes=(*charged, *action.changes)) if charged else action
-    return action if called is move else replace(action, via=move.name)
+    return (action if called is move else replace(action, via=move.name)), called
 
 
 @contextmanager

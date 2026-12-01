@@ -2,7 +2,7 @@ import random
 from dataclasses import replace
 
 from status_moves import choose, data_move, pair, put, resolve
-from test_battle import EMBER, FLAMETHROWER, SURF, TACKLE, mon
+from test_battle import TACKLE, mon
 
 from ypoke import battle, battle_data
 from ypoke.battle import Move, _Arena, _Team
@@ -12,7 +12,8 @@ from ypoke.effects.changers import reshape
 METRONOME, MIRROR_MOVE, COPYCAT, SLEEP_TALK = data_move(118), data_move(119), data_move(383), data_move(214)
 ASSIST, ME_FIRST, NATURE_POWER = data_move(274), data_move(382), data_move(267)
 MIMIC, SKETCH, TRANSFORM = data_move(102), data_move(166), data_move(144)
-PROTECT, SWORDS_DANCE = data_move(182), data_move(14)
+PROTECT, SWORDS_DANCE, SOLAR_BEAM = data_move(182), data_move(14), data_move(76)
+EMBER, FLAMETHROWER, SURF = data_move(52), data_move(53), data_move(57)
 BIG_HIT = Move("큰기술", "normal", 150, physical=False, accuracy=100)
 
 
@@ -57,7 +58,7 @@ def test_sleep_talk_uses_another_own_move_while_asleep_and_fails_awake():
     user.status, user.sleep_left = "sleep", 2
     used = resolve(user, foe, SLEEP_TALK, arena)
     assert used.move == FLAMETHROWER.name and used.via == SLEEP_TALK.name and user.sleep_left == 1
-    user.combatant = replace(user.combatant, moves=(SLEEP_TALK, PROTECT))
+    user.combatant = replace(user.combatant, moves=(SLEEP_TALK, SOLAR_BEAM))
     assert resolve(user, foe, SLEEP_TALK, arena).failed
 
 

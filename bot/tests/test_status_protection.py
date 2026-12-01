@@ -148,7 +148,7 @@ def test_shed_tail_hands_its_substitute_to_the_next_member():
     user = team.active
     used = battle._act(1, 0, (user, foe_team.active), 0, battle._Weather(), random.Random(0), arena)
     assert used.effect == "shed-tail" and (user.max_hp, user.max_hp - user.hp) == (147, 74)
-    assert battle._pivots(team, used, 0)
+    assert battle._pivots(team, used, SHED_TAIL)
     battle._pivot((team, foe_team), 0, 1, arena, battle._Weather(), random.Random(0), [])
     assert team.active.combatant.name == "후속" and team.active.volatiles["substitute"] == user.max_hp // 4
     assert "shed-tail" not in arena.hazards[0]
