@@ -184,17 +184,16 @@ class EjectButton(Handler):
 @register("items", "eject-pack")
 class EjectPack(Handler):
     """A lowered stat stage readies it (`battle.EJECT_PACK`); once the action, a switch-in, a Mega Evolution or the end
-    of the turn is over, the holder switches out. A Pokémon already leaving on its own keeps it ready, and so does no
-    member waiting."""
+    of the turn is over, the holder switches out. That moment spends the readiness even when the pack stays held: a
+    fainted holder, no member waiting, or a Pokémon already leaving on its own."""
 
     def after_drop(self, name, fighter):
         fighter.memory[battle.EJECT_PACK] = True
 
     def switch_point(self, name, fighter, side, turn):
-        if (battle.EJECT_PACK not in fighter.memory or fighter.hp == 0 or not _waiting(fighter)
+        if (not fighter.memory.pop(battle.EJECT_PACK, False) or fighter.hp == 0 or not _waiting(fighter)
                 or any(battle.EJECTED in active.memory for active in _actives(fighter))):
             return None
-        del fighter.memory[battle.EJECT_PACK]
         fighter.item = None
         fighter.memory[battle.EJECTED] = True
         return battle.ItemEffect(turn, side, fighter.combatant.name, name, USED)

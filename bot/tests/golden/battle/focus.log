@@ -3668,15 +3668,55 @@ turn 3 🔵 P89 › 클리어스모그 → P143 💥 효과 굉장
 ## focus 54
 AbilityTrigger side=1 pokemon='P6' ability='intimidate' change=Change(side=0, pokemon='P398', kind='attack', stages=-1)
 AbilityTrigger side=0 pokemon='P398' ability='intimidate' change=Change(side=1, pokemon='P6', kind='attack', stages=-1)
-MegaEvolution turn=1 side=1 pokemon='P6' ability='클리어바디' form_id=10035
-MegaEvolution turn=1 side=0 pokemon='P398' ability='파동의방호' form_id=10308
+MegaEvolution turn=1 side=1 pokemon='P6' ability='컬리헤어' form_id=10035
+MegaEvolution turn=1 side=0 pokemon='P398' ability='마중물' form_id=10308
 Action turn=1 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=91 move_id=370
+AbilityAct turn=1 side=1 pokemon='P6' ability='tangling-hair' changes=(Change(side=0, pokemon='P398', kind='speed', stages=-1),)
 Action turn=1 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 defender_hp=80 attacker_hp=91 move_id=53
 Action turn=2 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=83 attacker_hp=80 move_id=370
+AbilityAct turn=2 side=1 pokemon='P6' ability='tangling-hair' changes=(Change(side=0, pokemon='P398', kind='speed', stages=-1),)
 Action turn=2 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 defender_hp=54 attacker_hp=83 move_id=53
-Action turn=3 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=75 attacker_hp=54 move_id=370
-Action turn=3 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 defender_hp=20 attacker_hp=75 move_id=53
-Action turn=4 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=66 attacker_hp=20 move_id=370
+Action turn=3 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 defender_hp=28 attacker_hp=83 move_id=53
+Action turn=3 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=74 attacker_hp=28 move_id=370
+AbilityAct turn=3 side=1 pokemon='P6' ability='tangling-hair' changes=(Change(side=0, pokemon='P398', kind='speed', stages=-1),)
+Action turn=4 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=74 move_id=53
+result winner=1 turns=4 remaining=((0,), (74,)) statuses=((None,), (None,))
+header 🏆 B 승 · 1:1 · 4턴
+column '🔵 *A*\nP398(메가) 💥'
+column '🔴 *B*\nP6(메가) ▰▰▰▰▰▰▰▱▱▱ 74%'
+card title='🏆 B 승' detail='1:1 · 4턴' highlights=() sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10035.png', 'P6')
+card log Matchup(left=Portrait(form_id=10308, shiny=False, name='P398'), right=Portrait(form_id=10035, shiny=False, name='P6')) = turn 1
+card log None = turn 2
+card log None = turn 3
+card log None = turn 4
+turn 1 🔴 P6 [위협] 공격↓
+turn 1 🔵 P398 [위협] 공격↓
+turn 1 🔴 P6 메가진화 [컬리헤어]
+turn 1 🔵 P398 메가진화 [마중물]
+turn 1 🔵 P398 › 인파이트 → P6 91% 효과 별로 자신 방어↓
+turn 1 🔴 P6 [컬리헤어] → P398 스피드↓
+turn 1 🔴 P6 › 화염방사 → P398 80% 효과 별로
+turn 2 🔵 P398 › 인파이트 → P6 83% 효과 별로 자신 방어↓
+turn 2 🔴 P6 [컬리헤어] → P398 스피드↓
+turn 2 🔴 P6 › 화염방사 → P398 54% 효과 별로
+turn 3 🔴 P6 › 화염방사 → P398 28% 효과 별로
+turn 3 🔵 P398 › 인파이트 → P6 74% 효과 별로 자신 방어↓
+turn 3 🔴 P6 [컬리헤어] → P398 스피드↓
+turn 4 🔴 P6 › 화염방사 → P398 💥 효과 별로
+## focus 55
+AbilityTrigger side=1 pokemon='P6' ability='intimidate' change=Change(side=0, pokemon='P398', kind='attack', stages=-1)
+AbilityTrigger side=0 pokemon='P398' ability='intimidate' change=Change(side=1, pokemon='P6', kind='attack', stages=-1)
+MegaEvolution turn=1 side=1 pokemon='P6' ability='컬리헤어' form_id=10035
+MegaEvolution turn=1 side=0 pokemon='P398' ability='마중물' form_id=10308
+Action turn=1 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=92 move_id=370
+AbilityAct turn=1 side=1 pokemon='P6' ability='tangling-hair' changes=(Change(side=0, pokemon='P398', kind='speed', stages=-1),)
+Action turn=1 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 defender_hp=80 attacker_hp=92 move_id=53
+Action turn=2 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 critical=True changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=78 attacker_hp=80 move_id=370
+AbilityAct turn=2 side=1 pokemon='P6' ability='tangling-hair' changes=(Change(side=0, pokemon='P398', kind='speed', stages=-1),)
+Action turn=2 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 critical=True defender_hp=40 attacker_hp=78 move_id=53
+Action turn=3 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 defender_hp=15 attacker_hp=78 move_id=53
+Action turn=3 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 critical=True changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=66 attacker_hp=15 move_id=370
+AbilityAct turn=3 side=1 pokemon='P6' ability='tangling-hair' changes=(Change(side=0, pokemon='P398', kind='speed', stages=-1),)
 Action turn=4 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=66 move_id=53
 result winner=1 turns=4 remaining=((0,), (66,)) statuses=((None,), (None,))
 header 🏆 B 승 · 1:1 · 4턴
@@ -3689,45 +3729,18 @@ card log None = turn 3
 card log None = turn 4
 turn 1 🔴 P6 [위협] 공격↓
 turn 1 🔵 P398 [위협] 공격↓
-turn 1 🔴 P6 메가진화 [클리어바디]
-turn 1 🔵 P398 메가진화 [파동의방호]
-turn 1 🔵 P398 › 인파이트 → P6 91% 효과 별로 자신 방어↓
-turn 1 🔴 P6 › 화염방사 → P398 80% 효과 별로
-turn 2 🔵 P398 › 인파이트 → P6 83% 효과 별로 자신 방어↓
-turn 2 🔴 P6 › 화염방사 → P398 54% 효과 별로
-turn 3 🔵 P398 › 인파이트 → P6 75% 효과 별로 자신 방어↓
-turn 3 🔴 P6 › 화염방사 → P398 20% 효과 별로
-turn 4 🔵 P398 › 인파이트 → P6 66% 효과 별로 자신 방어↓
-turn 4 🔴 P6 › 화염방사 → P398 💥 효과 별로
-## focus 55
-AbilityTrigger side=1 pokemon='P6' ability='intimidate' change=Change(side=0, pokemon='P398', kind='attack', stages=-1)
-AbilityTrigger side=0 pokemon='P398' ability='intimidate' change=Change(side=1, pokemon='P6', kind='attack', stages=-1)
-MegaEvolution turn=1 side=1 pokemon='P6' ability='클리어바디' form_id=10035
-MegaEvolution turn=1 side=0 pokemon='P398' ability='파동의방호' form_id=10308
-Action turn=1 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=92 move_id=370
-Action turn=1 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 defender_hp=80 attacker_hp=92 move_id=53
-Action turn=2 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 critical=True changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=78 attacker_hp=80 move_id=370
-Action turn=2 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 critical=True defender_hp=40 attacker_hp=78 move_id=53
-Action turn=3 side=0 attacker='P398' defender='P6' move='인파이트' multiplier=0.5 changes=(Change(side=0, pokemon='P398', kind='defense', stages=-1), Change(side=0, pokemon='P398', kind='special_defense', stages=-1)) defender_hp=70 attacker_hp=40 move_id=370
-Action turn=3 side=1 attacker='P6' defender='P398' move='화염방사' multiplier=0.5 critical=True defender_hp=0 knockout=True attacker_hp=70 move_id=53
-result winner=1 turns=3 remaining=((0,), (70,)) statuses=((None,), (None,))
-header 🏆 B 승 · 1:1 · 3턴
-column '🔵 *A*\nP398(메가) 💥'
-column '🔴 *B*\nP6(메가) ▰▰▰▰▰▰▰▱▱▱ 70%'
-card title='🏆 B 승' detail='1:1 · 3턴' highlights=() sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10035.png', 'P6')
-card log Matchup(left=Portrait(form_id=10308, shiny=False, name='P398'), right=Portrait(form_id=10035, shiny=False, name='P6')) = turn 1
-card log None = turn 2
-card log None = turn 3
-turn 1 🔴 P6 [위협] 공격↓
-turn 1 🔵 P398 [위협] 공격↓
-turn 1 🔴 P6 메가진화 [클리어바디]
-turn 1 🔵 P398 메가진화 [파동의방호]
+turn 1 🔴 P6 메가진화 [컬리헤어]
+turn 1 🔵 P398 메가진화 [마중물]
 turn 1 🔵 P398 › 인파이트 → P6 92% 효과 별로 자신 방어↓
+turn 1 🔴 P6 [컬리헤어] → P398 스피드↓
 turn 1 🔴 P6 › 화염방사 → P398 80% 효과 별로
 turn 2 🔵 P398 › 인파이트 → P6 78% 급소 효과 별로
+turn 2 🔴 P6 [컬리헤어] → P398 스피드↓
 turn 2 🔴 P6 › 화염방사 → P398 40% 급소 효과 별로
-turn 3 🔵 P398 › 인파이트 → P6 70% 효과 별로 자신 방어↓
-turn 3 🔴 P6 › 화염방사 → P398 💥 급소 효과 별로
+turn 3 🔴 P6 › 화염방사 → P398 15% 효과 별로
+turn 3 🔵 P398 › 인파이트 → P6 66% 급소 효과 별로
+turn 3 🔴 P6 [컬리헤어] → P398 스피드↓
+turn 4 🔴 P6 › 화염방사 → P398 💥 효과 별로
 ## focus 56
 AbilityTrigger side=1 pokemon='P143' ability='intimidate' change=Change(side=0, pokemon='P213', kind='attack', stages=1)
 Action turn=1 side=1 attacker='P143' defender='P213' move='바크아웃' multiplier=0.5 changes=(Change(side=0, pokemon='P213', kind='special_attack', stages=1),) defender_hp=88 move_id=555
@@ -4495,7 +4508,7 @@ turn 10 🔵 P94 › 몸통박치기 → P143 1%
 turn 11 🔴 P143 › 몸통박치기 → P94 무효
 turn 11 🔵 P94 › 몸통박치기 → P143 💥
 ## focus 64
-MegaEvolution turn=1 side=1 pokemon='P6' ability='엽록소' form_id=10034
+MegaEvolution turn=1 side=1 pokemon='P6' ability='갈지자걸음' form_id=10034
 Action turn=1 side=0 attacker='P25' defender='P6' move='10만볼트' multiplier=0 move_id=85
 Action turn=1 side=1 attacker='P6' defender='P25' move='화염방사' multiplier=2.0 changes=(Change(side=0, pokemon='P25', kind='burn', stages=0),) defender_hp=55 move_id=53
 StatusDamage turn=1 side=0 pokemon='P25' hp=49 fainted=False
@@ -4516,7 +4529,7 @@ card log Matchup(left=Portrait(form_id=25, shiny=False, name='P25'), right=Portr
 card log None = turn 2
 card log Matchup(left=Portrait(form_id=132, shiny=False, name='P132'), right=Portrait(form_id=10034, shiny=False, name='P6')) = turn 3
 card log None = turn 4
-turn 1 🔴 P6 메가진화 [엽록소]
+turn 1 🔴 P6 메가진화 [갈지자걸음]
 turn 1 🔵 P25 › 10만볼트 → P6 무효
 turn 1 🔴 P6 › 화염방사 → P25 55% 효과 굉장 🔥화상
 turn 1 🔵 P25 🔥 49%
@@ -4529,7 +4542,7 @@ turn 3 🔴 P6 › 화염방사 → P132 45% 효과 굉장
 turn 3 🔵 P132 › 화염방사 → P6 27% 효과 굉장
 turn 4 🔴 P6 › 화염방사 → P132 💥 효과 굉장
 ## focus 65
-MegaEvolution turn=1 side=1 pokemon='P6' ability='엽록소' form_id=10034
+MegaEvolution turn=1 side=1 pokemon='P6' ability='갈지자걸음' form_id=10034
 Action turn=1 side=0 attacker='P25' defender='P6' move='10만볼트' multiplier=0 move_id=85
 Action turn=1 side=1 attacker='P6' defender='P25' move='화염방사' multiplier=2.0 defender_hp=59 move_id=53
 Action turn=2 side=0 attacker='P25' defender='P6' move='10만볼트' multiplier=0 attacker_hp=59 move_id=85
@@ -4548,7 +4561,7 @@ card log Matchup(left=Portrait(form_id=25, shiny=False, name='P25'), right=Portr
 card log None = turn 2
 card log None = turn 3
 card log Matchup(left=Portrait(form_id=132, shiny=False, name='P132'), right=Portrait(form_id=10034, shiny=False, name='P6')) = turn 4
-turn 1 🔴 P6 메가진화 [엽록소]
+turn 1 🔴 P6 메가진화 [갈지자걸음]
 turn 1 🔵 P25 › 10만볼트 → P6 무효
 turn 1 🔴 P6 › 화염방사 → P25 59% 효과 굉장
 turn 2 🔵 P25 › 10만볼트 → P6 무효
@@ -15605,3 +15618,1284 @@ turn 3 🔴 P36 › 몸통박치기 → P149 24%
 turn 3 🔵 P149 › 드래곤테일 → P36 26%
 turn 3 🔴 P36 [흡반] 교체되지 않는다
 turn 4 🔴 P36 › 몸통박치기 → P149 💥
+## focus 280
+Action turn=1 side=1 attacker='P151' defender='P149' move='뿌리박기' effect='ingrain' move_id=275
+Action turn=1 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=96 move_id=525
+VolatileTick turn=1 side=1 pokemon='P151' kind='ingrain' hp=96 effect='anchored'
+VolatileTick turn=1 side=1 pokemon='P151' kind='ingrain'
+Action turn=2 side=1 attacker='P151' defender='P149' move='몸통박치기' defender_hp=80 move_id=33
+Action turn=2 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=96 attacker_hp=80 move_id=525
+VolatileTick turn=2 side=1 pokemon='P151' kind='ingrain' hp=96 effect='anchored'
+VolatileTick turn=2 side=1 pokemon='P151' kind='ingrain'
+Action turn=3 side=1 attacker='P151' defender='P149' move='몸통박치기' defender_hp=61 move_id=33
+Action turn=3 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=96 attacker_hp=61 move_id=525
+VolatileTick turn=3 side=1 pokemon='P151' kind='ingrain' hp=96 effect='anchored'
+VolatileTick turn=3 side=1 pokemon='P151' kind='ingrain'
+Action turn=4 side=1 attacker='P151' defender='P149' move='몸통박치기' defender_hp=44 move_id=33
+Action turn=4 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=96 attacker_hp=44 move_id=525
+VolatileTick turn=4 side=1 pokemon='P151' kind='ingrain' hp=96 effect='anchored'
+VolatileTick turn=4 side=1 pokemon='P151' kind='ingrain'
+Action turn=5 side=1 attacker='P151' defender='P149' move='몸통박치기' defender_hp=24 move_id=33
+Action turn=5 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=96 attacker_hp=24 move_id=525
+VolatileTick turn=5 side=1 pokemon='P151' kind='ingrain' hp=96 effect='anchored'
+VolatileTick turn=5 side=1 pokemon='P151' kind='ingrain'
+Action turn=6 side=1 attacker='P151' defender='P149' move='몸통박치기' defender_hp=5 move_id=33
+Action turn=6 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=96 attacker_hp=5 move_id=525
+VolatileTick turn=6 side=1 pokemon='P151' kind='ingrain' hp=96 effect='anchored'
+VolatileTick turn=6 side=1 pokemon='P151' kind='ingrain'
+Action turn=7 side=1 attacker='P151' defender='P149' move='몸통박치기' defender_hp=0 knockout=True move_id=33
+result winner=1 turns=7 remaining=((0,), (100, None)) statuses=((None,), (None, None))
+header 🏆 B 승 · 1:2 · 7턴
+column '🔵 *A*\nP149 💥'
+column '🔴 *B*\nP151 ▰▰▰▰▰▰▰▰▰▰ 100%\nP143 대기'
+card title='🏆 B 승' detail='1:2 · 7턴' highlights=('💥 결정타 P151 몸통박치기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=149, shiny=False, name='P149'), right=Portrait(form_id=151, shiny=False, name='P151')) = turn 1
+card log None = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+turn 1 🔴 P151 › 뿌리박기 🌱뿌리를 박았다
+turn 1 🔵 P149 › 드래곤테일 → P151 96% 효과 별로
+turn 1 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 1 🔴 P151 🌱뿌리박기 100%
+turn 2 🔴 P151 › 몸통박치기 → P149 80%
+turn 2 🔵 P149 › 드래곤테일 → P151 96% 효과 별로
+turn 2 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 2 🔴 P151 🌱뿌리박기 100%
+turn 3 🔴 P151 › 몸통박치기 → P149 61%
+turn 3 🔵 P149 › 드래곤테일 → P151 96% 효과 별로
+turn 3 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 3 🔴 P151 🌱뿌리박기 100%
+turn 4 🔴 P151 › 몸통박치기 → P149 44%
+turn 4 🔵 P149 › 드래곤테일 → P151 96% 효과 별로
+turn 4 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 4 🔴 P151 🌱뿌리박기 100%
+turn 5 🔴 P151 › 몸통박치기 → P149 24%
+turn 5 🔵 P149 › 드래곤테일 → P151 96% 효과 별로
+turn 5 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 5 🔴 P151 🌱뿌리박기 100%
+turn 6 🔴 P151 › 몸통박치기 → P149 5%
+turn 6 🔵 P149 › 드래곤테일 → P151 96% 효과 별로
+turn 6 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 6 🔴 P151 🌱뿌리박기 100%
+turn 7 🔴 P151 › 몸통박치기 → P149 💥
+## focus 281
+Action turn=1 side=1 attacker='P151' defender='P149' move='뿌리박기' effect='ingrain' move_id=275
+Action turn=1 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=96 move_id=525
+VolatileTick turn=1 side=1 pokemon='P151' kind='ingrain' hp=96 effect='anchored'
+VolatileTick turn=1 side=1 pokemon='P151' kind='ingrain'
+Action turn=2 side=1 attacker='P151' defender='P149' move='몸통박치기' defender_hp=80 move_id=33
+Action turn=2 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=96 attacker_hp=80 move_id=525
+VolatileTick turn=2 side=1 pokemon='P151' kind='ingrain' hp=96 effect='anchored'
+VolatileTick turn=2 side=1 pokemon='P151' kind='ingrain'
+Action turn=3 side=1 attacker='P151' defender='P149' move='몸통박치기' critical=True defender_hp=49 move_id=33
+Action turn=3 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=96 attacker_hp=49 move_id=525
+VolatileTick turn=3 side=1 pokemon='P151' kind='ingrain' hp=96 effect='anchored'
+VolatileTick turn=3 side=1 pokemon='P151' kind='ingrain'
+Action turn=4 side=1 attacker='P151' defender='P149' move='몸통박치기' defender_hp=30 move_id=33
+Action turn=4 side=0 attacker='P149' defender='P151' move='드래곤테일' multiplier=0.5 defender_hp=95 attacker_hp=30 move_id=525
+VolatileTick turn=4 side=1 pokemon='P151' kind='ingrain' hp=95 effect='anchored'
+VolatileTick turn=4 side=1 pokemon='P151' kind='ingrain'
+Action turn=5 side=1 attacker='P151' defender='P149' move='몸통박치기' critical=True defender_hp=4 move_id=33
+Action turn=5 side=0 attacker='P149' defender='P151' move='드래곤테일' missed=True multiplier=0.5 attacker_hp=4 move_id=525
+Action turn=6 side=1 attacker='P151' defender='P149' move='몸통박치기' defender_hp=0 knockout=True move_id=33
+result winner=1 turns=6 remaining=((0,), (100, None)) statuses=((None,), (None, None))
+header 🏆 B 승 · 1:2 · 6턴
+column '🔵 *A*\nP149 💥'
+column '🔴 *B*\nP151 ▰▰▰▰▰▰▰▰▰▰ 100%\nP143 대기'
+card title='🏆 B 승' detail='1:2 · 6턴' highlights=('💥 결정타 P151 몸통박치기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=149, shiny=False, name='P149'), right=Portrait(form_id=151, shiny=False, name='P151')) = turn 1
+card log None = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+turn 1 🔴 P151 › 뿌리박기 🌱뿌리를 박았다
+turn 1 🔵 P149 › 드래곤테일 → P151 96% 효과 별로
+turn 1 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 1 🔴 P151 🌱뿌리박기 100%
+turn 2 🔴 P151 › 몸통박치기 → P149 80%
+turn 2 🔵 P149 › 드래곤테일 → P151 96% 효과 별로
+turn 2 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 2 🔴 P151 🌱뿌리박기 100%
+turn 3 🔴 P151 › 몸통박치기 → P149 49% 급소
+turn 3 🔵 P149 › 드래곤테일 → P151 96% 효과 별로
+turn 3 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 3 🔴 P151 🌱뿌리박기 100%
+turn 4 🔴 P151 › 몸통박치기 → P149 30%
+turn 4 🔵 P149 › 드래곤테일 → P151 95% 효과 별로
+turn 4 🔴 P151 🌱뿌리박기 교체되지 않는다
+turn 4 🔴 P151 🌱뿌리박기 100%
+turn 5 🔴 P151 › 몸통박치기 → P149 4% 급소
+turn 5 🔵 P149 › 드래곤테일 → 빗나감
+turn 6 🔴 P151 › 몸통박치기 → P149 💥
+## focus 282
+Action turn=1 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=96 move_id=33
+Action turn=1 side=0 attacker='P151' defender='P113' move='유턴' defender_hp=66 attacker_hp=96 defender_item='red-card' move_id=369
+SendOut turn=1 side=0 pokemon='P242' member=1
+Action turn=2 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=91 attacker_hp=66 move_id=33
+Action turn=2 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=56 attacker_hp=91 move_id=33
+Action turn=3 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=83 attacker_hp=56 move_id=33
+Action turn=3 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=47 attacker_hp=83 move_id=33
+Action turn=4 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=74 attacker_hp=47 move_id=33
+Action turn=4 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=37 attacker_hp=74 move_id=33
+Action turn=5 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=66 attacker_hp=37 move_id=33
+Action turn=5 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=28 attacker_hp=66 move_id=33
+Action turn=6 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=59 attacker_hp=28 move_id=33
+Action turn=6 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=19 attacker_hp=59 move_id=33
+Action turn=7 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=50 attacker_hp=19 move_id=33
+Action turn=7 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=10 attacker_hp=50 move_id=33
+Action turn=8 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=42 attacker_hp=10 move_id=33
+Action turn=8 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=42 move_id=33
+SendOut turn=8 side=1 pokemon='P143' member=1
+Action turn=9 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=33 move_id=33
+Action turn=9 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=94 attacker_hp=33 move_id=33
+Action turn=10 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=26 attacker_hp=94 move_id=33
+Action turn=10 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=88 attacker_hp=26 move_id=33
+Action turn=11 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=18 attacker_hp=88 move_id=33
+Action turn=11 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=82 attacker_hp=18 move_id=33
+Action turn=12 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=10 attacker_hp=82 move_id=33
+Action turn=12 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=76 attacker_hp=10 move_id=33
+Action turn=13 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=3 attacker_hp=76 move_id=33
+Action turn=13 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=70 attacker_hp=3 move_id=33
+Action turn=14 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=70 move_id=33
+SendOut turn=14 side=0 pokemon='P151' member=0
+Action turn=15 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=58 attacker_hp=96 move_id=33
+Action turn=15 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=93 attacker_hp=58 move_id=33
+Action turn=16 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=46 attacker_hp=93 move_id=33
+Action turn=16 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=90 attacker_hp=46 move_id=33
+Action turn=17 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=36 attacker_hp=90 move_id=33
+Action turn=17 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=87 attacker_hp=36 move_id=33
+Action turn=18 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=25 attacker_hp=87 move_id=33
+Action turn=18 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=84 attacker_hp=25 move_id=33
+Action turn=19 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=15 attacker_hp=84 move_id=33
+Action turn=19 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=80 attacker_hp=15 move_id=33
+Action turn=20 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=4 attacker_hp=80 move_id=33
+Action turn=20 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 critical=True defender_hp=76 attacker_hp=4 move_id=33
+Action turn=21 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=76 move_id=33
+result winner=0 turns=21 remaining=((76, 0), (0, 0)) statuses=((None, None), (None, None))
+header 🏆 A 승 · 2:2 · 21턴
+column '🔵 *A*\nP151 ▰▰▰▰▰▰▰▰▱▱ 76%\nP242 💥'
+column '🔴 *B*\nP113 @레드카드 💥\nP143 💥'
+card title='🏆 A 승' detail='2:2 · 21턴' highlights=('💥 결정타 P151 몸통박치기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=113, shiny=False, name='P113')) = turn 1
+card log Matchup(left=Portrait(form_id=242, shiny=False, name='P242'), right=Portrait(form_id=113, shiny=False, name='P113')) = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+card log None = turn 8
+card log Matchup(left=Portrait(form_id=242, shiny=False, name='P242'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 9
+card log None = turn 10
+card log None = turn 11
+card log None = turn 12
+card log None = turn 13
+card log None = turn 14
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 15
+card log None = turn 16
+card log None = turn 17
+card log None = turn 18
+card log None = turn 19
+card log None = turn 20
+card log None = turn 21
+turn 1 🔴 P113 › 몸통박치기 → P151 96% 효과 별로
+turn 1 🔵 P151 › 유턴 → P113 66% @레드카드
+turn 1 ↪ 🔵 P242 등장
+turn 2 🔴 P113 › 몸통박치기 → P242 91%
+turn 2 🔵 P242 › 몸통박치기 → P113 56%
+turn 3 🔴 P113 › 몸통박치기 → P242 83%
+turn 3 🔵 P242 › 몸통박치기 → P113 47%
+turn 4 🔴 P113 › 몸통박치기 → P242 74%
+turn 4 🔵 P242 › 몸통박치기 → P113 37%
+turn 5 🔴 P113 › 몸통박치기 → P242 66%
+turn 5 🔵 P242 › 몸통박치기 → P113 28%
+turn 6 🔴 P113 › 몸통박치기 → P242 59%
+turn 6 🔵 P242 › 몸통박치기 → P113 19%
+turn 7 🔴 P113 › 몸통박치기 → P242 50%
+turn 7 🔵 P242 › 몸통박치기 → P113 10%
+turn 8 🔴 P113 › 몸통박치기 → P242 42%
+turn 8 🔵 P242 › 몸통박치기 → P113 💥
+turn 8 ↪ 🔴 P143 등장
+turn 9 🔴 P143 › 몸통박치기 → P242 33%
+turn 9 🔵 P242 › 몸통박치기 → P143 94%
+turn 10 🔴 P143 › 몸통박치기 → P242 26%
+turn 10 🔵 P242 › 몸통박치기 → P143 88%
+turn 11 🔴 P143 › 몸통박치기 → P242 18%
+turn 11 🔵 P242 › 몸통박치기 → P143 82%
+turn 12 🔴 P143 › 몸통박치기 → P242 10%
+turn 12 🔵 P242 › 몸통박치기 → P143 76%
+turn 13 🔴 P143 › 몸통박치기 → P242 3%
+turn 13 🔵 P242 › 몸통박치기 → P143 70%
+turn 14 🔴 P143 › 몸통박치기 → P242 💥
+turn 14 ↪ 🔵 P151 등장
+turn 15 🔵 P151 › 몸통박치기 → P143 58%
+turn 15 🔴 P143 › 몸통박치기 → P151 93% 효과 별로
+turn 16 🔵 P151 › 몸통박치기 → P143 46%
+turn 16 🔴 P143 › 몸통박치기 → P151 90% 효과 별로
+turn 17 🔵 P151 › 몸통박치기 → P143 36%
+turn 17 🔴 P143 › 몸통박치기 → P151 87% 효과 별로
+turn 18 🔵 P151 › 몸통박치기 → P143 25%
+turn 18 🔴 P143 › 몸통박치기 → P151 84% 효과 별로
+turn 19 🔵 P151 › 몸통박치기 → P143 15%
+turn 19 🔴 P143 › 몸통박치기 → P151 80% 효과 별로
+turn 20 🔵 P151 › 몸통박치기 → P143 4%
+turn 20 🔴 P143 › 몸통박치기 → P151 76% 급소 효과 별로
+turn 21 🔵 P151 › 몸통박치기 → P143 💥
+## focus 283
+Action turn=1 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=97 move_id=33
+Action turn=1 side=0 attacker='P151' defender='P113' move='유턴' defender_hp=65 attacker_hp=97 defender_item='red-card' move_id=369
+SendOut turn=1 side=0 pokemon='P242' member=1
+Action turn=2 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=92 attacker_hp=65 move_id=33
+Action turn=2 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=52 attacker_hp=92 move_id=33
+Action turn=3 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=84 attacker_hp=52 move_id=33
+Action turn=3 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=40 attacker_hp=84 move_id=33
+Action turn=4 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=75 attacker_hp=40 move_id=33
+Action turn=4 side=0 attacker='P242' defender='P113' move='몸통박치기' critical=True defender_hp=24 attacker_hp=75 move_id=33
+Action turn=5 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=67 attacker_hp=24 move_id=33
+Action turn=5 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=12 attacker_hp=67 move_id=33
+Action turn=6 side=1 attacker='P113' defender='P242' move='몸통박치기' defender_hp=59 attacker_hp=12 move_id=33
+Action turn=6 side=0 attacker='P242' defender='P113' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=59 move_id=33
+SendOut turn=6 side=1 pokemon='P143' member=1
+Action turn=7 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=51 move_id=33
+Action turn=7 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=93 attacker_hp=51 move_id=33
+Action turn=8 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=44 attacker_hp=93 move_id=33
+Action turn=8 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=86 attacker_hp=44 move_id=33
+Action turn=9 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=36 attacker_hp=86 move_id=33
+Action turn=9 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=78 attacker_hp=36 move_id=33
+Action turn=10 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=29 attacker_hp=78 move_id=33
+Action turn=10 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=70 attacker_hp=29 move_id=33
+Action turn=11 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=22 attacker_hp=70 move_id=33
+Action turn=11 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=63 attacker_hp=22 move_id=33
+Action turn=12 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=14 attacker_hp=63 move_id=33
+Action turn=12 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=55 attacker_hp=14 move_id=33
+Action turn=13 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=6 attacker_hp=55 move_id=33
+Action turn=13 side=0 attacker='P242' defender='P143' move='몸통박치기' defender_hp=49 attacker_hp=6 move_id=33
+Action turn=14 side=1 attacker='P143' defender='P242' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=49 move_id=33
+SendOut turn=14 side=0 pokemon='P151' member=0
+Action turn=15 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=37 attacker_hp=97 move_id=33
+Action turn=15 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=94 attacker_hp=37 move_id=33
+Action turn=16 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=26 attacker_hp=94 move_id=33
+Action turn=16 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=91 attacker_hp=26 move_id=33
+Action turn=17 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=14 attacker_hp=91 move_id=33
+Action turn=17 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=88 attacker_hp=14 move_id=33
+Action turn=18 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=2 attacker_hp=88 move_id=33
+Action turn=18 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=85 attacker_hp=2 move_id=33
+Action turn=19 side=0 attacker='P151' defender='P143' move='몸통박치기' critical=True defender_hp=0 knockout=True attacker_hp=85 move_id=33
+result winner=0 turns=19 remaining=((85, 0), (0, 0)) statuses=((None, None), (None, None))
+header 🏆 A 승 · 2:2 · 19턴
+column '🔵 *A*\nP151 ▰▰▰▰▰▰▰▰▰▱ 85%\nP242 💥'
+column '🔴 *B*\nP113 @레드카드 💥\nP143 💥'
+card title='🏆 A 승' detail='2:2 · 19턴' highlights=('💥 결정타 P151 몸통박치기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=113, shiny=False, name='P113')) = turn 1
+card log Matchup(left=Portrait(form_id=242, shiny=False, name='P242'), right=Portrait(form_id=113, shiny=False, name='P113')) = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log Matchup(left=Portrait(form_id=242, shiny=False, name='P242'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 7
+card log None = turn 8
+card log None = turn 9
+card log None = turn 10
+card log None = turn 11
+card log None = turn 12
+card log None = turn 13
+card log None = turn 14
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 15
+card log None = turn 16
+card log None = turn 17
+card log None = turn 18
+card log None = turn 19
+turn 1 🔴 P113 › 몸통박치기 → P151 97% 효과 별로
+turn 1 🔵 P151 › 유턴 → P113 65% @레드카드
+turn 1 ↪ 🔵 P242 등장
+turn 2 🔴 P113 › 몸통박치기 → P242 92%
+turn 2 🔵 P242 › 몸통박치기 → P113 52%
+turn 3 🔴 P113 › 몸통박치기 → P242 84%
+turn 3 🔵 P242 › 몸통박치기 → P113 40%
+turn 4 🔴 P113 › 몸통박치기 → P242 75%
+turn 4 🔵 P242 › 몸통박치기 → P113 24% 급소
+turn 5 🔴 P113 › 몸통박치기 → P242 67%
+turn 5 🔵 P242 › 몸통박치기 → P113 12%
+turn 6 🔴 P113 › 몸통박치기 → P242 59%
+turn 6 🔵 P242 › 몸통박치기 → P113 💥
+turn 6 ↪ 🔴 P143 등장
+turn 7 🔴 P143 › 몸통박치기 → P242 51%
+turn 7 🔵 P242 › 몸통박치기 → P143 93%
+turn 8 🔴 P143 › 몸통박치기 → P242 44%
+turn 8 🔵 P242 › 몸통박치기 → P143 86%
+turn 9 🔴 P143 › 몸통박치기 → P242 36%
+turn 9 🔵 P242 › 몸통박치기 → P143 78%
+turn 10 🔴 P143 › 몸통박치기 → P242 29%
+turn 10 🔵 P242 › 몸통박치기 → P143 70%
+turn 11 🔴 P143 › 몸통박치기 → P242 22%
+turn 11 🔵 P242 › 몸통박치기 → P143 63%
+turn 12 🔴 P143 › 몸통박치기 → P242 14%
+turn 12 🔵 P242 › 몸통박치기 → P143 55%
+turn 13 🔴 P143 › 몸통박치기 → P242 6%
+turn 13 🔵 P242 › 몸통박치기 → P143 49%
+turn 14 🔴 P143 › 몸통박치기 → P242 💥
+turn 14 ↪ 🔵 P151 등장
+turn 15 🔵 P151 › 몸통박치기 → P143 37%
+turn 15 🔴 P143 › 몸통박치기 → P151 94% 효과 별로
+turn 16 🔵 P151 › 몸통박치기 → P143 26%
+turn 16 🔴 P143 › 몸통박치기 → P151 91% 효과 별로
+turn 17 🔵 P151 › 몸통박치기 → P143 14%
+turn 17 🔴 P143 › 몸통박치기 → P151 88% 효과 별로
+turn 18 🔵 P151 › 몸통박치기 → P143 2%
+turn 18 🔴 P143 › 몸통박치기 → P151 85% 효과 별로
+turn 19 🔵 P151 › 몸통박치기 → P143 💥 급소
+## focus 284
+Action turn=1 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=96 move_id=33
+Action turn=1 side=0 attacker='P151' defender='P113' move='유턴' defender_hp=68 attacker_hp=96 defender_item='eject-button' move_id=369
+SendOut turn=1 side=1 pokemon='P143' member=1
+Action turn=2 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=89 attacker_hp=96 move_id=33
+Action turn=2 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=94 attacker_hp=89 move_id=33
+Action turn=3 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=79 attacker_hp=94 move_id=33
+Action turn=3 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=91 attacker_hp=79 move_id=33
+Action turn=4 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=68 attacker_hp=91 move_id=33
+Action turn=4 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=89 attacker_hp=68 move_id=33
+Action turn=5 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=57 attacker_hp=89 move_id=33
+Action turn=5 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=86 attacker_hp=57 move_id=33
+Action turn=6 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=47 attacker_hp=86 move_id=33
+Action turn=6 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=84 attacker_hp=47 move_id=33
+Action turn=7 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=36 attacker_hp=84 move_id=33
+Action turn=7 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=81 attacker_hp=36 move_id=33
+Action turn=8 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=26 attacker_hp=81 move_id=33
+Action turn=8 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=78 attacker_hp=26 move_id=33
+Action turn=9 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=14 attacker_hp=78 move_id=33
+Action turn=9 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=76 attacker_hp=14 move_id=33
+Action turn=10 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=3 attacker_hp=76 move_id=33
+Action turn=10 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=73 attacker_hp=3 move_id=33
+Action turn=11 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=73 move_id=33
+SendOut turn=11 side=1 pokemon='P242' member=2
+Action turn=12 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=80 attacker_hp=73 move_id=369
+Action turn=12 side=1 attacker='P242' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=70 attacker_hp=80 move_id=33
+Action turn=13 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=61 attacker_hp=70 move_id=369
+Action turn=13 side=1 attacker='P242' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=68 attacker_hp=61 move_id=33
+Action turn=14 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=40 attacker_hp=68 move_id=369
+Action turn=14 side=1 attacker='P242' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=65 attacker_hp=40 move_id=33
+Action turn=15 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=19 attacker_hp=65 move_id=369
+Action turn=15 side=1 attacker='P242' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=62 attacker_hp=19 move_id=33
+Action turn=16 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=0 knockout=True attacker_hp=62 move_id=369
+SendOut turn=16 side=1 pokemon='P113' member=0
+Action turn=17 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=59 attacker_hp=68 move_id=33
+Action turn=17 side=0 attacker='P151' defender='P113' move='유턴' defender_hp=40 attacker_hp=59 move_id=369
+Action turn=18 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=56 attacker_hp=40 move_id=33
+Action turn=18 side=0 attacker='P151' defender='P113' move='유턴' defender_hp=12 attacker_hp=56 move_id=369
+Action turn=19 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=53 attacker_hp=12 move_id=33
+Action turn=19 side=0 attacker='P151' defender='P113' move='유턴' defender_hp=0 knockout=True attacker_hp=53 move_id=369
+result winner=0 turns=19 remaining=((53,), (0, 0, 0)) statuses=((None,), (None, None, None))
+header 🏆 A 승 · 1:3 · 19턴
+column '🔵 *A*\nP151 ▰▰▰▰▰▱▱▱▱▱ 53%'
+column '🔴 *B*\nP113 @탈출버튼 💥\nP143 💥\nP242 💥'
+card title='🏆 A 승' detail='1:3 · 19턴' highlights=('💥 결정타 P151 유턴',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=113, shiny=False, name='P113')) = turn 1
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+card log None = turn 8
+card log None = turn 9
+card log None = turn 10
+card log None = turn 11
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=242, shiny=False, name='P242')) = turn 12
+card log None = turn 13
+card log None = turn 14
+card log None = turn 15
+card log None = turn 16
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=113, shiny=False, name='P113')) = turn 17
+card log None = turn 18
+card log None = turn 19
+turn 1 🔴 P113 › 몸통박치기 → P151 96% 효과 별로
+turn 1 🔵 P151 › 유턴 → P113 68% @탈출버튼
+turn 1 ↪ 🔴 P143 등장
+turn 2 🔵 P151 › 몸통박치기 → P143 89%
+turn 2 🔴 P143 › 몸통박치기 → P151 94% 효과 별로
+turn 3 🔵 P151 › 몸통박치기 → P143 79%
+turn 3 🔴 P143 › 몸통박치기 → P151 91% 효과 별로
+turn 4 🔵 P151 › 몸통박치기 → P143 68%
+turn 4 🔴 P143 › 몸통박치기 → P151 89% 효과 별로
+turn 5 🔵 P151 › 몸통박치기 → P143 57%
+turn 5 🔴 P143 › 몸통박치기 → P151 86% 효과 별로
+turn 6 🔵 P151 › 몸통박치기 → P143 47%
+turn 6 🔴 P143 › 몸통박치기 → P151 84% 효과 별로
+turn 7 🔵 P151 › 몸통박치기 → P143 36%
+turn 7 🔴 P143 › 몸통박치기 → P151 81% 효과 별로
+turn 8 🔵 P151 › 몸통박치기 → P143 26%
+turn 8 🔴 P143 › 몸통박치기 → P151 78% 효과 별로
+turn 9 🔵 P151 › 몸통박치기 → P143 14%
+turn 9 🔴 P143 › 몸통박치기 → P151 76% 효과 별로
+turn 10 🔵 P151 › 몸통박치기 → P143 3%
+turn 10 🔴 P143 › 몸통박치기 → P151 73% 효과 별로
+turn 11 🔵 P151 › 몸통박치기 → P143 💥
+turn 11 ↪ 🔴 P242 등장
+turn 12 🔵 P151 › 유턴 → P242 80%
+turn 12 🔴 P242 › 몸통박치기 → P151 70% 효과 별로
+turn 13 🔵 P151 › 유턴 → P242 61%
+turn 13 🔴 P242 › 몸통박치기 → P151 68% 효과 별로
+turn 14 🔵 P151 › 유턴 → P242 40%
+turn 14 🔴 P242 › 몸통박치기 → P151 65% 효과 별로
+turn 15 🔵 P151 › 유턴 → P242 19%
+turn 15 🔴 P242 › 몸통박치기 → P151 62% 효과 별로
+turn 16 🔵 P151 › 유턴 → P242 💥
+turn 16 ↪ 🔴 P113 등장
+turn 17 🔴 P113 › 몸통박치기 → P151 59% 효과 별로
+turn 17 🔵 P151 › 유턴 → P113 40%
+turn 18 🔴 P113 › 몸통박치기 → P151 56% 효과 별로
+turn 18 🔵 P151 › 유턴 → P113 12%
+turn 19 🔴 P113 › 몸통박치기 → P151 53% 효과 별로
+turn 19 🔵 P151 › 유턴 → P113 💥
+## focus 285
+Action turn=1 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=97 move_id=33
+Action turn=1 side=0 attacker='P151' defender='P113' move='유턴' defender_hp=66 attacker_hp=97 defender_item='eject-button' move_id=369
+SendOut turn=1 side=1 pokemon='P143' member=1
+Action turn=2 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=89 attacker_hp=97 move_id=33
+Action turn=2 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 critical=True defender_hp=93 attacker_hp=89 move_id=33
+Action turn=3 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=79 attacker_hp=93 move_id=33
+Action turn=3 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=90 attacker_hp=79 move_id=33
+Action turn=4 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=67 attacker_hp=90 move_id=33
+Action turn=4 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 critical=True defender_hp=87 attacker_hp=67 move_id=33
+Action turn=5 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=57 attacker_hp=87 move_id=33
+Action turn=5 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=84 attacker_hp=57 move_id=33
+Action turn=6 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=45 attacker_hp=84 move_id=33
+Action turn=6 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=82 attacker_hp=45 move_id=33
+Action turn=7 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=33 attacker_hp=82 move_id=33
+Action turn=7 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=79 attacker_hp=33 move_id=33
+Action turn=8 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=22 attacker_hp=79 move_id=33
+Action turn=8 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=77 attacker_hp=22 move_id=33
+Action turn=9 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=11 attacker_hp=77 move_id=33
+Action turn=9 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=74 attacker_hp=11 move_id=33
+Action turn=10 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=1 attacker_hp=74 move_id=33
+Action turn=10 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=71 attacker_hp=1 move_id=33
+Action turn=11 side=0 attacker='P151' defender='P143' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=71 move_id=33
+SendOut turn=11 side=1 pokemon='P242' member=2
+Action turn=12 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=82 attacker_hp=71 move_id=369
+Action turn=12 side=1 attacker='P242' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=69 attacker_hp=82 move_id=33
+Action turn=13 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=61 attacker_hp=69 move_id=369
+Action turn=13 side=1 attacker='P242' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=66 attacker_hp=61 move_id=33
+Action turn=14 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=43 attacker_hp=66 move_id=369
+Action turn=14 side=1 attacker='P242' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=64 attacker_hp=43 move_id=33
+Action turn=15 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=23 attacker_hp=64 move_id=369
+Action turn=15 side=1 attacker='P242' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=61 attacker_hp=23 move_id=33
+Action turn=16 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=5 attacker_hp=61 move_id=369
+Action turn=16 side=1 attacker='P242' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=59 attacker_hp=5 move_id=33
+Action turn=17 side=0 attacker='P151' defender='P242' move='유턴' defender_hp=0 knockout=True attacker_hp=59 move_id=369
+SendOut turn=17 side=1 pokemon='P113' member=0
+Action turn=18 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=55 attacker_hp=66 move_id=33
+Action turn=18 side=0 attacker='P151' defender='P113' move='유턴' defender_hp=33 attacker_hp=55 move_id=369
+Action turn=19 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=52 attacker_hp=33 move_id=33
+Action turn=19 side=0 attacker='P151' defender='P113' move='유턴' critical=True defender_hp=0 knockout=True attacker_hp=52 move_id=369
+result winner=0 turns=19 remaining=((52,), (0, 0, 0)) statuses=((None,), (None, None, None))
+header 🏆 A 승 · 1:3 · 19턴
+column '🔵 *A*\nP151 ▰▰▰▰▰▱▱▱▱▱ 52%'
+column '🔴 *B*\nP113 @탈출버튼 💥\nP143 💥\nP242 💥'
+card title='🏆 A 승' detail='1:3 · 19턴' highlights=('💥 결정타 P151 유턴',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=113, shiny=False, name='P113')) = turn 1
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+card log None = turn 8
+card log None = turn 9
+card log None = turn 10
+card log None = turn 11
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=242, shiny=False, name='P242')) = turn 12
+card log None = turn 13
+card log None = turn 14
+card log None = turn 15
+card log None = turn 16
+card log None = turn 17
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=113, shiny=False, name='P113')) = turn 18
+card log None = turn 19
+turn 1 🔴 P113 › 몸통박치기 → P151 97% 효과 별로
+turn 1 🔵 P151 › 유턴 → P113 66% @탈출버튼
+turn 1 ↪ 🔴 P143 등장
+turn 2 🔵 P151 › 몸통박치기 → P143 89%
+turn 2 🔴 P143 › 몸통박치기 → P151 93% 급소 효과 별로
+turn 3 🔵 P151 › 몸통박치기 → P143 79%
+turn 3 🔴 P143 › 몸통박치기 → P151 90% 효과 별로
+turn 4 🔵 P151 › 몸통박치기 → P143 67%
+turn 4 🔴 P143 › 몸통박치기 → P151 87% 급소 효과 별로
+turn 5 🔵 P151 › 몸통박치기 → P143 57%
+turn 5 🔴 P143 › 몸통박치기 → P151 84% 효과 별로
+turn 6 🔵 P151 › 몸통박치기 → P143 45%
+turn 6 🔴 P143 › 몸통박치기 → P151 82% 효과 별로
+turn 7 🔵 P151 › 몸통박치기 → P143 33%
+turn 7 🔴 P143 › 몸통박치기 → P151 79% 효과 별로
+turn 8 🔵 P151 › 몸통박치기 → P143 22%
+turn 8 🔴 P143 › 몸통박치기 → P151 77% 효과 별로
+turn 9 🔵 P151 › 몸통박치기 → P143 11%
+turn 9 🔴 P143 › 몸통박치기 → P151 74% 효과 별로
+turn 10 🔵 P151 › 몸통박치기 → P143 1%
+turn 10 🔴 P143 › 몸통박치기 → P151 71% 효과 별로
+turn 11 🔵 P151 › 몸통박치기 → P143 💥
+turn 11 ↪ 🔴 P242 등장
+turn 12 🔵 P151 › 유턴 → P242 82%
+turn 12 🔴 P242 › 몸통박치기 → P151 69% 효과 별로
+turn 13 🔵 P151 › 유턴 → P242 61%
+turn 13 🔴 P242 › 몸통박치기 → P151 66% 효과 별로
+turn 14 🔵 P151 › 유턴 → P242 43%
+turn 14 🔴 P242 › 몸통박치기 → P151 64% 효과 별로
+turn 15 🔵 P151 › 유턴 → P242 23%
+turn 15 🔴 P242 › 몸통박치기 → P151 61% 효과 별로
+turn 16 🔵 P151 › 유턴 → P242 5%
+turn 16 🔴 P242 › 몸통박치기 → P151 59% 효과 별로
+turn 17 🔵 P151 › 유턴 → P242 💥
+turn 17 ↪ 🔴 P113 등장
+turn 18 🔴 P113 › 몸통박치기 → P151 55% 효과 별로
+turn 18 🔵 P151 › 유턴 → P113 33%
+turn 19 🔴 P113 › 몸통박치기 → P151 52% 효과 별로
+turn 19 🔵 P151 › 유턴 → P113 💥 급소
+## focus 286
+AbilityTrigger side=1 pokemon='P130' ability='intimidate' change=Change(side=0, pokemon='P151', kind='attack', stages=-1)
+ItemEffect turn=1 side=0 pokemon='P151' item='eject-pack' effect='used'
+SendOut turn=1 side=0 pokemon='P143' member=1
+Action turn=1 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
+Action turn=1 side=1 attacker='P130' defender='P143' move='울음소리' changes=(Change(side=0, pokemon='P143', kind='attack', stages=-1),) effect='stages' move_id=45
+Action turn=2 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
+Action turn=2 side=1 attacker='P130' defender='P143' move='울음소리' changes=(Change(side=0, pokemon='P143', kind='attack', stages=-1),) effect='stages' move_id=45
+Action turn=3 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
+Action turn=3 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=91 move_id=33
+Action turn=4 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=91 move_id=33
+Action turn=4 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=83 move_id=33
+Action turn=5 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=83 move_id=33
+Action turn=5 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=75 move_id=33
+Action turn=6 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=75 move_id=33
+Action turn=6 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=68 move_id=33
+Action turn=7 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=68 move_id=33
+Action turn=7 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=60 move_id=33
+Action turn=8 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=60 move_id=33
+Action turn=8 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=52 move_id=33
+Action turn=9 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=52 move_id=33
+Action turn=9 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=43 move_id=33
+Action turn=10 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=43 move_id=33
+Action turn=10 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=36 move_id=33
+Action turn=11 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=36 move_id=33
+Action turn=11 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=28 move_id=33
+Action turn=12 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=28 move_id=33
+Action turn=12 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=20 move_id=33
+Action turn=13 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=20 move_id=33
+Action turn=13 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=13 move_id=33
+Action turn=14 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=13 move_id=33
+Action turn=14 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=5 move_id=33
+Action turn=15 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=5 move_id=33
+Action turn=15 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=0 knockout=True move_id=33
+SendOut turn=15 side=0 pokemon='P151' member=0
+Action turn=16 side=0 attacker='P151' defender='P130' move='울음소리' changes=(Change(side=1, pokemon='P130', kind='attack', stages=-1),) effect='stages' move_id=45
+Action turn=16 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=98 move_id=33
+Action turn=17 side=0 attacker='P151' defender='P130' move='울음소리' changes=(Change(side=1, pokemon='P130', kind='attack', stages=-1),) attacker_hp=98 effect='stages' move_id=45
+Action turn=17 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=96 move_id=33
+Action turn=18 side=0 attacker='P151' defender='P130' move='용성군' changes=(Change(side=0, pokemon='P151', kind='special_attack', stages=-2),) defender_hp=46 attacker_hp=96 move_id=434
+Action turn=18 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=94 attacker_hp=46 move_id=33
+Action turn=19 side=0 attacker='P151' defender='P130' move='용성군' changes=(Change(side=0, pokemon='P151', kind='special_attack', stages=-2),) defender_hp=21 attacker_hp=94 move_id=434
+Action turn=19 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=92 attacker_hp=21 move_id=33
+Action turn=20 side=0 attacker='P151' defender='P130' move='용성군' changes=(Change(side=0, pokemon='P151', kind='special_attack', stages=-2),) defender_hp=4 attacker_hp=92 move_id=434
+Action turn=20 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=90 attacker_hp=4 move_id=33
+Action turn=21 side=0 attacker='P151' defender='P130' move='용성군' defender_hp=0 knockout=True attacker_hp=90 move_id=434
+SendOut turn=21 side=1 pokemon='P113' member=1
+Action turn=22 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=87 move_id=33
+Action turn=22 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) attacker_hp=87 effect='stages' move_id=45
+Action turn=23 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=84 move_id=33
+Action turn=23 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) attacker_hp=84 effect='stages' move_id=45
+Action turn=24 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=83 move_id=33
+Action turn=24 side=0 attacker='P151' defender='P113' move='용성군' defender_hp=87 attacker_hp=83 move_id=434
+Action turn=25 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=81 attacker_hp=87 move_id=33
+Action turn=25 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) defender_hp=87 attacker_hp=81 effect='stages' move_id=45
+Action turn=26 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=79 attacker_hp=87 move_id=33
+Action turn=26 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) defender_hp=87 attacker_hp=79 effect='stages' move_id=45
+Action turn=27 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=78 attacker_hp=87 move_id=33
+Action turn=27 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) defender_hp=87 attacker_hp=78 effect='stages' move_id=45
+Action turn=28 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=77 attacker_hp=87 move_id=33
+Action turn=28 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) defender_hp=87 attacker_hp=77 effect='stages' move_id=45
+Action turn=29 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=76 attacker_hp=87 move_id=33
+Action turn=29 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=76 move_id=45
+Action turn=30 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=75 attacker_hp=87 move_id=33
+Action turn=30 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=75 move_id=45
+Action turn=31 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=74 attacker_hp=87 move_id=33
+Action turn=31 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=74 move_id=45
+Action turn=32 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=73 attacker_hp=87 move_id=33
+Action turn=32 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=73 move_id=45
+Action turn=33 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=72 attacker_hp=87 move_id=33
+Action turn=33 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=72 move_id=45
+Action turn=34 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=71 attacker_hp=87 move_id=33
+Action turn=34 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=71 move_id=45
+Action turn=35 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=70 attacker_hp=87 move_id=33
+Action turn=35 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=70 move_id=45
+Action turn=36 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=69 attacker_hp=87 move_id=33
+Action turn=36 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=69 move_id=45
+Action turn=37 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=68 attacker_hp=87 move_id=33
+Action turn=37 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=68 move_id=45
+Action turn=38 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=67 attacker_hp=87 move_id=33
+Action turn=38 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=67 move_id=45
+Action turn=39 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=66 attacker_hp=87 move_id=33
+Action turn=39 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=66 move_id=45
+Action turn=40 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=65 attacker_hp=87 move_id=33
+Action turn=40 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=65 move_id=45
+Action turn=41 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=64 attacker_hp=87 move_id=33
+Action turn=41 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=64 move_id=45
+Action turn=42 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=63 attacker_hp=87 move_id=33
+Action turn=42 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=63 move_id=45
+Action turn=43 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=62 attacker_hp=87 move_id=33
+Action turn=43 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=62 move_id=45
+Action turn=44 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=61 attacker_hp=87 move_id=33
+Action turn=44 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=61 move_id=45
+Action turn=45 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=60 attacker_hp=87 move_id=33
+Action turn=45 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=60 move_id=45
+Action turn=46 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=59 attacker_hp=87 move_id=33
+Action turn=46 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=59 move_id=45
+Action turn=47 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=58 attacker_hp=87 move_id=33
+Action turn=47 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=58 move_id=45
+Action turn=48 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=57 attacker_hp=87 move_id=33
+Action turn=48 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=57 move_id=45
+Action turn=49 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=56 attacker_hp=87 move_id=33
+Action turn=49 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=56 move_id=45
+Action turn=50 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=55 attacker_hp=87 move_id=33
+Action turn=50 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=55 move_id=45
+Action turn=51 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=54 attacker_hp=87 move_id=33
+Action turn=51 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=54 move_id=45
+Action turn=52 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=53 attacker_hp=87 move_id=33
+Action turn=52 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=53 move_id=45
+Action turn=53 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=52 attacker_hp=87 move_id=33
+Action turn=53 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=52 move_id=45
+Action turn=54 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 critical=True defender_hp=50 attacker_hp=87 move_id=33
+Action turn=54 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=50 move_id=45
+Action turn=55 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=49 attacker_hp=87 move_id=33
+Action turn=55 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=49 move_id=45
+Action turn=56 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=48 attacker_hp=87 move_id=33
+Action turn=56 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=87 failed=True attacker_hp=48 move_id=45
+Action turn=57 side=1 attacker='P113' defender='P151' move='발버둥' recoil=True defender_hp=46 attacker_hp=62 move_id=165
+Action turn=57 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=62 failed=True attacker_hp=46 move_id=45
+Action turn=58 side=1 attacker='P113' defender='P151' move='발버둥' recoil=True defender_hp=43 attacker_hp=38 move_id=165
+Action turn=58 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=38 failed=True attacker_hp=43 move_id=45
+Action turn=59 side=1 attacker='P113' defender='P151' move='발버둥' recoil=True defender_hp=41 attacker_hp=13 move_id=165
+Action turn=59 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=13 failed=True attacker_hp=41 move_id=45
+Action turn=60 side=1 attacker='P113' defender='P151' move='발버둥' recoil=True defender_hp=38 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=0 turns=60 remaining=((38, 0), (0, 0)) statuses=((None, None), (None, None))
+header 🏆 A 승 · 2:2 · 60턴
+column '🔵 *A*\nP151 @탈출팩 ▰▰▰▰▱▱▱▱▱▱ 38%\nP143 💥'
+column '🔴 *B*\nP130 💥\nP113 @탈출팩 💥'
+card title='🏆 A 승' detail='2:2 · 60턴' highlights=('💥 결정타 P113 발버둥',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=130, shiny=False, name='P130')) = turn 1
+card log Matchup(left=Portrait(form_id=143, shiny=False, name='P143'), right=Portrait(form_id=130, shiny=False, name='P130')) = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+card log None = turn 8
+card log None = turn 9
+card log None = turn 10
+card log None = turn 11
+card log None = turn 12
+card log None = turn 13
+card log None = turn 14
+card log None = turn 15
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=130, shiny=False, name='P130')) = turn 16
+card log None = turn 17
+card log None = turn 18
+card log None = turn 19
+card log None = turn 20
+card log None = turn 21
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=113, shiny=False, name='P113')) '⋯ 18턴 생략'
+card log None = turn 40
+card log None = turn 41
+card log None = turn 42
+card log None = turn 43
+card log None = turn 44
+card log None = turn 45
+card log None = turn 46
+card log None = turn 47
+card log None = turn 48
+card log None = turn 49
+card log None = turn 50
+card log None = turn 51
+card log None = turn 52
+card log None = turn 53
+card log None = turn 54
+card log None = turn 55
+card log None = turn 56
+card log None = turn 57
+card log None = turn 58
+card log None = turn 59
+card log None = turn 60
+turn 1 🔴 P130 [위협] 공격↓
+turn 1 🔵 P151 @탈출팩 발동
+turn 1 ↪ 🔵 P143 등장
+turn 1 🔵 P143 › 몸통박치기 → P130 무효
+turn 1 🔴 P130 › 울음소리 → 공격↓
+turn 2 🔵 P143 › 몸통박치기 → P130 무효
+turn 2 🔴 P130 › 울음소리 → 공격↓
+turn 3 🔵 P143 › 몸통박치기 → P130 무효
+turn 3 🔴 P130 › 몸통박치기 → P143 91%
+turn 4 🔵 P143 › 몸통박치기 → P130 무효
+turn 4 🔴 P130 › 몸통박치기 → P143 83%
+turn 5 🔵 P143 › 몸통박치기 → P130 무효
+turn 5 🔴 P130 › 몸통박치기 → P143 75%
+turn 6 🔵 P143 › 몸통박치기 → P130 무효
+turn 6 🔴 P130 › 몸통박치기 → P143 68%
+turn 7 🔵 P143 › 몸통박치기 → P130 무효
+turn 7 🔴 P130 › 몸통박치기 → P143 60%
+turn 8 🔵 P143 › 몸통박치기 → P130 무효
+turn 8 🔴 P130 › 몸통박치기 → P143 52%
+turn 9 🔵 P143 › 몸통박치기 → P130 무효
+turn 9 🔴 P130 › 몸통박치기 → P143 43%
+turn 10 🔵 P143 › 몸통박치기 → P130 무효
+turn 10 🔴 P130 › 몸통박치기 → P143 36%
+turn 11 🔵 P143 › 몸통박치기 → P130 무효
+turn 11 🔴 P130 › 몸통박치기 → P143 28%
+turn 12 🔵 P143 › 몸통박치기 → P130 무효
+turn 12 🔴 P130 › 몸통박치기 → P143 20%
+turn 13 🔵 P143 › 몸통박치기 → P130 무효
+turn 13 🔴 P130 › 몸통박치기 → P143 13%
+turn 14 🔵 P143 › 몸통박치기 → P130 무효
+turn 14 🔴 P130 › 몸통박치기 → P143 5%
+turn 15 🔵 P143 › 몸통박치기 → P130 무효
+turn 15 🔴 P130 › 몸통박치기 → P143 💥
+turn 15 ↪ 🔵 P151 등장
+turn 16 🔵 P151 › 울음소리 → 공격↓
+turn 16 🔴 P130 › 몸통박치기 → P151 98% 효과 별로
+turn 17 🔵 P151 › 울음소리 → 공격↓
+turn 17 🔴 P130 › 몸통박치기 → P151 96% 효과 별로
+turn 18 🔵 P151 › 용성군 → P130 46% 자신 특공↓↓
+turn 18 🔴 P130 › 몸통박치기 → P151 94% 효과 별로
+turn 19 🔵 P151 › 용성군 → P130 21% 자신 특공↓↓
+turn 19 🔴 P130 › 몸통박치기 → P151 92% 효과 별로
+turn 20 🔵 P151 › 용성군 → P130 4% 자신 특공↓↓
+turn 20 🔴 P130 › 몸통박치기 → P151 90% 효과 별로
+turn 21 🔵 P151 › 용성군 → P130 💥
+turn 21 ↪ 🔴 P113 등장
+turn 22 🔴 P113 › 몸통박치기 → P151 87% 효과 별로
+turn 22 🔵 P151 › 울음소리 → 공격↓
+turn 23 🔴 P113 › 몸통박치기 → P151 84% 효과 별로
+turn 23 🔵 P151 › 울음소리 → 공격↓
+turn 24 🔴 P113 › 몸통박치기 → P151 83% 효과 별로
+turn 24 🔵 P151 › 용성군 → P113 87%
+turn 25 🔴 P113 › 몸통박치기 → P151 81% 효과 별로
+turn 25 🔵 P151 › 울음소리 → 공격↓
+turn 26 🔴 P113 › 몸통박치기 → P151 79% 효과 별로
+turn 26 🔵 P151 › 울음소리 → 공격↓
+turn 27 🔴 P113 › 몸통박치기 → P151 78% 효과 별로
+turn 27 🔵 P151 › 울음소리 → 공격↓
+turn 28 🔴 P113 › 몸통박치기 → P151 77% 효과 별로
+turn 28 🔵 P151 › 울음소리 → 공격↓
+turn 29 🔴 P113 › 몸통박치기 → P151 76% 효과 별로
+turn 29 🔵 P151 › 울음소리 → 실패
+turn 30 🔴 P113 › 몸통박치기 → P151 75% 효과 별로
+turn 30 🔵 P151 › 울음소리 → 실패
+turn 31 🔴 P113 › 몸통박치기 → P151 74% 효과 별로
+turn 31 🔵 P151 › 울음소리 → 실패
+turn 32 🔴 P113 › 몸통박치기 → P151 73% 효과 별로
+turn 32 🔵 P151 › 울음소리 → 실패
+turn 33 🔴 P113 › 몸통박치기 → P151 72% 효과 별로
+turn 33 🔵 P151 › 울음소리 → 실패
+turn 34 🔴 P113 › 몸통박치기 → P151 71% 효과 별로
+turn 34 🔵 P151 › 울음소리 → 실패
+turn 35 🔴 P113 › 몸통박치기 → P151 70% 효과 별로
+turn 35 🔵 P151 › 울음소리 → 실패
+turn 36 🔴 P113 › 몸통박치기 → P151 69% 효과 별로
+turn 36 🔵 P151 › 울음소리 → 실패
+turn 37 🔴 P113 › 몸통박치기 → P151 68% 효과 별로
+turn 37 🔵 P151 › 울음소리 → 실패
+turn 38 🔴 P113 › 몸통박치기 → P151 67% 효과 별로
+turn 38 🔵 P151 › 울음소리 → 실패
+turn 39 🔴 P113 › 몸통박치기 → P151 66% 효과 별로
+turn 39 🔵 P151 › 울음소리 → 실패
+turn 40 🔴 P113 › 몸통박치기 → P151 65% 효과 별로
+turn 40 🔵 P151 › 울음소리 → 실패
+turn 41 🔴 P113 › 몸통박치기 → P151 64% 효과 별로
+turn 41 🔵 P151 › 울음소리 → 실패
+turn 42 🔴 P113 › 몸통박치기 → P151 63% 효과 별로
+turn 42 🔵 P151 › 울음소리 → 실패
+turn 43 🔴 P113 › 몸통박치기 → P151 62% 효과 별로
+turn 43 🔵 P151 › 울음소리 → 실패
+turn 44 🔴 P113 › 몸통박치기 → P151 61% 효과 별로
+turn 44 🔵 P151 › 울음소리 → 실패
+turn 45 🔴 P113 › 몸통박치기 → P151 60% 효과 별로
+turn 45 🔵 P151 › 울음소리 → 실패
+turn 46 🔴 P113 › 몸통박치기 → P151 59% 효과 별로
+turn 46 🔵 P151 › 울음소리 → 실패
+turn 47 🔴 P113 › 몸통박치기 → P151 58% 효과 별로
+turn 47 🔵 P151 › 울음소리 → 실패
+turn 48 🔴 P113 › 몸통박치기 → P151 57% 효과 별로
+turn 48 🔵 P151 › 울음소리 → 실패
+turn 49 🔴 P113 › 몸통박치기 → P151 56% 효과 별로
+turn 49 🔵 P151 › 울음소리 → 실패
+turn 50 🔴 P113 › 몸통박치기 → P151 55% 효과 별로
+turn 50 🔵 P151 › 울음소리 → 실패
+turn 51 🔴 P113 › 몸통박치기 → P151 54% 효과 별로
+turn 51 🔵 P151 › 울음소리 → 실패
+turn 52 🔴 P113 › 몸통박치기 → P151 53% 효과 별로
+turn 52 🔵 P151 › 울음소리 → 실패
+turn 53 🔴 P113 › 몸통박치기 → P151 52% 효과 별로
+turn 53 🔵 P151 › 울음소리 → 실패
+turn 54 🔴 P113 › 몸통박치기 → P151 50% 급소 효과 별로
+turn 54 🔵 P151 › 울음소리 → 실패
+turn 55 🔴 P113 › 몸통박치기 → P151 49% 효과 별로
+turn 55 🔵 P151 › 울음소리 → 실패
+turn 56 🔴 P113 › 몸통박치기 → P151 48% 효과 별로
+turn 56 🔵 P151 › 울음소리 → 실패
+turn 57 🔴 P113 › 발버둥 → P151 46% 반동
+turn 57 🔵 P151 › 울음소리 → 실패
+turn 58 🔴 P113 › 발버둥 → P151 43% 반동
+turn 58 🔵 P151 › 울음소리 → 실패
+turn 59 🔴 P113 › 발버둥 → P151 41% 반동
+turn 59 🔵 P151 › 울음소리 → 실패
+turn 60 🔴 P113 › 발버둥 → P151 38% 반동
+turn 60 💥 P113 쓰러짐
+## focus 287
+AbilityTrigger side=1 pokemon='P130' ability='intimidate' change=Change(side=0, pokemon='P151', kind='attack', stages=-1)
+ItemEffect turn=1 side=0 pokemon='P151' item='eject-pack' effect='used'
+SendOut turn=1 side=0 pokemon='P143' member=1
+Action turn=1 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
+Action turn=1 side=1 attacker='P130' defender='P143' move='울음소리' changes=(Change(side=0, pokemon='P143', kind='attack', stages=-1),) effect='stages' move_id=45
+Action turn=2 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
+Action turn=2 side=1 attacker='P130' defender='P143' move='울음소리' changes=(Change(side=0, pokemon='P143', kind='attack', stages=-1),) effect='stages' move_id=45
+Action turn=3 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 move_id=33
+Action turn=3 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=90 move_id=33
+Action turn=4 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=90 move_id=33
+Action turn=4 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=81 move_id=33
+Action turn=5 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=81 move_id=33
+Action turn=5 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=73 move_id=33
+Action turn=6 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=73 move_id=33
+Action turn=6 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=65 move_id=33
+Action turn=7 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=65 move_id=33
+Action turn=7 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=57 move_id=33
+Action turn=8 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=57 move_id=33
+Action turn=8 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=48 move_id=33
+Action turn=9 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=48 move_id=33
+Action turn=9 side=1 attacker='P130' defender='P143' move='몸통박치기' critical=True defender_hp=36 move_id=33
+Action turn=10 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=36 move_id=33
+Action turn=10 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=28 move_id=33
+Action turn=11 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=28 move_id=33
+Action turn=11 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=19 move_id=33
+Action turn=12 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=19 move_id=33
+Action turn=12 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=11 move_id=33
+Action turn=13 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=11 move_id=33
+Action turn=13 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=2 move_id=33
+Action turn=14 side=0 attacker='P143' defender='P130' move='몸통박치기' multiplier=0 attacker_hp=2 move_id=33
+Action turn=14 side=1 attacker='P130' defender='P143' move='몸통박치기' defender_hp=0 knockout=True move_id=33
+SendOut turn=14 side=0 pokemon='P151' member=0
+Action turn=15 side=0 attacker='P151' defender='P130' move='울음소리' changes=(Change(side=1, pokemon='P130', kind='attack', stages=-1),) effect='stages' move_id=45
+Action turn=15 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=98 move_id=33
+Action turn=16 side=0 attacker='P151' defender='P130' move='울음소리' changes=(Change(side=1, pokemon='P130', kind='attack', stages=-1),) attacker_hp=98 effect='stages' move_id=45
+Action turn=16 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=96 move_id=33
+Action turn=17 side=0 attacker='P151' defender='P130' move='용성군' changes=(Change(side=0, pokemon='P151', kind='special_attack', stages=-2),) defender_hp=57 attacker_hp=96 move_id=434
+Action turn=17 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=94 attacker_hp=57 move_id=33
+Action turn=18 side=0 attacker='P151' defender='P130' move='용성군' changes=(Change(side=0, pokemon='P151', kind='special_attack', stages=-2),) defender_hp=34 attacker_hp=94 move_id=434
+Action turn=18 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=92 attacker_hp=34 move_id=33
+Action turn=19 side=0 attacker='P151' defender='P130' move='용성군' changes=(Change(side=0, pokemon='P151', kind='special_attack', stages=-2),) defender_hp=19 attacker_hp=92 move_id=434
+Action turn=19 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=90 attacker_hp=19 move_id=33
+Action turn=20 side=0 attacker='P151' defender='P130' move='용성군' defender_hp=7 attacker_hp=90 move_id=434
+Action turn=20 side=1 attacker='P130' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=88 attacker_hp=7 move_id=33
+Action turn=21 side=0 attacker='P151' defender='P130' move='용성군' defender_hp=0 knockout=True attacker_hp=88 move_id=434
+SendOut turn=21 side=1 pokemon='P113' member=1
+Action turn=22 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=84 move_id=33
+Action turn=22 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) attacker_hp=84 effect='stages' move_id=45
+Action turn=23 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=82 move_id=33
+Action turn=23 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) attacker_hp=82 effect='stages' move_id=45
+Action turn=24 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=80 move_id=33
+Action turn=24 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) attacker_hp=80 effect='stages' move_id=45
+Action turn=25 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=79 move_id=33
+Action turn=25 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) attacker_hp=79 effect='stages' move_id=45
+Action turn=26 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=78 move_id=33
+Action turn=26 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) attacker_hp=78 effect='stages' move_id=45
+Action turn=27 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=77 move_id=33
+Action turn=27 side=0 attacker='P151' defender='P113' move='울음소리' changes=(Change(side=1, pokemon='P113', kind='attack', stages=-1),) attacker_hp=77 effect='stages' move_id=45
+Action turn=28 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=76 move_id=33
+Action turn=28 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=76 move_id=45
+Action turn=29 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=75 move_id=33
+Action turn=29 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=75 move_id=45
+Action turn=30 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=74 move_id=33
+Action turn=30 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=74 move_id=45
+Action turn=31 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=73 move_id=33
+Action turn=31 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=73 move_id=45
+Action turn=32 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=72 move_id=33
+Action turn=32 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=72 move_id=45
+Action turn=33 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=71 move_id=33
+Action turn=33 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=71 move_id=45
+Action turn=34 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=70 move_id=33
+Action turn=34 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=70 move_id=45
+Action turn=35 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=69 move_id=33
+Action turn=35 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=69 move_id=45
+Action turn=36 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=68 move_id=33
+Action turn=36 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=68 move_id=45
+Action turn=37 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=67 move_id=33
+Action turn=37 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=67 move_id=45
+Action turn=38 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=66 move_id=33
+Action turn=38 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=66 move_id=45
+Action turn=39 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=65 move_id=33
+Action turn=39 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=65 move_id=45
+Action turn=40 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=64 move_id=33
+Action turn=40 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=64 move_id=45
+Action turn=41 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=63 move_id=33
+Action turn=41 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=63 move_id=45
+Action turn=42 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=62 move_id=33
+Action turn=42 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=62 move_id=45
+Action turn=43 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=61 move_id=33
+Action turn=43 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=61 move_id=45
+Action turn=44 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=60 move_id=33
+Action turn=44 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=60 move_id=45
+Action turn=45 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=59 move_id=33
+Action turn=45 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=59 move_id=45
+Action turn=46 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=58 move_id=33
+Action turn=46 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=58 move_id=45
+Action turn=47 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=57 move_id=33
+Action turn=47 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=57 move_id=45
+Action turn=48 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=56 move_id=33
+Action turn=48 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=56 move_id=45
+Action turn=49 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=55 move_id=33
+Action turn=49 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=55 move_id=45
+Action turn=50 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=54 move_id=33
+Action turn=50 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=54 move_id=45
+Action turn=51 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=53 move_id=33
+Action turn=51 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=53 move_id=45
+Action turn=52 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=52 move_id=33
+Action turn=52 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=52 move_id=45
+Action turn=53 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=51 move_id=33
+Action turn=53 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=51 move_id=45
+Action turn=54 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=50 move_id=33
+Action turn=54 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=50 move_id=45
+Action turn=55 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=49 move_id=33
+Action turn=55 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=49 move_id=45
+Action turn=56 side=1 attacker='P113' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=48 move_id=33
+Action turn=56 side=0 attacker='P151' defender='P113' move='울음소리' failed=True attacker_hp=48 move_id=45
+Action turn=57 side=1 attacker='P113' defender='P151' move='발버둥' recoil=True defender_hp=46 attacker_hp=75 move_id=165
+Action turn=57 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=75 failed=True attacker_hp=46 move_id=45
+Action turn=58 side=1 attacker='P113' defender='P151' move='발버둥' recoil=True defender_hp=43 attacker_hp=50 move_id=165
+Action turn=58 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=50 failed=True attacker_hp=43 move_id=45
+Action turn=59 side=1 attacker='P113' defender='P151' move='발버둥' recoil=True defender_hp=40 attacker_hp=25 move_id=165
+Action turn=59 side=0 attacker='P151' defender='P113' move='울음소리' defender_hp=25 failed=True attacker_hp=40 move_id=45
+Action turn=60 side=1 attacker='P113' defender='P151' move='발버둥' recoil=True defender_hp=38 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=0 turns=60 remaining=((38, 0), (0, 0)) statuses=((None, None), (None, None))
+header 🏆 A 승 · 2:2 · 60턴
+column '🔵 *A*\nP151 @탈출팩 ▰▰▰▰▱▱▱▱▱▱ 38%\nP143 💥'
+column '🔴 *B*\nP130 💥\nP113 @탈출팩 💥'
+card title='🏆 A 승' detail='2:2 · 60턴' highlights=('💥 결정타 P113 발버둥',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=130, shiny=False, name='P130')) = turn 1
+card log Matchup(left=Portrait(form_id=143, shiny=False, name='P143'), right=Portrait(form_id=130, shiny=False, name='P130')) = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+card log None = turn 8
+card log None = turn 9
+card log None = turn 10
+card log None = turn 11
+card log None = turn 12
+card log None = turn 13
+card log None = turn 14
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=130, shiny=False, name='P130')) = turn 15
+card log None = turn 16
+card log None = turn 17
+card log None = turn 18
+card log None = turn 19
+card log None = turn 20
+card log None = turn 21
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=113, shiny=False, name='P113')) '⋯ 18턴 생략'
+card log None = turn 40
+card log None = turn 41
+card log None = turn 42
+card log None = turn 43
+card log None = turn 44
+card log None = turn 45
+card log None = turn 46
+card log None = turn 47
+card log None = turn 48
+card log None = turn 49
+card log None = turn 50
+card log None = turn 51
+card log None = turn 52
+card log None = turn 53
+card log None = turn 54
+card log None = turn 55
+card log None = turn 56
+card log None = turn 57
+card log None = turn 58
+card log None = turn 59
+card log None = turn 60
+turn 1 🔴 P130 [위협] 공격↓
+turn 1 🔵 P151 @탈출팩 발동
+turn 1 ↪ 🔵 P143 등장
+turn 1 🔵 P143 › 몸통박치기 → P130 무효
+turn 1 🔴 P130 › 울음소리 → 공격↓
+turn 2 🔵 P143 › 몸통박치기 → P130 무효
+turn 2 🔴 P130 › 울음소리 → 공격↓
+turn 3 🔵 P143 › 몸통박치기 → P130 무효
+turn 3 🔴 P130 › 몸통박치기 → P143 90%
+turn 4 🔵 P143 › 몸통박치기 → P130 무효
+turn 4 🔴 P130 › 몸통박치기 → P143 81%
+turn 5 🔵 P143 › 몸통박치기 → P130 무효
+turn 5 🔴 P130 › 몸통박치기 → P143 73%
+turn 6 🔵 P143 › 몸통박치기 → P130 무효
+turn 6 🔴 P130 › 몸통박치기 → P143 65%
+turn 7 🔵 P143 › 몸통박치기 → P130 무효
+turn 7 🔴 P130 › 몸통박치기 → P143 57%
+turn 8 🔵 P143 › 몸통박치기 → P130 무효
+turn 8 🔴 P130 › 몸통박치기 → P143 48%
+turn 9 🔵 P143 › 몸통박치기 → P130 무효
+turn 9 🔴 P130 › 몸통박치기 → P143 36% 급소
+turn 10 🔵 P143 › 몸통박치기 → P130 무효
+turn 10 🔴 P130 › 몸통박치기 → P143 28%
+turn 11 🔵 P143 › 몸통박치기 → P130 무효
+turn 11 🔴 P130 › 몸통박치기 → P143 19%
+turn 12 🔵 P143 › 몸통박치기 → P130 무효
+turn 12 🔴 P130 › 몸통박치기 → P143 11%
+turn 13 🔵 P143 › 몸통박치기 → P130 무효
+turn 13 🔴 P130 › 몸통박치기 → P143 2%
+turn 14 🔵 P143 › 몸통박치기 → P130 무효
+turn 14 🔴 P130 › 몸통박치기 → P143 💥
+turn 14 ↪ 🔵 P151 등장
+turn 15 🔵 P151 › 울음소리 → 공격↓
+turn 15 🔴 P130 › 몸통박치기 → P151 98% 효과 별로
+turn 16 🔵 P151 › 울음소리 → 공격↓
+turn 16 🔴 P130 › 몸통박치기 → P151 96% 효과 별로
+turn 17 🔵 P151 › 용성군 → P130 57% 자신 특공↓↓
+turn 17 🔴 P130 › 몸통박치기 → P151 94% 효과 별로
+turn 18 🔵 P151 › 용성군 → P130 34% 자신 특공↓↓
+turn 18 🔴 P130 › 몸통박치기 → P151 92% 효과 별로
+turn 19 🔵 P151 › 용성군 → P130 19% 자신 특공↓↓
+turn 19 🔴 P130 › 몸통박치기 → P151 90% 효과 별로
+turn 20 🔵 P151 › 용성군 → P130 7%
+turn 20 🔴 P130 › 몸통박치기 → P151 88% 효과 별로
+turn 21 🔵 P151 › 용성군 → P130 💥
+turn 21 ↪ 🔴 P113 등장
+turn 22 🔴 P113 › 몸통박치기 → P151 84% 효과 별로
+turn 22 🔵 P151 › 울음소리 → 공격↓
+turn 23 🔴 P113 › 몸통박치기 → P151 82% 효과 별로
+turn 23 🔵 P151 › 울음소리 → 공격↓
+turn 24 🔴 P113 › 몸통박치기 → P151 80% 효과 별로
+turn 24 🔵 P151 › 울음소리 → 공격↓
+turn 25 🔴 P113 › 몸통박치기 → P151 79% 효과 별로
+turn 25 🔵 P151 › 울음소리 → 공격↓
+turn 26 🔴 P113 › 몸통박치기 → P151 78% 효과 별로
+turn 26 🔵 P151 › 울음소리 → 공격↓
+turn 27 🔴 P113 › 몸통박치기 → P151 77% 효과 별로
+turn 27 🔵 P151 › 울음소리 → 공격↓
+turn 28 🔴 P113 › 몸통박치기 → P151 76% 효과 별로
+turn 28 🔵 P151 › 울음소리 → 실패
+turn 29 🔴 P113 › 몸통박치기 → P151 75% 효과 별로
+turn 29 🔵 P151 › 울음소리 → 실패
+turn 30 🔴 P113 › 몸통박치기 → P151 74% 효과 별로
+turn 30 🔵 P151 › 울음소리 → 실패
+turn 31 🔴 P113 › 몸통박치기 → P151 73% 효과 별로
+turn 31 🔵 P151 › 울음소리 → 실패
+turn 32 🔴 P113 › 몸통박치기 → P151 72% 효과 별로
+turn 32 🔵 P151 › 울음소리 → 실패
+turn 33 🔴 P113 › 몸통박치기 → P151 71% 효과 별로
+turn 33 🔵 P151 › 울음소리 → 실패
+turn 34 🔴 P113 › 몸통박치기 → P151 70% 효과 별로
+turn 34 🔵 P151 › 울음소리 → 실패
+turn 35 🔴 P113 › 몸통박치기 → P151 69% 효과 별로
+turn 35 🔵 P151 › 울음소리 → 실패
+turn 36 🔴 P113 › 몸통박치기 → P151 68% 효과 별로
+turn 36 🔵 P151 › 울음소리 → 실패
+turn 37 🔴 P113 › 몸통박치기 → P151 67% 효과 별로
+turn 37 🔵 P151 › 울음소리 → 실패
+turn 38 🔴 P113 › 몸통박치기 → P151 66% 효과 별로
+turn 38 🔵 P151 › 울음소리 → 실패
+turn 39 🔴 P113 › 몸통박치기 → P151 65% 효과 별로
+turn 39 🔵 P151 › 울음소리 → 실패
+turn 40 🔴 P113 › 몸통박치기 → P151 64% 효과 별로
+turn 40 🔵 P151 › 울음소리 → 실패
+turn 41 🔴 P113 › 몸통박치기 → P151 63% 효과 별로
+turn 41 🔵 P151 › 울음소리 → 실패
+turn 42 🔴 P113 › 몸통박치기 → P151 62% 효과 별로
+turn 42 🔵 P151 › 울음소리 → 실패
+turn 43 🔴 P113 › 몸통박치기 → P151 61% 효과 별로
+turn 43 🔵 P151 › 울음소리 → 실패
+turn 44 🔴 P113 › 몸통박치기 → P151 60% 효과 별로
+turn 44 🔵 P151 › 울음소리 → 실패
+turn 45 🔴 P113 › 몸통박치기 → P151 59% 효과 별로
+turn 45 🔵 P151 › 울음소리 → 실패
+turn 46 🔴 P113 › 몸통박치기 → P151 58% 효과 별로
+turn 46 🔵 P151 › 울음소리 → 실패
+turn 47 🔴 P113 › 몸통박치기 → P151 57% 효과 별로
+turn 47 🔵 P151 › 울음소리 → 실패
+turn 48 🔴 P113 › 몸통박치기 → P151 56% 효과 별로
+turn 48 🔵 P151 › 울음소리 → 실패
+turn 49 🔴 P113 › 몸통박치기 → P151 55% 효과 별로
+turn 49 🔵 P151 › 울음소리 → 실패
+turn 50 🔴 P113 › 몸통박치기 → P151 54% 효과 별로
+turn 50 🔵 P151 › 울음소리 → 실패
+turn 51 🔴 P113 › 몸통박치기 → P151 53% 효과 별로
+turn 51 🔵 P151 › 울음소리 → 실패
+turn 52 🔴 P113 › 몸통박치기 → P151 52% 효과 별로
+turn 52 🔵 P151 › 울음소리 → 실패
+turn 53 🔴 P113 › 몸통박치기 → P151 51% 효과 별로
+turn 53 🔵 P151 › 울음소리 → 실패
+turn 54 🔴 P113 › 몸통박치기 → P151 50% 효과 별로
+turn 54 🔵 P151 › 울음소리 → 실패
+turn 55 🔴 P113 › 몸통박치기 → P151 49% 효과 별로
+turn 55 🔵 P151 › 울음소리 → 실패
+turn 56 🔴 P113 › 몸통박치기 → P151 48% 효과 별로
+turn 56 🔵 P151 › 울음소리 → 실패
+turn 57 🔴 P113 › 발버둥 → P151 46% 반동
+turn 57 🔵 P151 › 울음소리 → 실패
+turn 58 🔴 P113 › 발버둥 → P151 43% 반동
+turn 58 🔵 P151 › 울음소리 → 실패
+turn 59 🔴 P113 › 발버둥 → P151 40% 반동
+turn 59 🔵 P151 › 울음소리 → 실패
+turn 60 🔴 P113 › 발버둥 → P151 38% 반동
+turn 60 💥 P113 쓰러짐
+## focus 288
+Action turn=1 side=1 attacker='P768' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=97 move_id=33
+Action turn=1 side=0 attacker='P151' defender='P768' move='드래곤테일' defender_hp=67 attacker_hp=97 move_id=525
+SendOut turn=1 side=1 pokemon='P143' member=2
+Action turn=2 side=0 attacker='P151' defender='P143' move='누르기' defender_hp=75 attacker_hp=97 move_id=34
+Action turn=2 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=95 attacker_hp=75 move_id=33
+Action turn=3 side=0 attacker='P151' defender='P143' move='누르기' defender_hp=53 attacker_hp=95 move_id=34
+Action turn=3 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=92 attacker_hp=53 move_id=33
+Action turn=4 side=0 attacker='P151' defender='P143' move='누르기' defender_hp=30 attacker_hp=92 move_id=34
+Action turn=4 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=90 attacker_hp=30 move_id=33
+Action turn=5 side=0 attacker='P151' defender='P143' move='누르기' changes=(Change(side=1, pokemon='P143', kind='paralysis', stages=0),) defender_hp=7 attacker_hp=90 move_id=34
+Action turn=5 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=87 attacker_hp=7 move_id=33
+Action turn=6 side=0 attacker='P151' defender='P143' move='누르기' defender_hp=0 knockout=True attacker_hp=87 move_id=34
+SendOut turn=6 side=1 pokemon='P767' member=1
+Action turn=7 side=1 attacker='P767' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=84 move_id=33
+Action turn=7 side=0 attacker='P151' defender='P767' move='누르기' changes=(Change(side=1, pokemon='P767', kind='paralysis', stages=0),) defender_hp=73 attacker_hp=84 move_id=34
+Action turn=8 side=0 attacker='P151' defender='P767' move='누르기' defender_hp=46 attacker_hp=84 move_id=34
+AbilityAct turn=8 side=1 pokemon='P767' ability='wimp-out' effect='exits'
+SendOut turn=8 side=1 pokemon='P768' member=0
+Action turn=9 side=1 attacker='P768' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=82 attacker_hp=67 move_id=33
+Action turn=9 side=0 attacker='P151' defender='P768' move='드래곤테일' missed=True defender_hp=67 attacker_hp=82 move_id=525
+Action turn=10 side=1 attacker='P768' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=79 attacker_hp=67 move_id=33
+Action turn=10 side=0 attacker='P151' defender='P768' move='드래곤테일' defender_hp=39 attacker_hp=79 move_id=525
+SendOut turn=10 side=1 pokemon='P767' member=1
+Action turn=11 side=0 attacker='P151' defender='P767' move='누르기' defender_hp=17 attacker_hp=79 move_id=34
+Action turn=11 side=1 attacker='P767' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=76 attacker_hp=17 move_id=33
+Action turn=12 side=0 attacker='P151' defender='P767' move='누르기' defender_hp=0 knockout=True attacker_hp=76 move_id=34
+SendOut turn=12 side=1 pokemon='P768' member=0
+Action turn=13 side=1 attacker='P768' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=74 attacker_hp=39 move_id=33
+Action turn=13 side=0 attacker='P151' defender='P768' move='드래곤테일' defender_hp=9 attacker_hp=74 move_id=525
+Action turn=14 side=1 attacker='P768' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=71 attacker_hp=9 move_id=33
+Action turn=14 side=0 attacker='P151' defender='P768' move='드래곤테일' defender_hp=0 knockout=True attacker_hp=71 move_id=525
+result winner=0 turns=14 remaining=((71,), (0, 0, 0)) statuses=((None,), (None, 'paralysis', 'paralysis'))
+header 🏆 A 승 · 1:3 · 14턴
+column '🔵 *A*\nP151 ▰▰▰▰▰▰▰▱▱▱ 71%'
+column '🔴 *B*\nP768 💥\nP767 💥\nP143 💥'
+card title='🏆 A 승' detail='1:3 · 14턴' highlights=('💥 결정타 P151 드래곤테일',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=768, shiny=False, name='P768')) = turn 1
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=767, shiny=False, name='P767')) = turn 7
+card log None = turn 8
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=768, shiny=False, name='P768')) = turn 9
+card log None = turn 10
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=767, shiny=False, name='P767')) = turn 11
+card log None = turn 12
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=768, shiny=False, name='P768')) = turn 13
+card log None = turn 14
+turn 1 🔴 P768 › 몸통박치기 → P151 97% 효과 별로
+turn 1 🔵 P151 › 드래곤테일 → P768 67%
+turn 1 ↪ 🔴 P143 등장
+turn 2 🔵 P151 › 누르기 → P143 75%
+turn 2 🔴 P143 › 몸통박치기 → P151 95% 효과 별로
+turn 3 🔵 P151 › 누르기 → P143 53%
+turn 3 🔴 P143 › 몸통박치기 → P151 92% 효과 별로
+turn 4 🔵 P151 › 누르기 → P143 30%
+turn 4 🔴 P143 › 몸통박치기 → P151 90% 효과 별로
+turn 5 🔵 P151 › 누르기 → P143 7% ⚡마비
+turn 5 🔴 P143 › 몸통박치기 → P151 87% 효과 별로
+turn 6 🔵 P151 › 누르기 → P143 💥
+turn 6 ↪ 🔴 P767 등장
+turn 7 🔴 P767 › 몸통박치기 → P151 84% 효과 별로
+turn 7 🔵 P151 › 누르기 → P767 73% ⚡마비
+turn 8 🔵 P151 › 누르기 → P767 46%
+turn 8 🔴 P767 [도망태세] 체력이 줄어 물러난다
+turn 8 ↪ 🔴 P768 등장
+turn 9 🔴 P768 › 몸통박치기 → P151 82% 효과 별로
+turn 9 🔵 P151 › 드래곤테일 → 빗나감
+turn 10 🔴 P768 › 몸통박치기 → P151 79% 효과 별로
+turn 10 🔵 P151 › 드래곤테일 → P768 39%
+turn 10 ↪ 🔴 P767 등장
+turn 11 🔵 P151 › 누르기 → P767 17%
+turn 11 🔴 P767 › 몸통박치기 → P151 76% 효과 별로
+turn 12 🔵 P151 › 누르기 → P767 💥
+turn 12 ↪ 🔴 P768 등장
+turn 13 🔴 P768 › 몸통박치기 → P151 74% 효과 별로
+turn 13 🔵 P151 › 드래곤테일 → P768 9%
+turn 14 🔴 P768 › 몸통박치기 → P151 71% 효과 별로
+turn 14 🔵 P151 › 드래곤테일 → P768 💥
+## focus 289
+Action turn=1 side=1 attacker='P768' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=97 move_id=33
+Action turn=1 side=0 attacker='P151' defender='P768' move='드래곤테일' defender_hp=63 attacker_hp=97 move_id=525
+SendOut turn=1 side=1 pokemon='P143' member=2
+Action turn=2 side=0 attacker='P151' defender='P143' move='누르기' defender_hp=78 attacker_hp=97 move_id=34
+Action turn=2 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=94 attacker_hp=78 move_id=33
+Action turn=3 side=0 attacker='P151' defender='P143' move='누르기' defender_hp=55 attacker_hp=94 move_id=34
+Action turn=3 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=92 attacker_hp=55 move_id=33
+Action turn=4 side=0 attacker='P151' defender='P143' move='누르기' defender_hp=31 attacker_hp=92 move_id=34
+Action turn=4 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=89 attacker_hp=31 move_id=33
+Action turn=5 side=0 attacker='P151' defender='P143' move='누르기' defender_hp=9 attacker_hp=89 move_id=34
+Action turn=5 side=1 attacker='P143' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=86 attacker_hp=9 move_id=33
+Action turn=6 side=0 attacker='P151' defender='P143' move='누르기' defender_hp=0 knockout=True attacker_hp=86 move_id=34
+SendOut turn=6 side=1 pokemon='P767' member=1
+Action turn=7 side=0 attacker='P151' defender='P767' move='누르기' changes=(Change(side=1, pokemon='P767', kind='paralysis', stages=0),) defender_hp=68 attacker_hp=86 move_id=34
+Action turn=7 side=1 attacker='P767' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=82 attacker_hp=68 move_id=33
+Action turn=8 side=0 attacker='P151' defender='P767' move='누르기' defender_hp=37 attacker_hp=82 move_id=34
+AbilityAct turn=8 side=1 pokemon='P767' ability='wimp-out' effect='exits'
+SendOut turn=8 side=1 pokemon='P768' member=0
+Action turn=9 side=1 attacker='P768' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=78 attacker_hp=63 move_id=33
+Action turn=9 side=0 attacker='P151' defender='P768' move='드래곤테일' defender_hp=31 attacker_hp=78 move_id=525
+SendOut turn=9 side=1 pokemon='P767' member=1
+Action turn=10 side=0 attacker='P151' defender='P767' move='누르기' defender_hp=3 attacker_hp=78 move_id=34
+Action turn=10 side=1 attacker='P767' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=75 attacker_hp=3 move_id=33
+Action turn=11 side=0 attacker='P151' defender='P767' move='누르기' defender_hp=0 knockout=True attacker_hp=75 move_id=34
+SendOut turn=11 side=1 pokemon='P768' member=0
+Action turn=12 side=1 attacker='P768' defender='P151' move='몸통박치기' multiplier=0.5 defender_hp=72 attacker_hp=31 move_id=33
+Action turn=12 side=0 attacker='P151' defender='P768' move='드래곤테일' defender_hp=0 knockout=True attacker_hp=72 move_id=525
+result winner=0 turns=12 remaining=((72,), (0, 0, 0)) statuses=((None,), (None, 'paralysis', None))
+header 🏆 A 승 · 1:3 · 12턴
+column '🔵 *A*\nP151 ▰▰▰▰▰▰▰▱▱▱ 72%'
+column '🔴 *B*\nP768 💥\nP767 💥\nP143 💥'
+card title='🏆 A 승' detail='1:3 · 12턴' highlights=('💥 결정타 P151 드래곤테일',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png', 'P151')
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=768, shiny=False, name='P768')) = turn 1
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=767, shiny=False, name='P767')) = turn 7
+card log None = turn 8
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=768, shiny=False, name='P768')) = turn 9
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=767, shiny=False, name='P767')) = turn 10
+card log None = turn 11
+card log Matchup(left=Portrait(form_id=151, shiny=False, name='P151'), right=Portrait(form_id=768, shiny=False, name='P768')) = turn 12
+turn 1 🔴 P768 › 몸통박치기 → P151 97% 효과 별로
+turn 1 🔵 P151 › 드래곤테일 → P768 63%
+turn 1 ↪ 🔴 P143 등장
+turn 2 🔵 P151 › 누르기 → P143 78%
+turn 2 🔴 P143 › 몸통박치기 → P151 94% 효과 별로
+turn 3 🔵 P151 › 누르기 → P143 55%
+turn 3 🔴 P143 › 몸통박치기 → P151 92% 효과 별로
+turn 4 🔵 P151 › 누르기 → P143 31%
+turn 4 🔴 P143 › 몸통박치기 → P151 89% 효과 별로
+turn 5 🔵 P151 › 누르기 → P143 9%
+turn 5 🔴 P143 › 몸통박치기 → P151 86% 효과 별로
+turn 6 🔵 P151 › 누르기 → P143 💥
+turn 6 ↪ 🔴 P767 등장
+turn 7 🔵 P151 › 누르기 → P767 68% ⚡마비
+turn 7 🔴 P767 › 몸통박치기 → P151 82% 효과 별로
+turn 8 🔵 P151 › 누르기 → P767 37%
+turn 8 🔴 P767 [도망태세] 체력이 줄어 물러난다
+turn 8 ↪ 🔴 P768 등장
+turn 9 🔴 P768 › 몸통박치기 → P151 78% 효과 별로
+turn 9 🔵 P151 › 드래곤테일 → P768 31%
+turn 9 ↪ 🔴 P767 등장
+turn 10 🔵 P151 › 누르기 → P767 3%
+turn 10 🔴 P767 › 몸통박치기 → P151 75% 효과 별로
+turn 11 🔵 P151 › 누르기 → P767 💥
+turn 11 ↪ 🔴 P768 등장
+turn 12 🔴 P768 › 몸통박치기 → P151 72% 효과 별로
+turn 12 🔵 P151 › 드래곤테일 → P768 💥
