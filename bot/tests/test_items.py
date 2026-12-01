@@ -135,7 +135,7 @@ NOICE = (MegaForm(("ice",), BaseStats(75, 80, 70, 65, 50, 130), form_id=10185, k
     (NEVER_HITS, None, ("normal",), None, (), {}, False),
     (GROWL, None, ("normal",), None, (), {}, False),
     (TACKLE, None, ("ghost",), None, (), {}, False),
-    (TACKLE, None, ("normal",), None, (), PROTECT, False),
+    (attack(33), None, ("normal",), None, (), PROTECT, False),
 ])
 def test_life_orb_costs_a_tenth_whenever_the_move_lands_even_on_a_substitute_or_disguise(
         move, ability, foe_types, foe_ability, foe_forms, foe_volatiles, recoil):

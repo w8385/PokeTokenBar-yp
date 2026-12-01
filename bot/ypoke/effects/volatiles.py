@@ -8,7 +8,7 @@ from ypoke.effects import hooks, register
 from ypoke.effects.conditions import reaches
 from ypoke.effects.healing import foe_hit
 from ypoke.effects.moves import StatusMove
-from ypoke.effects.protection import aimed, attacking, last_move
+from ypoke.effects.protection import attacking, last_move
 from ypoke.effects.stats import Stages, guarded, shift_all
 from ypoke.move_effects import POWDER_MOVES
 from ypoke.type_chart import effectiveness
@@ -451,19 +451,20 @@ class TurnState(State):
 
 @register("moves", "magic-coat", "snatch")
 class Bounce(State):
-    """For the rest of the turn the foe's status move aimed at the user bounces back (Magic Coat), or its status
-    move on itself works for the user instead (Snatch). Picked when the foe's last move was such a move, the foe has
-    used it since the user last waited for it, and the foe is awake."""
+    """For the rest of the turn the foe's reflectable move bounces back (Magic Coat), or its snatchable move works for
+    the user instead (Snatch). Picked when the foe's last move was such a move, the foe has used it since the user
+    last waited for it, and the foe is awake."""
 
     turns = 1
     hits_foe = False
+    TAKES = {"magic-coat": "reflectable", "snatch": "snatch"}
 
     def _worth(self, move, user, foe, team, foes, weather):
         last = last_move(foe)
-        if (last is None or attacking(last) or foe.status in ("sleep", "freeze")
+        if (last is None or foe.status in ("sleep", "freeze")
                 or user.memory.get(self.key) == self._last_use(foe)):
             return False
-        return aimed(last) if self.key == "magic-coat" else not aimed(last) and not last.weather
+        return last.flagged(self.TAKES[self.key])
 
     def _start(self, move, user, foe, side, turn):
         if foe.last_used is not None:

@@ -7,7 +7,6 @@ from ypoke.effects import REGISTRY, Handler, hooks, register
 from ypoke.effects.healing import foe_hit
 from ypoke.effects.moves import StatusMove
 from ypoke.effects.stats import arg, shift
-from ypoke.move_effects import SOUND_MOVES
 
 STREAK_ODDS = 3
 SUBSTITUTE_SHARE = 4
@@ -18,10 +17,13 @@ TICKING_STATES = ("leech-seed", "perish-song", "curse", "nightmare", "octolock",
 
 
 class Guard(StatusMove):
-    """Sets a state on the user that lasts until the end of the turn. It fails when the user moves last, and on a
-    repeat turn unless the 1/3-per-success draw lands (`counted`)."""
+    """Sets a state on the user that lasts until the end of the turn and never misses. It fails when the user moves
+    last, and on a repeat turn unless the 1/3-per-success draw lands (`counted`)."""
 
     counted = True
+
+    def never_misses(self, move, user):
+        return True
 
     def wanted(self, move, team, foes, side, arena, weather):
         user = team.active
@@ -64,14 +66,14 @@ def streak_of(user, turn: int) -> int:
 
 @register("moves", "protect")
 class Protect(Guard):
-    """Stops every move aimed at the user, its status moves too unless `blocks_status` is false."""
+    """Stops every move Showdown flags `protect`, status moves too unless `blocks_status` is false."""
 
     blocks_status = True
 
     def stops_move(self, name, move, priority, target):
-        if breaks_guard(move, target):
+        if not move.flagged("protect") or breaks_guard(move, target):
             return None
-        return name if attacking(move) or self.blocks_status and aimed(move) else None
+        return name if attacking(move) or self.blocks_status else None
 
 
 def breaks_guard(move, target) -> bool:
@@ -115,7 +117,7 @@ class SpikyShield(Protect):
         return ()
 
 
-@register("moves", "baneful-bunker", "burning-bulwark")
+@register("moves", "baneful-bunker")
 class AilmentShield(Protect):
     """A contact move's user is poisoned (Baneful Bunker) or burned (Burning Bulwark)."""
 
@@ -127,6 +129,13 @@ class AilmentShield(Protect):
                 or battle._blocks_ailment(attacker, ailment)):
             return ()
         return (battle._inflict(ailment, attacker, side, rng, attacker.arena and attacker.arena.foe_of(attacker)),)
+
+
+@register("moves", "burning-bulwark")
+class BurningBulwark(AilmentShield):
+    """Stops attacks only."""
+
+    blocks_status = False
 
 
 @register("moves", "mat-block")
@@ -154,7 +163,7 @@ class QuickGuard(Guard):
         return last is not None and last.priority > 0 and attacking(last)
 
     def stops_move(self, name, move, priority, target):
-        return name if priority > 0 and (attacking(move) or aimed(move)) and not breaks_guard(move, target) else None
+        return name if priority > 0 and move.flagged("protect") and not breaks_guard(move, target) else None
 
 
 @register("moves", "crafty-shield")
@@ -210,10 +219,8 @@ def _status_loss(fighter) -> int:
 @register("moves", "substitute")
 class Substitute(StatusMove):
     """Pays a quarter of the max HP for a doll that takes hits and stops the foe's status moves until it breaks.
-    Sound moves and an Infiltrator user pass it. Picked above half HP when a hit would not break it at once or the
+    Moves Showdown flags `bypasssub` and an Infiltrator user pass it. Picked above half HP when a hit would not break it at once or the
     foe has a status move for the user."""
-
-    snatchable = True
 
     def wanted(self, move, team, foes, side, arena, weather):
         user, foe = team.active, foes.active
@@ -250,7 +257,7 @@ class Substitute(StatusMove):
 
 
 def bypasses(move, user) -> bool:
-    return (move.id in SOUND_MOVES or battle._infiltrates(user)
+    return (move.flagged("bypasssub") or battle._infiltrates(user)
             or hooks.move(move, "passes_substitute", default=False))
 
 
