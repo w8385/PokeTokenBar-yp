@@ -2,7 +2,7 @@
 hook once the hits left the target standing. `user` and `target` are `battle._Fighter`s."""
 
 from ypoke import battle, battle_data, pokeapi
-from ypoke.effects import Handler, register
+from ypoke.effects import Handler, elsewhere, register
 from ypoke.effects.stats import arg, shift
 
 SECRET_POWER = {"electric-terrain": ("paralysis", None), "grassy-terrain": ("sleep", None),
@@ -60,12 +60,7 @@ class SecretPower(Handler):
         return () if landed is None else (landed,)
 
 
-@register("moves", "thaw")
-class Thaw(Handler):
-    by_id = True
-
-    def thaws_user(self, move):
-        return True
+elsewhere("moves", "battle: its defrost flag thaws a frozen target it hits", "thaw")
 
 
 def afflict(ailment: str, user, target, side: int, rng):

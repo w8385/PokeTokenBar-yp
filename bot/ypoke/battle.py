@@ -58,6 +58,7 @@ STAT_PAIRS = {True: ("attack", "defense"), False: ("special_attack", "special_de
 WEATHER_SWING_MIN = 1.3
 WEATHER_CHIP_SWING = 1.5
 FREEZE_THAW_CHANCE = 0.2
+BURN_UP = 682
 CONFUSION_SELF_HIT_CHANCE = 1 / 3
 CONFUSION_SELF_HIT_POWER = 40
 CONFUSION_TURNS = (2, 5)
@@ -1219,8 +1220,7 @@ def _start_of_action(attacker: _Fighter, move: Move, rng: random.Random) -> tupl
             attacker.status = None
             recovered.append("sleep")
     elif attacker.status == "freeze":
-        thawed = (rng.random() < FREEZE_THAW_CHANCE or move.type == "fire"
-                  or hooks.move(move, "thaws_user", default=False))
+        thawed = _defrosts(attacker, move) or rng.random() < FREEZE_THAW_CHANCE
         if not thawed:
             return (), "freeze"
         attacker.status = None
@@ -1238,6 +1238,11 @@ def _start_of_action(attacker: _Fighter, move: Move, rng: random.Random) -> tupl
     if attacker.status == "paralysis" and rng.random() < FULL_PARALYSIS_CHANCE:
         return tuple(recovered), "paralysis"
     return tuple(recovered), ""
+
+
+def _defrosts(attacker: _Fighter, move: Move) -> bool:
+    """A defrost-flag move thaws its frozen user without the thaw roll; Burn Up only a Fire-type user."""
+    return move.flagged("defrost") and (move.id != BURN_UP or "fire" in attacker.combatant.types)
 
 
 def _hit_count(move: Move, attacker: _Fighter, rng: random.Random) -> int:
@@ -1305,7 +1310,7 @@ def _secondary_effects(side: int, move: Move, attacker: _Fighter, defender: _Fig
             blocked_by = defender.ability
         else:
             changes.append(_inflict(move.ailment, defender, 1 - side, rng, attacker))
-    if defender.status == "freeze" and (move.type == "fire" or hooks.move(move, "thaws_user", default=False)):
+    if defender.status == "freeze" and (move.type == "fire" or move.flagged("defrost")):
         defender.status = None
         changes.append(Change(1 - side, defender.combatant.name, "thaw"))
     if added:
