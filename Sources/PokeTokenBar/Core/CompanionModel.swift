@@ -174,6 +174,7 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
     case floatStone, gripClaw, heavyDutyBoots, ironBall, laggingTail, loadedDice, mentalHerb, metronome, powerHerb
     case protectivePads, ringTarget, roomService, safetyGoggles, stickyBarb, throatSpray, utilityUmbrella, zoomLens
     case lightClay, terrainExtender
+    case ejectButton, ejectPack, redCard
 
     /// 봇에 보내는 지닌 도구 슬러그(PokéAPI 아이템 이름, `bot/API.md` `held_item`). nil = 지닌 도구 아님.
     var heldItemSlug: String? {

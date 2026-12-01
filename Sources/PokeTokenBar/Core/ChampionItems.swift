@@ -178,6 +178,7 @@ extension ItemKind {
         .utilityUmbrella,
     ] + drives + memories + speciesItems + terrainSeeds + [
         .lightClay, .terrainExtender, .floatStone, .stickyBarb, .ringTarget,
+        .redCard, .ejectButton, .ejectPack,
     ]
 
     /// The bot slug: the case name in kebab case.

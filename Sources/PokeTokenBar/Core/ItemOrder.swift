@@ -72,7 +72,7 @@ extension ItemKind {
 
     private static let status: [ItemKind] = [.lumBerry] + cureBerries + [
         .leppaBerry, .whiteHerb, .mentalHerb, .clearAmulet, .covertCloak, .abilityShield, .protectivePads,
-        .safetyGoggles, .heavyDutyBoots, .rockyHelmet, .weaknessPolicy,
+        .safetyGoggles, .heavyDutyBoots, .rockyHelmet, .redCard, .ejectButton, .weaknessPolicy, .ejectPack,
     ] + hitStatItems + [.flameOrb, .toxicOrb]
 
     private static let weather: [ItemKind] = [.heatRock, .dampRock, .smoothRock, .icyRock, .utilityUmbrella]
