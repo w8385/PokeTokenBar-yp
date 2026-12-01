@@ -17,11 +17,13 @@ class KoBoost(Handler):
 
 @register("abilities", "battle-bond")
 class BattleBond(Handler):
-    """The first foe the holder knocks out with a move raises `args.raises`, once a battle."""
+    """The first foe Battle Bond Greninja (`args.species`) knocks out with a move raises `args.raises`, once a battle.
+    It no longer turns into Ash-Greninja (Gen 9)."""
 
     def source_after_faint(self, name, hit):
         user = hit.user
-        if hit.target.hp > 0 or user.hp == 0 or name in user.once:
+        species = (user.entered_as or user.combatant).pokemon_id
+        if hit.target.hp > 0 or user.hp == 0 or name in user.once or species != abilities.ONCE_KO_SPECIES[name]:
             return None
         user.once.add(name)
         return _raised(name, user, abilities.ONCE_KO_RAISES[name])

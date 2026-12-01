@@ -1,0 +1,71 @@
+{
+  "showdown": "5b88c476113d51a939bddbcd00b5cd182a5d8058",
+  "scenario": {
+    "name": "shields-down-toxic",
+    "attacker": {"species": "Snorlax", "move": "toxic"},
+    "defender": {"species": "Minior-Blue", "id": 10140, "ability": "shields-down", "move": "swords-dance"}
+  },
+  "pokemon": [
+    {
+      "name": "Snorlax",
+      "types": ["normal"],
+      "weight": 4600,
+      "base": [160, 110, 65, 65, 110, 30],
+      "forms": []
+    },
+    {
+      "name": "Minior-Blue",
+      "types": ["rock", "flying"],
+      "weight": 3,
+      "base": [60, 100, 60, 100, 60, 120],
+      "forms": [
+        {
+          "kind": "core",
+          "types": ["rock", "flying"],
+          "weight": 3,
+          "base": [60, 100, 60, 100, 60, 120]
+        },
+        {
+          "kind": "base",
+          "types": ["rock", "flying"],
+          "weight": 400,
+          "base": [60, 60, 100, 60, 100, 60]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {"side": 1, "kind": "immune"}
+  ],
+  "end": {
+    "sides": [
+      {
+        "hp": 0,
+        "fainted": false,
+        "item": null,
+        "status": null,
+        "boosts": {},
+        "volatiles": [],
+        "ability": null,
+        "types": ["normal"],
+        "form": "base"
+      },
+      {
+        "hp": 0,
+        "fainted": false,
+        "item": null,
+        "status": null,
+        "boosts": {},
+        "volatiles": [],
+        "ability": "shields-down",
+        "types": ["rock", "flying"],
+        "form": "base"
+      }
+    ],
+    "hazards": [
+      {},
+      {}
+    ],
+    "terrain": null
+  }
+}

@@ -396,6 +396,10 @@ FOCUS_CASES = {
     "misc-items": (((68, None, None, [67]), (649, "douse-drive", None, [546]), (6, "grip-claw", None, [35]),
                     (94, "binding-band", None, [35])),
                    ((143, "sticky-barb", None, [33]), (68, "float-stone", None, [67]), (25, "kings-rock", None, [85]))),
+    "psychic-noise": (((65, None, None, [917]),), ((143, "leftovers", None, [33]),)),
+    "battle-forms": (((10117, None, "battle-bond", [594]), (10017, None, "zen-mode", [53]),
+                      (10187, None, "hunger-switch", [783]), (10140, None, "shields-down", [33])),
+                     ((143, None, None, [92, 33]), (76, None, None, [89]))),
 }
 REPLAY_NAMES = [f"pvp-{start:03d}" for start in range(0, PVP_SCENARIOS, PVP_PER_FILE)] + ["focus"] + [
     f"gyms-{region.id}" for region in gyms.regions()]

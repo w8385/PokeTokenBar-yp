@@ -35,6 +35,9 @@ from ypoke.move_effects import CHOSEN_DAMAGE_EFFECTS, FLAGS, POWERLESS_ATTACKS, 
 from ypoke.type_chart import effectiveness
 
 STAB_MULTIPLIER = 1.5
+STELLAR_TYPE = "stellar"
+# Terapagos' Stellar form never uses up its Stellar boost, so a Stellar move always gets it.
+STELLAR_STAB = 4915 / 4096
 CRITICAL_MULTIPLIER = 1.5
 DAMAGE_DIVISOR = 50
 LOWEST_ROLL = 0.85
@@ -1641,7 +1644,8 @@ def _expected_hits(move: Move, attacker: _Fighter, accuracy: float) -> float:
         return sum((accuracy / 100) ** hit for hit in range(move.max_hits))
     expected = hooks.ability(attacker, "expected_hits", move, default=move.expected_hits)
     expected = hooks.item(attacker, "expected_hits", move, expected, default=expected)
-    return hooks.move(move, "hit_count", attacker, default=expected)
+    counted = hooks.move(move, "hit_count", attacker)
+    return expected if counted is None else counted
 
 
 def _damage_taken(attacker: _Fighter, defender: _Fighter, move: Move, multiplier: float, critical: bool) -> float:
@@ -1696,6 +1700,8 @@ def _expected_stab(attacker: _Fighter, move: Move) -> float:
 
 
 def _stab(attacker: _Fighter, move: Move) -> float:
+    if move.type == STELLAR_TYPE:
+        return STELLAR_STAB
     if move.type not in attacker.combatant.types:
         return 1.0
     return hooks.ability(attacker, "modify_stab", default=STAB_MULTIPLIER)

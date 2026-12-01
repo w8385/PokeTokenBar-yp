@@ -1,12 +1,13 @@
 import random
 from dataclasses import replace
+from types import SimpleNamespace
 
 import pytest
 from attacks import attack
 from test_battle import mon
 from test_held_items_more import FixedRng
 
-from ypoke import abilities, battle, narration
+from ypoke import abilities, battle, move_power, narration
 from ypoke.battle import BaseStats, FormShift, MegaForm, _Arena, _Team
 from ypoke.effects import hooks
 
@@ -18,6 +19,13 @@ NO_CRIT = 0.5
 WEATHER_FORMS = ("sunny", "rainy", "snowy")
 BOTH_FACES = ("noice", "ice-face")
 PREY = ("gulping", "gorging")
+WATER_SHURIKEN, TERA_STARSTORM = attack(594), attack(906)
+BOND_GRENINJA, ASH_GRENINJA = 10116, 10117
+STANDARD_DARMANITAN, ZEN_DARMANITAN, GALAR_DARMANITAN, GALAR_ZEN_DARMANITAN = 555, 10017, 10177, 10178
+METEORS = (774, 10130, 10131, 10132, 10133, 10134, 10135)
+CORES = (10136, 10137, 10138, 10139, 10140, 10141, 10142)
+NOICE_EISCUE, HANGRY_MORPEKO, STELLAR_TERAPAGOS = 10185, 10187, 10277
+PLAIN_CASTFORM, SUNNY_CASTFORM, RAINY_CASTFORM = 351, 10013, 10014
 
 
 def holder(ability, *kinds, level=50, moves=(TACKLE,), item=None):
@@ -29,6 +37,17 @@ def holder(ability, *kinds, level=50, moves=(TACKLE,), item=None):
     teams = (_Team((user,), arena=arena), _Team((foe,), arena=arena, side=1))
     arena.teams = teams
     return teams[0].active, teams[1].active, arena
+
+
+def uploaded(ability, pokemon_id, moves=(TACKLE,)):
+    """The holder entered as `pokemon_id`, with the forms the bot's table gives that id; its own form keeps its stats."""
+    fighter, foe, arena = holder(ability, moves=moves)
+    own = fighter.combatant
+    forms = tuple(MegaForm(own.types, own.base, form_id=form_id, kind=kind) if form_id == pokemon_id
+                  else MegaForm(("dragon",), FORM_BASE, form_id=form_id, kind=kind)
+                  for kind, form_id in abilities.FORMS[ability][pokemon_id].items())
+    fighter.combatant = replace(own, pokemon_id=pokemon_id, forms=forms)
+    return fighter, foe, arena
 
 
 def ended(fighter):
@@ -179,9 +198,9 @@ def test_gulp_missile_catches_prey_with_surf_and_spits_it_at_the_next_attacker(k
 def test_hunger_switch_flips_each_turn_and_turns_aura_wheel_dark(kinds, wheel):
     fighter, _, _ = holder("hunger-switch", *kinds, moves=(AURA_WHEEL,))
     ended(fighter)
-    assert fighter.combatant.moves[0].type == wheel
+    assert move_power.typed(AURA_WHEEL, None, fighter).type == wheel
     ended(fighter)
-    assert fighter.combatant.moves[0].type == "electric"
+    assert move_power.typed(AURA_WHEEL, None, fighter).type == "electric"
 
 
 @pytest.mark.parametrize(("weather", "kinds", "shown"), [
@@ -192,6 +211,17 @@ def test_forecast_takes_the_form_of_the_weather(weather, kinds, shown):
     fighter, _, arena = holder("forecast", *kinds)
     arena.weather.kind = weather
     assert kind_of(updated(fighter)) == shown
+
+
+@pytest.mark.parametrize(("pokemon_id", "weather", "form_id"), [
+    (SUNNY_CASTFORM, None, PLAIN_CASTFORM), (SUNNY_CASTFORM, "rain", RAINY_CASTFORM), (SUNNY_CASTFORM, "sun", None),
+    (PLAIN_CASTFORM, None, None),
+])
+def test_an_uploaded_weather_castform_follows_the_weather_it_finds(pokemon_id, weather, form_id):
+    fighter, _, arena = uploaded("forecast", pokemon_id)
+    arena.weather.kind = weather
+    shift = updated(fighter)
+    assert (shift.form_id if shift else None) == form_id
 
 
 @pytest.mark.parametrize(("kinds", "boost"), [(("sunshine",), abilities.FLOWER_GIFT_BOOST), ((), 1.0)])
@@ -262,15 +292,114 @@ def test_teraform_zero_clears_the_weather_and_terrain_the_first_time_it_enters()
     assert arena.weather.kind == "rain"
 
 
-def test_battle_bond_raises_its_stats_after_its_first_knockout_only():
+@pytest.mark.parametrize(("pokemon_id", "raise_"), [(BOND_GRENINJA, 1), (ASH_GRENINJA, 0), (None, 0)])
+def test_battle_bond_raises_its_stats_after_its_first_knockout_only(pokemon_id, raise_):
     fighter, foe, arena = holder("battle-bond")
+    fighter.combatant = replace(fighter.combatant, pokemon_id=pokemon_id)
     raised = ("attack", "special_attack", "speed")
     foe.hp = 1
     strike(fighter, foe, arena)
-    assert [fighter.stages[stat] for stat in raised] == [1, 1, 1]
+    assert [fighter.stages[stat] for stat in raised] == [raise_] * 3
     foe.hp = 1
     strike(fighter, foe, arena)
-    assert [fighter.stages[stat] for stat in raised] == [1, 1, 1]
+    assert [fighter.stages[stat] for stat in raised] == [raise_] * 3
+
+
+@pytest.mark.parametrize(("pokemon_id", "ability", "hits", "power"), [
+    (ASH_GRENINJA, "battle-bond", 3, 20), (BOND_GRENINJA, "battle-bond", None, 15), (ASH_GRENINJA, None, None, 15),
+])
+def test_ash_greninja_throws_three_water_shuriken_of_power_20(pokemon_id, ability, hits, power):
+    fighter, _, _ = holder(ability)
+    fighter.combatant = replace(fighter.combatant, pokemon_id=pokemon_id)
+    assert hooks.move(WATER_SHURIKEN, "hit_count", fighter) == hits
+    assert hooks.move(WATER_SHURIKEN, "base_power", WATER_SHURIKEN.power, SimpleNamespace(user=fighter)) == power
+    assert battle._expected_hits(WATER_SHURIKEN, fighter, 100) == (hits or WATER_SHURIKEN.expected_hits)
+
+
+@pytest.mark.parametrize("pokemon_id", [ZEN_DARMANITAN, GALAR_ZEN_DARMANITAN])
+def test_an_uploaded_zen_darmanitan_leaves_zen_mode_above_half_hp_and_takes_it_back_below(pokemon_id):
+    fighter, _, _ = uploaded("zen-mode", pokemon_id)
+    shift = ended(fighter)
+    assert (shift.kind, shift.form_id) == ("base", abilities.FORMS["zen-mode"][pokemon_id]["base"])
+    fighter.hp = fighter.max_hp // 2
+    assert ended(fighter).kind == "zen"
+    assert ended(fighter) is None
+
+
+@pytest.mark.parametrize("pokemon_id", [STANDARD_DARMANITAN, GALAR_DARMANITAN])
+def test_a_standard_darmanitan_stays_standard_above_half_hp(pokemon_id):
+    fighter, _, _ = uploaded("zen-mode", pokemon_id)
+    assert ended(fighter) is None
+
+
+@pytest.mark.parametrize("meteor", METEORS)
+def test_every_minior_meteor_shows_its_own_colours_core_at_half_hp(meteor):
+    fighter, foe, arena = uploaded("shields-down", meteor)
+    assert entered(fighter, foe, arena) is None
+    assert hooks.ability(fighter, "blocks_ailment", "toxic", fighter, default=False)
+    fighter.hp = fighter.max_hp // 2
+    assert ended(fighter).form_id == abilities.FORMS["shields-down"][meteor]["core"]
+    assert not hooks.ability(fighter, "blocks_ailment", "toxic", fighter, default=False)
+
+
+@pytest.mark.parametrize("core", CORES)
+def test_an_uploaded_minior_core_puts_on_its_shell_as_it_enters_above_half_hp(core):
+    fighter, foe, arena = uploaded("shields-down", core)
+    assert not hooks.ability(fighter, "blocks_ailment", "toxic", fighter, default=False)
+    assert entered(fighter, foe, arena).form_id == abilities.FORMS["shields-down"][core]["base"]
+    assert hooks.ability(fighter, "blocks_ailment", "toxic", fighter, default=False)
+
+
+def test_an_uploaded_minior_core_at_half_hp_keeps_its_core():
+    fighter, foe, arena = uploaded("shields-down", CORES[0])
+    fighter.hp = fighter.max_hp // 2
+    assert entered(fighter, foe, arena) is None
+    assert not hooks.ability(fighter, "blocks_ailment", "toxic", fighter, default=False)
+
+
+@pytest.mark.parametrize(("weather", "restored"), [("snow", True), (None, False)])
+def test_an_uploaded_noice_eiscue_takes_hits_until_snow_freezes_its_face_back(weather, restored):
+    fighter, foe, arena = uploaded("ice-face", NOICE_EISCUE)
+    strike(foe, fighter, arena)
+    assert fighter.hp < fighter.max_hp
+    fighter.hp = fighter.max_hp
+    arena.weather.kind = weather
+    shift = updated(fighter)
+    assert (shift.form_id if shift else None) == (abilities.FORMS["ice-face"][NOICE_EISCUE]["ice-face"] if restored
+                                                  else None)
+    strike(foe, fighter, arena)
+    assert (fighter.hp == fighter.max_hp) == restored
+
+
+def test_an_uploaded_hangry_morpeko_turns_aura_wheel_dark_until_it_eats():
+    fighter, _, _ = uploaded("hunger-switch", HANGRY_MORPEKO, moves=(AURA_WHEEL,))
+    assert move_power.typed(AURA_WHEEL, None, fighter).type == "dark"
+    assert ended(fighter).form_id == abilities.FORMS["hunger-switch"][HANGRY_MORPEKO]["base"]
+    assert move_power.typed(AURA_WHEEL, None, fighter).type == "electric"
+    assert ended(fighter).kind == "hangry"
+    assert move_power.typed(AURA_WHEEL, None, fighter).type == "dark"
+
+
+@pytest.mark.parametrize(("form_id", "attack", "kind", "physical"), [
+    (STELLAR_TERAPAGOS, 50, "stellar", False), (STELLAR_TERAPAGOS, 300, "stellar", True), (None, 300, "normal", False),
+])
+def test_stellar_terapagos_casts_tera_starstorm_as_a_stellar_move_from_its_higher_attack(form_id, attack, kind,
+                                                                                       physical):
+    fighter, foe, _ = holder(None, moves=(TERA_STARSTORM,))
+    fighter.form_id, fighter.stats["attack"] = form_id, attack
+    move = move_power.typed(TERA_STARSTORM, None, fighter)
+    assert (move.type, move.physical) == (kind, physical)
+    foe.combatant = replace(foe.combatant, types=("ghost",))
+    assert battle._multiplier(move, foe) == (1.0 if form_id else 0.0)
+    assert battle._stab(fighter, move) == (battle.STELLAR_STAB if form_id else battle.STAB_MULTIPLIER)
+
+
+def test_color_change_keeps_its_type_against_a_stellar_move():
+    fighter, foe, arena = holder("color-change")
+    foe.form_id = STELLAR_TERAPAGOS
+    strike(foe, fighter, arena, TERA_STARSTORM)
+    assert fighter.hp < fighter.max_hp
+    assert fighter.combatant.types == ("normal",)
 
 
 FORM_KINDS = sorted({kind for species in abilities.FORMS.values() for kinds in species.values() for kind in kinds}
