@@ -142,7 +142,7 @@ class PokeAPIService:
         with ThreadPoolExecutor(max_workers=MOVE_FETCH_WORKERS) as pool:
             moves = list(pool.map(self.move, [entry["move_id"] for entry in learned]))
         return [
-            {**move, "level": entry["level"], "source": entry["source"]}
+            {**move, "level": entry["level"], "source": entry["source"], **({"form": True} if entry.get("form") else {})}
             for entry, move in zip(learned, moves)
             if move["weather"] or attacks(move["id"], move["power"], move["damage_class"]) or move["id"] in STATUS_MOVES
         ]
@@ -169,7 +169,7 @@ class PokeAPIService:
 
     def learnset(self, pokemon_id: int) -> list[dict]:
         """`{"move_id", "level", "source"}` from the newest main game the Pokémon is in: level-up moves by level, then machine moves by id."""
-        key = f"learnset-v3/{pokemon_id}"
+        key = f"learnset-v4/{pokemon_id}"
         cached = self._store.cached(key)
         if cached is not None:
             return cached
@@ -236,33 +236,38 @@ def _forms_of(member: dict) -> list[tuple[str, int]]:
 def learnset_from(pokemon: dict) -> list[dict]:
     """Pick one version group out of a `/pokemon/{id}` body: its level-up moves (a move learned twice keeps its lowest level),
     then the moves it teaches by machine with level 0. The group is the newest one with level-up moves. A move only the
-    Move Reminder teaches there counts as learned at level 1, as Showdown lists it."""
+    Move Reminder or a form change teaches there counts as learned at level 1, as Showdown lists it. A form change's
+    move (Rotom-Heat's Overheat) is marked `"form"` and comes last, as the newest, so it is always a default."""
     levels_by_group: dict[tuple[bool, int], dict[int, int]] = {}
     machines_by_group: dict[tuple[bool, int], set[int]] = {}
     reminders_by_group: dict[tuple[bool, int], set[int]] = {}
+    form_moves_by_group: dict[tuple[bool, int], set[int]] = {}
     for entry in pokemon["moves"]:
         move_id = _id_from_url(entry["move"]["url"])
         for detail in entry["version_group_details"]:
             method = detail["move_learn_method"]["name"]
-            if method not in ("level-up", "machine", "reminder"):
+            if method not in ("level-up", "machine", "reminder", "form-change"):
                 continue
             group = detail["version_group"]
             rank = (group["name"] not in _SIDE_VERSION_GROUPS, _id_from_url(group["url"]))
             if method == "machine":
                 machines_by_group.setdefault(rank, set()).add(move_id)
                 continue
-            if method == "reminder":
-                reminders_by_group.setdefault(rank, set()).add(move_id)
+            if method in ("reminder", "form-change"):
+                by_method = reminders_by_group if method == "reminder" else form_moves_by_group
+                by_method.setdefault(rank, set()).add(move_id)
                 continue
             levels = levels_by_group.setdefault(rank, {})
             levels[move_id] = min(levels.get(move_id, detail["level_learned_at"]), detail["level_learned_at"])
     if not levels_by_group:
         return []
     rank = max(levels_by_group)
-    levels = {**{move_id: 1 for move_id in reminders_by_group.get(rank, ())}, **levels_by_group[rank]}
-    by_level = sorted(levels.items(), key=lambda item: (item[1], item[0]))
+    form_moves = form_moves_by_group.get(rank, set()) - levels_by_group[rank].keys()
+    levels = {**{move_id: 1 for move_id in reminders_by_group.get(rank, set()) | form_moves}, **levels_by_group[rank]}
+    by_level = sorted(levels.items(), key=lambda item: (item[0] in form_moves, item[1], item[0]))
     return [
-        *({"move_id": move_id, "level": level, "source": "level"} for move_id, level in by_level),
+        *({"move_id": move_id, "level": level, "source": "level", **({"form": True} if move_id in form_moves else {})}
+          for move_id, level in by_level),
         *({"move_id": move_id, "level": 0, "source": "machine"} for move_id in sorted(machines_by_group.get(rank, ()))),
     ]
 

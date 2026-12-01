@@ -60,7 +60,7 @@ FORM_CAPTION = {
     "noice": "나이스페이스", "ice-face": "아이스페이스", "gulping": "찌로꼬를 문 모습", "gorging": "피카츄를 문 모습",
     "hangry": "배고픈모양", "sunny": "태양의모습", "rainy": "빗방울의모습", "snowy": "설운의모습", "sunshine": "포지폼",
     "pirouette": "스텝폼",
-    "hero": "마이티폼", **{slug: f"{ITEM_NAMES[slug]} 모습" for slug in FORM_BOUND},
+    "hero": "마이티폼", "land": "랜드폼", **{slug: f"{ITEM_NAMES[slug]} 모습" for slug in FORM_BOUND},
 }
 ITEM_EFFECT_TEXT = {
     "cure": "상태 회복", "restore": "능력 회복", "first": "선제공격", "burn": "🔥화상", "toxic": "☠️맹독",

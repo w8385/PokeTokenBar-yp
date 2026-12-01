@@ -50,6 +50,7 @@ INVALID = "invalid"
 WRONG_TARGET = "wrong_target"
 NOT_READY = "not_ready"
 EVERSTONE = "everstone"
+NIGHT = "night"
 REASONS = {
     GONE: "포켓몬이 이제 없어요(놓아주기·교환)",
     EVOLVED: "포켓몬이 진화하거나 모습이 바뀌었어요",
@@ -67,6 +68,7 @@ REASONS = {
     WRONG_TARGET: "연결의끈으로 진화하지 않는 포켓몬이에요",
     NOT_READY: "진화에 필요한 지닌 도구나 친구가 없어요",
     EVERSTONE: "변함없는돌을 지니고 있어요",
+    NIGHT: "스카이폼은 앱이 낮일 때만 될 수 있어요",
 }
 
 

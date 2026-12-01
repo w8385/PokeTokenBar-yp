@@ -14,12 +14,12 @@
       "actions": []
     },
     "train": {
-      "bot_reasons": ["everstone", "evolved", "gone", "invalid", "no_data", "no_herb", "no_item", "no_machine",
-                      "no_tokens", "not_applicable", "not_ready", "not_sold", "price_changed", "trade_locked",
+      "bot_reasons": ["everstone", "evolved", "gone", "invalid", "night", "no_data", "no_herb", "no_item",
+                      "no_machine", "no_tokens", "not_applicable", "not_ready", "not_sold", "price_changed",
+                      "trade_locked", "unchanged", "wrong_target"],
+      "app_reasons": ["everstone", "evolved", "gone", "invalid", "night", "no_data", "no_herb", "no_item",
+                      "no_machine", "no_tokens", "not_applicable", "not_ready", "price_changed", "trade_locked",
                       "unchanged", "wrong_target"],
-      "app_reasons": ["everstone", "evolved", "gone", "invalid", "no_data", "no_herb", "no_item", "no_machine",
-                      "no_tokens", "not_applicable", "not_ready", "price_changed", "trade_locked", "unchanged",
-                      "wrong_target"],
       "actions": ["cap", "capsule", "evolve", "form", "gold_cap", "herb", "moves", "nature", "patch"]
     }
   },

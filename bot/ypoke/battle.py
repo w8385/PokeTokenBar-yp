@@ -1486,11 +1486,30 @@ def _inflict(ailment: str, defender: _Fighter, side: int, rng: random.Random | N
         defender.toxic_ticks = 0
         if ailment == "sleep":
             defender.sleep_left = rng.randint(*SLEEP_TURNS)
+        if ailment == "freeze":
+            _leave_sky_forme(defender)
     if by is not None and _passed_back(ailment, defender, by):
         _ability_act(defender, changes=(_inflict(ailment, by, by.side, rng),))
     if by is not None:
         _announce(by, hooks.ability(by, "after_inflicting", ailment, by, defender, side, rng))
     return Change(side, defender.combatant.name, ailment)
+
+
+SKY_SHAYMIN = 10006
+LAND_SHAYMIN = MegaForm(("grass",), BaseStats(100, 100, 100, 100, 100, 100), ability_id="natural-cure", form_id=492,
+                        kind="land")
+
+
+def _leave_sky_forme(fighter: _Fighter) -> None:
+    """A frozen Sky Shaymin is Land Forme, with its ability, for the rest of the battle; a Transform copy stays."""
+    if (fighter.combatant.pokemon_id != SKY_SHAYMIN or fighter.combatant.base == LAND_SHAYMIN.base
+            or "transform" in fighter.volatiles):
+        return
+    shift = _take_form(fighter, LAND_SHAYMIN, lasting=True)
+    fighter.combatant = replace(fighter.combatant, ability=LAND_SHAYMIN.ability_id)
+    if fighter.entered_as is not None:
+        fighter.entered_as = replace(fighter.entered_as, ability=LAND_SHAYMIN.ability_id)
+    _announce(fighter, shift)
 
 
 def _passed_back(ailment: str, holder: _Fighter, foe: _Fighter) -> bool:
