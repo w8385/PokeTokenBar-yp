@@ -71,7 +71,7 @@ Action turn=2 side=1 attacker='P53' defender='P31' move='속임수' multiplier=2
 SendOut turn=2 side=0 pokemon='P303' member=1
 MegaEvolution turn=3 side=0 pokemon='P303' ability='풀모피' form_id=10052
 Action turn=3 side=1 attacker='P53' defender='P303' move='씨폭탄' multiplier=2.0 defender_hp=41 move_id=402
-Action turn=3 side=0 attacker='P303' defender='P53' move='카타스트로피' multiplier=0.5 defender_hp=50 attacker_hp=41 move_id=877
+Action turn=3 side=0 attacker='P303' defender='P53' move='카타스트로피' defender_hp=50 attacker_hp=41 move_id=877
 Action turn=4 side=1 attacker='P53' defender='P303' move='씨폭탄' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=50 move_id=402
 SendOut turn=4 side=0 pokemon='P400' member=2
 Action turn=5 side=1 attacker='P53' defender='P400' move='속임수' multiplier=2.0 defender_hp=29 attacker_hp=50 move_id=492
@@ -102,7 +102,7 @@ Action turn=15 side=1 attacker='P113' defender='P45' move='냉동빔' multiplier
 Action turn=15 side=0 attacker='P45' defender='P113' move='바위깨기' multiplier=2.0 defender_hp=42 attacker_hp=16 move_id=249
 Action turn=16 side=1 attacker='P113' defender='P45' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=42 move_id=58
 result winner=1 turns=16 remaining=((0, 0, 0, 0, 0, 0), (0, 100, 42, None)) statuses=((None, None, None, None, None, None), (None, None, None, None))
-won=False carry=null body=be1dcdd0b27a0f03a534b2be1b8d79d77d38abea093dbbf74531a3e5b9db0b19
+won=False carry=null body=60874f68d7d33218025b9d98d16f02f46a9cab6baaab5f870a608aea7628a9b1
 ## kanto-4 party 0 carried null
 Action turn=1 side=1 attacker='P42' defender='P31' move='제비반환' multiplier=2.0 defender_hp=71 move_id=332
 Action turn=1 side=0 attacker='P31' defender='P42' move='분발' changes=(Change(side=0, pokemon='P31', kind='attack', stages=1), Change(side=0, pokemon='P31', kind='special_attack', stages=1)) attacker_hp=71 effect='stages' move_id=526
@@ -119,7 +119,7 @@ Action turn=5 side=1 attacker='P85' defender='P31' move='브레이브버드' mul
 SendOut turn=5 side=0 pokemon='P303' member=1
 MegaEvolution turn=6 side=0 pokemon='P303' ability='풀모피' form_id=10052
 Action turn=6 side=1 attacker='P85' defender='P303' move='난동부리기' changes=(Change(side=1, pokemon='P85', kind='rampage', stages=0),) defender_hp=63 attacker_hp=77 attacker_item='life-orb' move_id=37
-Action turn=6 side=0 attacker='P303' defender='P85' move='카타스트로피' multiplier=2.0 defender_hp=39 attacker_hp=63 move_id=877
+Action turn=6 side=0 attacker='P303' defender='P85' move='카타스트로피' defender_hp=39 attacker_hp=63 move_id=877
 Action turn=7 side=1 attacker='P85' defender='P303' move='난동부리기' defender_hp=28 attacker_hp=29 attacker_item='life-orb' move_id=37
 Action turn=7 side=0 attacker='P303' defender='P85' move='리프블레이드' multiplier=0.5 defender_hp=10 attacker_hp=28 move_id=348
 Action turn=8 side=1 attacker='P85' defender='P303' move='난동부리기' critical=True changes=(Change(side=1, pokemon='P85', kind='fatigue', stages=0),) defender_hp=0 knockout=True attacker_hp=1 attacker_item='life-orb' move_id=37
@@ -157,7 +157,7 @@ Action turn=21 side=0 attacker='P45' defender='P18' move='바위깨기' multipli
 ItemEffect turn=22 side=0 pokemon='P45' item='quick-claw' effect='first'
 Action turn=22 side=0 attacker='P45' defender='P18' move='바위깨기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=35 move_id=249
 result winner=0 turns=22 remaining=((0, 0, 0, 0, 0, 35), (0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, None, None, None))
-won=True carry=null body=5c1e8061291db8699fcff5089481fb898039d1d70fd3dbad076109d6bbcc280a
+won=True carry=null body=da65490fc7a8832a926e6a9e33df542d14fd0e905872c6c3239e1d011119022c
 ## kanto-5 party 0 carried null
 Action turn=1 side=1 attacker='P28' defender='P31' move='더스트슈트' defender_hp=83 move_id=441
 Action turn=1 side=0 attacker='P31' defender='P28' move='분발' changes=(Change(side=0, pokemon='P31', kind='attack', stages=1), Change(side=0, pokemon='P31', kind='special_attack', stages=1)) attacker_hp=83 effect='stages' move_id=526
@@ -178,7 +178,7 @@ SendOut turn=6 side=0 pokemon='P303' member=1
 SendOut turn=6 side=1 pokemon='P76' member=2
 MegaEvolution turn=7 side=0 pokemon='P303' ability='풀모피' form_id=10052
 Action turn=7 side=1 attacker='P76' defender='P303' move='불꽃펀치' multiplier=2.0 defender_hp=29 move_id=7
-Action turn=7 side=0 attacker='P303' defender='P76' move='카타스트로피' multiplier=2.0 defender_hp=50 attacker_hp=29 move_id=877
+Action turn=7 side=0 attacker='P303' defender='P76' move='카타스트로피' defender_hp=50 attacker_hp=29 move_id=877
 Action turn=8 side=1 attacker='P76' defender='P303' move='불꽃펀치' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=50 move_id=7
 SendOut turn=8 side=0 pokemon='P400' member=2
 Action turn=9 side=1 attacker='P76' defender='P400' move='불꽃펀치' multiplier=2.0 defender_hp=2 attacker_hp=50 move_id=7
@@ -203,7 +203,7 @@ Action turn=18 side=1 attacker='P76' defender='P45' move='불꽃펀치' defender
 Action turn=18 side=0 attacker='P45' defender='P76' move='바위깨기' multiplier=0 defender_hp=4 attacker_hp=2 move_id=249
 Action turn=19 side=1 attacker='P76' defender='P45' move='불꽃펀치' defender_hp=0 knockout=True attacker_hp=4 move_id=7
 result winner=1 turns=19 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 4, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None))
-won=False carry=null body=41ba172b4223a0e307f4949abf4d70ff82027e99fa4247351851cb131fcb66f9
+won=False carry=null body=e6cc9140e5eba0cba81f6b72104716d04ca2e9477b463d86b9487b233b315a03
 ## kanto-6 party 0 carried null
 Action turn=1 side=1 attacker='P114' defender='P31' move='오물폭탄' defender_hp=67 move_id=188
 Action turn=1 side=0 attacker='P31' defender='P114' move='분발' changes=(Change(side=0, pokemon='P31', kind='attack', stages=1), Change(side=0, pokemon='P31', kind='special_attack', stages=1)) attacker_hp=67 effect='stages' move_id=526
@@ -278,7 +278,7 @@ Action turn=5 side=0 attacker='P303' defender='P126' move='리프블레이드' d
 Action turn=6 side=1 attacker='P126' defender='P303' move='기합구슬' multiplier=2.0 defender_hp=48 attacker_hp=12 move_id=411
 Action turn=6 side=0 attacker='P303' defender='P126' move='리프블레이드' defender_hp=0 knockout=True attacker_hp=48 move_id=348
 SendOut turn=6 side=1 pokemon='P78' member=1
-Action turn=7 side=0 attacker='P303' defender='P78' move='카타스트로피' multiplier=0.5 defender_hp=50 attacker_hp=48 move_id=877
+Action turn=7 side=0 attacker='P303' defender='P78' move='카타스트로피' defender_hp=50 attacker_hp=48 move_id=877
 Action turn=7 side=1 attacker='P78' defender='P303' move='플레어드라이브' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=35 move_id=394
 SendOut turn=7 side=0 pokemon='P400' member=2
 Action turn=8 side=1 attacker='P78' defender='P400' move='플레어드라이브' multiplier=2.0 recoil=True defender_hp=1 attacker_hp=14 move_id=394
@@ -306,7 +306,7 @@ Action turn=15 side=1 attacker='P136' defender='P45' move='플레어드라이브
 StatusDamage turn=15 side=0 pokemon='P45' hp=1 fainted=False
 Action turn=16 side=1 attacker='P136' defender='P45' move='플레어드라이브' recoil=True defender_hp=0 knockout=True attacker_hp=15 move_id=394
 result winner=1 turns=16 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 15, None, None)) statuses=((None, None, None, None, None, 'burn'), (None, None, None, None, None, None))
-won=False carry=null body=c26d1213b8f74b5c85fc93ddfc2a63cf3117078b7a9f1025a41f991688027b6c
+won=False carry=null body=eb90397f30239eaecbf846392dbd24d5dcddc3f82ebb5609da64c24f2b03231e
 ## kanto-8 party 0 carried null
 Action turn=1 side=0 attacker='P31' defender='P124' move='분발' changes=(Change(side=0, pokemon='P31', kind='attack', stages=1), Change(side=0, pokemon='P31', kind='special_attack', stages=1)) effect='stages' move_id=526
 Action turn=1 side=1 attacker='P124' defender='P31' move='냉동빔' multiplier=2.0 defender_hp=6 move_id=58
@@ -372,7 +372,7 @@ Action turn=7 side=1 attacker='P15' defender='P303' move='깨뜨리다' missed=T
 Action turn=7 side=0 attacker='P303' defender='P15' move='리프블레이드' defender_hp=0 knockout=True move_id=348
 SendOut turn=7 side=1 pokemon='P49' member=1
 Action turn=8 side=1 attacker='P49' defender='P303' move='에너지볼' multiplier=2.0 defender_hp=52 move_id=412
-Action turn=8 side=0 attacker='P303' defender='P49' move='카타스트로피' multiplier=2.0 defender_hp=50 attacker_hp=52 move_id=877
+Action turn=8 side=0 attacker='P303' defender='P49' move='카타스트로피' defender_hp=50 attacker_hp=52 move_id=877
 Action turn=9 side=1 attacker='P49' defender='P303' move='에너지볼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=50 move_id=412
 SendOut turn=9 side=0 pokemon='P400' member=2
 Action turn=10 side=1 attacker='P49' defender='P400' move='오물웨이브' defender_hp=41 attacker_hp=50 move_id=482
@@ -402,7 +402,7 @@ ItemEffect turn=20 side=0 pokemon='P45' item='quick-claw' effect='first'
 Action turn=20 side=0 attacker='P45' defender='P136' move='바위깨기' multiplier=0.5 defender_hp=32 attacker_hp=26 move_id=249
 Action turn=20 side=1 attacker='P136' defender='P45' move='플레어드라이브' recoil=True defender_hp=0 knockout=True attacker_hp=14 attacker_item='life-orb' move_id=394
 result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 14, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
-won=False carry=null body=8897b8a63c469cfd9bf982e8962775c4eda0d3b365c0b1438bdb351db1434acf
+won=False carry=null body=5921efbcdbd779a43e77984f538333992b9c70074dae7e1b40da6d90a1703438
 ## kanto-elite-2 party 0 carried null
 Action turn=1 side=1 attacker='P106' defender='P31' move='지옥찌르기' multiplier=2.0 changes=(Change(side=0, pokemon='P31', kind='throat-chop', stages=0),) defender_hp=55 move_id=675
 Action turn=1 side=0 attacker='P31' defender='P106' move='분발' changes=(Change(side=0, pokemon='P31', kind='attack', stages=1), Change(side=0, pokemon='P31', kind='special_attack', stages=1)) attacker_hp=55 effect='stages' move_id=526
@@ -458,7 +458,7 @@ Action turn=3 side=1 attacker='P76' defender='P31' move='불꽃펀치' multiplie
 SendOut turn=3 side=0 pokemon='P303' member=1
 MegaEvolution turn=4 side=0 pokemon='P303' ability='풀모피' form_id=10052
 Action turn=4 side=1 attacker='P76' defender='P303' move='불꽃펀치' multiplier=2.0 defender_hp=49 move_id=7
-Action turn=4 side=0 attacker='P303' defender='P76' move='카타스트로피' multiplier=2.0 defender_hp=50 attacker_hp=49 move_id=877
+Action turn=4 side=0 attacker='P303' defender='P76' move='카타스트로피' defender_hp=50 attacker_hp=49 move_id=877
 Action turn=4 side=0 attacker='P31' defender='P76' move='미래예지' defender_hp=0 knockout=True attacker_hp=0
 SendOut turn=4 side=1 pokemon='P141' member=1
 Action turn=5 side=1 attacker='P141' defender='P303' move='아쿠아브레이크' multiplier=2.0 defender_hp=0 knockout=True move_id=710
@@ -502,7 +502,7 @@ Action turn=19 side=0 attacker='P45' defender='P134' move='' defender_hp=88 bloc
 StatusDamage turn=19 side=1 pokemon='P134' hp=76 fainted=False kind='poison'
 Action turn=20 side=1 attacker='P134' defender='P45' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=76 move_id=58
 result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 76, None)) statuses=((None, None, None, None, None, 'freeze'), (None, None, None, None, 'poison', None))
-won=False carry=null body=ea4eb754c5a39ab518e8e693863c055557fb400534f95abf79db6ae889c617f5
+won=False carry=null body=527c6d7fefe04f1021051f6ab85d31b592962f7c46848b7ee248e3952a51524b
 ## kanto-elite-4 party 0 carried null
 Action turn=1 side=1 attacker='P87' defender='P31' move='냉동빔' multiplier=2.0 defender_hp=33 move_id=58
 Action turn=1 side=0 attacker='P31' defender='P87' move='분발' changes=(Change(side=0, pokemon='P31', kind='attack', stages=1), Change(side=0, pokemon='P31', kind='special_attack', stages=1)) attacker_hp=33 effect='stages' move_id=526
@@ -510,7 +510,7 @@ Action turn=2 side=1 attacker='P87' defender='P31' move='냉동빔' multiplier=2
 SendOut turn=2 side=0 pokemon='P303' member=1
 MegaEvolution turn=3 side=0 pokemon='P303' ability='풀모피' form_id=10052
 Action turn=3 side=1 attacker='P87' defender='P303' move='파도타기' multiplier=2.0 defender_hp=57 move_id=57
-Action turn=3 side=0 attacker='P303' defender='P87' move='카타스트로피' multiplier=0.5 defender_hp=50 attacker_hp=57 move_id=877
+Action turn=3 side=0 attacker='P303' defender='P87' move='카타스트로피' defender_hp=50 attacker_hp=57 move_id=877
 Action turn=4 side=1 attacker='P87' defender='P303' move='파도타기' multiplier=2.0 defender_hp=10 attacker_hp=50 move_id=57
 Action turn=4 side=0 attacker='P303' defender='P87' move='트라이어택' changes=(Change(side=1, pokemon='P87', kind='burn', stages=0),) defender_hp=14 attacker_hp=10 move_id=161
 StatusDamage turn=4 side=1 pokemon='P87' hp=8 fainted=False
@@ -537,7 +537,7 @@ Action turn=13 side=1 attacker='P139' defender='P45' move='파도타기' defende
 Action turn=13 side=0 attacker='P45' defender='P139' move='바위깨기' multiplier=0 defender_hp=88 attacker_hp=7 move_id=249
 Action turn=14 side=1 attacker='P139' defender='P45' move='파도타기' defender_hp=0 knockout=True attacker_hp=88 move_id=57
 result winner=1 turns=14 remaining=((0, 0, 0, 0, 0, 0), (0, 88, None, None, None, None)) statuses=((None, None, None, None, None, None), ('burn', None, None, None, None, None))
-won=False carry=null body=ec76b7070cdf522e11071a13e72842670c787d4e902227dbcb17d123116ed371
+won=False carry=null body=60338d7d0e30e3f0e57cb6d26458a87cc851f87d61b2fa050f41fe2f6b1718de
 ## kanto-champion party 0 carried null
 MegaEvolution turn=1 side=1 pokemon='P65' ability='불꽃몸' form_id=10037
 Action turn=1 side=1 attacker='P65' defender='P31' move='섀도볼' multiplier=2.0 defender_hp=22 move_id=247
@@ -590,7 +590,7 @@ MegaEvolution turn=3 side=0 pokemon='P303' ability='풀모피' form_id=10052
 Action turn=3 side=1 attacker='P148' defender='P303' move='불대문자' multiplier=2.0 defender_hp=51 move_id=126
 Action turn=3 side=0 attacker='P303' defender='P148' move='카타스트로피' missed=True multiplier=2.0 attacker_hp=51 move_id=877
 Action turn=4 side=1 attacker='P148' defender='P303' move='불대문자' multiplier=2.0 defender_hp=3 move_id=126
-Action turn=4 side=0 attacker='P303' defender='P148' move='카타스트로피' multiplier=2.0 defender_hp=50 attacker_hp=3 move_id=877
+Action turn=4 side=0 attacker='P303' defender='P148' move='카타스트로피' defender_hp=50 attacker_hp=3 move_id=877
 Action turn=5 side=1 attacker='P148' defender='P303' move='불대문자' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=50 move_id=126
 SendOut turn=5 side=0 pokemon='P400' member=2
 Action turn=6 side=1 attacker='P148' defender='P400' move='역린' changes=(Change(side=1, pokemon='P148', kind='rampage', stages=0),) defender_hp=67 attacker_hp=50 move_id=200
@@ -638,13 +638,13 @@ Action turn=21 side=0 attacker='P45' defender='P40' move='바위깨기' multipli
 Action turn=21 side=1 attacker='P40' defender='P45' move='이판사판태클' recoil=True defender_hp=1 attacker_hp=79 move_id=38
 StatusDamage turn=21 side=0 pokemon='P45' hp=0 fainted=True
 result winner=1 turns=21 remaining=((0, 0, 0, 0, 0, 0), (0, 79, None, None, None, None)) statuses=((None, None, None, None, None, 'burn'), (None, None, None, None, None, None))
-won=False carry=null body=ecdd017312bfd4a3e4cdab4b3dfd387b0db1317171004c285f8ef9414a926e99
+won=False carry=null body=1a8b4d371402dcbec897bb6bf75c5aaf88064c1f8611138d017a01d2da6e65c9
 ## kanto-hideout-2 party 0 carried null
 Action turn=1 side=1 attacker='P51' defender='P31' move='속임수' multiplier=2.0 critical=True defender_hp=0 knockout=True move_id=492
 SendOut turn=1 side=0 pokemon='P303' member=1
 MegaEvolution turn=2 side=0 pokemon='P303' ability='풀모피' form_id=10052
 Action turn=2 side=1 attacker='P51' defender='P303' move='속임수' defender_hp=58 move_id=492
-Action turn=2 side=0 attacker='P303' defender='P51' move='카타스트로피' multiplier=0.5 defender_hp=50 attacker_hp=58 move_id=877
+Action turn=2 side=0 attacker='P303' defender='P51' move='카타스트로피' defender_hp=50 attacker_hp=58 move_id=877
 Action turn=3 side=1 attacker='P51' defender='P303' move='속임수' defender_hp=9 attacker_hp=50 move_id=492
 Action turn=3 side=0 attacker='P303' defender='P51' move='트라이어택' defender_hp=14 attacker_hp=9 move_id=161
 Action turn=4 side=1 attacker='P51' defender='P303' move='속임수' defender_hp=0 knockout=True attacker_hp=14 move_id=492
@@ -669,7 +669,7 @@ Action turn=11 side=0 attacker='P45' defender='P105' move='바위깨기' multipl
 Action turn=11 side=1 attacker='P105' defender='P45' move='스톤에지' multiplier=2.0 defender_hp=76 attacker_hp=88 ability='multiscale' move_id=444
 Action turn=12 side=1 attacker='P105' defender='P45' move='스톤에지' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=88 move_id=444
 result winner=1 turns=12 remaining=((0, 0, 0, 0, 0, 0), (0, 88, None, None, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
-won=False carry=null body=930832074bc7f22bcafb1e0ba13dd050a0648683e6d9acd40296177a269c0aa8
+won=False carry=null body=b61cf9763688af65032ca95a2b84b99e974d3023c234e573100f3560449cab91
 ## kanto-hideout-3 party 0 carried null
 Action turn=1 side=1 attacker='P99' defender='P31' move='시저크로스' defender_hp=65 move_id=404
 Action turn=1 side=0 attacker='P31' defender='P99' move='분발' changes=(Change(side=0, pokemon='P31', kind='attack', stages=1), Change(side=0, pokemon='P31', kind='special_attack', stages=1)) attacker_hp=65 effect='stages' move_id=526

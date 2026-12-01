@@ -882,7 +882,7 @@ won=False carry=null body=6cfffb356e22cdd1067957b0b7a1fb966a0a84765f2d6f5d06fcb4
 Action turn=1 side=1 attacker='P660' defender='P364' move='더스트슈트' defender_hp=58 move_id=441
 Action turn=1 side=0 attacker='P364' defender='P660' move='뿔드릴' missed=True multiplier=0.5 attacker_hp=58 move_id=32
 Action turn=2 side=1 attacker='P660' defender='P364' move='더스트슈트' changes=(Change(side=0, pokemon='P364', kind='poison', stages=0),) defender_hp=15 move_id=441
-Action turn=2 side=0 attacker='P364' defender='P660' move='뿔드릴' multiplier=0.5 changes=(Change(side=1, pokemon='P660', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=15 move_id=32
+Action turn=2 side=0 attacker='P364' defender='P660' move='뿔드릴' changes=(Change(side=1, pokemon='P660', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=15 move_id=32
 StatusDamage turn=2 side=0 pokemon='P364' hp=2 fainted=False kind='poison'
 SendOut turn=2 side=1 pokemon='P676' member=1
 Action turn=3 side=1 attacker='P676' defender='P364' move='유턴' defender_hp=0 knockout=True pivoted=True move_id=369
@@ -929,7 +929,7 @@ Action turn=15 side=1 attacker='P676' defender='P668' move='와일드볼트' mul
 Action turn=16 side=0 attacker='P668' defender='P676' move='신속' defender_hp=1 attacker_hp=63 move_id=245
 Action turn=16 side=1 attacker='P676' defender='P668' move='와일드볼트' multiplier=2.0 recoil=True defender_hp=24 attacker_fainted=True attacker_hp=0 move_id=528
 result winner=0 turns=16 remaining=((0, 0, 0, 0, 24, None), (0, 0, 0, 0)) statuses=(('poison', None, None, None, None, None), (None, None, None, None))
-won=True carry=null body=f3323ff4786a6efc14b5485e48b5413a0552a85212c1b14aacef04f588539611
+won=True carry=null body=504e65f45a0634d023df4bb0986bf6f8ffd166eefa8c3e30fdc341d338466731
 ## kalos-4 party 1 carried null
 Action turn=1 side=1 attacker='P689' defender='P364' move='스톤에지' critical=True defender_hp=32 attacker_hp=90 attacker_item='life-orb' move_id=444
 Action turn=1 side=0 attacker='P364' defender='P689' move='일렉트릭볼' multiplier=2.0 defender_hp=50 attacker_hp=32 move_id=486
@@ -971,13 +971,12 @@ Action turn=12 side=1 attacker='P697' defender='P668' move='지진' defender_hp=
 Action turn=13 side=0 attacker='P668' defender='P697' move='신속' multiplier=0.5 defender_hp=74 attacker_hp=14 move_id=245
 Action turn=13 side=1 attacker='P697' defender='P668' move='양날박치기' recoil=True defender_hp=0 knockout=True attacker_hp=66 move_id=457
 SendOut turn=13 side=0 pokemon='P955' member=5
-Action turn=14 side=0 attacker='P955' defender='P697' move='문어굳히기' defender_hp=66 effect='octolock' move_id=753
-Action turn=14 side=1 attacker='P697' defender='P955' move='지진' multiplier=2.0 defender_hp=39 attacker_hp=66 move_id=89
-VolatileTick turn=14 side=1 pokemon='P697' kind='octolock' hp=66
-Action turn=15 side=0 attacker='P955' defender='P697' move='다크엔드' defender_hp=13 attacker_hp=39 move_id=10007
-Action turn=15 side=1 attacker='P697' defender='P955' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=13 move_id=89
-result winner=1 turns=15 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 13, None)) statuses=((None, None, None, None, None, None), (None, None, None, None))
-won=False carry=null body=b5a3892f0939dcfb0f13b00dc417dcd74d326fbd251fbb224058b89a4d59342a
+Action turn=14 side=0 attacker='P955' defender='P697' move='다크엔드' defender_hp=31 move_id=10007
+Action turn=14 side=1 attacker='P697' defender='P955' move='지진' multiplier=2.0 defender_hp=39 attacker_hp=31 move_id=89
+Action turn=15 side=0 attacker='P955' defender='P697' move='물대포' multiplier=0.5 defender_hp=25 attacker_hp=39 move_id=55
+Action turn=15 side=1 attacker='P697' defender='P955' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=25 move_id=89
+result winner=1 turns=15 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 25, None)) statuses=((None, None, None, None, None, None), (None, None, None, None))
+won=False carry=null body=d226a4f095d013c02c47656bd000c689e04d3dfb807b7adec3d993a7655bc953
 ## kalos-5 party 1 carried null
 Action turn=1 side=1 attacker='P705' defender='P364' move='냉동빔' multiplier=2.0 defender_hp=76 move_id=58
 Action turn=1 side=0 attacker='P364' defender='P705' move='뿔드릴' missed=True attacker_hp=76 move_id=32
@@ -1046,24 +1045,20 @@ Action turn=25 side=1 attacker='P715' defender='P668' move='폭음파' defender_
 Action turn=26 side=0 attacker='P668' defender='P715' move='신속' multiplier=0.5 defender_hp=50 attacker_hp=3 move_id=245
 Action turn=26 side=1 attacker='P715' defender='P668' move='폭음파' defender_hp=0 knockout=True attacker_hp=50 move_id=586
 SendOut turn=26 side=0 pokemon='P955' member=5
-Action turn=27 side=0 attacker='P955' defender='P715' move='문어굳히기' defender_hp=50 effect='octolock' move_id=753
+Action turn=27 side=0 attacker='P955' defender='P715' move='다크엔드' missed=True defender_hp=50 move_id=10007
 Action turn=27 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=69 attacker_hp=50 move_id=586
-VolatileTick turn=27 side=1 pokemon='P715' kind='octolock' hp=50
 FieldEnd turn=27 kind='water-sport'
-Action turn=28 side=0 attacker='P955' defender='P715' move='다크엔드' missed=True defender_hp=50 attacker_hp=69 move_id=10007
-Action turn=28 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=37 attacker_hp=50 move_id=586
-VolatileTick turn=28 side=1 pokemon='P715' kind='octolock' hp=50
+Action turn=28 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=44 attacker_hp=69 move_id=55
+Action turn=28 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=37 attacker_hp=44 move_id=586
 Action turn=29 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=39 attacker_hp=37 move_id=55
 Action turn=29 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=6 attacker_hp=39 move_id=586
 ItemHeal turn=29 side=0 pokemon='P955' item='wiki-berry' hp=39
-VolatileTick turn=29 side=1 pokemon='P715' kind='octolock' hp=39
-Action turn=30 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=26 attacker_hp=39 move_id=55
-Action turn=30 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=6 attacker_hp=26 move_id=586
-VolatileTick turn=30 side=1 pokemon='P715' kind='octolock' hp=26
-Action turn=31 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=10 attacker_hp=6 move_id=55
-Action turn=31 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=0 knockout=True attacker_hp=10 move_id=586
-result winner=1 turns=31 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 10, None)) statuses=(('freeze', None, None, None, None, None), (None, None, None, None, None))
-won=False carry=null body=ad64dc8d42248d54b5189c97a6e6ad9a0ccde55d8146941f5ca8bb570d9f3f91
+Action turn=30 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=34 attacker_hp=39 move_id=55
+Action turn=30 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=6 attacker_hp=34 move_id=586
+Action turn=31 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=29 attacker_hp=6 move_id=55
+Action turn=31 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=0 knockout=True attacker_hp=29 move_id=586
+result winner=1 turns=31 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 29, None)) statuses=(('freeze', None, None, None, None, None), (None, None, None, None, None))
+won=False carry=null body=bb7043a5c7ff07ccc747e4f9c9eea3b902b7811e09c6ef024f28de5152d55661
 ## kalos-6 party 1 carried null
 Action turn=1 side=1 attacker='P662' defender='P364' move='플레어드라이브' multiplier=2.0 recoil=True defender_hp=30 attacker_hp=69 move_id=394
 Action turn=1 side=0 attacker='P364' defender='P662' move='뿔드릴' changes=(Change(side=1, pokemon='P662', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=30 move_id=32
@@ -1113,23 +1108,19 @@ Action turn=16 side=1 attacker='P701' defender='P668' move='독찌르기' multip
 SendOut turn=16 side=0 pokemon='P955' member=5
 Action turn=17 side=0 attacker='P955' defender='P701' move='다크엔드' defender_hp=0 knockout=True move_id=10007
 SendOut turn=17 side=1 pokemon='P715' member=4
-Action turn=18 side=0 attacker='P955' defender='P715' move='문어굳히기' effect='octolock' move_id=753
-Action turn=18 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=66 move_id=586
-VolatileTick turn=18 side=1 pokemon='P715' kind='octolock'
-Action turn=19 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=93 attacker_hp=66 move_id=55
-Action turn=19 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=32 attacker_hp=93 move_id=586
-VolatileTick turn=19 side=1 pokemon='P715' kind='octolock' hp=93
-Action turn=20 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=83 attacker_hp=32 move_id=55
-Action turn=20 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=1 attacker_hp=83 move_id=586
-ItemHeal turn=20 side=0 pokemon='P955' item='wiki-berry' hp=34
-VolatileTick turn=20 side=1 pokemon='P715' kind='octolock' hp=83
-Action turn=21 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=70 attacker_hp=34 move_id=55
-Action turn=21 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=2 attacker_hp=70 move_id=586
-VolatileTick turn=21 side=1 pokemon='P715' kind='octolock' hp=70
-Action turn=22 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=54 attacker_hp=2 move_id=55
-Action turn=22 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=0 knockout=True attacker_hp=54 move_id=586
-result winner=1 turns=22 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 54)) statuses=((None, None, None, None, None, None), (None, None, None, None, None))
-won=False carry=null body=b82736d3d4afafb5487f0f9aa2102a2c8ab848b904822eb4ad960b98cde41f39
+Action turn=18 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=95 move_id=55
+Action turn=18 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=70 attacker_hp=95 move_id=586
+Action turn=19 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=89 attacker_hp=70 move_id=55
+Action turn=19 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=38 attacker_hp=89 move_id=586
+Action turn=20 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=84 attacker_hp=38 move_id=55
+Action turn=20 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=6 attacker_hp=84 move_id=586
+ItemHeal turn=20 side=0 pokemon='P955' item='wiki-berry' hp=39
+Action turn=21 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=79 attacker_hp=39 move_id=55
+Action turn=21 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=7 attacker_hp=79 move_id=586
+Action turn=22 side=0 attacker='P955' defender='P715' move='물대포' multiplier=0.5 defender_hp=74 attacker_hp=7 move_id=55
+Action turn=22 side=1 attacker='P715' defender='P955' move='폭음파' defender_hp=0 knockout=True attacker_hp=74 move_id=586
+result winner=1 turns=22 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 74)) statuses=((None, None, None, None, None, None), (None, None, None, None, None))
+won=False carry=null body=6ce125b19d53c368f216b3bf59cfd5711892606fd25462b55202615a3a6ce7da
 ## kalos-7 party 1 carried null
 Action turn=1 side=1 attacker='P690' defender='P364' move='역린' changes=(Change(side=1, pokemon='P690', kind='rampage', stages=0),) defender_hp=66 move_id=200
 Action turn=1 side=0 attacker='P364' defender='P690' move='뿔드릴' changes=(Change(side=1, pokemon='P690', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=66 move_id=32
@@ -1303,49 +1294,68 @@ SendOut turn=15 side=1 pokemon='P652' member=3
 Action turn=16 side=0 attacker='P668' defender='P652' move='신속' multiplier=0.5 defender_hp=88 attacker_hp=40 move_id=245
 Action turn=16 side=1 attacker='P652' defender='P668' move='우드해머' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=77 move_id=452
 SendOut turn=16 side=0 pokemon='P955' member=5
-Action turn=17 side=0 attacker='P955' defender='P652' move='문어굳히기' defender_hp=77 effect='octolock' move_id=753
+Action turn=17 side=0 attacker='P955' defender='P652' move='다크엔드' missed=True defender_hp=77 move_id=10007
 Action turn=17 side=1 attacker='P652' defender='P955' move='우드해머' multiplier=0.5 recoil=True defender_hp=67 attacker_hp=65 move_id=452
 AbilityAct turn=17 side=0 pokemon='P955' ability='lingering-aroma' foe='P652' effect='spread'
-VolatileTick turn=17 side=1 pokemon='P652' kind='octolock' hp=65
-Action turn=18 side=0 attacker='P955' defender='P652' move='다크엔드' defender_hp=0 knockout=True attacker_hp=67 move_id=10007
-SendOut turn=18 side=1 pokemon='P655' member=4
-Action turn=19 side=0 attacker='P955' defender='P655' move='문어굳히기' attacker_hp=67 effect='octolock' move_id=753
-Action turn=19 side=1 attacker='P655' defender='P955' move='오버히트' multiplier=0.5 changes=(Change(side=1, pokemon='P655', kind='special_attack', stages=-2),) defender_hp=54 attacker_hp=90 attacker_item='life-orb' move_id=315
-VolatileTick turn=19 side=1 pokemon='P655' kind='octolock' hp=90
-Action turn=20 side=0 attacker='P955' defender='P655' move='물대포' defender_hp=76 attacker_hp=54 move_id=55
-Action turn=20 side=1 attacker='P655' defender='P955' move='오버히트' multiplier=0.5 changes=(Change(side=1, pokemon='P655', kind='special_attack', stages=-2),) defender_hp=47 attacker_hp=66 attacker_item='life-orb' move_id=315
-VolatileTick turn=20 side=1 pokemon='P655' kind='octolock' hp=66
-Action turn=21 side=0 attacker='P955' defender='P655' move='물대포' critical=True defender_hp=39 attacker_hp=47 move_id=55
-Action turn=21 side=1 attacker='P655' defender='P955' move='오버히트' multiplier=0.5 changes=(Change(side=1, pokemon='P655', kind='special_attack', stages=-2),) defender_hp=42 attacker_hp=29 attacker_item='life-orb' move_id=315
-VolatileTick turn=21 side=1 pokemon='P655' kind='octolock' hp=29
-Action turn=22 side=0 attacker='P955' defender='P655' move='물대포' defender_hp=8 attacker_hp=42 move_id=55
-Action turn=22 side=1 attacker='P655' defender='P955' move='오버히트' multiplier=0.5 defender_hp=38 attacker_fainted=True attacker_hp=0 attacker_item='life-orb' move_id=315
-SendOut turn=22 side=1 pokemon='P671' member=5
-Action turn=23 side=0 attacker='P955' defender='P671' move='문어굳히기' attacker_hp=38 effect='octolock' move_id=753
-Action turn=23 side=1 attacker='P671' defender='P955' move='꽃가루경단' defender_hp=24 move_id=676
-ItemHeal turn=23 side=0 pokemon='P955' item='wiki-berry' hp=57
-VolatileTick turn=23 side=1 pokemon='P671' kind='octolock'
-Action turn=24 side=0 attacker='P955' defender='P671' move='기가임팩트' defender_hp=34 attacker_hp=57 move_id=416
-Action turn=24 side=1 attacker='P671' defender='P955' move='꽃가루경단' defender_hp=44 attacker_hp=34 move_id=676
-VolatileTick turn=24 side=1 pokemon='P671' kind='octolock' hp=34
-Action turn=25 side=0 attacker='P955' defender='P671' move='' defender_hp=34 blocked='recharge' attacker_hp=44
-Action turn=25 side=1 attacker='P671' defender='P955' move='꽃가루경단' defender_hp=30 attacker_hp=34 move_id=676
-VolatileTick turn=25 side=1 pokemon='P671' kind='octolock' hp=34
-Action turn=26 side=0 attacker='P955' defender='P671' move='기가임팩트' defender_hp=0 knockout=True attacker_hp=30 move_id=416
-result winner=0 turns=26 remaining=((0, 0, 0, 0, 0, 30), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), ('sleep', None, None, None, None, None))
-won=True carry=[{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 30, "status": null}] body=dd3f23fa5faa0d506b131f2de933f8186bb2fab0a8510df112ad3722930a59de
-## kalos-elite-2 party 1 carried [{"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 0, "status": null}, {"hp": 30, "status": null}]
-Action turn=1 side=0 attacker='P955' defender='P678' move='문어굳히기' attacker_hp=30 effect='octolock' move_id=753
-Action turn=1 side=1 attacker='P678' defender='P955' move='섀도볼' multiplier=2.0 defender_hp=2 move_id=247
-ItemHeal turn=1 side=0 pokemon='P955' item='wiki-berry' hp=35
-VolatileTick turn=1 side=1 pokemon='P678' kind='octolock'
-Action turn=2 side=0 attacker='P955' defender='P678' move='다크엔드' defender_hp=39 attacker_hp=35 move_id=10007
-Action turn=2 side=1 attacker='P678' defender='P955' move='섀도볼' multiplier=2.0 defender_hp=10 attacker_hp=39 move_id=247
-VolatileTick turn=2 side=1 pokemon='P678' kind='octolock' hp=39
-Action turn=3 side=0 attacker='P955' defender='P678' move='물대포' multiplier=2.0 defender_hp=7 attacker_hp=10 move_id=55
-Action turn=3 side=1 attacker='P678' defender='P955' move='섀도볼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=7 move_id=247
-result winner=1 turns=3 remaining=((0,), (7, None, None, None, None, None)) statuses=((None,), (None, None, None, None, None, None))
-won=False carry=null body=3b69dca7de58c9a25ee20c5063642a9446c66b31b62d8ffc95e0701d59c9f197
+Action turn=18 side=0 attacker='P955' defender='P652' move='물대포' multiplier=0.5 defender_hp=61 attacker_hp=67 move_id=55
+Action turn=18 side=1 attacker='P652' defender='P955' move='우드해머' multiplier=0.5 recoil=True defender_hp=30 attacker_hp=48 move_id=452
+Action turn=19 side=0 attacker='P955' defender='P652' move='물대포' multiplier=0.5 defender_hp=45 attacker_hp=30 move_id=55
+Action turn=19 side=1 attacker='P652' defender='P955' move='우드해머' multiplier=0.5 recoil=True defender_hp=0 knockout=True attacker_hp=34 move_id=452
+result winner=1 turns=19 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 34, None, None)) statuses=((None, None, None, None, None, None), ('sleep', None, None, None, None, None))
+won=False carry=null body=340f0ab13689007f7e7826e0002391f8fc0f860c0b61593635954d372f8e99de
+## kalos-elite-2 party 1 carried null
+Action turn=1 side=1 attacker='P678' defender='P364' move='섀도볼' multiplier=2.0 defender_hp=77 move_id=247
+Action turn=1 side=0 attacker='P364' defender='P678' move='뿔드릴' missed=True multiplier=0.5 attacker_hp=77 move_id=32
+Action turn=2 side=1 attacker='P678' defender='P364' move='섀도볼' multiplier=2.0 changes=(Change(side=0, pokemon='P364', kind='special_defense', stages=-1),) defender_hp=53 move_id=247
+Action turn=2 side=0 attacker='P364' defender='P678' move='뿔드릴' missed=True multiplier=0.5 attacker_hp=53 move_id=32
+Action turn=3 side=1 attacker='P678' defender='P364' move='섀도볼' multiplier=2.0 changes=(Change(side=0, pokemon='P364', kind='special_defense', stages=-1),) defender_hp=15 move_id=247
+Action turn=3 side=0 attacker='P364' defender='P678' move='뿔드릴' missed=True multiplier=0.5 attacker_hp=15 move_id=32
+Action turn=4 side=1 attacker='P678' defender='P364' move='섀도볼' multiplier=2.0 defender_hp=0 knockout=True move_id=247
+SendOut turn=4 side=0 pokemon='P254' member=1
+MegaEvolution turn=5 side=0 pokemon='P254' ability='촉촉바디' form_id=10065
+Action turn=5 side=0 attacker='P254' defender='P678' move='노래하기' missed=True move_id=47
+Action turn=5 side=1 attacker='P678' defender='P254' move='사이코키네시스' defender_hp=72 move_id=94
+Action turn=6 side=0 attacker='P254' defender='P678' move='노래하기' changes=(Change(side=1, pokemon='P678', kind='sleep', stages=0),) attacker_hp=72 effect='inflict' move_id=47
+Action turn=6 side=1 attacker='P678' defender='P254' move='' defender_hp=72 blocked='sleep'
+Action turn=7 side=0 attacker='P254' defender='P678' move='아쿠아제트' multiplier=2.0 defender_hp=81 attacker_hp=72 move_id=453
+Action turn=7 side=1 attacker='P678' defender='P254' move='사이코키네시스' defender_hp=45 recovered=('sleep',) attacker_hp=81 move_id=94
+Action turn=8 side=0 attacker='P254' defender='P678' move='노래하기' changes=(Change(side=1, pokemon='P678', kind='sleep', stages=0),) defender_hp=81 attacker_hp=45 effect='inflict' move_id=47
+Action turn=8 side=1 attacker='P678' defender='P254' move='' defender_hp=45 blocked='sleep' attacker_hp=81
+Action turn=9 side=0 attacker='P254' defender='P678' move='아쿠아제트' multiplier=2.0 defender_hp=59 attacker_hp=45 move_id=453
+Action turn=9 side=1 attacker='P678' defender='P254' move='' defender_hp=45 blocked='sleep' attacker_hp=59
+Action turn=10 side=0 attacker='P254' defender='P678' move='아쿠아제트' multiplier=2.0 defender_hp=38 attacker_hp=45 move_id=453
+Action turn=10 side=1 attacker='P678' defender='P254' move='사이코키네시스' defender_hp=18 recovered=('sleep',) attacker_hp=38 move_id=94
+Action turn=11 side=0 attacker='P254' defender='P678' move='노래하기' changes=(Change(side=1, pokemon='P678', kind='sleep', stages=0),) defender_hp=38 attacker_hp=18 effect='inflict' move_id=47
+Action turn=11 side=1 attacker='P678' defender='P254' move='' defender_hp=18 blocked='sleep' attacker_hp=38
+Action turn=12 side=0 attacker='P254' defender='P678' move='아쿠아제트' multiplier=2.0 defender_hp=19 attacker_hp=18 move_id=453
+Action turn=12 side=1 attacker='P678' defender='P254' move='사이코키네시스' defender_hp=0 knockout=True recovered=('sleep',) attacker_hp=19 move_id=94
+SendOut turn=12 side=0 pokemon='P740' member=2
+Action turn=13 side=1 attacker='P678' defender='P740' move='에너지볼' multiplier=2.0 defender_hp=36 attacker_hp=19 move_id=412
+AbilityTrigger side=0 pokemon='P740' ability='sand-spit' weather='sandstorm'
+Action turn=13 side=0 attacker='P740' defender='P678' move='노려맞히기' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=36 move_id=745
+WeatherDamage turn=13 side=0 pokemon='P740' hp=30 fainted=False weather='sandstorm'
+SendOut turn=13 side=1 pokemon='P687' member=1
+Action turn=14 side=1 attacker='P687' defender='P740' move='사이코커터' defender_hp=0 knockout=True move_id=427
+WeatherDamage turn=14 side=1 pokemon='P687' hp=94 fainted=False weather='sandstorm'
+SendOut turn=14 side=0 pokemon='P379' member=3
+Action turn=15 side=0 attacker='P379' defender='P687' move='플레어드라이브' recoil=True defender_hp=26 attacker_hp=75 move_id=394
+Action turn=15 side=1 attacker='P687' defender='P379' move='속임수' multiplier=2.0 defender_hp=11 attacker_hp=26 move_id=492
+WeatherDamage turn=15 side=0 pokemon='P379' hp=6 fainted=False weather='sandstorm'
+WeatherDamage turn=15 side=1 pokemon='P687' hp=19 fainted=False weather='sandstorm'
+Action turn=16 side=0 attacker='P379' defender='P687' move='트리플킥' defender_hp=0 knockout=True hits=3 attacker_hp=6 move_id=167
+WeatherDamage turn=16 side=0 pokemon='P379' hp=0 fainted=True weather='sandstorm'
+SendOut turn=16 side=0 pokemon='P668' member=4
+SendOut turn=16 side=1 pokemon='P713' member=2
+Action turn=17 side=1 attacker='P713' defender='P668' move='지진' defender_hp=51 move_id=89
+Action turn=17 side=0 attacker='P668' defender='P713' move='다이스틸' defender_hp=97 attacker_hp=51 move_id=774
+WeatherDamage turn=17 side=0 pokemon='P668' hp=45 fainted=False weather='sandstorm'
+WeatherEnd turn=17 weather='sandstorm'
+Action turn=18 side=1 attacker='P713' defender='P668' move='지진' defender_hp=0 knockout=True attacker_hp=97 move_id=89
+SendOut turn=18 side=0 pokemon='P955' member=5
+Action turn=19 side=0 attacker='P955' defender='P713' move='문어굳히기' defender_hp=97 effect='octolock' move_id=753
+Action turn=19 side=1 attacker='P713' defender='P955' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=97 move_id=89
+result winner=1 turns=19 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 97, None, None, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, None))
+won=False carry=null body=6721b6c2a62204f082164f30428c5613042e51c4c984570fc0b0a16c2cce4db0
 ## kalos-elite-3 party 1 carried null
 Action turn=1 side=1 attacker='P687' defender='P364' move='속임수' multiplier=2.0 defender_hp=55 move_id=492
 Action turn=1 side=0 attacker='P364' defender='P687' move='뿔드릴' missed=True attacker_hp=55 move_id=32
@@ -1413,7 +1423,7 @@ result winner=1 turns=24 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 14, None, None
 won=False carry=null body=964e3e6b2123241bd8938001ac8519aaa0fe06ef901defa7cc7f4be27061eb2d
 ## kalos-elite-4 party 1 carried null
 Action turn=1 side=1 attacker='P709' defender='P364' move='섀도클로' multiplier=2.0 defender_hp=50 attacker_hp=90 attacker_item='life-orb' move_id=421
-Action turn=1 side=0 attacker='P364' defender='P709' move='뿔드릴' multiplier=0.5 changes=(Change(side=1, pokemon='P709', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=50 move_id=32
+Action turn=1 side=0 attacker='P364' defender='P709' move='뿔드릴' changes=(Change(side=1, pokemon='P709', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=50 move_id=32
 SendOut turn=1 side=1 pokemon='P685' member=1
 Action turn=2 side=1 attacker='P685' defender='P364' move='화염방사' multiplier=2.0 defender_hp=2 move_id=53
 Action turn=2 side=0 attacker='P364' defender='P685' move='뿔드릴' missed=True attacker_hp=2 move_id=32
@@ -1470,7 +1480,7 @@ Action turn=19 side=1 attacker='P693' defender='P955' move='파도타기' multip
 Action turn=20 side=0 attacker='P955' defender='P693' move='문어굳히기' attacker_hp=2 effect='octolock' move_id=753
 Action turn=20 side=1 attacker='P693' defender='P955' move='파도타기' multiplier=2.0 defender_hp=0 knockout=True move_id=57
 result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 100)) statuses=((None, 'poison', None, None, None, None), (None, 'sleep', None, None, None, None))
-won=False carry=null body=2c2e22f7f5b3b4f8b81f4c75868aaaf4f4be2675fde8b06cf91223fb9c575987
+won=False carry=null body=dd9a3bd19b3b860973f54fb760ba6b96ad5ba8a14b3b748ace8600831678b3b4
 ## kalos-champion party 1 carried null
 MegaEvolution turn=1 side=1 pokemon='P701' ability='비비드바디' form_id=10300
 Action turn=1 side=1 attacker='P701' defender='P364' move='브레이브버드' multiplier=2.0 recoil=True defender_hp=18 attacker_hp=74 move_id=413
@@ -1530,13 +1540,13 @@ Action turn=20 side=1 attacker='P700' defender='P668' move='문포스' defender_
 SendOut turn=20 side=0 pokemon='P955' member=5
 Action turn=21 side=0 attacker='P955' defender='P700' move='다크엔드' defender_hp=0 knockout=True move_id=10007
 SendOut turn=21 side=1 pokemon='P697' member=5
-Action turn=22 side=0 attacker='P955' defender='P697' move='문어굳히기' effect='octolock' move_id=753
-Action turn=22 side=1 attacker='P697' defender='P955' move='지진' multiplier=2.0 defender_hp=33 move_id=89
-VolatileTick turn=22 side=1 pokemon='P697' kind='octolock'
-Action turn=23 side=0 attacker='P955' defender='P697' move='물대포' multiplier=0.5 defender_hp=93 attacker_hp=33 move_id=55
-Action turn=23 side=1 attacker='P697' defender='P955' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=93 move_id=89
-result winner=1 turns=23 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 93, None)) statuses=((None, None, None, None, None, None), ('sleep', None, None, None, None, None, None))
-won=False carry=null body=4f579a6309e868b337d8beb5d32a7108e825977df752a9e4ceda8a38dc77c8e4
+Action turn=22 side=0 attacker='P955' defender='P697' move='물대포' multiplier=0.5 defender_hp=96 move_id=55
+Action turn=22 side=1 attacker='P697' defender='P955' move='지진' multiplier=2.0 defender_hp=22 attacker_hp=96 move_id=89
+ItemHeal turn=22 side=0 pokemon='P955' item='wiki-berry' hp=56
+Action turn=23 side=0 attacker='P955' defender='P697' move='물대포' multiplier=0.5 defender_hp=91 attacker_hp=56 move_id=55
+Action turn=23 side=1 attacker='P697' defender='P955' move='지진' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=91 move_id=89
+result winner=1 turns=23 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 91, None)) statuses=((None, None, None, None, None, None), ('sleep', None, None, None, None, None, None))
+won=False carry=null body=522b860dba73d10ff00f22451b21ccc48d6b8843daa7daa2c2bd0493d6bc0af3
 ## kalos-hideout-1 party 1 carried null
 Action turn=1 side=1 attacker='P666' defender='P364' move='폭풍' multiplier=2.0 changes=(Change(side=0, pokemon='P364', kind='confusion', stages=0),) defender_hp=66 move_id=542
 Action turn=1 side=0 attacker='P364' defender='P666' move='' blocked='confusion' attacker_hp=59
