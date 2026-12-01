@@ -13,6 +13,7 @@ from test_battle import mon
 from ypoke import battle
 from ypoke.battle import _Arena, _Team
 from ypoke.effects import REGISTRY
+from ypoke.effects.callers import transform
 
 PROTECT, QUICK_GUARD, CRAFTY_SHIELD, ENDURE = data_move(182), data_move(501), data_move(578), data_move(203)
 SUBSTITUTE, SHED_TAIL, DARK_VOID, COPYCAT = data_move(164), data_move(880), data_move(464), data_move(383)
@@ -22,6 +23,8 @@ HYPERSPACE_HOLE, HYPERSPACE_FURY = attack(593), attack(621)
 LIFTERS = (FEINT, PHANTOM_FORCE, SHADOW_FORCE, HYPERSPACE_HOLE, HYPERSPACE_FURY)
 CHARGED = (PHANTOM_FORCE, SHADOW_FORCE)
 DARKRAI, HOOPA_UNBOUND = 491, 10086
+AURA_WHEEL = attack(783)
+MORPEKO, MORPEKO_HANGRY, PIKACHU, DITTO = 877, 10187, 25, 132
 
 
 def facing(user_id=None, foe_types=("psychic",), foe_ability=None):
@@ -185,3 +188,23 @@ def test_a_called_dark_void_fails_from_another_pokemon(user_id, slept):
     arena.last_move = DARK_VOID
     used = resolve(user, foe, COPYCAT, arena, seed=seed)
     assert (used.via, foe.status == "sleep") == (COPYCAT.name, slept)
+
+
+@pytest.mark.parametrize(("user_id", "fails"), [(MORPEKO, False), (MORPEKO_HANGRY, False), (PIKACHU, True), (None, True)])
+def test_only_morpeko_can_use_aura_wheel(user_id, fails):
+    user, foe, arena = facing(user_id, ("normal",))
+    used = resolve(user, foe, AURA_WHEEL, arena)
+    assert (used.failed, foe.hp < foe.max_hp) == (fails, not fails)
+
+
+@pytest.mark.parametrize(("user_id", "copied_id", "move", "works"), [
+    (DITTO, DARKRAI, DARK_VOID, True), (DARKRAI, PIKACHU, DARK_VOID, False),
+    (DITTO, HOOPA_UNBOUND, HYPERSPACE_FURY, True), (HOOPA_UNBOUND, PIKACHU, HYPERSPACE_FURY, False),
+    (DITTO, MORPEKO, AURA_WHEEL, True), (MORPEKO, PIKACHU, AURA_WHEEL, False),
+])
+def test_a_signature_move_goes_by_the_species_a_transformed_user_copied(user_id, copied_id, move, works):
+    user, foe, arena = facing(user_id, ("normal",))
+    copied = put(replace(mon("복사", ("normal",)), pokemon_id=copied_id), arena, 1)
+    transform(user, copied)
+    seed = first_seed(lambda seed: not dark_void(DARKRAI, seed)[0].missed)
+    assert resolve(user, foe, move, arena, seed=seed).failed is not works

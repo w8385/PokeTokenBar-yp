@@ -13,8 +13,8 @@ STREAK_ODDS = 3
 SUBSTITUTE_SHARE = 4
 SPIKY_SHARE = 8
 ENDURE_PAYOFF = frozenset({175, 179, 283})
-# Move id → the PokéAPI variety id of the only Pokémon that can use it (Hyperspace Fury needs Hoopa Unbound).
-OWN_USER = {464: 491, 621: 10086}
+# Move id → the PokéAPI variety ids of the only Pokémon that can use it (Hyperspace Fury needs Hoopa Unbound).
+OWN_USER = {464: frozenset({491}), 621: frozenset({10086}), 783: frozenset({877, 10187})}
 TICKING_STATUSES = ("poison", "toxic", "burn")
 TICKING_STATES = ("leech-seed", "perish-song", "curse", "nightmare", "octolock", "salt-cure")
 
@@ -276,7 +276,7 @@ def bypasses(move, user) -> bool:
 class BreaksGuard(Handler):
     """Passes the Protect family and Quick Guard. With `args.lifts` a hit also takes the target's guard down (Feint)
     and ends its guard streak, and with `args.substitute` the move passes a Substitute too (Hyperspace Hole). A move in
-    `OWN_USER` fails from any other Pokémon but a transformed one."""
+    `OWN_USER` fails from any other Pokémon."""
 
     by_id = True
 
@@ -298,11 +298,6 @@ class BreaksGuard(Handler):
             del target.volatiles[name]
         target.memory["guard"] = (target.memory.get("guard", (None, 0))[0], 0)
         return (battle.Change(target.side, target.combatant.name, "guard-lifted"),)
-
-
-def own_user(move, user) -> bool:
-    owner = OWN_USER.get(move.id)
-    return owner is None or user.combatant.pokemon_id == owner or "transform" in user.volatiles
 
 
 @register("moves", "shed-tail")
@@ -340,6 +335,6 @@ def shed_cost(user) -> int:
 
 
 def own_user(move, user) -> bool:
-    """A move in `OWN_USER` works only from its Pokémon or one transformed (Dark Void from Darkrai)."""
-    owner = OWN_USER.get(move.id)
-    return owner is None or user.combatant.pokemon_id == owner or "transform" in user.volatiles
+    """A move in `OWN_USER` works only from its Pokémon, judged by the species a transformed user copied."""
+    owners = OWN_USER.get(move.id)
+    return owners is None or user.volatiles.get("transform", user.combatant.pokemon_id) in owners
