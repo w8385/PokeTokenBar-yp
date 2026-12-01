@@ -120,6 +120,7 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
             if fighters[side].hp == 0 or fighters[1 - side].hp == 0:
                 continue
             fighters[side].fresh = False
+            choices = _overridden(fighters[side], choices, side)
             action = _act(turn, side, fighters, choices[side], weather, rng, arena)
             fighters[side].acted = True
             fighters[side].flopped = bool(action.move) and (action.missed or action.failed or action.multiplier == 0)
@@ -495,6 +496,16 @@ def _moves_last(fighter: _Fighter, choice: int | None) -> bool:
 def _move_priority(fighter: _Fighter, move: Move) -> int:
     return (move.priority + hooks.ability(fighter, "modify_priority", move, fighter, default=0)
             + hooks.move(move, "modify_priority", fighter, default=0))
+
+
+def _overridden(fighter: _Fighter, choices: tuple[int | None, int | None], side: int) -> tuple[int | None, int | None]:
+    """A state that landed after the turn's choices forces its holder's move as it acts (Encore before the target
+    moved), keeping the turn order; Struggle stays Struggle."""
+    forced = next(iter(_field(fighter, "forces_move", fighter)), None)
+    if choices[side] is None or forced is None or forced == choices[side]:
+        return choices
+    fighter.choice = forced
+    return (forced, choices[1]) if side == 0 else (choices[0], forced)
 
 
 def _quick_claws(turn: int, fighters: tuple[_Fighter, _Fighter], choices: tuple[int | None, int | None],
