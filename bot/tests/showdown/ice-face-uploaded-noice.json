@@ -1,0 +1,72 @@
+{
+  "showdown": "5b88c476113d51a939bddbcd00b5cd182a5d8058",
+  "scenario": {
+    "name": "ice-face-uploaded-noice",
+    "attacker": {"species": "Snorlax", "move": "tackle"},
+    "defender": {"species": "Eiscue-Noice", "id": 10185, "ability": "ice-face"}
+  },
+  "pokemon": [
+    {
+      "name": "Snorlax",
+      "types": ["normal"],
+      "weight": 4600,
+      "base": [160, 110, 65, 65, 110, 30],
+      "forms": []
+    },
+    {
+      "name": "Eiscue-Noice",
+      "types": ["ice"],
+      "weight": 890,
+      "base": [75, 80, 70, 65, 50, 130],
+      "forms": [
+        {
+          "kind": "noice",
+          "types": ["ice"],
+          "weight": 890,
+          "base": [75, 80, 70, 65, 50, 130]
+        },
+        {
+          "kind": "ice-face",
+          "types": ["ice"],
+          "weight": 890,
+          "base": [75, 80, 110, 65, 90, 50]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {"side": 1, "kind": "crit"},
+    {"side": 1, "kind": "hp", "sign": -1, "from": null}
+  ],
+  "end": {
+    "sides": [
+      {
+        "hp": 0,
+        "fainted": false,
+        "item": null,
+        "status": null,
+        "boosts": {},
+        "volatiles": [],
+        "ability": null,
+        "types": ["normal"],
+        "form": "base"
+      },
+      {
+        "hp": -1,
+        "fainted": false,
+        "item": null,
+        "status": null,
+        "boosts": {},
+        "volatiles": [],
+        "ability": "ice-face",
+        "types": ["ice"],
+        "form": "noice"
+      }
+    ],
+    "hazards": [
+      {},
+      {}
+    ],
+    "terrain": null
+  }
+}

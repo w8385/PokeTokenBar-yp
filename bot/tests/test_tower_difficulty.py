@@ -13,9 +13,10 @@ from tools import tower_balance
 from ypoke import abilities, foe_moves, pokeapi
 from ypoke.upload_server import validate_members
 
+FIRST_VARIETY = 10001
 LEARNSETS_TABLE = json.loads(Path(__file__).with_name("tower_learnsets.json").read_text())
 FORM_SPECIES = {form_id: species for forms in abilities.FORMS.values() for species, kinds in forms.items()
-                for form_id in kinds.values() if form_id is not None}
+                for form_id in kinds.values() if form_id is not None and species < FIRST_VARIETY}
 PARTY = "ref-pseudo"
 BANDS = {
     "set1-2": ((range(1, 20), range(4)), 0.85, 1.0),

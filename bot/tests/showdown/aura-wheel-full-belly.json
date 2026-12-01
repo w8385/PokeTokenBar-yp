@@ -1,0 +1,73 @@
+{
+  "showdown": "5b88c476113d51a939bddbcd00b5cd182a5d8058",
+  "scenario": {
+    "name": "aura-wheel-full-belly",
+    "residual": true,
+    "attacker": {"species": "Morpeko", "id": 877, "ability": "hunger-switch", "move": "aura-wheel"},
+    "defender": {"species": "Gastrodon"}
+  },
+  "pokemon": [
+    {
+      "name": "Morpeko",
+      "types": ["electric", "dark"],
+      "weight": 30,
+      "base": [58, 95, 58, 70, 58, 97],
+      "forms": [
+        {
+          "kind": "hangry",
+          "types": ["electric", "dark"],
+          "weight": 30,
+          "base": [58, 95, 58, 70, 58, 97]
+        },
+        {
+          "kind": "base",
+          "types": ["electric", "dark"],
+          "weight": 30,
+          "base": [58, 95, 58, 70, 58, 97]
+        }
+      ]
+    },
+    {
+      "name": "Gastrodon",
+      "types": ["water", "ground"],
+      "weight": 299,
+      "base": [111, 83, 68, 92, 82, 39],
+      "forms": []
+    }
+  ],
+  "events": [
+    {"side": 1, "kind": "immune"},
+    {"side": 0, "kind": "forme", "species": "Morpeko-Hangry"}
+  ],
+  "end": {
+    "sides": [
+      {
+        "hp": 0,
+        "fainted": false,
+        "item": null,
+        "status": null,
+        "boosts": {},
+        "volatiles": [],
+        "ability": "hunger-switch",
+        "types": ["electric", "dark"],
+        "form": "hangry"
+      },
+      {
+        "hp": 0,
+        "fainted": false,
+        "item": null,
+        "status": null,
+        "boosts": {},
+        "volatiles": [],
+        "ability": null,
+        "types": ["water", "ground"],
+        "form": "base"
+      }
+    ],
+    "hazards": [
+      {},
+      {}
+    ],
+    "terrain": null
+  }
+}

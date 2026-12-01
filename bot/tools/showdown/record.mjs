@@ -19,7 +19,25 @@ const DOLL_HP = {intact: 10000, fragile: 1};
 const STATUS = {brn: 'burn', par: 'paralysis', psn: 'poison', tox: 'toxic', slp: 'sleep', frz: 'freeze'};
 const STAT = {atk: 'attack', def: 'defense', spa: 'special_attack', spd: 'special_defense', spe: 'speed',
   accuracy: 'accuracy', evasion: 'evasion'};
-const FORMS = {disguise: ['busted', 'Busted'], 'ice-face': ['noice', 'Noice']};
+// ability -> the bot's form kind -> the Showdown species whose stats that form has
+const FORMS = {
+  disguise: {busted: 'Mimikyu-Busted'},
+  'ice-face': {noice: 'Eiscue-Noice', 'ice-face': 'Eiscue'},
+  'zen-mode': {zen: 'Darmanitan-Zen', base: 'Darmanitan'},
+  'hunger-switch': {hangry: 'Morpeko-Hangry', base: 'Morpeko'},
+  'shields-down': {core: 'Minior', base: 'Minior-Meteor'},
+  forecast: {sunny: 'Castform-Sunny', rainy: 'Castform-Rainy', snowy: 'Castform-Snowy', base: 'Castform'},
+};
+// ability -> the species a Pokémon shows -> the form kind recorded for it ('*': any other species)
+const FORME_KINDS = {
+  disguise: {'Mimikyu-Busted': 'busted'},
+  'ice-face': {'Eiscue-Noice': 'noice'},
+  'zen-mode': {'Darmanitan-Zen': 'zen'},
+  'hunger-switch': {'Morpeko-Hangry': 'hangry'},
+  'shields-down': {'Minior-Meteor': 'base', '*': 'core'},
+  forecast: {'Castform-Sunny': 'sunny', 'Castform-Rainy': 'rainy', 'Castform-Snowy': 'snowy'},
+};
+const WEATHER = {snow: 'snowscape', rain: 'raindance', sun: 'sunnyday'};
 const VOLATILES = {substitute: 'substitute', leechseed: 'leech-seed'};
 
 const id = slug => slug.replace(/-/g, '');
@@ -66,6 +84,10 @@ function run(scenario) {
   battle.clearActiveMove();
   battle.resolveFaints({checkWin: false});
   battle.eachEvent('Update');
+  if (scenario.residual) {
+    battle.fieldEvent('Residual');
+    battle.eachEvent('Update');
+  }
   return {
     showdown: COMMIT,
     scenario,
@@ -107,12 +129,16 @@ function setUp(battle, scenario, mons) {
     }
   });
   if (scenario.terrain) battle.field.setTerrain(id(scenario.terrain), 'debug');
+  if (scenario.weather) {
+    battle.field.setWeather(WEATHER[scenario.weather] ?? id(scenario.weather), 'debug');
+    battle.eachEvent('Update');
+  }
 }
 
 function dexEntry(spec) {
   const species = Dex.species.get(spec.species);
-  const form = FORMS[spec.ability];
-  const forms = form ? [{kind: form[0], ...dexStats(Dex.species.get(`${species.baseSpecies}-${form[1]}`))}] : [];
+  const forms = Object.entries(FORMS[spec.ability] ?? {}).map(
+    ([kind, name]) => ({kind, ...dexStats(Dex.species.get(name))}));
   return {name: species.name, ...dexStats(species), forms};
 }
 
@@ -125,14 +151,14 @@ function dexStats(species) {
 function state(mon, startHp, spec) {
   const boosts = Object.fromEntries(Object.entries(mon.boosts).filter(([, stages]) => stages).map(
     ([stat, stages]) => [STAT[stat], stages]));
-  const form = FORMS[spec.ability];
+  const kinds = FORME_KINDS[spec.ability] ?? {};
   return {
     hp: Math.sign(mon.hp - startHp), fainted: mon.hp === 0, item: mon.item ? slugOf(mon.getItem().name) : null,
     status: STATUS[mon.status] ?? null, boosts,
     volatiles: Object.keys(mon.volatiles).filter(key => VOLATILES[key]).map(key => VOLATILES[key]).sort(),
     ability: mon.volatiles.gastroacid || mon.ability === 'noability' ? null : slugOf(mon.getAbility().name),
     types: mon.getTypes().map(type => type.toLowerCase()),
-    form: form && mon.species.forme === form[1] ? form[0] : 'base',
+    form: kinds[mon.species.name] ?? kinds['*'] ?? 'base',
   };
 }
 

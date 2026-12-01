@@ -8,10 +8,12 @@ from ypoke import abilities, battle, battle_data
 from ypoke.effects import Handler, elsewhere, register
 from ypoke.effects.ability_contact import _afflicted
 from ypoke.effects.changers import reshape
+from ypoke.effects.stats import arg
 from ypoke.effects.two_turn import RELEASED
 
 FORM = "form"
 BASE = "base"
+HANGRY = "hangry"
 MIMICRY = "mimicry"
 PIROUETTE = "pirouette"
 ITEM_TYPES = battle_data.args("moves", "item-type", "types")
@@ -43,15 +45,26 @@ def _schooled(fighter):
 
 
 def _turned(fighter, kind: str):
-    """The `FormShift` into the species' form `kind` (BASE: the form it entered in) until it leaves, or None when it is
-    in that form already or its species has none."""
-    if fighter.memory.get(FORM, BASE) == kind:
+    """The `FormShift` into the species' form `kind` until it leaves, or None when it is in that form already or its
+    species has none. BASE is the species' own form, or the form it entered in when that is the species' own."""
+    if _kind(fighter) == kind:
         return None
-    form = None if kind == BASE else _form(fighter, kind)
+    form = _form(fighter, kind)
     if kind != BASE and form is None:
         return None
     fighter.memory[FORM] = kind
     return battle._take_form(fighter, form)
+
+
+def _kind(fighter) -> str:
+    """The form kind the fighter is in: the one it last took, else the one it entered in (Zen Darmanitan uploaded as
+    such enters in its "zen" form)."""
+    if FORM in fighter.memory:
+        return fighter.memory[FORM]
+    entered = (fighter.entered_as or fighter.combatant).pokemon_id
+    if entered is None:
+        return BASE
+    return next((form.kind for form in fighter.combatant.forms if form.form_id == entered and form.kind != BASE), BASE)
 
 
 def _form(fighter, kind: str):
@@ -80,8 +93,7 @@ class ShieldsDown(Handler):
         return _shielded(fighter)
 
     def blocks_ailment(self, name, ailment, holder):
-        return (bool(holder.combatant.forms) and holder.memory.get(FORM, BASE) == BASE
-                and ailment in abilities.MAJOR_AILMENTS)
+        return bool(holder.combatant.forms) and _kind(holder) == BASE and ailment in abilities.MAJOR_AILMENTS
 
 
 def _shielded(fighter):
@@ -122,21 +134,27 @@ def _act(name, holder, changes=(), **details):
 
 @register("abilities", "ice-face")
 class IceFace(Handler):
-    """The ice on the holder's head takes the first physical hit; snow freezes a new one."""
+    """The ice on the holder's head takes the first physical hit; snow freezes a new one, also on an Eiscue that
+    entered without it."""
 
     def takes_hit(self, name, damage, attacker, defender, move):
         form = _form(defender, "noice")
-        if form is None or not move.physical or name in defender.once:
+        if form is None or not move.physical or _wearing(defender, form):
             return False
-        defender.once.add(name)
         battle._announce(defender, battle._take_form(defender, form, lasting=True))
         return True
 
     def on_update(self, name, fighter, side, turn):
-        if name not in fighter.once or not abilities.in_weather(battle._weather_of(fighter), "snow"):
+        ice = _form(fighter, "ice-face")
+        if (ice is None or not _wearing(fighter, _form(fighter, "noice"))
+                or not abilities.in_weather(battle._weather_of(fighter), "snow")):
             return None
-        fighter.once.discard(name)
-        return battle._take_form(fighter, _form(fighter, "ice-face"), lasting=True)
+        return battle._take_form(fighter, ice, lasting=True)
+
+
+def _wearing(fighter, form) -> bool:
+    """A lasting form (Ice Face) shows in the fighter's base stats, not in `memory`, which leaving clears."""
+    return fighter.combatant.base == form.base
 
 
 @register("abilities", "gulp-missile")
@@ -172,16 +190,22 @@ class GulpMissile(Handler):
 
 @register("abilities", "hunger-switch")
 class HungerSwitch(Handler):
-    """Each turn's end flips the holder between its own form and Hangry Mode, where Aura Wheel turns Dark."""
+    """Each turn's end flips the holder between Full Belly and Hangry Mode."""
 
     def end_of_turn(self, name, fighter, side, turn, rng):
-        hangry = fighter.memory.get(FORM, BASE) == BASE
-        shift = _turned(fighter, "hangry" if hangry else BASE)
-        if shift is not None:
-            fighter.combatant = replace(fighter.combatant, moves=tuple(
-                replace(known, type=abilities.HUNGER_TYPE[name]) if hangry and known.id == abilities.HUNGER_MOVE[name]
-                else known for known in fighter.entered_as.moves))
-        return shift
+        return _turned(fighter, HANGRY if _kind(fighter) == BASE else BASE)
+
+
+@register("moves", "form-type")
+class FormType(Handler):
+    """Aura Wheel takes `args.type` while its user is in its `args.form` (Hangry Mode)."""
+
+    by_id = True
+
+    def modify_type(self, move, weather, user):
+        if user is None or _kind(user) != arg(move, "form"):
+            return move
+        return replace(move, type=arg(move, "type"))
 
 
 @register("abilities", "forecast")
@@ -248,7 +272,8 @@ class ColorChange(Handler):
 
     def after_move_secondary(self, name, hit):
         holder, kind = hit.target, hit.move.type
-        if holder.hp == 0 or hit.on_substitute or not kind or kind in holder.combatant.types:
+        if (holder.hp == 0 or hit.on_substitute or not kind or kind == battle.STELLAR_TYPE
+                or kind in holder.combatant.types):
             return None
         reshape(holder, types=(kind,))
         return _act(name, holder, effect="retype", detail=kind)
@@ -307,6 +332,42 @@ class RelicSong(Handler):
         if result.reached and user.hp > 0:
             battle._announce(user, _turned(user, BASE if user.memory.get(FORM, BASE) == PIROUETTE else PIROUETTE))
         return ()
+
+
+@register("moves", "bond-shuriken")
+class BondShuriken(Handler):
+    """Ash-Greninja (`args.form`) with Battle Bond throws Water Shuriken `args.hits` times at `args.power`."""
+
+    by_id = True
+
+    def hit_count(self, move, user):
+        return arg(move, "hits") if _ashen(move, user) else None
+
+    def base_power(self, move, power, scene):
+        return arg(move, "power") if _ashen(move, scene.user) else power
+
+
+def _ashen(move, user) -> bool:
+    return (user is not None and user.ability == "battle-bond"
+            and (user.entered_as or user.combatant).pokemon_id == arg(move, "form"))
+
+
+@register("moves", "tera-starstorm")
+class TeraStarstorm(Handler):
+    """From Terapagos' Stellar form (`args.form`) it is a Stellar move: neutral on every type, and physical when the
+    user's Attack beats its Special Attack (stages count, items and abilities do not)."""
+
+    by_id = True
+
+    def modify_type(self, move, weather, user):
+        if user is None or user.form_id != arg(move, "form"):
+            return move
+        return replace(move, type=arg(move, "type"), physical=_staged(user, "attack") > _staged(user, "special_attack"))
+
+
+def _staged(fighter, key: str) -> float:
+    stage = fighter.stages[key]
+    return fighter.stats[key] * ((2 + stage) / 2 if stage >= 0 else 2 / (2 - stage))
 
 
 elsewhere("abilities", "combatants and battle._enter_forms: Terapagos enters in its Terastal form", "tera-shift")

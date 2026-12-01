@@ -1,0 +1,72 @@
+{
+  "showdown": "5b88c476113d51a939bddbcd00b5cd182a5d8058",
+  "scenario": {
+    "name": "zen-mode-full",
+    "residual": true,
+    "attacker": {"species": "Darmanitan", "id": 555, "ability": "zen-mode", "move": "swords-dance"},
+    "defender": {"species": "Snorlax"}
+  },
+  "pokemon": [
+    {
+      "name": "Darmanitan",
+      "types": ["fire"],
+      "weight": 929,
+      "base": [105, 140, 55, 30, 55, 95],
+      "forms": [
+        {
+          "kind": "zen",
+          "types": ["fire", "psychic"],
+          "weight": 929,
+          "base": [105, 30, 105, 140, 105, 55]
+        },
+        {
+          "kind": "base",
+          "types": ["fire"],
+          "weight": 929,
+          "base": [105, 140, 55, 30, 55, 95]
+        }
+      ]
+    },
+    {
+      "name": "Snorlax",
+      "types": ["normal"],
+      "weight": 4600,
+      "base": [160, 110, 65, 65, 110, 30],
+      "forms": []
+    }
+  ],
+  "events": [
+    {"side": 0, "kind": "boost", "stat": "attack", "stages": 2, "from": null}
+  ],
+  "end": {
+    "sides": [
+      {
+        "hp": 0,
+        "fainted": false,
+        "item": null,
+        "status": null,
+        "boosts": {"attack": 2},
+        "volatiles": [],
+        "ability": "zen-mode",
+        "types": ["fire"],
+        "form": "base"
+      },
+      {
+        "hp": 0,
+        "fainted": false,
+        "item": null,
+        "status": null,
+        "boosts": {},
+        "volatiles": [],
+        "ability": null,
+        "types": ["normal"],
+        "form": "base"
+      }
+    ],
+    "hazards": [
+      {},
+      {}
+    ],
+    "terrain": null
+  }
+}

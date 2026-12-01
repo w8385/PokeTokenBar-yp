@@ -61,7 +61,7 @@ ID_KEYS = frozenset({
       "power-by-speed-ratio", "gyro-ball", "trump-card", "punishment", "spit-up", "hidden-power", "magnitude",
       "present", "fickle-beam", "fury-cutter", "echoed-voice", "assurance", "fusion", "beat-up"),
     *("charge-turn", "semi-invulnerable", "sky-drop", "reaches-hidden", "recharge"),
-    "relic-song",
+    "relic-song", "form-type", "bond-shuriken", "tera-starstorm",
     *("rampage", "uproar", "rollout", "bide", "rage", "binding"),
     *("first-turn", "foe-attacking", "focus-punch", "shell-trap", "beak-blast", "last-resort", "belch", "shares-type",
       "target-item", "target-asleep", "user-asleep", "no-repeat", "glaive-rush"),

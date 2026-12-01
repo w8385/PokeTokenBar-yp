@@ -2,9 +2,11 @@
 // the defender done moving this turn; nothing else acts and the turn does not end.
 // Slugs are the bot's (PokéAPI); Showdown ids are the same slugs without hyphens.
 // Side keys: species, ability (default none), item, move, hp ('full' | 'half' | 1), substitute ('intact' |
-// 'fragile', a doll that breaks on the first hit), seeded (Leech Seed on it).
-// Scenario keys: hazards ([side 0, side 1] maps of hazard slug to layers), terrain, chance (every random chance
-// lands when true, none when false; certain events stay certain).
+// 'fragile', a doll that breaks on the first hit), seeded (Leech Seed on it), id (the bot's `/pokemon` id, so its
+// ability forms come from the bot's table), form_id (the bot's battle form, Terapagos' Stellar form).
+// Scenario keys: hazards ([side 0, side 1] maps of hazard slug to layers), terrain, weather, chance (every random
+// chance lands when true, none when false; certain events stay certain), residual (the turn then ends).
+// Both Pokémon enter first, at full HP, so an entry ability acts before `hp` is set.
 
 const FOE = {species: 'Snorlax'};
 const MIMIKYU = {species: 'Mimikyu', ability: 'disguise'};
@@ -12,6 +14,15 @@ const EISCUE = {species: 'Eiscue', ability: 'ice-face'};
 const DOLL = {...FOE, substitute: 'intact'};
 const SHEER_FORCE = {species: 'Snorlax', ability: 'sheer-force'};
 const HAZARDS_ON_USER = [{'stealth-rock': 1, spikes: 1}, {}];
+const ZEN = {species: 'Darmanitan', id: 555, ability: 'zen-mode', move: 'swords-dance'};
+const ZEN_UPLOADED = {...ZEN, species: 'Darmanitan-Zen', id: 10017};
+const MINIOR_RED = {species: 'Minior', id: 10136, ability: 'shields-down', move: 'swords-dance'};
+const MINIOR_BLUE = {...MINIOR_RED, species: 'Minior-Blue', id: 10140};
+const NOICE = {species: 'Eiscue-Noice', id: 10185, ability: 'ice-face'};
+const MORPEKO = {species: 'Morpeko', id: 877, ability: 'hunger-switch'};
+const HANGRY = {...MORPEKO, species: 'Morpeko-Hangry', id: 10187};
+const GROUND = {species: 'Gastrodon'};
+const SUNNY_CASTFORM = {species: 'Castform-Sunny', id: 10013, ability: 'forecast'};
 
 export const SCENARIOS = [
   {name: 'tackle', attacker: {species: 'Snorlax', move: 'tackle'}, defender: FOE},
@@ -106,4 +117,26 @@ export const SCENARIOS = [
     defender: FOE},
   {name: 'blunder-policy-type-immune', chance: false,
     attacker: {species: 'Snorlax', item: 'blunder-policy', move: 'focus-blast'}, defender: {species: 'Gengar'}},
+
+  {name: 'zen-mode-half', residual: true, attacker: {...ZEN, hp: 'half'}, defender: FOE},
+  {name: 'zen-mode-full', residual: true, attacker: ZEN, defender: FOE},
+  {name: 'zen-mode-uploaded-zen', residual: true, attacker: ZEN_UPLOADED, defender: FOE},
+  {name: 'zen-mode-uploaded-zen-half', residual: true, attacker: {...ZEN_UPLOADED, hp: 'half'}, defender: FOE},
+  {name: 'shields-down-toxic', attacker: {species: 'Snorlax', move: 'toxic'}, defender: MINIOR_BLUE},
+  {name: 'shields-down-toxic-no-ability', attacker: {species: 'Snorlax', move: 'toxic'},
+    defender: {...MINIOR_BLUE, ability: undefined}},
+  {name: 'shields-down-half', residual: true, attacker: {...MINIOR_BLUE, hp: 'half'}, defender: FOE},
+  {name: 'shields-down-full', residual: true, attacker: MINIOR_RED, defender: FOE},
+  {name: 'ice-face-uploaded-noice-snow', weather: 'snow', attacker: {species: 'Snorlax', move: 'tackle'},
+    defender: NOICE},
+  {name: 'ice-face-uploaded-noice', attacker: {species: 'Snorlax', move: 'tackle'}, defender: NOICE},
+  {name: 'aura-wheel-uploaded-hangry', residual: true, attacker: {...HANGRY, move: 'aura-wheel'}, defender: GROUND},
+  {name: 'aura-wheel-full-belly', residual: true, attacker: {...MORPEKO, move: 'aura-wheel'}, defender: GROUND},
+  {name: 'tera-starstorm-stellar', attacker: {species: 'Terapagos-Stellar', form_id: 10277, move: 'tera-starstorm'},
+    defender: {species: 'Gengar'}},
+  {name: 'forecast-uploaded-sunny', attacker: {species: 'Snorlax', move: 'tackle'}, defender: SUNNY_CASTFORM},
+  {name: 'forecast-uploaded-sunny-rain', weather: 'rain', attacker: {species: 'Snorlax', move: 'tackle'},
+    defender: SUNNY_CASTFORM},
+  {name: 'tera-starstorm-terastal', attacker: {species: 'Terapagos-Terastal', move: 'tera-starstorm'},
+    defender: {species: 'Gengar'}},
 ];
