@@ -452,7 +452,7 @@ To check an action the way the app will, members carry these hints:
 | `ability_slot` | int `1..3`, the individual's ability slot |
 | `ability_hidden` | `true` when it has its hidden ability |
 | `egg_moves` | `true` when the species has attacking egg moves, so a Mirror Herb does something |
-| `form_tool` | inventory key of the item that switches this species' forms (`revealGlass`, `dnaSplicers`, `reinsOfUnity`); the fields below come with it |
+| `form_tool` | inventory key of the item that switches this species' forms (`revealGlass`, `dnaSplicers`, `reinsOfUnity`, `prisonBottle`); the fields below come with it |
 | `form` | its current form (`incarnate`) |
 | `own_ability` | its own ability, which a form without a fixed one uses |
 | `forms` | up to 8 `{"form", "pokemon_id", "ability"}`; `ability` is the form's fixed ability, null for its own. A form with a fixed ability takes no Capsule or Patch |
