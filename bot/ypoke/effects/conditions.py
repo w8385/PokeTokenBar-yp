@@ -6,6 +6,7 @@ from ypoke import abilities, battle
 from ypoke.effects import hooks, register
 from ypoke.effects.healing import cure
 from ypoke.effects.moves import StatusMove
+from ypoke.effects.protection import own_user
 from ypoke.effects.stats import arg, guarded, shift_all, useful
 from ypoke.move_effects import POWDER_MOVES
 
@@ -16,14 +17,19 @@ THREAD_DROP = (("speed", -1),)
 @register("moves", "inflict")
 class Inflict(StatusMove):
     """Fails on a foe that has a status (or confusion, for a confusing move) already, one its type, a state or its
-    ability guards, and a Grass type when the move is a powder."""
+    ability guards, and a Grass type when the move is a powder. A signature move fails from any other user (Dark
+    Void), but works when a foe bounces it back."""
 
     hits_foe = True
 
     def wanted(self, move, team, foes, side, arena, weather):
         user, foe = team.active, foes.active
         ailment = arg(move, "ailment")
-        return reaches(move, user, foe) and lands(move, ailment, user, foe) and hurts(ailment, user, foe, weather)
+        return (own_user(move, user) and reaches(move, user, foe) and lands(move, ailment, user, foe)
+                and hurts(ailment, user, foe, weather))
+
+    def fails(self, move, user, target):
+        return not own_user(move, user)
 
     def never_misses(self, move, user):
         return arg(move, "sure_for") in user.combatant.types

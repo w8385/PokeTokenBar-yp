@@ -1823,47 +1823,48 @@ Action turn=3 side=0 attacker='P484' defender='P384' move='타키온커터' mult
 Action turn=4 side=1 attacker='P384' defender='P484' move='화룡점정' multiplier=2.0 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=37 move_id=620
 SendOut turn=4 side=0 pokemon='P397' member=2
 Action turn=5 side=1 attacker='P384' defender='P397' move='물의파동' multiplier=2.0 defender_hp=52 attacker_hp=37 move_id=352
-Action turn=5 side=0 attacker='P397' defender='P384' move='다크홀' missed=True defender_hp=37 attacker_hp=52 move_id=464
-Action turn=6 side=1 attacker='P384' defender='P397' move='물의파동' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=37 move_id=352
+Action turn=5 side=0 attacker='P397' defender='P384' move='드릴라이너' defender_hp=17 attacker_hp=40 ability='iron-barbs' move_id=529
+Action turn=6 side=1 attacker='P384' defender='P397' move='물의파동' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=17 move_id=352
 SendOut turn=6 side=0 pokemon='P869' member=3
-Action turn=7 side=1 attacker='P384' defender='P869' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=76 attacker_hp=37 move_id=620
+Action turn=7 side=1 attacker='P384' defender='P869' move='화룡점정' changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=76 attacker_hp=17 move_id=620
 Action turn=7 side=0 attacker='P869' defender='P384' move='바다의심포니' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=76 move_id=697
 SendOut turn=7 side=1 pokemon='P50' member=1
 AbilityEntry side=1 pokemon='P50' ability='turboblaze' effect='breaks'
-Action turn=8 side=0 attacker='P869' defender='P50' move='사이코쇼크' defender_hp=63 attacker_hp=76 move_id=473
-Action turn=8 side=1 attacker='P50' defender='P869' move='원수갚기' defender_hp=63 attacker_hp=63 move_id=514
-Action turn=9 side=0 attacker='P869' defender='P50' move='사이코쇼크' defender_hp=27 attacker_hp=63 move_id=473
-Action turn=9 side=1 attacker='P50' defender='P869' move='돌려차기' missed=True multiplier=2.0 defender_hp=63 attacker_hp=27 move_id=27
-Action turn=10 side=0 attacker='P869' defender='P50' move='사이코쇼크' defender_hp=0 knockout=True attacker_hp=63 move_id=473
+Action turn=8 side=0 attacker='P869' defender='P50' move='사이코쇼크' defender_hp=62 attacker_hp=76 move_id=473
+Action turn=8 side=1 attacker='P50' defender='P869' move='원수갚기' defender_hp=65 attacker_hp=62 move_id=514
+Action turn=9 side=0 attacker='P869' defender='P50' move='사이코쇼크' defender_hp=28 attacker_hp=65 move_id=473
+Action turn=9 side=1 attacker='P50' defender='P869' move='돌려차기' multiplier=2.0 defender_hp=54 attacker_hp=28 move_id=27
+Action turn=10 side=0 attacker='P869' defender='P50' move='사이코쇼크' defender_hp=0 knockout=True attacker_hp=54 move_id=473
 SendOut turn=10 side=1 pokemon='P384' member=2
-Action turn=11 side=0 attacker='P869' defender='P384' move='사이코쇼크' multiplier=2.0 defender_hp=23 attacker_hp=63 move_id=473
-Action turn=11 side=1 attacker='P384' defender='P869' move='3연화살' multiplier=2.0 defender_hp=27 attacker_hp=23 move_id=843
-Action turn=12 side=0 attacker='P869' defender='P384' move='사이코쇼크' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=27 move_id=473
+Action turn=11 side=0 attacker='P869' defender='P384' move='사이코쇼크' multiplier=2.0 defender_hp=30 attacker_hp=54 move_id=473
+Action turn=11 side=1 attacker='P384' defender='P869' move='3연화살' multiplier=2.0 defender_hp=14 attacker_hp=30 move_id=843
+Action turn=12 side=0 attacker='P869' defender='P384' move='사이코쇼크' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=14 move_id=473
 SendOut turn=12 side=1 pokemon='P558' member=3
-Action turn=13 side=0 attacker='P869' defender='P558' move='사이코쇼크' defender_hp=80 attacker_hp=27 move_id=473
-Action turn=13 side=1 attacker='P558' defender='P869' move='신비의칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=80 move_id=548
+Action turn=13 side=0 attacker='P869' defender='P558' move='사이코쇼크' defender_hp=81 attacker_hp=14 move_id=473
+Action turn=13 side=1 attacker='P558' defender='P869' move='신비의칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=81 move_id=548
 SendOut turn=13 side=0 pokemon='P149' member=4
 MegaEvolution turn=14 side=0 pokemon='P149' ability='방탄' form_id=10281
-Action turn=14 side=0 attacker='P149' defender='P558' move='오버드라이브' defender_hp=43 move_id=786
-Action turn=14 side=1 attacker='P558' defender='P149' move='아이스해머' changes=(Change(side=1, pokemon='P558', kind='speed', stages=-1),) defender_hp=77 attacker_hp=43 move_id=665
-Action turn=15 side=0 attacker='P149' defender='P558' move='오버드라이브' defender_hp=7 attacker_hp=77 move_id=786
-Action turn=15 side=1 attacker='P558' defender='P149' move='아이스해머' missed=True defender_hp=77 attacker_hp=7 move_id=665
-Action turn=16 side=0 attacker='P149' defender='P558' move='오버드라이브' defender_hp=0 knockout=True attacker_hp=77 move_id=786
+Action turn=14 side=0 attacker='P149' defender='P558' move='오버드라이브' defender_hp=46 move_id=786
+Action turn=14 side=1 attacker='P558' defender='P149' move='아이스해머' missed=True attacker_hp=46 move_id=665
+Action turn=15 side=0 attacker='P149' defender='P558' move='오버드라이브' defender_hp=11 move_id=786
+Action turn=15 side=1 attacker='P558' defender='P149' move='아이스해머' missed=True attacker_hp=11 move_id=665
+Action turn=16 side=0 attacker='P149' defender='P558' move='오버드라이브' defender_hp=0 knockout=True move_id=786
 SendOut turn=16 side=1 pokemon='P257' member=4
-Action turn=17 side=1 attacker='P257' defender='P149' move='마룻바닥세워막기' defender_hp=77 effect='mat-block' move_id=561
-Action turn=17 side=0 attacker='P149' defender='P257' move='오버드라이브' failed=True blocked='mat-block' attacker_hp=77 move_id=786
-Action turn=18 side=1 attacker='P257' defender='P149' move='하늘을태우는멸망의빛' defender_hp=41 move_id=723
-Action turn=18 side=0 attacker='P149' defender='P257' move='오버드라이브' multiplier=2.0 defender_hp=32 attacker_hp=41 move_id=786
-Action turn=19 side=1 attacker='P257' defender='P149' move='소닉붐' defender_hp=30 attacker_hp=32 move_id=49
-Action turn=19 side=0 attacker='P149' defender='P257' move='오버드라이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=30 move_id=786
+Action turn=17 side=1 attacker='P257' defender='P149' move='마룻바닥세워막기' effect='mat-block' move_id=561
+Action turn=17 side=0 attacker='P149' defender='P257' move='오버드라이브' failed=True blocked='mat-block' move_id=786
+Action turn=18 side=1 attacker='P257' defender='P149' move='하늘을태우는멸망의빛' defender_hp=64 move_id=723
+Action turn=18 side=0 attacker='P149' defender='P257' move='오버드라이브' multiplier=2.0 defender_hp=32 attacker_hp=64 move_id=786
+Action turn=19 side=1 attacker='P257' defender='P149' move='소닉붐' defender_hp=53 attacker_hp=32 move_id=49
+Action turn=19 side=0 attacker='P149' defender='P257' move='오버드라이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=53 move_id=786
 SendOut turn=19 side=1 pokemon='P514' member=5
-Action turn=20 side=0 attacker='P149' defender='P514' move='오버드라이브' defender_hp=60 attacker_hp=30 move_id=786
-Action turn=20 side=1 attacker='P514' defender='P149' move='부르짖기' changes=(Change(side=0, pokemon='P149', kind='attack', stages=-1), Change(side=0, pokemon='P149', kind='special_attack', stages=-1)) defender_hp=30 attacker_hp=60 effect='stages' move_id=568
-Action turn=21 side=0 attacker='P149' defender='P514' move='오버드라이브' defender_hp=34 attacker_hp=30 move_id=786
-Action turn=21 side=1 attacker='P514' defender='P149' move='부르짖기' changes=(Change(side=0, pokemon='P149', kind='attack', stages=-1), Change(side=0, pokemon='P149', kind='special_attack', stages=-1)) defender_hp=30 attacker_hp=34 effect='stages' move_id=568
-Action turn=22 side=0 attacker='P149' defender='P514' move='오버드라이브' defender_hp=14 attacker_hp=30 move_id=786
-Action turn=22 side=1 attacker='P514' defender='P149' move='콸콸오라' defender_hp=0 knockout=True attacker_hp=14 move_id=736
-result winner=1 turns=22 remaining=((0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 14)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
+Action turn=20 side=0 attacker='P149' defender='P514' move='오버드라이브' defender_hp=60 attacker_hp=53 move_id=786
+Action turn=20 side=1 attacker='P514' defender='P149' move='부르짖기' changes=(Change(side=0, pokemon='P149', kind='attack', stages=-1), Change(side=0, pokemon='P149', kind='special_attack', stages=-1)) defender_hp=53 attacker_hp=60 effect='stages' move_id=568
+Action turn=21 side=0 attacker='P149' defender='P514' move='오버드라이브' defender_hp=34 attacker_hp=53 move_id=786
+Action turn=21 side=1 attacker='P514' defender='P149' move='부르짖기' changes=(Change(side=0, pokemon='P149', kind='attack', stages=-1), Change(side=0, pokemon='P149', kind='special_attack', stages=-1)) defender_hp=53 attacker_hp=34 effect='stages' move_id=568
+Action turn=22 side=0 attacker='P149' defender='P514' move='오버드라이브' defender_hp=14 attacker_hp=53 move_id=786
+Action turn=22 side=1 attacker='P514' defender='P149' move='콸콸오라' defender_hp=22 attacker_hp=14 move_id=736
+Action turn=23 side=0 attacker='P149' defender='P514' move='오버드라이브' critical=True defender_hp=0 knockout=True attacker_hp=22 move_id=786
+result winner=0 turns=23 remaining=((0, 0, 0, 0, 22), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
 ## pvp 71
 side=0 P384 Lv50 ('fighting',) item=None ability=adaptability nature=brave moves=[620, 580, 917, 21] mega=('mega', 10079, 'iron-barbs')
 side=0 P74 Lv50 ('water', 'fairy') item=rawst-berry ability=anger-point nature=timid moves=[592, 593, 460, 818] mega=None

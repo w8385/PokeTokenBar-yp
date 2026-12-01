@@ -1043,7 +1043,7 @@ WeatherEnd turn=10 weather='sun'
 SendOut turn=10 side=1 pokemon='P307' member=3
 AbilityTrigger side=1 pokemon='P307' ability='drizzle' weather='rain'
 Action turn=11 side=0 attacker='P450' defender='P307' move='테라클러스터' defender_hp=56 attacker_hp=62 move_id=906
-Action turn=11 side=1 attacker='P307' defender='P450' move='꼬리자르기' defender_hp=62 attacker_hp=7 effect='shed-tail' pivoted=True move_id=880
+Action turn=11 side=1 attacker='P307' defender='P450' move='꼬리자르기' defender_hp=62 attacker_hp=6 effect='shed-tail' pivoted=True move_id=880
 SendOut turn=11 side=1 pokemon='P398' member=4
 VolatileTick turn=11 side=1 pokemon='P398' kind='shed-tail'
 Action turn=12 side=0 attacker='P450' defender='P398' move='셸암즈' multiplier=2.0 attacker_hp=62 move_id=801
@@ -3846,42 +3846,19 @@ Action turn=8 side=0 attacker='P298' defender='P732' move='물의파동' multipl
 SendOut turn=8 side=1 pokemon='P689' member=2
 MegaEvolution turn=9 side=1 pokemon='P689' ability='다크오라' form_id=10298
 Action turn=9 side=0 attacker='P298' defender='P689' move='물의파동' multiplier=0.5 defender_hp=90 attacker_hp=27 move_id=352
-Action turn=9 side=1 attacker='P689' defender='P298' move='다크홀' missed=True defender_hp=27 attacker_hp=90 move_id=464
-Action turn=10 side=0 attacker='P298' defender='P689' move='물의파동' multiplier=0.5 defender_hp=79 attacker_hp=27 move_id=352
-Action turn=10 side=1 attacker='P689' defender='P298' move='다크홀' missed=True defender_hp=27 attacker_hp=79 move_id=464
-Action turn=11 side=0 attacker='P298' defender='P689' move='물의파동' multiplier=0.5 critical=True defender_hp=64 attacker_hp=27 move_id=352
-Action turn=11 side=1 attacker='P689' defender='P298' move='다크홀' missed=True defender_hp=27 attacker_hp=64 move_id=464
-Action turn=12 side=0 attacker='P298' defender='P689' move='물의파동' multiplier=0.5 defender_hp=53 attacker_hp=27 move_id=352
-Action turn=12 side=1 attacker='P689' defender='P298' move='다크홀' changes=(Change(side=0, pokemon='P298', kind='sleep', stages=0),) defender_hp=27 attacker_hp=53 effect='inflict' move_id=464
-Action turn=13 side=0 attacker='P298' defender='P689' move='' defender_hp=53 blocked='sleep' attacker_hp=27
-Action turn=13 side=1 attacker='P689' defender='P298' move='우드해머' multiplier=0.5 recoil=True defender_hp=12 attacker_hp=49 move_id=452
-Action turn=14 side=0 attacker='P298' defender='P689' move='' defender_hp=49 blocked='sleep' attacker_hp=12
-Action turn=14 side=1 attacker='P689' defender='P298' move='우드해머' multiplier=0.5 recoil=True defender_hp=0 knockout=True attacker_hp=46 move_id=452
-SendOut turn=14 side=0 pokemon='P457' member=2
-Action turn=15 side=1 attacker='P689' defender='P457' move='다크홀' missed=True attacker_hp=46 move_id=464
-Action turn=15 side=0 attacker='P457' defender='P689' move='쥐어짜기' defender_hp=20 move_id=378
-Action turn=16 side=1 attacker='P689' defender='P457' move='다크홀' changes=(Change(side=0, pokemon='P457', kind='sleep', stages=0),) attacker_hp=20 effect='inflict' move_id=464
-Action turn=16 side=0 attacker='P457' defender='P689' move='' defender_hp=20 blocked='sleep'
-Action turn=17 side=1 attacker='P689' defender='P457' move='마그마스톰' multiplier=2.0 changes=(Change(side=0, pokemon='P457', kind='binding', stages=0),) defender_hp=41 attacker_hp=20 move_id=463
-Action turn=17 side=0 attacker='P457' defender='P689' move='' defender_hp=20 blocked='sleep' attacker_hp=41
-AbilityTrigger side=0 pokemon='P457' ability='shed-skin' change=Change(side=0, pokemon='P457', kind='cure', stages=0)
-VolatileTick turn=17 side=0 pokemon='P457' kind='binding' hp=29
-Action turn=18 side=1 attacker='P689' defender='P457' move='다크홀' missed=True defender_hp=29 attacker_hp=20 move_id=464
-Action turn=18 side=0 attacker='P457' defender='P689' move='블리자드랜스' multiplier=0.5 defender_hp=7 attacker_hp=29 move_id=824
-VolatileTick turn=18 side=0 pokemon='P457' kind='binding' hp=17
-Action turn=19 side=1 attacker='P689' defender='P457' move='다크홀' missed=True defender_hp=17 attacker_hp=7 move_id=464
-Action turn=19 side=0 attacker='P457' defender='P689' move='블리자드랜스' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=17 move_id=824
-VolatileEnd turn=19 side=0 pokemon='P457' kind='binding'
-SendOut turn=19 side=1 pokemon='P384' member=3
-Action turn=20 side=1 attacker='P384' defender='P457' move='화룡점정' multiplier=0.5 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=1 move_id=620
-Action turn=20 side=0 attacker='P457' defender='P384' move='쥐어짜기' defender_hp=49 attacker_hp=1 move_id=378
-ItemHeal turn=20 side=1 pokemon='P384' item='sticky-barb' hp=37
-Action turn=21 side=1 attacker='P384' defender='P457' move='화룡점정' multiplier=0.5 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=37 move_id=620
-result winner=1 turns=21 remaining=((0, 0, 0), (0, 0, 0, 37)) statuses=((None, 'sleep', None), (None, None, None, None))
-header 🏆 B 승 · 3:4 · 21턴
+Action turn=9 side=1 attacker='P689' defender='P298' move='우드해머' multiplier=0.5 recoil=True defender_hp=10 attacker_hp=85 move_id=452
+Action turn=10 side=0 attacker='P298' defender='P689' move='물의파동' multiplier=0.5 defender_hp=75 attacker_hp=10 move_id=352
+Action turn=10 side=1 attacker='P689' defender='P298' move='우드해머' multiplier=0.5 recoil=True defender_hp=0 knockout=True attacker_hp=71 move_id=452
+SendOut turn=10 side=0 pokemon='P457' member=2
+Action turn=11 side=1 attacker='P689' defender='P457' move='마그마스톰' multiplier=2.0 changes=(Change(side=0, pokemon='P457', kind='binding', stages=0),) defender_hp=41 attacker_hp=71 move_id=463
+Action turn=11 side=0 attacker='P457' defender='P689' move='쥐어짜기' defender_hp=30 attacker_hp=41 move_id=378
+VolatileTick turn=11 side=0 pokemon='P457' kind='binding' hp=29
+Action turn=12 side=1 attacker='P689' defender='P457' move='마그마스톰' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=30 move_id=463
+result winner=1 turns=12 remaining=((0, 0, 0), (0, 0, 30, None)) statuses=((None, None, None), (None, None, None, None))
+header 🏆 B 승 · 3:4 · 12턴
 column '🔵 *A*\nP730 💥\nP298 Lv41 @저주의부적 💥\nP457 @물방울플레이트 💥'
-column '🔴 *B*\nP53 @스틸메모리 💥\nP732 💥\nP689(메가) 💥\nP384 @끈적끈적바늘 ▰▰▰▰▱▱▱▱▱▱ 37%'
-card title='🏆 B 승' detail='3:4 · 21턴' highlights=('💥 결정타 P384 화룡점정',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png', 'P384')
+column '🔴 *B*\nP53 @스틸메모리 💥\nP732 💥\nP689(메가) ▰▰▰▱▱▱▱▱▱▱ 30%\nP384 @끈적끈적바늘 대기'
+card title='🏆 B 승' detail='3:4 · 12턴' highlights=('💥 결정타 P689 마그마스톰',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10298.png', 'P689')
 card log Matchup(left=Portrait(form_id=730, shiny=False, name='P730'), right=Portrait(form_id=53, shiny=False, name='P53')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -3892,17 +3869,8 @@ card log None = turn 7
 card log None = turn 8
 card log Matchup(left=Portrait(form_id=298, shiny=False, name='P298'), right=Portrait(form_id=10298, shiny=False, name='P689')) = turn 9
 card log None = turn 10
-card log None = turn 11
+card log Matchup(left=Portrait(form_id=457, shiny=False, name='P457'), right=Portrait(form_id=10298, shiny=False, name='P689')) = turn 11
 card log None = turn 12
-card log None = turn 13
-card log None = turn 14
-card log Matchup(left=Portrait(form_id=457, shiny=False, name='P457'), right=Portrait(form_id=10298, shiny=False, name='P689')) = turn 15
-card log None = turn 16
-card log None = turn 17
-card log None = turn 18
-card log None = turn 19
-card log Matchup(left=Portrait(form_id=457, shiny=False, name='P457'), right=Portrait(form_id=384, shiny=False, name='P384')) = turn 20
-card log None = turn 21
 turn 1 🔵 P730 [모래날림] 🏜️
 turn 1 🔴 P53 › 누르기 → P730 63%
 turn 1 🔵 P730 › 회전부리 → P53 65%
@@ -3937,37 +3905,14 @@ turn 8 🔴 P732 › 심판의뭉치 → P298 27%
 turn 8 🔵 P298 › 물의파동 → P732 💥 효과 굉장
 turn 8 ↪ 🔴 P689 등장 메가진화 [다크오라]
 turn 9 🔵 P298 › 물의파동 → P689 90% 효과 별로
-turn 9 🔴 P689 › 다크홀 → 빗나감
-turn 10 🔵 P298 › 물의파동 → P689 79% 효과 별로
-turn 10 🔴 P689 › 다크홀 → 빗나감
-turn 11 🔵 P298 › 물의파동 → P689 64% 급소 효과 별로
-turn 11 🔴 P689 › 다크홀 → 빗나감
-turn 12 🔵 P298 › 물의파동 → P689 53% 효과 별로
-turn 12 🔴 P689 › 다크홀 → P298 💤잠듦
-turn 13 🔵 P298 💤자는 중
-turn 13 🔴 P689 › 우드해머 → P298 12% 효과 별로 반동
-turn 14 🔵 P298 💤자는 중
-turn 14 🔴 P689 › 우드해머 → P298 💥 효과 별로 반동
-turn 14 ↪ 🔵 P457 등장
-turn 15 🔴 P689 › 다크홀 → 빗나감
-turn 15 🔵 P457 › 쥐어짜기 → P689 20%
-turn 16 🔴 P689 › 다크홀 → P457 💤잠듦
-turn 16 🔵 P457 💤자는 중
-turn 17 🔴 P689 › 마그마스톰 → P457 41% 효과 굉장 🪢조여졌다
-turn 17 🔵 P457 💤자는 중
-turn 17 🔵 P457 [탈피] 상태 회복
-turn 17 🔵 P457 🪢조이기 29%
-turn 18 🔴 P689 › 다크홀 → 빗나감
-turn 18 🔵 P457 › 블리자드랜스 → P689 7% 효과 별로
-turn 18 🔵 P457 🪢조이기 17%
-turn 19 🔴 P689 › 다크홀 → 빗나감
-turn 19 🔵 P457 › 블리자드랜스 → P689 💥 효과 별로
-turn 19 🔵 P457 🪢조이기 풀려났다
-turn 19 ↪ 🔴 P384 등장
-turn 20 🔴 P384 › 화룡점정 → P457 1% 효과 별로 자신 방어↓
-turn 20 🔵 P457 › 쥐어짜기 → P384 49%
-turn 20 🔴 P384 @끈적끈적바늘 37%
-turn 21 🔴 P384 › 화룡점정 → P457 💥 효과 별로 자신 방어↓
+turn 9 🔴 P689 › 우드해머 → P298 10% 효과 별로 반동
+turn 10 🔵 P298 › 물의파동 → P689 75% 효과 별로
+turn 10 🔴 P689 › 우드해머 → P298 💥 효과 별로 반동
+turn 10 ↪ 🔵 P457 등장
+turn 11 🔴 P689 › 마그마스톰 → P457 41% 효과 굉장 🪢조여졌다
+turn 11 🔵 P457 › 쥐어짜기 → P689 30%
+turn 11 🔵 P457 🪢조이기 29%
+turn 12 🔴 P689 › 마그마스톰 → P457 💥 효과 굉장
 ## pvp-080 33
 MegaEvolution turn=1 side=1 pokemon='P9' ability='불꽃의갈기' form_id=10036
 Action turn=1 side=0 attacker='P622' defender='P9' move='껍질깨기' changes=(Change(side=0, pokemon='P622', kind='defense', stages=-1), Change(side=0, pokemon='P622', kind='special_defense', stages=-1), Change(side=0, pokemon='P622', kind='attack', stages=2), Change(side=0, pokemon='P622', kind='special_attack', stages=2), Change(side=0, pokemon='P622', kind='speed', stages=2)) effect='stages' move_id=504
@@ -4696,58 +4641,37 @@ SendOut turn=12 side=1 pokemon='P439' member=3
 Action turn=13 side=0 attacker='P270' defender='P439' move='화룡점정' multiplier=0.5 changes=(Change(side=0, pokemon='P270', kind='defense', stages=-1), Change(side=0, pokemon='P270', kind='special_defense', stages=-1)) defender_hp=89 attacker_hp=45 move_id=620
 Action turn=13 side=1 attacker='P439' defender='P270' move='냉동빔' defender_hp=0 knockout=True attacker_hp=89 move_id=58
 SendOut turn=13 side=0 pokemon='P584' member=3
-Action turn=14 side=1 attacker='P439' defender='P584' move='다크홀' missed=True attacker_hp=89 move_id=464
-Action turn=14 side=0 attacker='P584' defender='P439' move='쥐어짜기' multiplier=0.5 defender_hp=80 move_id=378
-Action turn=15 side=1 attacker='P439' defender='P584' move='다크홀' missed=True attacker_hp=80 move_id=464
-Action turn=15 side=0 attacker='P584' defender='P439' move='쥐어짜기' multiplier=0.5 defender_hp=71 move_id=378
-Action turn=16 side=1 attacker='P439' defender='P584' move='다크홀' changes=(Change(side=0, pokemon='P584', kind='sleep', stages=0),) attacker_hp=71 effect='inflict' move_id=464
-Action turn=16 side=0 attacker='P584' defender='P439' move='' defender_hp=71 blocked='sleep'
-Action turn=17 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=78 attacker_hp=71 move_id=58
-Action turn=17 side=0 attacker='P584' defender='P439' move='' defender_hp=71 blocked='sleep' attacker_hp=78
-Action turn=18 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=55 attacker_hp=71 move_id=58
-Action turn=18 side=0 attacker='P584' defender='P439' move='' defender_hp=71 blocked='sleep' attacker_hp=55
-Action turn=19 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=34 attacker_hp=71 move_id=58
-Action turn=19 side=0 attacker='P584' defender='P439' move='쥐어짜기' multiplier=0.5 defender_hp=64 recovered=('sleep',) attacker_hp=34 move_id=378
-Action turn=20 side=1 attacker='P439' defender='P584' move='다크홀' missed=True defender_hp=34 attacker_hp=64 move_id=464
-Action turn=20 side=0 attacker='P584' defender='P439' move='스카이어퍼' critical=True defender_hp=49 attacker_hp=34 move_id=327
-Action turn=21 side=1 attacker='P439' defender='P584' move='다크홀' changes=(Change(side=0, pokemon='P584', kind='sleep', stages=0),) defender_hp=34 attacker_hp=49 effect='inflict' move_id=464
-Action turn=21 side=0 attacker='P584' defender='P439' move='' defender_hp=49 blocked='sleep' attacker_hp=34
-Action turn=22 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=10 attacker_hp=49 move_id=58
-Action turn=22 side=0 attacker='P584' defender='P439' move='스카이어퍼' defender_hp=41 recovered=('sleep',) attacker_hp=10 move_id=327
-ItemEffect turn=23 side=0 pokemon='P584' item='custap-berry' effect='first'
-Action turn=23 side=0 attacker='P584' defender='P439' move='스카이어퍼' defender_hp=31 attacker_hp=10 move_id=327
-Action turn=23 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=0 knockout=True attacker_hp=31 move_id=58
-SendOut turn=23 side=0 pokemon='P799' member=4
-Action turn=24 side=0 attacker='P799' defender='P439' move='지구던지기' defender_hp=2 move_id=69
-Action turn=24 side=1 attacker='P439' defender='P799' move='다크홀' changes=(Change(side=0, pokemon='P799', kind='sleep', stages=0),) attacker_hp=2 effect='inflict' move_id=464
-Action turn=25 side=0 attacker='P799' defender='P439' move='' defender_hp=2 blocked='sleep'
-Action turn=25 side=1 attacker='P439' defender='P799' move='섀도다이브' attacker_hp=2 effect='vanished' move_id=467
-Action turn=26 side=0 attacker='P799' defender='P439' move='' defender_hp=2 blocked='sleep'
-Action turn=26 side=1 attacker='P439' defender='P799' move='섀도다이브' defender_hp=85 attacker_hp=2 move_id=467
-Action turn=27 side=0 attacker='P799' defender='P439' move='' defender_hp=2 blocked='sleep' attacker_hp=85
-Action turn=27 side=1 attacker='P439' defender='P799' move='섀도다이브' defender_hp=85 attacker_hp=2 effect='vanished' move_id=467
-Action turn=28 side=0 attacker='P799' defender='P439' move='혼내기' missed=True defender_hp=2 recovered=('sleep',) attacker_hp=85 move_id=386
-Action turn=28 side=1 attacker='P439' defender='P799' move='섀도다이브' defender_hp=70 attacker_hp=2 move_id=467
-Action turn=29 side=0 attacker='P799' defender='P439' move='지구던지기' defender_hp=0 knockout=True attacker_hp=70 move_id=69
-SendOut turn=29 side=1 pokemon='P292' member=4
-Action turn=30 side=0 attacker='P799' defender='P292' move='혼내기' multiplier=2.0 defender_hp=69 attacker_hp=70 move_id=386
-Action turn=30 side=1 attacker='P292' defender='P799' move='바디퍼지' changes=(Change(side=1, pokemon='P292', kind='speed', stages=2),) defender_hp=70 attacker_hp=69 effect='stages' move_id=475
-Action turn=31 side=1 attacker='P292' defender='P799' move='트리플악셀' multiplier=0.5 defender_hp=61 hits=3 attacker_hp=69 move_id=813
-Action turn=31 side=0 attacker='P799' defender='P292' move='혼내기' multiplier=2.0 defender_hp=14 attacker_hp=61 move_id=386
-Action turn=32 side=1 attacker='P292' defender='P799' move='트리플악셀' multiplier=0.5 defender_hp=52 hits=3 attacker_hp=14 move_id=813
-Action turn=32 side=0 attacker='P799' defender='P292' move='혼내기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=52 move_id=386
-SendOut turn=32 side=1 pokemon='P802' member=5
-Action turn=33 side=0 attacker='P799' defender='P802' move='혼내기' multiplier=2.0 defender_hp=59 attacker_hp=52 move_id=386
-AbilityAct turn=33 side=1 pokemon='P802' ability='cursed-body' foe='P799' effect='disable' detail='혼내기'
-Action turn=33 side=1 attacker='P802' defender='P799' move='콸콸오라' missed=True defender_hp=52 attacker_hp=59 move_id=736
-Action turn=34 side=0 attacker='P799' defender='P802' move='지구던지기' multiplier=0.5 defender_hp=20 attacker_hp=52 move_id=69
-Action turn=34 side=1 attacker='P802' defender='P799' move='콸콸오라' critical=True defender_hp=32 attacker_hp=20 move_id=736
-Action turn=35 side=0 attacker='P799' defender='P802' move='지구던지기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=32 move_id=69
-result winner=0 turns=35 remaining=((0, 0, 0, 0, 32), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
-header 🏆 A 승 · 5:6 · 35턴
-column '🔵 *A*\nP313 Lv45 @마코열매 💥\nP462 💥\nP270 @은밀망토 💥\nP584 Lv47 @애슈열매 💥\nP799 @축축한바위 ▰▰▰▱▱▱▱▱▱▱ 32%'
+Action turn=14 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=79 attacker_hp=89 move_id=58
+Action turn=14 side=0 attacker='P584' defender='P439' move='쥐어짜기' multiplier=0.5 defender_hp=80 attacker_hp=79 move_id=378
+Action turn=15 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=57 attacker_hp=80 move_id=58
+Action turn=15 side=0 attacker='P584' defender='P439' move='쥐어짜기' multiplier=0.5 defender_hp=71 attacker_hp=57 move_id=378
+Action turn=16 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=35 attacker_hp=71 move_id=58
+Action turn=16 side=0 attacker='P584' defender='P439' move='쥐어짜기' multiplier=0.5 defender_hp=64 attacker_hp=35 move_id=378
+Action turn=17 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=14 attacker_hp=64 move_id=58
+Action turn=17 side=0 attacker='P584' defender='P439' move='스카이어퍼' defender_hp=54 attacker_hp=14 move_id=327
+ItemEffect turn=18 side=0 pokemon='P584' item='custap-berry' effect='first'
+Action turn=18 side=0 attacker='P584' defender='P439' move='스카이어퍼' defender_hp=45 attacker_hp=14 move_id=327
+Action turn=18 side=1 attacker='P439' defender='P584' move='냉동빔' defender_hp=0 knockout=True attacker_hp=45 move_id=58
+SendOut turn=18 side=0 pokemon='P799' member=4
+Action turn=19 side=0 attacker='P799' defender='P439' move='지구던지기' defender_hp=16 move_id=69
+Action turn=19 side=1 attacker='P439' defender='P799' move='섀도다이브' attacker_hp=16 effect='vanished' move_id=467
+Action turn=20 side=0 attacker='P799' defender='P439' move='혼내기' missed=True defender_hp=16 move_id=386
+Action turn=20 side=1 attacker='P439' defender='P799' move='섀도다이브' defender_hp=83 attacker_hp=16 move_id=467
+Action turn=21 side=0 attacker='P799' defender='P439' move='지구던지기' defender_hp=0 knockout=True attacker_hp=83 move_id=69
+SendOut turn=21 side=1 pokemon='P292' member=4
+Action turn=22 side=0 attacker='P799' defender='P292' move='철제광선' changes=(Change(side=0, pokemon='P799', kind='hp-cost', stages=0),) defender_hp=0 knockout=True attacker_hp=32 move_id=796
+SendOut turn=22 side=1 pokemon='P802' member=5
+Action turn=23 side=0 attacker='P799' defender='P802' move='혼내기' multiplier=2.0 defender_hp=60 attacker_hp=32 move_id=386
+Action turn=23 side=1 attacker='P802' defender='P799' move='콸콸오라' defender_hp=17 attacker_hp=60 move_id=736
+Action turn=24 side=0 attacker='P799' defender='P802' move='혼내기' multiplier=2.0 defender_hp=20 attacker_hp=17 move_id=386
+AbilityAct turn=24 side=1 pokemon='P802' ability='cursed-body' foe='P799' effect='disable' detail='혼내기'
+Action turn=24 side=1 attacker='P802' defender='P799' move='콸콸오라' missed=True defender_hp=17 attacker_hp=20 move_id=736
+Action turn=25 side=0 attacker='P799' defender='P802' move='지구던지기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=17 move_id=69
+result winner=0 turns=25 remaining=((0, 0, 0, 0, 17), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
+header 🏆 A 승 · 5:6 · 25턴
+column '🔵 *A*\nP313 Lv45 @마코열매 💥\nP462 💥\nP270 @은밀망토 💥\nP584 Lv47 @애슈열매 💥\nP799 @축축한바위 ▰▰▱▱▱▱▱▱▱▱ 17%'
 column '🔴 *B*\nP438 @다크메모리 💥\nP448(메가) 💥\nP569 💥\nP439 @아쿠아카세트 💥\nP292 @용의플레이트 💥\nP802 @용의이빨 💥'
-card title='🏆 A 승' detail='5:6 · 35턴' highlights=('💥 결정타 P799 지구던지기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/799.png', 'P799')
+card title='🏆 A 승' detail='5:6 · 25턴' highlights=('💥 결정타 P799 지구던지기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/799.png', 'P799')
 card log Matchup(left=Portrait(form_id=313, shiny=False, name='P313'), right=Portrait(form_id=438, shiny=False, name='P438')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -4766,23 +4690,13 @@ card log None = turn 15
 card log None = turn 16
 card log None = turn 17
 card log None = turn 18
-card log None = turn 19
+card log Matchup(left=Portrait(form_id=799, shiny=False, name='P799'), right=Portrait(form_id=439, shiny=False, name='P439')) = turn 19
 card log None = turn 20
 card log None = turn 21
-card log None = turn 22
-card log None = turn 23
-card log Matchup(left=Portrait(form_id=799, shiny=False, name='P799'), right=Portrait(form_id=439, shiny=False, name='P439')) = turn 24
+card log Matchup(left=Portrait(form_id=799, shiny=False, name='P799'), right=Portrait(form_id=292, shiny=False, name='P292')) = turn 22
+card log Matchup(left=Portrait(form_id=799, shiny=False, name='P799'), right=Portrait(form_id=802, shiny=False, name='P802')) = turn 23
+card log None = turn 24
 card log None = turn 25
-card log None = turn 26
-card log None = turn 27
-card log None = turn 28
-card log None = turn 29
-card log Matchup(left=Portrait(form_id=799, shiny=False, name='P799'), right=Portrait(form_id=292, shiny=False, name='P292')) = turn 30
-card log None = turn 31
-card log None = turn 32
-card log Matchup(left=Portrait(form_id=799, shiny=False, name='P799'), right=Portrait(form_id=802, shiny=False, name='P802')) = turn 33
-card log None = turn 34
-card log None = turn 35
 turn 1 🔴 P438 › 나쁜음모 → 자신 특공↑↑
 turn 1 🔵 P313 › 용의춤 → 자신 공격↑ 자신 스피드↑
 turn 2 🔵 P313 › 봄의폭풍 → P438 41% 효과 굉장
@@ -4812,53 +4726,32 @@ turn 12 ↪ 🔴 P439 등장
 turn 13 🔵 P270 › 화룡점정 → P439 89% 효과 별로 자신 방어↓
 turn 13 🔴 P439 › 냉동빔 → P270 💥
 turn 13 ↪ 🔵 P584 등장
-turn 14 🔴 P439 › 다크홀 → 빗나감
+turn 14 🔴 P439 › 냉동빔 → P584 79%
 turn 14 🔵 P584 › 쥐어짜기 → P439 80% 효과 별로
-turn 15 🔴 P439 › 다크홀 → 빗나감
+turn 15 🔴 P439 › 냉동빔 → P584 57%
 turn 15 🔵 P584 › 쥐어짜기 → P439 71% 효과 별로
-turn 16 🔴 P439 › 다크홀 → P584 💤잠듦
-turn 16 🔵 P584 💤자는 중
-turn 17 🔴 P439 › 냉동빔 → P584 78%
-turn 17 🔵 P584 💤자는 중
-turn 18 🔴 P439 › 냉동빔 → P584 55%
-turn 18 🔵 P584 💤자는 중
-turn 19 🔴 P439 › 냉동빔 → P584 34%
-turn 19 🔵 P584 💤깸 › 쥐어짜기 → P439 64% 효과 별로
-turn 20 🔴 P439 › 다크홀 → 빗나감
-turn 20 🔵 P584 › 스카이어퍼 → P439 49% 급소
-turn 21 🔴 P439 › 다크홀 → P584 💤잠듦
-turn 21 🔵 P584 💤자는 중
-turn 22 🔴 P439 › 냉동빔 → P584 10%
-turn 22 🔵 P584 💤깸 › 스카이어퍼 → P439 41%
-turn 23 🔵 P584 @애슈열매 선제공격
-turn 23 🔵 P584 › 스카이어퍼 → P439 31%
-turn 23 🔴 P439 › 냉동빔 → P584 💥
-turn 23 ↪ 🔵 P799 등장
-turn 24 🔵 P799 › 지구던지기 → P439 2%
-turn 24 🔴 P439 › 다크홀 → P799 💤잠듦
-turn 25 🔵 P799 💤자는 중
-turn 25 🔴 P439 › 섀도다이브 👻모습을 감췄다
-turn 26 🔵 P799 💤자는 중
-turn 26 🔴 P439 › 섀도다이브 → P799 85%
-turn 27 🔵 P799 💤자는 중
-turn 27 🔴 P439 › 섀도다이브 👻모습을 감췄다
-turn 28 🔵 P799 💤깸 › 혼내기 → 빗나감
-turn 28 🔴 P439 › 섀도다이브 → P799 70%
-turn 29 🔵 P799 › 지구던지기 → P439 💥
-turn 29 ↪ 🔴 P292 등장
-turn 30 🔵 P799 › 혼내기 → P292 69% 효과 굉장
-turn 30 🔴 P292 › 바디퍼지 → 자신 스피드↑↑
-turn 31 🔴 P292 › 트리플악셀 → P799 61% 효과 별로 3연타
-turn 31 🔵 P799 › 혼내기 → P292 14% 효과 굉장
-turn 32 🔴 P292 › 트리플악셀 → P799 52% 효과 별로 3연타
-turn 32 🔵 P799 › 혼내기 → P292 💥 효과 굉장
-turn 32 ↪ 🔴 P802 등장
-turn 33 🔵 P799 › 혼내기 → P802 59% 효과 굉장
-turn 33 🔴 P802 [저주받은바디] 혼내기 🚫사슬묶기 → P799
-turn 33 🔴 P802 › 콸콸오라 → 빗나감
-turn 34 🔵 P799 › 지구던지기 → P802 20% 효과 별로
-turn 34 🔴 P802 › 콸콸오라 → P799 32% 급소
-turn 35 🔵 P799 › 지구던지기 → P802 💥 효과 별로
+turn 16 🔴 P439 › 냉동빔 → P584 35%
+turn 16 🔵 P584 › 쥐어짜기 → P439 64% 효과 별로
+turn 17 🔴 P439 › 냉동빔 → P584 14%
+turn 17 🔵 P584 › 스카이어퍼 → P439 54%
+turn 18 🔵 P584 @애슈열매 선제공격
+turn 18 🔵 P584 › 스카이어퍼 → P439 45%
+turn 18 🔴 P439 › 냉동빔 → P584 💥
+turn 18 ↪ 🔵 P799 등장
+turn 19 🔵 P799 › 지구던지기 → P439 16%
+turn 19 🔴 P439 › 섀도다이브 👻모습을 감췄다
+turn 20 🔵 P799 › 혼내기 → 빗나감
+turn 20 🔴 P439 › 섀도다이브 → P799 83%
+turn 21 🔵 P799 › 지구던지기 → P439 💥
+turn 21 ↪ 🔴 P292 등장
+turn 22 🔵 P799 › 철제광선 → P292 💥 자신 💥HP 절반 소모
+turn 22 ↪ 🔴 P802 등장
+turn 23 🔵 P799 › 혼내기 → P802 60% 효과 굉장
+turn 23 🔴 P802 › 콸콸오라 → P799 17%
+turn 24 🔵 P799 › 혼내기 → P802 20% 효과 굉장
+turn 24 🔴 P802 [저주받은바디] 혼내기 🚫사슬묶기 → P799
+turn 24 🔴 P802 › 콸콸오라 → 빗나감
+turn 25 🔵 P799 › 지구던지기 → P802 💥 효과 별로
 ## pvp-080 39
 Action turn=1 side=0 attacker='P866' defender='P974' move='에코보이스' defender_hp=89 move_id=497
 Action turn=1 side=1 attacker='P974' defender='P866' move='숲의저주' attacker_hp=89 effect='forests-curse' move_id=571

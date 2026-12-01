@@ -2000,23 +2000,18 @@ Action turn=5 side=0 attacker='P235' defender='P691' move='심판의뭉치' defe
 Action turn=6 side=1 attacker='P691' defender='P235' move='땅고르기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=2 move_id=523
 SendOut turn=6 side=0 pokemon='P765' member=2
 Action turn=7 side=1 attacker='P691' defender='P765' move='엉겨붙기' multiplier=0.5 changes=(Change(side=0, pokemon='P765', kind='binding', stages=0),) defender_hp=89 attacker_hp=2 move_id=611
-Action turn=7 side=0 attacker='P765' defender='P691' move='다크홀' missed=True defender_hp=2 attacker_hp=89 move_id=464
+Action turn=7 side=0 attacker='P765' defender='P691' move='마그마스톰' missed=True defender_hp=2 attacker_hp=89 move_id=463
 VolatileTick turn=7 side=0 pokemon='P765' kind='binding' hp=77
 Action turn=8 side=1 attacker='P691' defender='P765' move='엉겨붙기' multiplier=0.5 defender_hp=68 attacker_hp=2 move_id=611
-Action turn=8 side=0 attacker='P765' defender='P691' move='다크홀' changes=(Change(side=1, pokemon='P691', kind='sleep', stages=0),) defender_hp=2 attacker_hp=68 effect='inflict' move_id=464
-VolatileTick turn=8 side=0 pokemon='P765' kind='binding' hp=56
-Action turn=9 side=1 attacker='P691' defender='P765' move='' defender_hp=56 blocked='sleep' attacker_hp=2
-Action turn=9 side=0 attacker='P765' defender='P691' move='마그마스톰' defender_hp=0 knockout=True attacker_hp=56 move_id=463
-VolatileEnd turn=9 side=0 pokemon='P765' kind='binding'
-SendOut turn=9 side=1 pokemon='P740' member=1
-Action turn=10 side=0 attacker='P765' defender='P740' move='다크홀' missed=True attacker_hp=56 move_id=464
-Action turn=10 side=1 attacker='P740' defender='P765' move='원수갚기' defender_hp=23 move_id=514
-Action turn=11 side=0 attacker='P765' defender='P740' move='다크홀' missed=True attacker_hp=23 move_id=464
-Action turn=11 side=1 attacker='P740' defender='P765' move='원수갚기' defender_hp=6 move_id=514
-Action turn=12 side=0 attacker='P765' defender='P740' move='다크홀' changes=(Change(side=1, pokemon='P740', kind='sleep', stages=0),) attacker_hp=6 effect='inflict' move_id=464
-ItemEffect turn=12 side=1 pokemon='P740' item='chesto-berry' effect='cure'
-Action turn=12 side=1 attacker='P740' defender='P765' move='원수갚기' defender_hp=0 knockout=True move_id=514
-result winner=1 turns=12 remaining=((0, 0, 0), (0, 100, None)) statuses=((None, None, None), ('sleep', None, None))
+Action turn=8 side=0 attacker='P765' defender='P691' move='마그마스톰' defender_hp=0 knockout=True attacker_hp=68 move_id=463
+VolatileEnd turn=8 side=0 pokemon='P765' kind='binding'
+SendOut turn=8 side=1 pokemon='P740' member=1
+Action turn=9 side=0 attacker='P765' defender='P740' move='차지빔' multiplier=2.0 defender_hp=45 attacker_hp=68 move_id=451
+Action turn=9 side=1 attacker='P740' defender='P765' move='원수갚기' defender_hp=36 attacker_hp=45 move_id=514
+Action turn=10 side=0 attacker='P765' defender='P740' move='차지빔' multiplier=2.0 changes=(Change(side=0, pokemon='P765', kind='special_attack', stages=1),) defender_hp=0 knockout=True attacker_hp=36 move_id=451
+SendOut turn=10 side=1 pokemon='P918' member=2
+Action turn=11 side=0 attacker='P765' defender='P918' move='마그마스톰' defender_hp=0 knockout=True attacker_hp=36 move_id=463
+result winner=0 turns=11 remaining=((0, 0, 36), (0, 0, 0)) statuses=((None, None, None), (None, None, None))
 ## pvp 156
 side=0 P890 Lv48 ('ground', 'ice') item=choice-specs ability=water-veil nature=None moves=[579, 580, 12, 342] mega=None
 side=0 P257 Lv43 ('ice', 'water') item=chople-berry ability=wind-rider nature=brave moves=[592, 593, 41, 539] mega=None
