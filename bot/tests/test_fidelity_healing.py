@@ -264,7 +264,7 @@ def _turn(teams, arena, turn, index, faint=False):
     if index is not None:
         fighters = (teams[0].active, teams[1].active)
         used = battle._act(turn, 0, fighters, index, arena.weather, rng, arena)
-        if battle._pivots(teams[0], used, index):
+        if battle._pivots(teams[0], used, fighters[0].combatant.moves[index]):
             battle._pivot(teams, 0, turn, arena, arena.weather, rng, [])
     if faint:
         teams[0].active.hp = 0

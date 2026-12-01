@@ -397,6 +397,7 @@ FOCUS_CASES = {
     "misc-items": (((68, None, None, [67]), (649, "douse-drive", None, [546]), (6, "grip-claw", None, [35]),
                     (94, "binding-band", None, [35])),
                    ((143, "sticky-barb", None, [33]), (68, "float-stone", None, [67]), (25, "kings-rock", None, [85]))),
+    "teatime": (((25, None, None, [752]),), ((143, "oran-berry", None, [33]),)),
     "psychic-noise": (((65, None, None, [917]),), ((143, "leftovers", None, [33]),)),
     "battle-forms": (((10117, None, "battle-bond", [594]), (10017, None, "zen-mode", [53]),
                       (10187, None, "hunger-switch", [783]), (10140, None, "shields-down", [33])),
