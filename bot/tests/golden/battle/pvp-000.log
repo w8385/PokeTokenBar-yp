@@ -200,20 +200,17 @@ AbilityAct turn=37 side=1 pokemon='P600' ability='lingering-aroma' foe='P915' ef
 Action turn=37 side=1 attacker='P600' defender='P915' move='도깨비불' changes=(Change(side=0, pokemon='P915', kind='burn', stages=0),) defender_hp=38 attacker_hp=39 effect='inflict' move_id=261
 StatusDamage turn=37 side=0 pokemon='P915' hp=31 fainted=False
 ItemHeal turn=37 side=0 pokemon='P915' item='black-sludge' hp=19
-Action turn=38 side=0 attacker='P915' defender='P600' move='텍스처2' defender_hp=39 attacker_hp=19 effect='conversion-2' move_id=176
-Action turn=38 side=1 attacker='P600' defender='P915' move='10만볼트' multiplier=0.5 defender_hp=13 attacker_hp=39 move_id=85
-StatusDamage turn=38 side=0 pokemon='P915' hp=7 fainted=False
-ItemHeal turn=38 side=0 pokemon='P915' item='black-sludge' hp=0 fainted=True
+Action turn=38 side=0 attacker='P915' defender='P600' move='바둥바둥' defender_hp=17 attacker_hp=19 move_id=175
+Action turn=38 side=1 attacker='P600' defender='P915' move='10만볼트' defender_hp=6 attacker_hp=17 move_id=85
+StatusDamage turn=38 side=0 pokemon='P915' hp=0 fainted=True
 SendOut turn=38 side=0 pokemon='P43' member=4
-Action turn=39 side=1 attacker='P600' defender='P43' move='10만볼트' defender_hp=83 attacker_hp=39 move_id=85
-Action turn=39 side=0 attacker='P43' defender='P600' move='거품광선' defender_hp=8 attacker_hp=83 move_id=61
-Action turn=40 side=1 attacker='P600' defender='P43' move='10만볼트' defender_hp=67 attacker_hp=8 move_id=85
-Action turn=40 side=0 attacker='P43' defender='P600' move='거품광선' defender_hp=0 knockout=True attacker_hp=67 move_id=61
-result winner=0 turns=40 remaining=((0, 0, 0, 0, 67), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, 'burn', None), (None, None, None, None, None, None))
-header 🏆 A 승 · 5:6 · 40턴
-column '🔵 *A*\nP129 @조임밴드 💥\nP475(메가) 💥\nP809 @검은안경 💥\nP915 @검은오물 💥\nP43 @쪽빛구슬 ▰▰▰▰▰▰▰▱▱▱ 67%'
+Action turn=39 side=1 attacker='P600' defender='P43' move='10만볼트' defender_hp=84 attacker_hp=17 move_id=85
+Action turn=39 side=0 attacker='P43' defender='P600' move='거품광선' critical=True defender_hp=0 knockout=True attacker_hp=84 move_id=61
+result winner=0 turns=39 remaining=((0, 0, 0, 0, 84), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, 'burn', None), (None, None, None, None, None, None))
+header 🏆 A 승 · 5:6 · 39턴
+column '🔵 *A*\nP129 @조임밴드 💥\nP475(메가) 💥\nP809 @검은안경 💥\nP915 @검은오물 💥\nP43 @쪽빛구슬 ▰▰▰▰▰▰▰▰▱▱ 84%'
 column '🔴 *B*\nP282(메가) Lv41 💥\nP20 @반짝가루 💥\nP273 @벌레주얼 💥\nP664 @버그메모리 💥\nP888 @블레이즈카세트 💥\nP600 Lv46 @충전지 💥'
-card title='🏆 A 승' detail='5:6 · 40턴' highlights=('💥 결정타 P43 거품광선',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/43.png', 'P43')
+card title='🏆 A 승' detail='5:6 · 39턴' highlights=('💥 결정타 P43 거품광선',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/43.png', 'P43')
 card log Matchup(left=Portrait(form_id=129, shiny=False, name='P129'), right=Portrait(form_id=10051, shiny=False, name='P282')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -253,7 +250,6 @@ card log None = turn 36
 card log Matchup(left=Portrait(form_id=915, shiny=False, name='P915'), right=Portrait(form_id=600, shiny=False, name='P600')) = turn 37
 card log None = turn 38
 card log Matchup(left=Portrait(form_id=43, shiny=False, name='P43'), right=Portrait(form_id=600, shiny=False, name='P600')) = turn 39
-card log None = turn 40
 turn 1 🔴 P282 메가진화 [무아지경]
 turn 1 🔴 P282 › 다크액셀 → P129 80%
 turn 1 🔵 P129 › 버섯포자 → P282 💤잠듦
@@ -344,16 +340,13 @@ turn 37 🔴 P600 [가시지않는향기] 특성 전염 → P915
 turn 37 🔴 P600 › 도깨비불 → P915 🔥화상
 turn 37 🔵 P915 🔥 31%
 turn 37 🔵 P915 @검은오물 19%
-turn 38 🔵 P915 › 텍스처2 🔀상대 기술에 강한 타입이 됐다
-turn 38 🔴 P600 › 10만볼트 → P915 13% 효과 별로
-turn 38 🔵 P915 🔥 7%
-turn 38 🔵 P915 @검은오물 0%
+turn 38 🔵 P915 › 바둥바둥 → P600 17%
+turn 38 🔴 P600 › 10만볼트 → P915 6%
+turn 38 🔵 P915 🔥 0%
 turn 38 💥 P915 쓰러짐
 turn 38 ↪ 🔵 P43 등장
-turn 39 🔴 P600 › 10만볼트 → P43 83%
-turn 39 🔵 P43 › 거품광선 → P600 8%
-turn 40 🔴 P600 › 10만볼트 → P43 67%
-turn 40 🔵 P43 › 거품광선 → P600 💥
+turn 39 🔴 P600 › 10만볼트 → P43 84%
+turn 39 🔵 P43 › 거품광선 → P600 💥 급소
 ## pvp-000 2
 MegaEvolution turn=1 side=0 pokemon='P142' ability='복슬복슬' form_id=10042
 Action turn=1 side=1 attacker='P785' defender='P142' move='신통력' defender_hp=71 hits=2 move_id=326
