@@ -394,12 +394,11 @@ StatusDamage turn=9 side=1 pokemon='P186' hp=2 fainted=False kind='poison'
 SendOut turn=9 side=0 pokemon='P806' member=5
 AbilityTrigger side=0 pokemon='P806' ability='desolate-land' weather='sun'
 Action turn=10 side=1 attacker='P186' defender='P806' move='냉동빔' multiplier=2.0 defender_hp=22 attacker_hp=2 move_id=58
-Action turn=10 side=0 attacker='P806' defender='P186' move='아이스해머' missed=True defender_hp=2 attacker_hp=22 move_id=665
-StatusDamage turn=10 side=1 pokemon='P186' hp=0 fainted=True kind='poison'
+Action turn=10 side=0 attacker='P806' defender='P186' move='아이스해머' changes=(Change(side=0, pokemon='P806', kind='speed', stages=-1),) defender_hp=0 knockout=True attacker_hp=22 move_id=665
 SendOut turn=10 side=1 pokemon='P232' member=3
 Action turn=11 side=1 attacker='P232' defender='P806' move='치근거리기' multiplier=2.0 defender_hp=0 knockout=True move_id=583
 result winner=1 turns=11 remaining=((0, 0, 0, 0, 0, 0), (65, 0, 0, 100, None, None)) statuses=((None, None, None, None, None, None), (None, 'poison', None, None, None, None))
-won=False carry=null body=0b3b9364ceb8eb2f9b0a21f304fddeff7efeb721ce0fa582e0b7845aa128c672
+won=False carry=null body=4d005106f7484ad07ac490c9047ae7057e967c13de122f3b19134b7871dccbd6
 ## johto-elite-4 party 0 carried null
 MegaEvolution turn=1 side=0 pokemon='P384' ability=None form_id=10079
 Action turn=1 side=0 attacker='P384' defender='P176' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=58 move_id=620
@@ -507,11 +506,11 @@ StatusDamage turn=20 side=1 pokemon='P245' hp=88 fainted=False kind='poison'
 SendOut turn=20 side=0 pokemon='P806' member=5
 AbilityTrigger side=0 pokemon='P806' ability='desolate-land' weather='sun'
 Action turn=21 side=1 attacker='P245' defender='P806' move='냉동빔' multiplier=2.0 defender_hp=30 attacker_hp=88 move_id=58
-Action turn=21 side=0 attacker='P806' defender='P245' move='아이스해머' multiplier=2.0 changes=(Change(side=0, pokemon='P806', kind='speed', stages=-1),) defender_hp=41 attacker_hp=30 move_id=665
+Action turn=21 side=0 attacker='P806' defender='P245' move='아이스해머' multiplier=2.0 changes=(Change(side=0, pokemon='P806', kind='speed', stages=-1),) defender_hp=40 attacker_hp=30 move_id=665
 StatusDamage turn=21 side=1 pokemon='P245' hp=28 fainted=False kind='poison'
 Action turn=22 side=1 attacker='P245' defender='P806' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=28 move_id=58
 result winner=1 turns=22 remaining=((0, 0, 0, 0, 0, 0), (56, 0, 0, 0, 0, 28, None)) statuses=((None, None, None, None, None, None), (None, None, None, None, None, 'poison', None))
-won=False carry=null body=676be1734540f9932ba36e4cc420aa2f35534924a52fb80da84a4fe4defaea37
+won=False carry=null body=0be2570b5c43bc8a526503cb93eed9684ec4b9ea6b1c8fd58cb7a0022117d78f
 ## johto-hideout-1 party 0 carried null
 MegaEvolution turn=1 side=0 pokemon='P384' ability=None form_id=10079
 Action turn=1 side=0 attacker='P384' defender='P168' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=21 move_id=620
@@ -612,13 +611,12 @@ Action turn=4 side=1 attacker='P171' defender='P524' move='10만볼트' multipli
 StatusDamage turn=4 side=1 pokemon='P171' hp=76 fainted=False kind='poison'
 SendOut turn=4 side=0 pokemon='P806' member=3
 AbilityTrigger side=0 pokemon='P806' ability='desolate-land' weather='sun'
-Action turn=5 side=1 attacker='P171' defender='P806' move='냉동빔' multiplier=2.0 changes=(Change(side=0, pokemon='P806', kind='freeze', stages=0),) defender_hp=24 attacker_hp=76 move_id=58
-Action turn=5 side=0 attacker='P806' defender='P171' move='아이스해머' multiplier=2.0 changes=(Change(side=0, pokemon='P806', kind='speed', stages=-1),) defender_hp=6 recovered=('freeze',) attacker_hp=24 move_id=665
-StatusDamage turn=5 side=1 pokemon='P171' hp=0 fainted=True kind='poison'
-SendOut turn=5 side=1 pokemon='P227' member=1
-Action turn=6 side=1 attacker='P227' defender='P806' move='브레이브버드' multiplier=2.0 recoil=True defender_hp=0 knockout=True attacker_hp=90 move_id=413
-result winner=1 turns=6 remaining=((0, 0, 0, 0), (0, 90, None, None, None, None)) statuses=((None, None, None, None), ('poison', None, None, None, None, None))
-won=False carry=null body=ac549d05dbd20307e00d8024ac238593c375581806286c6c7f78321189083c93
+Action turn=5 side=1 attacker='P171' defender='P806' move='냉동빔' multiplier=2.0 defender_hp=24 attacker_hp=76 move_id=58
+Action turn=5 side=0 attacker='P806' defender='P171' move='아이스해머' multiplier=2.0 changes=(Change(side=0, pokemon='P806', kind='speed', stages=-1),) defender_hp=16 attacker_hp=24 move_id=665
+StatusDamage turn=5 side=1 pokemon='P171' hp=3 fainted=False kind='poison'
+Action turn=6 side=1 attacker='P171' defender='P806' move='냉동빔' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=3 move_id=58
+result winner=1 turns=6 remaining=((0, 0, 0, 0), (3, None, None, None, None, None)) statuses=((None, None, None, None), ('poison', None, None, None, None, None))
+won=False carry=null body=01cdbc5c325b99001640de72179542d1fba0f206d2030457ee1c2f6c3e019f6d
 ## johto-hideout-4 party 0 carried null
 MegaEvolution turn=1 side=0 pokemon='P384' ability=None form_id=10079
 Action turn=1 side=1 attacker='P171' defender='P384' move='냉동빔' multiplier=2.0 defender_hp=66 defender_item='red-card' move_id=58

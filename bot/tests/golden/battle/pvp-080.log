@@ -451,54 +451,92 @@ turn 13 🔴 P984 › 쪼아대기 → P567 8%
 turn 13 🔵 P567 😮‍💨반동으로 못 움직임
 turn 14 🔴 P984 › 쪼아대기 → P567 💥
 ## pvp-080 5
-Action turn=1 side=1 attacker='P121' defender='P509' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=66 move_id=783
-Action turn=1 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=67 attacker_hp=66 move_id=704
-Action turn=2 side=1 attacker='P121' defender='P509' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=32 attacker_hp=67 move_id=783
-Action turn=2 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=34 attacker_hp=32 move_id=704
-Action turn=3 side=1 attacker='P121' defender='P509' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=34 move_id=783
-SendOut turn=3 side=0 pokemon='P473' member=1
-Action turn=4 side=1 attacker='P121' defender='P473' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=44 attacker_hp=34 move_id=783
-Action turn=4 side=0 attacker='P473' defender='P121' move='물기' multiplier=2.0 defender_hp=9 attacker_hp=44 move_id=44
-Action turn=5 side=1 attacker='P121' defender='P473' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=0 knockout=True attacker_hp=9 move_id=783
-SendOut turn=5 side=0 pokemon='P236' member=2
-Action turn=6 side=1 attacker='P121' defender='P236' move='오라휠' multiplier=2.0 changes=(Change(side=1, pokemon='P121', kind='speed', stages=1),) defender_hp=28 attacker_hp=9 move_id=783
-Action turn=6 side=0 attacker='P236' defender='P121' move='벌레의저항' defender_hp=0 knockout=True attacker_hp=28 move_id=522
-SendOut turn=6 side=1 pokemon='P413' member=1
-Action turn=7 side=1 attacker='P413' defender='P236' move='시드플레어' multiplier=2.0 defender_hp=0 knockout=True move_id=465
-SendOut turn=7 side=0 pokemon='P154' member=3
-MegaEvolution turn=8 side=0 pokemon='P154' ability='인분' form_id=10282
-Action turn=8 side=0 attacker='P154' defender='P413' move='초롱초롱눈동자' changes=(Change(side=1, pokemon='P413', kind='attack', stages=-1),) effect='stages' move_id=608
-Action turn=8 side=1 attacker='P413' defender='P154' move='무한다이빔' defender_hp=0 knockout=True move_id=795
-result winner=1 turns=8 remaining=((0, 0, 0, 0), (0, 100, None)) statuses=((None, None, None, None), (None, None, None))
-header 🏆 B 승 · 4:3 · 8턴
+Action turn=1 side=1 attacker='P121' defender='P509' move='마하펀치' multiplier=2.0 defender_hp=87 move_id=183
+Action turn=1 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=67 attacker_hp=87 move_id=704
+Action turn=2 side=1 attacker='P121' defender='P509' move='마하펀치' multiplier=2.0 defender_hp=73 attacker_hp=67 move_id=183
+Action turn=2 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=34 attacker_hp=73 move_id=704
+Action turn=3 side=1 attacker='P121' defender='P509' move='마하펀치' multiplier=2.0 defender_hp=60 attacker_hp=34 move_id=183
+Action turn=3 side=0 attacker='P509' defender='P121' move='트랩셸' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=60 move_id=704
+SendOut turn=3 side=1 pokemon='P413' member=1
+Action turn=4 side=1 attacker='P413' defender='P509' move='시드플레어' multiplier=2.0 defender_hp=0 knockout=True move_id=465
+SendOut turn=4 side=0 pokemon='P473' member=1
+Action turn=5 side=0 attacker='P473' defender='P413' move='메테오드라이브' multiplier=2.0 defender_hp=67 move_id=713
+AbilityAct turn=5 side=1 pokemon='P413' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
+Action turn=5 side=1 attacker='P413' defender='P473' move='시드플레어' multiplier=2.0 defender_hp=5 attacker_hp=67 move_id=465
+Action turn=6 side=0 attacker='P473' defender='P413' move='메테오드라이브' multiplier=2.0 defender_hp=35 attacker_hp=5 move_id=713
+AbilityAct turn=6 side=1 pokemon='P413' ability='toxic-debris' effect='hazard' detail='toxic-spikes'
+Action turn=6 side=1 attacker='P413' defender='P473' move='시드플레어' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=35 move_id=465
+SendOut turn=6 side=0 pokemon='P236' member=2
+HazardHit turn=6 side=0 pokemon='P236' hazard='toxic-spikes' change=Change(side=0, pokemon='P236', kind='toxic', stages=0)
+Action turn=7 side=1 attacker='P413' defender='P236' move='시드플레어' multiplier=2.0 defender_hp=25 attacker_hp=35 move_id=465
+Action turn=7 side=0 attacker='P236' defender='P413' move='멀티어택' defender_hp=17 attacker_hp=25 move_id=718
+StatusDamage turn=7 side=0 pokemon='P236' hp=19 fainted=False kind='toxic'
+Action turn=8 side=1 attacker='P413' defender='P236' move='시드플레어' missed=True multiplier=2.0 defender_hp=19 attacker_hp=17 move_id=465
+Action turn=8 side=0 attacker='P236' defender='P413' move='멀티어택' defender_hp=0 knockout=True attacker_hp=19 move_id=718
+StatusDamage turn=8 side=0 pokemon='P236' hp=6 fainted=False kind='toxic'
+SendOut turn=8 side=1 pokemon='P819' member=2
+AbilityEntry side=1 pokemon='P819' ability='turboblaze' effect='breaks'
+Action turn=9 side=1 attacker='P819' defender='P236' move='셸암즈' multiplier=2.0 defender_hp=0 knockout=True move_id=801
+SendOut turn=9 side=0 pokemon='P154' member=3
+HazardHit turn=9 side=0 pokemon='P154' hazard='toxic-spikes' change=Change(side=0, pokemon='P154', kind='toxic', stages=0)
+MegaEvolution turn=10 side=0 pokemon='P154' ability='인분' form_id=10282
+Action turn=10 side=0 attacker='P154' defender='P819' move='초롱초롱눈동자' changes=(Change(side=1, pokemon='P819', kind='attack', stages=-1),) effect='stages' move_id=608
+Action turn=10 side=1 attacker='P819' defender='P154' move='셸암즈' defender_hp=58 move_id=801
+StatusDamage turn=10 side=0 pokemon='P154' hp=52 fainted=False kind='toxic'
+Action turn=11 side=0 attacker='P154' defender='P819' move='초롱초롱눈동자' changes=(Change(side=1, pokemon='P819', kind='attack', stages=-1),) attacker_hp=52 effect='stages' move_id=608
+Action turn=11 side=1 attacker='P819' defender='P154' move='셸암즈' defender_hp=8 move_id=801
+StatusDamage turn=11 side=0 pokemon='P154' hp=0 fainted=True kind='toxic'
+result winner=1 turns=11 remaining=((0, 0, 0, 0), (0, 0, 100)) statuses=((None, None, 'toxic', 'toxic'), (None, None, None))
+header 🏆 B 승 · 4:3 · 11턴
 column '🔵 *A*\nP509 @하반열매 💥\nP473 @딱딱한돌 💥\nP236 Lv49 💥\nP154(메가) 💥'
-column '🔴 *B*\nP121 @얼음주얼 💥\nP413 @아이스메모리 ▰▰▰▰▰▰▰▰▰▰ 100%\nP819 @고드름플레이트 대기'
-card title='🏆 B 승' detail='4:3 · 8턴' highlights=('💥 결정타 P413 무한다이빔',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/413.png', 'P413')
+column '🔴 *B*\nP121 @얼음주얼 💥\nP413 @아이스메모리 💥\nP819 @고드름플레이트 ▰▰▰▰▰▰▰▰▰▰ 100%'
+card title='🏆 B 승' detail='4:3 · 11턴' highlights=('💥 결정타 P154 ☠️',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/819.png', 'P819')
 card log Matchup(left=Portrait(form_id=509, shiny=False, name='P509'), right=Portrait(form_id=121, shiny=False, name='P121')) = turn 1
 card log None = turn 2
 card log None = turn 3
-card log Matchup(left=Portrait(form_id=473, shiny=False, name='P473'), right=Portrait(form_id=121, shiny=False, name='P121')) = turn 4
-card log None = turn 5
-card log Matchup(left=Portrait(form_id=236, shiny=False, name='P236'), right=Portrait(form_id=121, shiny=False, name='P121')) = turn 6
+card log Matchup(left=Portrait(form_id=509, shiny=False, name='P509'), right=Portrait(form_id=413, shiny=False, name='P413')) = turn 4
+card log Matchup(left=Portrait(form_id=473, shiny=False, name='P473'), right=Portrait(form_id=413, shiny=False, name='P413')) = turn 5
+card log None = turn 6
 card log Matchup(left=Portrait(form_id=236, shiny=False, name='P236'), right=Portrait(form_id=413, shiny=False, name='P413')) = turn 7
-card log Matchup(left=Portrait(form_id=10282, shiny=False, name='P154'), right=Portrait(form_id=413, shiny=False, name='P413')) = turn 8
-turn 1 🔴 P121 › 오라휠 → P509 66% 효과 굉장 자신 스피드↑
+card log None = turn 8
+card log Matchup(left=Portrait(form_id=236, shiny=False, name='P236'), right=Portrait(form_id=819, shiny=False, name='P819')) = turn 9
+card log Matchup(left=Portrait(form_id=10282, shiny=False, name='P154'), right=Portrait(form_id=819, shiny=False, name='P819')) = turn 10
+card log None = turn 11
+turn 1 🔴 P121 › 마하펀치 → P509 87% 효과 굉장
 turn 1 🔵 P509 › 트랩셸 → P121 67% 효과 굉장
-turn 2 🔴 P121 › 오라휠 → P509 32% 효과 굉장 자신 스피드↑
+turn 2 🔴 P121 › 마하펀치 → P509 73% 효과 굉장
 turn 2 🔵 P509 › 트랩셸 → P121 34% 효과 굉장
-turn 3 🔴 P121 › 오라휠 → P509 💥 효과 굉장 자신 스피드↑
-turn 3 ↪ 🔵 P473 등장
-turn 4 🔴 P121 › 오라휠 → P473 44% 효과 굉장 자신 스피드↑
-turn 4 🔵 P473 › 물기 → P121 9% 효과 굉장
-turn 5 🔴 P121 › 오라휠 → P473 💥 효과 굉장 자신 스피드↑
-turn 5 ↪ 🔵 P236 등장
-turn 6 🔴 P121 › 오라휠 → P236 28% 효과 굉장 자신 스피드↑
-turn 6 🔵 P236 › 벌레의저항 → P121 💥
-turn 6 ↪ 🔴 P413 등장
-turn 7 🔴 P413 › 시드플레어 → P236 💥 효과 굉장
-turn 7 ↪ 🔵 P154 등장 메가진화 [인분]
-turn 8 🔵 P154 › 초롱초롱눈동자 → 공격↓
-turn 8 🔴 P413 › 무한다이빔 → P154 💥
+turn 3 🔴 P121 › 마하펀치 → P509 60% 효과 굉장
+turn 3 🔵 P509 › 트랩셸 → P121 💥 효과 굉장
+turn 3 ↪ 🔴 P413 등장
+turn 4 🔴 P413 › 시드플레어 → P509 💥 효과 굉장
+turn 4 ↪ 🔵 P473 등장
+turn 5 🔵 P473 › 메테오드라이브 → P413 67% 효과 굉장
+turn 5 🔴 P413 [독치장] 상대 쪽에 ☠️독압정 깔림
+turn 5 🔴 P413 › 시드플레어 → P473 5% 효과 굉장
+turn 6 🔵 P473 › 메테오드라이브 → P413 35% 효과 굉장
+turn 6 🔴 P413 [독치장] 상대 쪽에 ☠️독압정 깔림
+turn 6 🔴 P413 › 시드플레어 → P473 💥 효과 굉장
+turn 6 ↪ 🔵 P236 등장
+turn 6 🔵 P236 ☠️독압정 ☠️맹독
+turn 7 🔴 P413 › 시드플레어 → P236 25% 효과 굉장
+turn 7 🔵 P236 › 멀티어택 → P413 17%
+turn 7 🔵 P236 ☠️ 19%
+turn 8 🔴 P413 › 시드플레어 → 빗나감
+turn 8 🔵 P236 › 멀티어택 → P413 💥
+turn 8 🔵 P236 ☠️ 6%
+turn 8 ↪ 🔴 P819 등장 [터보블레이즈] 상대 특성을 무시한다
+turn 9 🔴 P819 › 셸암즈 → P236 💥 효과 굉장
+turn 9 ↪ 🔵 P154 등장
+turn 9 🔵 P154 ☠️독압정 ☠️맹독
+turn 9 🔵 P154 메가진화 [인분]
+turn 10 🔵 P154 › 초롱초롱눈동자 → 공격↓
+turn 10 🔴 P819 › 셸암즈 → P154 58%
+turn 10 🔵 P154 ☠️ 52%
+turn 11 🔵 P154 › 초롱초롱눈동자 → 공격↓
+turn 11 🔴 P819 › 셸암즈 → P154 8%
+turn 11 🔵 P154 ☠️ 0%
+turn 11 💥 P154 쓰러짐
 ## pvp-080 6
 Action turn=1 side=0 attacker='P752' defender='P26' move='대격분' multiplier=2.0 changes=(Change(side=0, pokemon='P752', kind='rampage', stages=0),) defender_hp=54 move_id=833
 Action turn=1 side=1 attacker='P26' defender='P752' move='아이스스피너' multiplier=2.0 defender_hp=48 attacker_hp=54 move_id=861
@@ -1873,25 +1911,23 @@ FormShift turn=11 side=0 pokemon='P1024' kind='stellar' form_id=10277
 Action turn=11 side=1 attacker='P246' defender='P1024' move='겁나는얼굴' changes=(Change(side=0, pokemon='P1024', kind='speed', stages=-2),) attacker_hp=69 effect='stages' move_id=184
 Action turn=11 side=0 attacker='P1024' defender='P246' move='악마의키스' changes=(Change(side=1, pokemon='P246', kind='sleep', stages=0),) defender_hp=69 effect='inflict' move_id=142
 Action turn=12 side=1 attacker='P246' defender='P1024' move='' blocked='sleep' attacker_hp=69
-Action turn=12 side=0 attacker='P1024' defender='P246' move='에너지볼' multiplier=2.0 changes=(Change(side=1, pokemon='P246', kind='special_defense', stages=-1),) defender_hp=15 move_id=412
-Action turn=13 side=1 attacker='P246' defender='P1024' move='' blocked='sleep' attacker_hp=15
+Action turn=12 side=0 attacker='P1024' defender='P246' move='에너지볼' multiplier=2.0 changes=(Change(side=1, pokemon='P246', kind='special_defense', stages=-1),) defender_hp=4 move_id=412
+Action turn=13 side=1 attacker='P246' defender='P1024' move='' blocked='sleep' attacker_hp=4
 Action turn=13 side=0 attacker='P1024' defender='P246' move='에너지볼' multiplier=2.0 defender_hp=0 knockout=True move_id=412
 SendOut turn=13 side=1 pokemon='P609' member=2
 Action turn=14 side=1 attacker='P609' defender='P1024' move='찌리리따끔따끔' multiplier=0.5 defender_hp=80 move_id=716
-Action turn=14 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=66 attacker_hp=80 move_id=412
-Action turn=15 side=1 attacker='P609' defender='P1024' move='찌리리따끔따끔' multiplier=0.5 defender_hp=59 attacker_hp=66 move_id=716
-Action turn=15 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=35 attacker_hp=59 move_id=412
-Action turn=16 side=1 attacker='P609' defender='P1024' move='찌리리따끔따끔' multiplier=0.5 defender_hp=40 attacker_hp=35 move_id=716
-Action turn=16 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=6 attacker_hp=40 move_id=412
-ItemEffect turn=16 side=1 pokemon='P609' item='apicot-berry' effect='eaten' changes=(Change(side=1, pokemon='P609', kind='special_defense', stages=1),)
-Action turn=17 side=1 attacker='P609' defender='P1024' move='길동무' defender_hp=40 attacker_hp=6 effect='destiny-bond' move_id=194
-Action turn=17 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 move_id=412
-VolatileEnd turn=17 side=1 pokemon='P609' kind='destiny-bond'
-result winner=0 turns=17 remaining=((0, 0, None), (0, 0, 0)) statuses=(('burn', None, None), (None, 'sleep', None))
-header 🏆 A 승 · 3:3 · 17턴
+Action turn=14 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=59 attacker_hp=80 move_id=412
+Action turn=15 side=1 attacker='P609' defender='P1024' move='찌리리따끔따끔' multiplier=0.5 defender_hp=59 attacker_hp=59 move_id=716
+Action turn=15 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=22 attacker_hp=59 move_id=412
+ItemEffect turn=15 side=1 pokemon='P609' item='apicot-berry' effect='eaten' changes=(Change(side=1, pokemon='P609', kind='special_defense', stages=1),)
+Action turn=16 side=1 attacker='P609' defender='P1024' move='길동무' defender_hp=59 attacker_hp=22 effect='destiny-bond' move_id=194
+Action turn=16 side=0 attacker='P1024' defender='P609' move='에너지볼' defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 move_id=412
+VolatileEnd turn=16 side=1 pokemon='P609' kind='destiny-bond'
+result winner=0 turns=16 remaining=((0, 0, None), (0, 0, 0)) statuses=(('burn', None, None), (None, 'sleep', None))
+header 🏆 A 승 · 3:3 · 16턴
 column '🔵 *A*\nP925 Lv42 💥\nP1024 @별빛 결정 💥\nP598 @구근 대기'
 column '🔴 *B*\nP270 @아바열매 💥\nP246 @풍선 💥\nP609 @규살열매 💥'
-card title='🏆 A 승' detail='3:3 · 17턴' highlights=('💥 결정타 P1024 에너지볼',) sprite=None
+card title='🏆 A 승' detail='3:3 · 16턴' highlights=('💥 결정타 P1024 에너지볼',) sprite=None
 card log Matchup(left=Portrait(form_id=925, shiny=False, name='P925'), right=Portrait(form_id=270, shiny=False, name='P270')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -1908,7 +1944,6 @@ card log None = turn 13
 card log Matchup(left=Portrait(form_id=10277, shiny=False, name='P1024'), right=Portrait(form_id=609, shiny=False, name='P609')) = turn 14
 card log None = turn 15
 card log None = turn 16
-card log None = turn 17
 turn 1 🔴 P270 › 드래곤클로 → P925 90% 효과 별로
 turn 1 🔵 P925 › 코어퍼니셔 → P270 79% 🧪특성 사라짐
 turn 2 🔴 P270 › 드래곤클로 → P925 82% 효과 별로
@@ -1939,21 +1974,19 @@ turn 10 🔵 P1024은(는) 스텔라폼이 되었다!
 turn 11 🔴 P246 › 겁나는얼굴 → 스피드↓↓
 turn 11 🔵 P1024 › 악마의키스 → P246 💤잠듦
 turn 12 🔴 P246 💤자는 중
-turn 12 🔵 P1024 › 에너지볼 → P246 15% 효과 굉장 특방↓
+turn 12 🔵 P1024 › 에너지볼 → P246 4% 효과 굉장 특방↓
 turn 13 🔴 P246 💤자는 중
 turn 13 🔵 P1024 › 에너지볼 → P246 💥 효과 굉장
 turn 13 ↪ 🔴 P609 등장
 turn 14 🔴 P609 › 찌리리따끔따끔 → P1024 80% 효과 별로
-turn 14 🔵 P1024 › 에너지볼 → P609 66%
+turn 14 🔵 P1024 › 에너지볼 → P609 59%
 turn 15 🔴 P609 › 찌리리따끔따끔 → P1024 59% 효과 별로
-turn 15 🔵 P1024 › 에너지볼 → P609 35%
-turn 16 🔴 P609 › 찌리리따끔따끔 → P1024 40% 효과 별로
-turn 16 🔵 P1024 › 에너지볼 → P609 6%
-turn 16 🔴 P609 @규살열매 먹음 특방↑
-turn 17 🔴 P609 › 길동무 👻쓰러뜨린 상대를 길동무로 삼는다
-turn 17 🔵 P1024 › 에너지볼 → P609 💥
-turn 17 💥 P1024 쓰러짐
-turn 17 🔴 P609 👻길동무 발동
+turn 15 🔵 P1024 › 에너지볼 → P609 22%
+turn 15 🔴 P609 @규살열매 먹음 특방↑
+turn 16 🔴 P609 › 길동무 👻쓰러뜨린 상대를 길동무로 삼는다
+turn 16 🔵 P1024 › 에너지볼 → P609 💥
+turn 16 💥 P1024 쓰러짐
+turn 16 🔴 P609 👻길동무 발동
 ## pvp-080 18
 MegaEvolution turn=1 side=1 pokemon='P3' ability='재앙의목간' form_id=10033
 Action turn=1 side=1 attacker='P3' defender='P59' move='라이징볼트' multiplier=2.0 defender_hp=40 move_id=804
