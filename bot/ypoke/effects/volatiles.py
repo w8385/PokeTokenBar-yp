@@ -156,7 +156,7 @@ class Curse(Stages):
             return super()._apply(move, user, foe, side, turn, arena, rng)
         if self.key in foe.volatiles:
             return "", ()
-        user.hp = max(0, user.hp - user.max_hp // 2)
+        user.pay_hp(user.max_hp // 2)
         foe.volatiles[self.key] = True
         return self.key, ()
 

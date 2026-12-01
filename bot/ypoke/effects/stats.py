@@ -56,7 +56,7 @@ class Stages(StatusMove):
             return "", ()
         user.danced = True
         if cost:
-            user.hp -= user.max_hp // cost
+            user.pay_hp(user.max_hp // cost)
         return "stages", (*landed, *self._after(move, user, side))
 
     def _ready(self, move, user, foe) -> bool:

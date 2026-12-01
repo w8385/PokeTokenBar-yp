@@ -161,10 +161,11 @@ def test_echoed_voice_adds_its_power_each_turn_in_a_row_up_to_200():
     assert powers == [40, 80, 120, 160, 200, 200]
 
 
-def test_assurance_doubles_on_a_target_a_move_already_hurt_this_turn():
+def test_assurance_doubles_on_a_target_that_lost_hp_this_turn():
     user, foe, _ = duel()
+    foe.pay_hp(10)
     assert power(ASSURANCE, user, foe) == 60
-    foe.hurt = (True, 10)
+    foe.hp -= 10
     assert power(ASSURANCE, user, foe) == 120
 
 
@@ -196,11 +197,11 @@ def test_beat_up_hits_once_per_healthy_unstatused_member_with_its_own_power():
     assert _use(user, foe, BEAT_UP, arena).hits == 2
 
 
-def test_beat_up_fails_when_no_member_can_strike():
+def test_beat_up_strikes_with_its_statused_user():
     user, foe, arena = duel()
     user.status = "burn"
     action = _use(user, foe, BEAT_UP, arena)
-    assert action.failed and foe.hp == foe.max_hp
+    assert not action.failed and foe.hp < foe.max_hp
 
 
 def test_attacks_whose_effect_sets_their_power_are_offered_and_count_as_damaging():

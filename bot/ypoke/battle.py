@@ -683,10 +683,13 @@ def _resolve(turn: int, side: int, fighters: tuple[_Fighter, _Fighter], index: i
     if effect:
         return Action(turn, side, *names, called.name, effect=effect, changes=charged, recovered=recovered,
                       defender_hp=defender.hp_percent, attacker_hp=attacker.hp_percent)
+    hooks.move(called, "tries", attacker, stage)
+    physical = hooks.move(called, "category", attacker, defender, rng)
+    classed = called if physical is None else replace(called, physical=physical)
     with _ability_ignored(attacker, defender, called):
         action = _strike(turn, side, attacker, defender,
-                         _retyped(attacker, move_power.typed(called, weather.kind, attacker)), recovered, weather, rng,
-                         stage)
+                         _retyped(attacker, move_power.typed(classed, weather.kind, attacker)), recovered, weather,
+                         rng, stage)
     action = replace(action, changes=(*charged, *action.changes)) if charged else action
     return action if called is move else replace(action, via=move.name)
 
@@ -982,6 +985,9 @@ def _answer_hit(hit: "Hit", volley: _Volley) -> None:
             volley.changes.extend(_answers(hooks.move(move, "after_sub_damage", attacker, defender, current)))
         hooks.item(defender, "after_sub_damage", hit)
         return
+    if hit.contact:
+        volley.changes.extend(_answers(hooks.move(_chosen(defender, defender.choice), "contact_taken", defender,
+                                                  attacker)))
     if defender.hp > 0:
         struck = (hooks.key("moves", state, "struck", hit) for state in list(defender.volatiles))
         volley.changes.extend(_answers(*struck))
@@ -1062,7 +1068,7 @@ def _recoil_or_drain(turn: int, side: int, attacker: _Fighter, defender: _Fighte
     drained."""
     recoil, drained = move is STRUGGLE, move.drain > 0 and dealt > 0
     if recoil:
-        attacker.hp = max(0, attacker.hp - max(1, attacker.max_hp // STRUGGLE_RECOIL_FRACTION))
+        attacker.pay_hp(max(1, attacker.max_hp // STRUGGLE_RECOIL_FRACTION))
     elif move.drain < 0 and dealt > 0 and not _recoil_free(attacker):
         attacker.hp = max(0, attacker.hp - max(1, dealt * -move.drain // 100))
         recoil = True
@@ -1184,7 +1190,8 @@ def _defender_item_effect(hit: Hit) -> str:
 
 def makes_contact(attacker: _Fighter, move: Move) -> bool:
     """The move touches its target (Showdown's contact flag), unless the user's ability or item says it does not."""
-    return (move.flagged("contact") and not hooks.ability(attacker, "drops_contact", default=False)
+    return ((move.flagged("contact") or hooks.move(move, "contact", attacker, default=False))
+            and not hooks.ability(attacker, "drops_contact", default=False)
             and not hooks.item(attacker, "drops_contact", move, default=False))
 
 

@@ -241,7 +241,7 @@ class Substitute(StatusMove):
         cost = max(1, user.max_hp // SUBSTITUTE_SHARE)
         if self.key in user.volatiles or user.hp <= cost:
             return "", ()
-        user.hp -= cost
+        user.pay_hp(cost)
         user.volatiles[self.key] = cost
         user.volatiles.pop("binding", None)
         return self.key, ()
@@ -308,7 +308,7 @@ class ShedTail(StatusMove):
         if team is None or team.pivot_target() is None or not affords(user):
             return "", ()
         cost = shed_cost(user)
-        user.hp -= cost
+        user.pay_hp(cost)
         arena.hazards[side][self.key] = max(1, user.max_hp // SUBSTITUTE_SHARE)
         return self.key, ()
 

@@ -178,7 +178,8 @@ class _Arena:
     its layers, in the order they were set, and `pending[side]` each delayed attack aimed at it (Future Sight) to its
     turns left, user and move. `rooms` maps each other whole-field state (Magic Room, Wonder Room, Mud
     Sport) to its turns left. `log` collects the events a move's handlers make mid-action. `teams` are the two sides
-    of a `simulate` run (None outside one); `last_move` is the last move anyone used, in `last_move_turn`."""
+    of a `simulate` run (None outside one); `last_move` is the last move anyone used, in `last_move_turn`.
+    `echoed_voice` is the last turn anyone tried Echoed Voice and its power multiplier then."""
 
     trick_room: int = 0
     gravity: int = 0
@@ -193,6 +194,7 @@ class _Arena:
     teams: tuple | None = None
     last_move: Move | None = None
     last_move_turn: int = -1
+    echoed_voice: tuple[int, int] | None = None
     weather: _Weather = field(default_factory=_Weather)
     rng: random.Random = field(default_factory=lambda: random.Random(0), repr=False, compare=False)
 
@@ -241,7 +243,7 @@ class _Team:
         whether one fainted during the last turn. A stat raised or lowered as it entered still counts on turn 1."""
         fallen = sum(fighter.hp == 0 for fighter in self.fighters.values())
         fighter = self.active
-        fighter.acted = fighter.hit_by_foe = False
+        fighter.acted = fighter.hit_by_foe = fighter.hurt_this_turn = False
         fighter.hurt = None
         entry = self.arena is not None and self.arena.turn == 1
         fighter.raised, fighter.lowered = fighter.raised and entry, fighter.lowered and entry
@@ -325,6 +327,7 @@ class _Fighter:
     acted: bool = False
     hit_by_foe: bool = False
     hurt: Hurt | None = None
+    hurt_this_turn: bool = False
     lowered: bool = False
     raised: bool = False
     flopped: bool = False
@@ -350,6 +353,17 @@ class _Fighter:
     arena: _Arena | None = field(default=None, repr=False, compare=False)
     side: int = field(default=0, repr=False, compare=False)
 
+    def __setattr__(self, name: str, value) -> None:
+        """Any HP lost counts as hurt this turn (Showdown's hurtThisTurn), except through `pay_hp`."""
+        if name == "hp" and value < self.__dict__.get("hp", value):
+            object.__setattr__(self, "hurt_this_turn", True)
+        object.__setattr__(self, name, value)
+
+    def pay_hp(self, amount: int) -> None:
+        """HP lost the way Showdown's directDamage takes it (Substitute, Belly Drum, Curse, Struggle's recoil): not
+        hurt this turn."""
+        object.__setattr__(self, "hp", max(0, self.hp - amount))
+
     def leave(self) -> None:
         """Switching out clears stat stages, the Choice lock, confusion, the toxic count, drowsiness, its own states
         (`volatiles`, `memory`), a changed type, ability, stat or moveset and what this and the last turn did to it;
@@ -366,7 +380,7 @@ class _Fighter:
         self.confusion_left = self.toxic_ticks = self.drowsy_at = 0
         self.fresh = True
         self.danced = False
-        self.acted = self.hit_by_foe = self.lowered = self.raised = self.flopped = self.flopped_last = False
+        self.acted = self.hit_by_foe = self.lowered = self.raised = self.flopped = self.flopped_last = self.hurt_this_turn = False
 
     @classmethod
     def enter(cls, combatant: Combatant, carry: Carry | None = None) -> "_Fighter":
@@ -376,6 +390,7 @@ class _Fighter:
             fighter.hp = max(1, min(max_hp, round(max_hp * carry.hp / 100)))
             fighter.status = carry.status
             fighter.sleep_left = SLEEP_TURNS[0] if carry.status == "sleep" else 0
+            fighter.hurt_this_turn = False
         return fighter
 
     @property

@@ -44,6 +44,7 @@ NO_HOOK_NEEDED = {
     ("moves", "shell-side-arm", "onAfterSubDamage"): "only a hint line in Showdown's log",
     ("moves", "order-up", "onAfterMoveSecondarySelf"): "no Commander in this format (entry note)",
     ("moves", "sparkling-aria", "onAfterMove"): "the cure rides Showdown's secondary; the bot cures in `secondary`",
+    ("moves", "beak-blast", "onAfterMove"): "ends the heating up; `contact_taken` reads `acted` instead",
     ("moves", "bide", "condition:onDamage"): "Bide's `use` counts the HP its user lost",
     ("moves", "counter", "condition:onDamagingHit"): "`retaliate` reads the last hit its user took",
     ("moves", "mirror-coat", "condition:onDamagingHit"): "`retaliate` reads the last hit its user took",

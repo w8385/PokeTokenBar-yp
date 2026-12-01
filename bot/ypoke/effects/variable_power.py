@@ -35,7 +35,7 @@ PRESENT_ODDS = {40: 40, 80: 30, 120: 10, 0: 20}
 PRESENT_HEAL_SHARE = 4
 FICKLE_BEAM_CHANCE = 0.3
 FURY_CUTTER_MAX = 160
-ECHOED_VOICE_MAX = 200
+ECHOED_VOICE_MAX_MULTIPLIER = 5
 BEAT_UP_BASE = 5
 BEAT_UP_DIVISOR = 10
 
@@ -246,51 +246,55 @@ class FuryCutter(Streak):
 
 
 @register("moves", "echoed-voice")
-class EchoedVoice(Streak):
-    def _grown(self, power, streak):
-        return min(ECHOED_VOICE_MAX, power * (streak + 1))
+class EchoedVoice(Handler):
+    """Its power multiplier is shared by both sides: it starts at 1 when either side tries it, and rises by 1 (up to
+    5) on each next turn either side tries it again, hit or miss. A turn without it ends the streak."""
+
+    by_id = True
+
+    def tries(self, move, user, arena):
+        arena.echoed_voice = (arena.turn, echoed_multiplier(arena))
+
+    def base_power(self, move, power, scene):
+        arena = scene.user.arena
+        return power * (1 if arena is None else echoed_multiplier(arena))
 
 
 @register("moves", "assurance")
 class Assurance(Handler):
-    """Doubles on a target already hurt by a move this turn."""
+    """Doubles on a target that lost HP to anything this turn but an HP cost (Showdown's hurtThisTurn)."""
 
     by_id = True
 
     def base_power(self, move, power, scene):
-        return power * 2 if scene.target.hurt is not None else power
+        return power * 2 if scene.target.hurt_this_turn else power
 
 
 @register("moves", "fusion")
 class Fusion(Handler):
-    """Fusion Flare and Fusion Bolt double right after the other (`args.partner`) was used in the same turn."""
+    """Fusion Flare and Fusion Bolt double right after the foe's other one (`args.partner`) worked in the same turn."""
 
     by_id = True
 
     def base_power(self, move, power, scene):
         arena = scene.user.arena
         follows = (arena is not None and arena.last_move is not None and arena.last_move.id == arg(move, "partner")
-                   and arena.last_move_turn == arena.turn)
+                   and arena.last_move_turn == arena.turn and not scene.target.flopped)
         return power * 2 if follows else power
 
 
 @register("moves", "beat-up")
 class BeatUp(Handler):
-    """One hit per member of the user's team that can fight and has no status, the user first; each hit's power is
-    5 + that member's base Attack / 10. Fails when no member qualifies."""
+    """One hit from the user, status or not, then one per other member of its team that can fight and has no status;
+    each hit's power is 5 + that member's base Attack / 10."""
 
     by_id = True
 
-    def fails(self, move, user, target):
-        return not strikers(user)
-
     def hit_count(self, move, user):
-        return len(strikers(user)) or 1
+        return len(strikers(user))
 
     def base_power(self, move, power, scene):
         members = strikers(scene.user)
-        if not members:
-            return power
         if scene.hit is None:
             return sum(beat(member) for member in members) / len(members)
         return beat(members[min(scene.hit, len(members) - 1)])
@@ -300,13 +304,13 @@ def strikers(user) -> list:
     """The combatants that strike: the active user first, then the rest of its team in roster order."""
     team = user.arena.teams[user.side] if user.arena is not None and user.arena.teams else None
     if team is None:
-        return [user.combatant] if user.hp > 0 and user.status is None else []
+        return [user.combatant]
     members = []
     for index, member in enumerate(team.roster):
         fighter = team.fighters.get(index)
         carry = team.carried[index]
         if fighter is not None:
-            ready = fighter.hp > 0 and fighter.status is None
+            ready = fighter is user or fighter.hp > 0 and fighter.status is None
             member = fighter.combatant
         else:
             ready = carry is None or carry.hp > 0 and carry.status is None
@@ -314,6 +318,16 @@ def strikers(user) -> list:
             members.append(member)
     active = user.combatant
     return sorted(members, key=lambda member: member is not active)
+
+
+def echoed_multiplier(arena) -> int:
+    """Echoed Voice's power multiplier for a use in this turn."""
+    if arena.echoed_voice is None:
+        return 1
+    turn, multiplier = arena.echoed_voice
+    if turn == arena.turn:
+        return multiplier
+    return min(ECHOED_VOICE_MAX_MULTIPLIER, multiplier + 1) if turn == arena.turn - 1 else 1
 
 
 def beat(member) -> int:
