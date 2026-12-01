@@ -4,6 +4,7 @@ chooser never uses one two turns in a row. `user`, `foe` and `fighter` are `batt
 
 from ypoke import battle
 from ypoke.effects import REGISTRY, Handler, hooks, register
+from ypoke.effects.conditional import first_action_spent
 from ypoke.effects.healing import foe_hit
 from ypoke.effects.moves import StatusMove
 from ypoke.effects.stats import arg, shift
@@ -146,17 +147,17 @@ class BurningBulwark(AilmentShield):
 
 @register("moves", "mat-block")
 class MatBlock(Protect):
-    """Stops attacks, on the user's first turn in only."""
+    """Stops attacks, on the user's first turn in only, like Fake Out."""
 
     blocks_status = False
     counted = False
     rolls = False
 
     def _worth(self, user, foe, weather):
-        return user.fresh
+        return not first_action_spent(user)
 
     def _ready(self, user):
-        return user.last_used is None
+        return not first_action_spent(user)
 
 
 @register("moves", "quick-guard")

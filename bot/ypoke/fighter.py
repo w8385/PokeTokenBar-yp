@@ -323,6 +323,7 @@ class _Fighter:
     locked: int | None = None
     drowsy_at: int = 0
     fresh: bool = True
+    copied_dance: bool = False
     danced: bool = False
     acted: bool = False
     hit_by_foe: bool = False
@@ -379,6 +380,7 @@ class _Fighter:
         self.locked = None
         self.confusion_left = self.toxic_ticks = self.drowsy_at = 0
         self.fresh = True
+        self.copied_dance = False
         self.danced = False
         self.acted = self.hit_by_foe = self.lowered = self.raised = self.flopped = self.flopped_last = self.hurt_this_turn = False
 

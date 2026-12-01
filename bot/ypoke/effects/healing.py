@@ -234,13 +234,18 @@ class StrengthSap(Heal):
 
 @register("moves", "pain-split")
 class PainSplit(Heal):
-    """Both Pokémon take the average of their HP."""
+    """Both Pokémon take the average of their HP; the one that loses HP is not hurt this turn (Showdown's sethp)."""
 
     hits_foe = True
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
         average = (user.hp + foe.hp) // 2
-        user.hp, foe.hp = min(user.max_hp, average), min(foe.max_hp, average)
+        for fighter in (user, foe):
+            level = min(fighter.max_hp, average)
+            if level < fighter.hp:
+                fighter.pay_hp(fighter.hp - level)
+            else:
+                fighter.hp = level
         return "pain-split", ()
 
     def _amount(self, move, user, foe, arena):
