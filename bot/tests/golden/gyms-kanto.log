@@ -1077,7 +1077,7 @@ Action turn=13 side=0 attacker='P788' defender='P18' move='덩굴방망이' defe
 Action turn=14 side=1 attacker='P18' defender='P788' move='폭풍' multiplier=2.0 defender_hp=61 attacker_hp=55 move_id=542
 Action turn=14 side=0 attacker='P788' defender='P18' move='덩굴방망이' defender_hp=9 attacker_hp=61 move_id=904
 Action turn=15 side=1 attacker='P18' defender='P788' move='폭풍' missed=True multiplier=2.0 defender_hp=61 attacker_hp=9 move_id=542
-Action turn=15 side=0 attacker='P788' defender='P18' move='덩굴방망이' defender_hp=0 knockout=True attacker_hp=61 move_id=904
+Action turn=15 side=0 attacker='P788' defender='P18' move='덩굴방망이' critical=True defender_hp=0 knockout=True attacker_hp=61 move_id=904
 SendOut turn=15 side=1 pokemon='P123' member=3
 Action turn=16 side=1 attacker='P123' defender='P788' move='더블윙' multiplier=2.0 defender_hp=24 hits=2 move_id=814
 AbilityAct turn=16 side=0 pokemon='P788' ability='lingering-aroma' foe='P123' effect='spread'
@@ -1090,7 +1090,7 @@ Action turn=19 side=1 attacker='P123' defender='P101' move='더블윙' multiplie
 Action turn=19 side=0 attacker='P101' defender='P123' move='유턴' multiplier=2.0 defender_hp=29 attacker_hp=7 move_id=369
 Action turn=20 side=1 attacker='P123' defender='P101' move='더블윙' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=29 move_id=814
 result winner=1 turns=20 remaining=((0, 0, 0, 0, 0, 0), (0, 0, 0, 29)) statuses=((None, 'poison', None, None, None, None), (None, 'burn', None, None))
-won=False carry=null body=91718f8f38260d75b26fdb8d074421f04d33a732ac36d6ba482a6718d1f85ff6
+won=False carry=null body=55ff6d75fe3f85b2ff3bb20127c23dddc72402caa8ce0a0a1ee811a06980dccc
 ## kanto-5 party 1 carried null
 FormShift turn=1 side=0 pokemon='P1017' kind='mask' form_id=10275 change=Change(side=0, pokemon='P1017', kind='defense', stages=1)
 Action turn=1 side=1 attacker='P28' defender='P1017' move='흡혈' multiplier=2.0 defender_hp=82 drained=True move_id=141
