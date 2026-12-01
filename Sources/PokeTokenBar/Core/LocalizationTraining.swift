@@ -28,6 +28,13 @@ extension L {
         case .prisonBottle:
             t("굴레의항아리", "Prison Bottle", "いましめのツボ", "Vasija Castigo", "Vase Scellé", "Vaso da Prisão",
               "Banngefäß", "Сосуд заточения")
+        case .gracidea:
+            t("그라시데아꽃", "Gracidea", "グラシデアのはな", "Gracídea", "Gracidée", "Gracídea", "Gracidea", "Грацидея")
+        case .rotomCatalog:
+            t("로토무카탈로그", "Rotom Catalog", "ロトムのカタログ", "Catálogo Rotom", "Moti-Catalogue", "Catálogo Rotom",
+              "Rotom-Katalog", "Каталог Ротома")
+        case .meteorite:
+            t("운석", "Meteorite", "いんせき", "Meteorito", "Météorite", "Meteorito", "Meteorit", "Метеорит")
         case .mirrorHerb: mirrorHerbName
         default: nil
         }
@@ -117,6 +124,33 @@ extension L {
               "Troca Hoopa entre Aprisionado e Libertado. Seus golpes Hyperspace Hole e Hyperspace Fury trocam junto. Nunca se gasta.",
               "Wechselt Hoopa zwischen gebannt und entfesselt. Dimensionsloch und Dimensionswahn tauschen mit. Wird nicht verbraucht.",
               "Переключает Хупу между скованной и освобождённой формой. Hyperspace Hole и Hyperspace Fury меняются вместе с ней. Не расходуется.")
+        case .gracidea:
+            t("쉐이미를 랜드폼과 스카이폼 사이에서 바꿔요. 스카이폼은 낮에만 될 수 있고, 얼면 랜드폼으로 돌아와요. 쓰지 않아도 없어지지 않아요.",
+              "Switches Shaymin between Land and Sky Forme. Sky Forme only by day, and a frozen Sky Shaymin turns back. Never used up.",
+              "シェイミをランドフォルムとスカイフォルムの間で変えます。スカイフォルムは昼だけ。こおるとランドに戻ります。なくなりません。",
+              "Cambia a Shaymin entre Forma Tierra y Cielo. Forma Cielo solo de día; si se congela, vuelve a Tierra. No se gasta.",
+              "Fait passer Shaymin de Forme Terrestre à Céleste. Céleste seulement le jour ; gelé, il redevient Terrestre. Jamais consommé.",
+              "Troca Shaymin entre Forma Terrestre e Celeste. Celeste só de dia; congelado, volta a Terrestre. Nunca se gasta.",
+              "Wechselt Shaymin zwischen Land- und Zenitform. Zenitform nur am Tag, eingefroren wird es wieder Landform. Wird nicht verbraucht.",
+              "Переключает Шейми между земной и небесной формой. Небесная только днём, замёрзнув, Шейми возвращается. Не расходуется.")
+        case .rotomCatalog:
+            t("로토무를 원래 모습·히트·워시·프로스트·스핀·커트 사이에서 바꿔요. 폼마다 가진 기술도 같이 바뀌어요. 쓰지 않아도 없어지지 않아요.",
+              "Switches Rotom between its usual form, Heat, Wash, Frost, Fan and Mow. Each form's own move swaps with it. Never used up.",
+              "ロトムをいつもの姿・ヒート・ウォッシュ・フロスト・スピン・カットの間で変えます。フォルムごとの技も入れかわります。なくなりません。",
+              "Cambia a Rotom entre su forma normal, Calor, Lavado, Frío, Ventilador y Corte. El movimiento de cada forma cambia con ella. No se gasta.",
+              "Fait passer Motisma de sa forme normale à Chaleur, Lavage, Froid, Hélice ou Tonte. La capacité de chaque forme suit. Jamais consommé.",
+              "Troca Rotom entre a forma normal, Calor, Lavagem, Congelante, Ventilador e Corte. O golpe de cada forma troca junto. Nunca se gasta.",
+              "Wechselt Rotom zwischen normaler Form, Hitze, Wasch, Frost, Wirbel und Schneid. Die Attacke jeder Form wechselt mit. Wird nicht verbraucht.",
+              "Переключает Ротома между обычной формой и формами Тепла, Стирки, Мороза, Вентилятора и Косилки. Приём каждой формы меняется вместе с ней. Не расходуется.")
+        case .meteorite:
+            t("테오키스를 노말폼·어택폼·디펜스폼·스피드폼 사이에서 바꿔요. 쓰지 않아도 없어지지 않아요.",
+              "Switches Deoxys between Normal, Attack, Defense and Speed Forme. Never used up.",
+              "デオキシスをノーマル・アタック・ディフェンス・スピードフォルムの間で変えます。なくなりません。",
+              "Cambia a Deoxys entre Forma Normal, Ataque, Defensa y Velocidad. No se gasta.",
+              "Fait passer Deoxys entre Forme Normale, Attaque, Défense et Vitesse. Jamais consommé.",
+              "Troca Deoxys entre Forma Normal, Ataque, Defesa e Velocidade. Nunca se gasta.",
+              "Wechselt Deoxys zwischen Normal-, Angriffs-, Verteidigungs- und Initiativeform. Wird nicht verbraucht.",
+              "Переключает Деоксиса между нормальной, атакующей, защитной и скоростной формой. Не расходуется.")
         case .mirrorHerb: mirrorHerbEffect
         default: nil
         }
@@ -153,6 +187,12 @@ extension L {
           "いまこのポケモンには使えません。", "Ahora no se puede usar en este Pokémon.",
           "Impossible de l'utiliser sur ce Pokémon pour l'instant.", "Não dá para usar neste Pokémon agora.",
           "Bei diesem Pokémon gerade nicht nutzbar.", "Сейчас нельзя применить к этому покемону.")
+    }
+
+    var trainingOnlyByDay: String {
+        t("스카이폼은 낮에만 될 수 있어요.", "Sky Forme only works by day.", "スカイフォルムは昼にしかなれません。",
+          "La Forma Cielo solo funciona de día.", "La Forme Céleste ne marche que le jour.",
+          "A Forma Celeste só funciona de dia.", "Die Zenitform geht nur am Tag.", "Небесная форма доступна только днём.")
     }
 
     var abilityNothingToSwitch: String {

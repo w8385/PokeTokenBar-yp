@@ -11,6 +11,10 @@ enum TrainingAbilities {
         642: [.init(name: "prankster", slot: 1, isHidden: false), .init(name: "defiant", slot: 3, isHidden: true)],
         645: [.init(name: "sand-force", slot: 1, isHidden: false), .init(name: "sheer-force", slot: 3, isHidden: true)],
         646: [.init(name: "pressure", slot: 1, isHidden: false)],
+        386: [.init(name: "pressure", slot: 1, isHidden: false)],
+        479: [.init(name: "levitate", slot: 1, isHidden: false)],
+        492: [.init(name: "natural-cure", slot: 1, isHidden: false)],
+        647: [.init(name: "justified", slot: 1, isHidden: false)],
         720: [.init(name: "magician", slot: 1, isHidden: false)],
         898: [.init(name: "unnerve", slot: 1, isHidden: false)],
         905: [.init(name: "cute-charm", slot: 1, isHidden: false), .init(name: "contrary", slot: 3, isHidden: true)],
@@ -81,15 +85,20 @@ struct TrainingFixture {
         return state
     }
 
-    func store(_ state: CompanionState, loadDetailsFor species: [Int] = []) async throws -> CompanionStore {
+    /// `now` at :05 and :15 past the hour in the test's own time zone, so `DayPeriod.at` reads day and night.
+    static let day = Calendar.current.date(bySetting: .minute, value: 5, of: now)!
+    static let night = Calendar.current.date(bySetting: .minute, value: 15, of: now)!
+
+    func store(_ state: CompanionState, loadDetailsFor species: [Int] = [],
+               clock: @escaping () -> Date = { Self.now }) async throws -> CompanionStore {
         try JSONEncoder().encode(state).write(to: url)
-        let store = reload()
+        let store = reload(clock: clock)
         for id in species { await store.loadPokemonDetails(speciesID: id) }
         return store
     }
 
-    func reload() -> CompanionStore {
-        CompanionStore(provider: TrainingItemProvider(), clock: { Self.now }, fileURL: url, rng: SeededRNG(seed: 7),
+    func reload(clock: @escaping () -> Date = { Self.now }) -> CompanionStore {
+        CompanionStore(provider: TrainingItemProvider(), clock: clock, fileURL: url, rng: SeededRNG(seed: 7),
                        dittoDisguiseRollingEnabled: false, defaults: defaults)
     }
 }

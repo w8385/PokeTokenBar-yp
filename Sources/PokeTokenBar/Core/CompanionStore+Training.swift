@@ -8,6 +8,8 @@ enum TrainingResult: Equatable {
     /// No Mint in the bag and not enough tokens to buy one.
     case short
     case unavailable
+    /// The picked form can only be taken by day.
+    case night
 }
 
 /// How a nature change would be paid.
@@ -212,6 +214,7 @@ extension CompanionStore {
         guard let individual = trainable(id: id), ownedFormTool(speciesID: individual.speciesID) != nil,
               PokemonForm.forms(speciesID: individual.speciesID).contains(form) else { return .unavailable }
         guard PokemonForm.resolved(speciesID: individual.speciesID, form: individual.form) != form else { return .unchanged }
+        if FormTool.needsDay(speciesID: individual.speciesID, form: form), DayPeriod.at(clock()) != .day { return .night }
         return train(id, pay: { true }) { $0.form = form }
     }
 

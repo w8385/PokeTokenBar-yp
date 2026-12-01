@@ -3,7 +3,7 @@ import Observation
 
 /// One party slot in the YPoke bot's `POST /v1/party` body (`bot/API.md`).
 struct PartyMember: Encodable, Equatable, Sendable {
-    let pokemonID: Int
+    var pokemonID: Int
     let level: Int
     let shiny: Bool
     let ivs: PokemonIVs?
