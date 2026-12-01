@@ -372,6 +372,23 @@ def test_eject_pack_switches_out_after_its_holders_own_drop_before_the_slower_fo
     assert of(result, Action, side=1)[0].defender == "둘째"
 
 
+def test_eject_pack_readiness_is_spent_when_a_foe_leaving_on_its_button_blocks_it(monkeypatch):
+    result = seek(monkeypatch, hit,
+                  (holder("사용자", item="eject-pack", moves=(CLOSE_COMBAT,), speed=200), *bench("둘째")),
+                  (holder(item="eject-button", **HEAVY), *bench("셋째")), turns=2)
+    assert not packs(result, 0) and not of(result, SendOut, turn=1, side=0)
+    assert [event.member for event in of(result, SendOut, turn=1, side=1)] == [1]
+    assert len(packs(result, 0, turn=2)) == 1
+
+
+def test_eject_pack_is_used_up_when_a_red_card_drags_its_holder(monkeypatch):
+    result = seek(monkeypatch, hit,
+                  (holder("사용자", item="eject-pack", moves=(CLOSE_COMBAT,), speed=200), *bench("둘째")),
+                  (holder(item="red-card", **HEAVY),))
+    assert of(result, Action, side=0)[0].defender_item == "red-card"
+    assert len(packs(result, 0)) == 1 and len(of(result, SendOut, side=0)) == 1
+
+
 def test_eject_pack_answers_a_lead_intimidate_before_the_first_move(monkeypatch):
     result = fight(monkeypatch, (holder("사용자", item="eject-pack"), *bench("둘째")),
                    (holder(ability="intimidate", moves=(GROWL,)),))
