@@ -49,8 +49,15 @@ def combatant(pokeapi: PokeAPIService, member: dict) -> Combatant:
         can_evolve=_can_evolve(pokeapi, member),
         tera=pokemon_id == tera_forms.TERAPAGOS,
         weight=data.get("weight", 0),
-        forms=_ability_forms(pokeapi, pokemon_id, ability, data),
+        forms=tuple(_with_mega(pokeapi, form, item) for form in _ability_forms(pokeapi, pokemon_id, ability, data)),
     )
+
+
+def _with_mega(pokeapi: PokeAPIService, form: MegaForm, item: str | None) -> MegaForm:
+    """Zygarde-Complete holding Zygardite: the form Power Construct gives can Mega Evolve, the one it entered in not."""
+    if form.form_id is None or mega_form_id(item, form.form_id) is None:
+        return form
+    return replace(form, mega=_mega(pokeapi, form.form_id, item, ()))
 
 
 def _ability_forms(pokeapi: PokeAPIService, pokemon_id: int, ability: str | None, data: dict) -> tuple[MegaForm, ...]:

@@ -4,10 +4,9 @@
 
 from dataclasses import dataclass, replace
 
-from ypoke import items, tera_forms
+from ypoke import items, mega_stones, tera_forms
 from ypoke.effects import hooks
 from ypoke.fighter import _sheltered
-from ypoke.mega_stones import mega_form_id
 
 SOLAR_BEAM = 76
 TRIPLE_KICK = 167
@@ -92,7 +91,7 @@ def holds_removable_item(fighter) -> bool:
     bound = (item in tera_forms.MASKS or item in tera_forms.ITEM_FORMS or item == items.STELLAR_CRYSTAL
              or pokemon_id == tera_forms.ARCEUS and item in items.PLATES
              or pokemon_id is not None and items.FORM_BOUND.get(item) == pokemon_id)
-    return not bound and (pokemon_id is None or mega_form_id(item, pokemon_id) is None)
+    return not bound and not mega_stones.bound(item, pokemon_id)
 
 
 def kept(fighter) -> bool:

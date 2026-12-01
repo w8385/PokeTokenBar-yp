@@ -45,6 +45,7 @@ FORMS = {
     889: ("자마젠타", ["fighting"], PLAIN, None),
     10189: ("자마젠타", ["fighting", "steel"], CROWNED, "dauntless-shield"),
     800: ("네크로즈마", ["psychic"], PLAIN, None),
+    10155: ("네크로즈마", ["psychic", "steel"], PLAIN, None),
     10157: ("네크로즈마", ["psychic", "dragon"], ORIGIN, "neuroforce"),
 }
 
@@ -206,17 +207,17 @@ def test_a_rusted_item_does_nothing_on_another_species():
     assert foe_items.fires("rusted-sword", foe_items.Holder(888, ("fairy",), PLAIN, (), False, ()))
 
 
-def test_ultranecrozium_z_ultra_bursts_only_necrozma():
-    necrozma = build(800, "ultranecrozium-z")
+def test_ultranecrozium_z_ultra_bursts_only_dusk_mane_necrozma():
+    necrozma = build(10155, "ultranecrozium-z")
     assert (necrozma.mega.kind, necrozma.mega.form_id, necrozma.mega.types) == ("ultra", 10157, ("psychic", "dragon"))
     assert build(791, "ultranecrozium-z").mega is None
-    assert foe_items.fires("ultranecrozium-z", foe_items.Holder(800, ("psychic",), PLAIN, (), False, ()))
+    assert foe_items.fires("ultranecrozium-z", foe_items.Holder(10155, ("psychic",), PLAIN, (), False, ()))
     assert not foe_items.fires("ultranecrozium-z", foe_items.Holder(791, ("psychic",), PLAIN, (), False, ()))
 
 
 @pytest.mark.parametrize("side", [0, 1])
 def test_ultra_burst_takes_its_sides_one_mega_slot_and_the_log_names_it(side):
-    necrozma = replace(build(800, "ultranecrozium-z"), name="첫째")
+    necrozma = replace(build(10155, "ultranecrozium-z"), name="첫째")
     second = replace(build(384, "leftovers", moves=[DRAGON_ASCENT]), name="둘째")
     result = simulate(sides((necrozma, second), (mon("상대", hp=250),), side), seed=3)
     bursts = [(event.pokemon, event.kind) for event in result.events if isinstance(event, MegaEvolution)]

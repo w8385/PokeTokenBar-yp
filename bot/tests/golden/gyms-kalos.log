@@ -845,7 +845,7 @@ Action turn=22 side=1 attacker='P717' defender='P1017' move='악의파동' multi
 Action turn=23 side=0 attacker='P1017' defender='P717' move='짓밟기' defender_hp=38 attacker_hp=29 move_id=23
 Action turn=23 side=1 attacker='P717' defender='P1017' move='악의파동' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=28 attacker_item='life-orb' move_id=399
 result winner=1 turns=23 remaining=((0, 0, 0, 0, 0, 0), (37, 0, 0, 0, 28, None, None, None)) statuses=((None, None, None, None, 'burn', None), (None, None, 'paralysis', None, None, None, None, None))
-won=False carry=null body=f6c8f6fcf1637469924ee6d8e98902747e9938ed069626503b9a8994c0a46ea9
+won=False carry=null body=60a5e7f613719aa1d01fb8316f1702f8d80d65b5496de8ac4138de38e0f32c44
 ## kalos-1 party 1 carried null
 Action turn=1 side=1 attacker='P667' defender='P364' move='오버히트' multiplier=2.0 changes=(Change(side=1, pokemon='P667', kind='special_attack', stages=-2),) defender_hp=74 ability='shadow-shield' move_id=315
 Action turn=1 side=0 attacker='P364' defender='P667' move='흔들흔들댄스' changes=(Change(side=1, pokemon='P667', kind='confusion', stages=0),) attacker_hp=74 effect='inflict' move_id=298
@@ -1799,4 +1799,4 @@ AbilityAct turn=24 side=0 pokemon='P955' ability='color-change' effect='retype' 
 Action turn=25 side=0 attacker='P955' defender='P717' move='물대포' defender_hp=82 attacker_hp=48 move_id=55
 Action turn=25 side=1 attacker='P717' defender='P955' move='기합구슬' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=72 attacker_item='life-orb' move_id=411
 result winner=1 turns=25 remaining=((0, 0, 0, 0, 0, 0), (100, 0, 0, 0, 72, None, None, None)) statuses=((None, None, None, None, 'paralysis', None), (None, None, None, 'paralysis', None, None, None, None))
-won=False carry=null body=aba2b751800fa1c56ca73062597736a69ececc866956042717aa7db2c35ee32b
+won=False carry=null body=a2eefb232e6b90c8d6f687a479fabc4ee5e8cf556473ab261e4668ef3f59b159

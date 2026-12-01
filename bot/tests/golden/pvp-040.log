@@ -372,44 +372,40 @@ result winner=0 turns=11 remaining=((0, 0, 71, None, None, None), (0, 0, 0)) sta
 side=0 P987 Lv50 ('dark',) item=leppa-berry ability=as-one-spectrier nature=quiet moves=[423, 620, 776, 329] mega=None
 side=0 P112 Lv40 ('grass', 'ghost') item=liechi-berry ability=battle-bond nature=timid moves=[439, 666, 413, 173] mega=None
 side=0 P802 Lv50 ('psychic', 'fire') item=life-orb ability=blaze nature=jolly moves=[450, 678, 895, 326] mega=None
-side=1 P718 Lv50 ('steel', 'poison') item=zygardite ability=dazzling nature=timid moves=[484, 749, 574, 917] mega=('mega', 10301, 'static')
+side=1 P718 Lv50 ('steel', 'poison') item=zygardite ability=dazzling nature=timid moves=[484, 749, 574, 917] mega=None
 side=1 P997 Lv42 ('poison', 'steel') item=lum-berry ability=disguise nature=brave moves=[492, 775, 547, 252] mega=None
 side=1 P1014 Lv50 ('fighting',) item=luminous-moss ability=drought nature=jolly moves=[499, 792, 344, 566] mega=None
 side=1 P568 Lv41 ('psychic', 'fire') item=None ability=effect-spore nature=None moves=[505, 801, 726, 712] mega=None
-MegaEvolution turn=1 side=1 pokemon='P718' ability='정전기' form_id=10301
-Action turn=1 side=0 attacker='P987' defender='P718' move='바디프레스' multiplier=2.0 defender_hp=65 move_id=776
-Action turn=1 side=1 attacker='P718' defender='P987' move='차밍보이스' multiplier=2.0 defender_hp=85 attacker_hp=65 move_id=574
-Action turn=2 side=0 attacker='P987' defender='P718' move='바디프레스' multiplier=2.0 defender_hp=33 attacker_hp=85 move_id=776
-Action turn=2 side=1 attacker='P718' defender='P987' move='차밍보이스' multiplier=2.0 defender_hp=71 attacker_hp=33 move_id=574
-Action turn=3 side=0 attacker='P987' defender='P718' move='바디프레스' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=71 move_id=776
-AbilityAct turn=3 side=0 pokemon='P987' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P987', kind='special_attack', stages=1),)
-SendOut turn=3 side=1 pokemon='P997' member=1
-Action turn=4 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=57 attacker_hp=71 move_id=776
-Action turn=4 side=1 attacker='P997' defender='P987' move='소울비트' changes=(Change(side=1, pokemon='P997', kind='attack', stages=1), Change(side=1, pokemon='P997', kind='defense', stages=1), Change(side=1, pokemon='P997', kind='special_attack', stages=1), Change(side=1, pokemon='P997', kind='special_defense', stages=1), Change(side=1, pokemon='P997', kind='speed', stages=1)) defender_hp=71 attacker_hp=25 effect='stages' move_id=775
-Action turn=5 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=0 knockout=True attacker_hp=71 move_id=776
-AbilityAct turn=5 side=0 pokemon='P987' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P987', kind='special_attack', stages=1),)
-SendOut turn=5 side=1 pokemon='P1014' member=2
+Action turn=1 side=1 attacker='P718' defender='P987' move='헤비봄버' defender_hp=78 move_id=484
+Action turn=1 side=0 attacker='P987' defender='P718' move='절대영도' missed=True multiplier=0.5 attacker_hp=78 move_id=329
+Action turn=2 side=1 attacker='P718' defender='P987' move='헤비봄버' defender_hp=55 move_id=484
+Action turn=2 side=0 attacker='P987' defender='P718' move='절대영도' changes=(Change(side=1, pokemon='P718', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=55 move_id=329
+AbilityAct turn=2 side=0 pokemon='P987' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P987', kind='special_attack', stages=1),)
+SendOut turn=2 side=1 pokemon='P997' member=1
+Action turn=3 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=58 attacker_hp=55 move_id=776
+Action turn=3 side=1 attacker='P997' defender='P987' move='소울비트' changes=(Change(side=1, pokemon='P997', kind='attack', stages=1), Change(side=1, pokemon='P997', kind='defense', stages=1), Change(side=1, pokemon='P997', kind='special_attack', stages=1), Change(side=1, pokemon='P997', kind='special_defense', stages=1), Change(side=1, pokemon='P997', kind='speed', stages=1)) defender_hp=55 attacker_hp=26 effect='stages' move_id=775
+Action turn=4 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=0 knockout=True attacker_hp=55 move_id=776
+AbilityAct turn=4 side=0 pokemon='P987' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P987', kind='special_attack', stages=1),)
+SendOut turn=4 side=1 pokemon='P1014' member=2
 AbilityTrigger side=1 pokemon='P1014' ability='drought' weather='sun'
-Action turn=6 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=31 attacker_hp=87 move_id=344
-Action turn=6 side=0 attacker='P987' defender='P1014' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P987', kind='defense', stages=-1), Change(side=0, pokemon='P987', kind='special_defense', stages=-1)) defender_hp=45 attacker_hp=31 move_id=620
-Action turn=7 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=0 knockout=True attacker_hp=34 move_id=344
-SendOut turn=7 side=0 pokemon='P112' member=1
-Action turn=8 side=1 attacker='P1014' defender='P112' move='고스트다이브' attacker_hp=34 effect='vanished' move_id=566
-Action turn=8 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=34 move_id=413
-Action turn=9 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=24 attacker_hp=34 move_id=566
-ItemEffect turn=9 side=0 pokemon='P112' item='liechi-berry' effect='eaten' changes=(Change(side=0, pokemon='P112', kind='attack', stages=1),)
-Action turn=9 side=0 attacker='P112' defender='P1014' move='암석포' multiplier=0.5 defender_hp=22 attacker_hp=24 move_id=439
-Action turn=10 side=1 attacker='P1014' defender='P112' move='고스트다이브' defender_hp=24 attacker_hp=22 effect='vanished' move_id=566
-Action turn=10 side=0 attacker='P112' defender='P1014' move='' defender_hp=22 blocked='recharge' attacker_hp=24
-WeatherEnd turn=10 weather='sun'
-Action turn=11 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=22 move_id=566
-SendOut turn=11 side=0 pokemon='P802' member=2
-Action turn=12 side=0 attacker='P802' defender='P1014' move='신통력' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=91 attacker_item='life-orb' move_id=326
-SendOut turn=12 side=1 pokemon='P568' member=3
-Action turn=13 side=0 attacker='P802' defender='P568' move='아쿠아커터' multiplier=2.0 defender_hp=12 attacker_hp=81 attacker_item='life-orb' move_id=895
-Action turn=13 side=1 attacker='P568' defender='P802' move='섀도스틸' multiplier=2.0 critical=True defender_hp=12 attacker_hp=12 move_id=712
-Action turn=14 side=0 attacker='P802' defender='P568' move='아쿠아커터' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=2 attacker_item='life-orb' move_id=895
-result winner=0 turns=14 remaining=((0, 0, 2), (0, 0, 0, 0)) statuses=((None, None, None), (None, None, None, None))
+Action turn=5 side=1 attacker='P1014' defender='P987' move='볼트태클' critical=True recoil=True defender_hp=0 knockout=True attacker_hp=82 move_id=344
+SendOut turn=5 side=0 pokemon='P112' member=1
+Action turn=6 side=1 attacker='P1014' defender='P112' move='고스트다이브' attacker_hp=82 effect='vanished' move_id=566
+Action turn=6 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=82 move_id=413
+Action turn=7 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=26 attacker_hp=82 move_id=566
+Action turn=7 side=0 attacker='P112' defender='P1014' move='암석포' missed=True multiplier=0.5 defender_hp=82 attacker_hp=26 move_id=439
+Action turn=8 side=1 attacker='P1014' defender='P112' move='고스트다이브' defender_hp=26 attacker_hp=82 effect='vanished' move_id=566
+Action turn=8 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=82 attacker_hp=26 move_id=413
+Action turn=9 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=82 move_id=566
+WeatherEnd turn=9 weather='sun'
+SendOut turn=9 side=0 pokemon='P802' member=2
+Action turn=10 side=0 attacker='P802' defender='P1014' move='사이코필드' defender_hp=82 effect='psychic-terrain' move_id=678
+Action turn=10 side=1 attacker='P1014' defender='P802' move='볼트태클' recoil=True defender_hp=59 attacker_hp=72 move_id=344
+Action turn=11 side=0 attacker='P802' defender='P1014' move='신통력' multiplier=2.0 defender_hp=4 attacker_hp=49 attacker_item='life-orb' move_id=326
+Action turn=11 side=1 attacker='P1014' defender='P802' move='볼트태클' recoil=True defender_hp=9 attacker_fainted=True attacker_hp=0 move_id=344
+SendOut turn=11 side=1 pokemon='P568' member=3
+Action turn=12 side=0 attacker='P802' defender='P568' move='아쿠아커터' multiplier=2.0 defender_hp=16 attacker_fainted=True attacker_hp=0 attacker_item='life-orb' move_id=895
+result winner=1 turns=12 remaining=((0, 0, 0), (0, 0, 0, 16)) statuses=((None, None, None), (None, None, None, None))
 ## pvp 49
 side=0 P920 Lv50 ('water', 'fairy') item=magnet ability=full-metal-body nature=None moves=[533, 835, 738, 911] mega=None
 side=0 P708 Lv50 ('fighting',) item=mago-berry ability=good-as-gold nature=quiet moves=[542, 845, 721, 406] mega=None

@@ -400,8 +400,8 @@ HIDDEN_TEAMS = {
         Ace(706, "assault-vest", (434, 126, 85, 188), nature="modest"),  # 미끄래곤: 용성군, 불대문자, 10만볼트, 오물폭탄
         Ace(717, "life-orb", (613, 399, 411, 542), nature="modest"),  # 이벨타르: 데스윙, 악의파동, 기합구슬, 폭풍
         Ace(716, "fairy-feather", (585, 411, 85, 473), nature="modest"),  # 제르네아스: 문포스, 기합구슬, 10만볼트, 사이코쇼크
-        Ace(670, "floettite", (585, 94, 412, 605), nature="modest"),  # 플라엣테: 문포스, 사이코키네시스, 에너지볼, 매지컬샤인
-        Ace(718, "zygardite", (614, 200, 444, 276), nature="adamant"),  # 지가르데: 사우전드애로, 역린, 스톤에지, 엄청난힘
+        Ace(670, "floettite", (585, 94, 412, 605), nature="modest", form=10061),  # 영원의 꽃 플라엣테: 문포스, 사이코키네시스, 에너지볼, 매지컬샤인
+        Ace(718, "zygardite", (614, 200, 444, 276), "power-construct", "adamant", 10119),  # 스웜체인지 지가르데: 사우전드애로, 역린, 스톤에지, 엄청난힘
     ),
     "alola": (
         Ace(730, "mystic-water", (585, 664, 56, 58), nature="modest"),  # 누리레느: 문포스, 물거품아리아, 하이드로펌프, 냉동빔
@@ -410,7 +410,7 @@ HIDDEN_TEAMS = {
         Ace(784, "dragon-fang", (691, 396, 53, 430), nature="modest"),  # 짜랑고우거: 스케일노이즈, 파동탄, 화염방사, 러스터캐논
         Ace(792, "spell-tag", (714, 585, 473, 411), nature="modest"),  # 루나아라: 섀도레이, 문포스, 사이코쇼크, 기합구슬
         Ace(791, "metal-coat", (713, 428, 370, 394), nature="adamant"),  # 솔가레오: 메테오드라이브, 사념의박치기, 인파이트, 플레어드라이브
-        Ace(800, "ultranecrozium-z", (722, 414, 408, 257), nature="modest"),  # 네크로즈마: 포톤가이저, 대지의힘, 파워젬, 열풍
+        Ace(800, "ultranecrozium-z", (722, 414, 408, 257), nature="modest", form=10156),  # 새벽의 날개 네크로즈마: 포톤가이저, 대지의힘, 파워젬, 열풍
     ),
     "galar": (
         Ace(815, "focus-sash", (780, 441, 369, 442), nature="jolly"),  # 에이스번: 화염볼, 더스트슈트, 유턴, 아이언헤드

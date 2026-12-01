@@ -842,7 +842,7 @@ result winner=0 turns=12 remaining=((100, None, None, None, None, None), (0, 0, 
 side=0 P359 Lv43 ('fairy', 'dragon') item=absolite ability=analytic nature=modest moves=[322, 475, 878, 13] mega=('mega', 10057, 'unseen-fist')
 side=0 P426 Lv50 ('rock',) item=None ability=as-one-glastrier nature=adamant moves=[329, 486, 736, 444] mega=None
 side=0 P279 Lv50 ('flying',) item=throat-spray ability=battle-armor nature=quiet moves=[340, 498, 766, 482] mega=None
-side=0 P800 Lv50 ('ground', 'ice') item=ultranecrozium-z ability=big-pecks nature=quiet moves=[353, 506, 686, 26] mega=('ultra', 10157, 'gorilla-tactics')
+side=0 P800 Lv50 ('ground', 'ice') item=ultranecrozium-z ability=big-pecks nature=quiet moves=[353, 506, 686, 26] mega=None
 side=1 P470 Lv50 ('water', 'fairy') item=ultranecrozium-z ability=cud-chew nature=adamant moves=[372, 547, 93, 359] mega=None
 side=1 P624 Lv45 ('rock',) item=utility-umbrella ability=dauntless-shield nature=quiet moves=[378, 560, 916, 66] mega=None
 side=1 P338 Lv50 ('dragon', 'bug') item=wacan-berry ability=desolate-land nature=modest moves=[383, 567, 311, 434] mega=None

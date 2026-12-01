@@ -99,6 +99,8 @@ class MegaForm:
     ability_id: str | None = None
     form_id: int | None = None
     kind: str = "mega"
+    # The Mega a lasting form opens (Zygarde-Complete with Zygardite).
+    mega: "MegaForm | None" = None
 
 
 @dataclass(frozen=True)
@@ -451,9 +453,10 @@ def _take_form(fighter: _Fighter, form: MegaForm | None, lasting: bool = False) 
     if form is None:
         form = MegaForm(entered.types, entered.base, form_id=entered.pokemon_id, kind="base")
     if lasting:
-        fighter.combatant = replace(fighter.combatant, types=form.types, base=form.base)
+        mega = form.mega or fighter.combatant.mega
+        fighter.combatant = replace(fighter.combatant, types=form.types, base=form.base, mega=mega)
         if fighter.entered_as is not None:
-            fighter.entered_as = replace(fighter.entered_as, types=form.types, base=form.base)
+            fighter.entered_as = replace(fighter.entered_as, types=form.types, base=form.base, mega=mega)
     else:
         fighter.entered_as = entered
         fighter.combatant = replace(fighter.combatant, types=form.types, base=form.base)

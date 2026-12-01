@@ -11,7 +11,7 @@ from ypoke import items, tera_forms
 from ypoke.foe_moves import FoeMove, score
 from ypoke.move_effects import PUNCH_MOVES
 from ypoke.type_chart import effectiveness
-from ypoke.mega_stones import mega_form_id
+from ypoke.mega_stones import reachable_form_id
 
 FRAIL_BULK = 190
 BULKY_BULK = 260
@@ -32,6 +32,9 @@ class Holder:
     moves: tuple[FoeMove, ...]
     can_evolve: bool
     weathers: tuple[str, ...] = ()
+    # The `/pokemon` id of a fixed-table member's form, and its ability.
+    form: int | None = None
+    ability: str | None = None
 
 
 def assign(holders: Sequence[Holder]) -> list[str]:
@@ -75,7 +78,8 @@ def wishes(holder: Holder) -> list[str]:
 
 def fires(item: str, holder: Holder) -> bool:
     """Whether `item` does anything for `holder` in the simulation."""
-    if items.known(item) is None and mega_form_id(item, holder.species_id) is None:
+    megas = reachable_form_id(item, holder.form or holder.species_id, holder.ability) is not None
+    if items.known(item) is None and not megas:
         return False
     attacking = bool(holder.moves)
     if item == items.EVIOLITE:
@@ -102,7 +106,7 @@ def fires(item: str, holder: Holder) -> bool:
         return any(move.id in PUNCH_MOVES for move in holder.moves)
     if item in items.WEATHER_ROCKS:
         return bool(set(items.WEATHER_ROCKS[item]) & set(holder.weathers))
-    if mega_form_id(item, holder.species_id) is not None:
+    if megas:
         return True
     return attacking and item in _ALWAYS
 

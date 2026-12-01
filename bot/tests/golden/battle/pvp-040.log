@@ -717,90 +717,82 @@ turn 10 🔵 P679 › 더스트슈트 → P895 💥
 turn 10 ↪ 🔴 P1018 등장
 turn 11 🔵 P679 › 더스트슈트 → P1018 💥
 ## pvp-040 8
-MegaEvolution turn=1 side=1 pokemon='P718' ability='정전기' form_id=10301
-Action turn=1 side=0 attacker='P987' defender='P718' move='바디프레스' multiplier=2.0 defender_hp=65 move_id=776
-Action turn=1 side=1 attacker='P718' defender='P987' move='차밍보이스' multiplier=2.0 defender_hp=85 attacker_hp=65 move_id=574
-Action turn=2 side=0 attacker='P987' defender='P718' move='바디프레스' multiplier=2.0 defender_hp=33 attacker_hp=85 move_id=776
-Action turn=2 side=1 attacker='P718' defender='P987' move='차밍보이스' multiplier=2.0 defender_hp=71 attacker_hp=33 move_id=574
-Action turn=3 side=0 attacker='P987' defender='P718' move='바디프레스' multiplier=2.0 critical=True defender_hp=0 knockout=True attacker_hp=71 move_id=776
-AbilityAct turn=3 side=0 pokemon='P987' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P987', kind='special_attack', stages=1),)
-SendOut turn=3 side=1 pokemon='P997' member=1
-Action turn=4 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=57 attacker_hp=71 move_id=776
-Action turn=4 side=1 attacker='P997' defender='P987' move='소울비트' changes=(Change(side=1, pokemon='P997', kind='attack', stages=1), Change(side=1, pokemon='P997', kind='defense', stages=1), Change(side=1, pokemon='P997', kind='special_attack', stages=1), Change(side=1, pokemon='P997', kind='special_defense', stages=1), Change(side=1, pokemon='P997', kind='speed', stages=1)) defender_hp=71 attacker_hp=25 effect='stages' move_id=775
-Action turn=5 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=0 knockout=True attacker_hp=71 move_id=776
-AbilityAct turn=5 side=0 pokemon='P987' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P987', kind='special_attack', stages=1),)
-SendOut turn=5 side=1 pokemon='P1014' member=2
+Action turn=1 side=1 attacker='P718' defender='P987' move='헤비봄버' defender_hp=78 move_id=484
+Action turn=1 side=0 attacker='P987' defender='P718' move='절대영도' missed=True multiplier=0.5 attacker_hp=78 move_id=329
+Action turn=2 side=1 attacker='P718' defender='P987' move='헤비봄버' defender_hp=55 move_id=484
+Action turn=2 side=0 attacker='P987' defender='P718' move='절대영도' changes=(Change(side=1, pokemon='P718', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=55 move_id=329
+AbilityAct turn=2 side=0 pokemon='P987' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P987', kind='special_attack', stages=1),)
+SendOut turn=2 side=1 pokemon='P997' member=1
+Action turn=3 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=58 attacker_hp=55 move_id=776
+Action turn=3 side=1 attacker='P997' defender='P987' move='소울비트' changes=(Change(side=1, pokemon='P997', kind='attack', stages=1), Change(side=1, pokemon='P997', kind='defense', stages=1), Change(side=1, pokemon='P997', kind='special_attack', stages=1), Change(side=1, pokemon='P997', kind='special_defense', stages=1), Change(side=1, pokemon='P997', kind='speed', stages=1)) defender_hp=55 attacker_hp=26 effect='stages' move_id=775
+Action turn=4 side=0 attacker='P987' defender='P997' move='바디프레스' defender_hp=0 knockout=True attacker_hp=55 move_id=776
+AbilityAct turn=4 side=0 pokemon='P987' ability='as-one-spectrier' changes=(Change(side=0, pokemon='P987', kind='special_attack', stages=1),)
+SendOut turn=4 side=1 pokemon='P1014' member=2
 AbilityTrigger side=1 pokemon='P1014' ability='drought' weather='sun'
-Action turn=6 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=31 attacker_hp=87 move_id=344
-Action turn=6 side=0 attacker='P987' defender='P1014' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P987', kind='defense', stages=-1), Change(side=0, pokemon='P987', kind='special_defense', stages=-1)) defender_hp=45 attacker_hp=31 move_id=620
-Action turn=7 side=1 attacker='P1014' defender='P987' move='볼트태클' recoil=True defender_hp=0 knockout=True attacker_hp=34 move_id=344
-SendOut turn=7 side=0 pokemon='P112' member=1
-Action turn=8 side=1 attacker='P1014' defender='P112' move='고스트다이브' attacker_hp=34 effect='vanished' move_id=566
-Action turn=8 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=34 move_id=413
-Action turn=9 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=24 attacker_hp=34 move_id=566
-ItemEffect turn=9 side=0 pokemon='P112' item='liechi-berry' effect='eaten' changes=(Change(side=0, pokemon='P112', kind='attack', stages=1),)
-Action turn=9 side=0 attacker='P112' defender='P1014' move='암석포' multiplier=0.5 defender_hp=22 attacker_hp=24 move_id=439
-Action turn=10 side=1 attacker='P1014' defender='P112' move='고스트다이브' defender_hp=24 attacker_hp=22 effect='vanished' move_id=566
-Action turn=10 side=0 attacker='P112' defender='P1014' move='' defender_hp=22 blocked='recharge' attacker_hp=24
-WeatherEnd turn=10 weather='sun'
-Action turn=11 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=22 move_id=566
-SendOut turn=11 side=0 pokemon='P802' member=2
-Action turn=12 side=0 attacker='P802' defender='P1014' move='신통력' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=91 attacker_item='life-orb' move_id=326
-SendOut turn=12 side=1 pokemon='P568' member=3
-Action turn=13 side=0 attacker='P802' defender='P568' move='아쿠아커터' multiplier=2.0 defender_hp=12 attacker_hp=81 attacker_item='life-orb' move_id=895
-Action turn=13 side=1 attacker='P568' defender='P802' move='섀도스틸' multiplier=2.0 critical=True defender_hp=12 attacker_hp=12 move_id=712
-Action turn=14 side=0 attacker='P802' defender='P568' move='아쿠아커터' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=2 attacker_item='life-orb' move_id=895
-result winner=0 turns=14 remaining=((0, 0, 2), (0, 0, 0, 0)) statuses=((None, None, None), (None, None, None, None))
-header 🏆 A 승 · 3:4 · 14턴
-column '🔵 *A*\nP987 @과사열매 💥\nP112 Lv40 @치리열매 💥\nP802 @생명의구슬 ▰▱▱▱▱▱▱▱▱▱ 2%'
-column '🔴 *B*\nP718(메가) 💥\nP997 Lv42 @리샘열매 💥\nP1014 @빛이끼 💥\nP568 Lv41 💥'
-card title='🏆 A 승' detail='3:4 · 14턴' highlights=('💥 결정타 P802 아쿠아커터',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/802.png', 'P802')
-card log Matchup(left=Portrait(form_id=987, shiny=False, name='P987'), right=Portrait(form_id=10301, shiny=False, name='P718')) = turn 1
+Action turn=5 side=1 attacker='P1014' defender='P987' move='볼트태클' critical=True recoil=True defender_hp=0 knockout=True attacker_hp=82 move_id=344
+SendOut turn=5 side=0 pokemon='P112' member=1
+Action turn=6 side=1 attacker='P1014' defender='P112' move='고스트다이브' attacker_hp=82 effect='vanished' move_id=566
+Action turn=6 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=82 move_id=413
+Action turn=7 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=26 attacker_hp=82 move_id=566
+Action turn=7 side=0 attacker='P112' defender='P1014' move='암석포' missed=True multiplier=0.5 defender_hp=82 attacker_hp=26 move_id=439
+Action turn=8 side=1 attacker='P1014' defender='P112' move='고스트다이브' defender_hp=26 attacker_hp=82 effect='vanished' move_id=566
+Action turn=8 side=0 attacker='P112' defender='P1014' move='브레이브버드' missed=True defender_hp=82 attacker_hp=26 move_id=413
+Action turn=9 side=1 attacker='P1014' defender='P112' move='고스트다이브' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=82 move_id=566
+WeatherEnd turn=9 weather='sun'
+SendOut turn=9 side=0 pokemon='P802' member=2
+Action turn=10 side=0 attacker='P802' defender='P1014' move='사이코필드' defender_hp=82 effect='psychic-terrain' move_id=678
+Action turn=10 side=1 attacker='P1014' defender='P802' move='볼트태클' recoil=True defender_hp=59 attacker_hp=72 move_id=344
+Action turn=11 side=0 attacker='P802' defender='P1014' move='신통력' multiplier=2.0 defender_hp=4 attacker_hp=49 attacker_item='life-orb' move_id=326
+Action turn=11 side=1 attacker='P1014' defender='P802' move='볼트태클' recoil=True defender_hp=9 attacker_fainted=True attacker_hp=0 move_id=344
+SendOut turn=11 side=1 pokemon='P568' member=3
+Action turn=12 side=0 attacker='P802' defender='P568' move='아쿠아커터' multiplier=2.0 defender_hp=16 attacker_fainted=True attacker_hp=0 attacker_item='life-orb' move_id=895
+result winner=1 turns=12 remaining=((0, 0, 0), (0, 0, 0, 16)) statuses=((None, None, None), (None, None, None, None))
+header 🏆 B 승 · 3:4 · 12턴
+column '🔵 *A*\nP987 @과사열매 💥\nP112 Lv40 @치리열매 💥\nP802 @생명의구슬 💥'
+column '🔴 *B*\nP718 💥\nP997 Lv42 @리샘열매 💥\nP1014 @빛이끼 💥\nP568 Lv41 ▰▰▱▱▱▱▱▱▱▱ 16%'
+card title='🏆 B 승' detail='3:4 · 12턴' highlights=('💥 결정타 P802 아쿠아커터',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/568.png', 'P568')
+card log Matchup(left=Portrait(form_id=987, shiny=False, name='P987'), right=Portrait(form_id=718, shiny=False, name='P718')) = turn 1
 card log None = turn 2
-card log None = turn 3
-card log Matchup(left=Portrait(form_id=987, shiny=False, name='P987'), right=Portrait(form_id=997, shiny=False, name='P997')) = turn 4
-card log None = turn 5
-card log Matchup(left=Portrait(form_id=987, shiny=False, name='P987'), right=Portrait(form_id=1014, shiny=False, name='P1014')) = turn 6
+card log Matchup(left=Portrait(form_id=987, shiny=False, name='P987'), right=Portrait(form_id=997, shiny=False, name='P997')) = turn 3
+card log None = turn 4
+card log Matchup(left=Portrait(form_id=987, shiny=False, name='P987'), right=Portrait(form_id=1014, shiny=False, name='P1014')) = turn 5
+card log Matchup(left=Portrait(form_id=112, shiny=False, name='P112'), right=Portrait(form_id=1014, shiny=False, name='P1014')) = turn 6
 card log None = turn 7
-card log Matchup(left=Portrait(form_id=112, shiny=False, name='P112'), right=Portrait(form_id=1014, shiny=False, name='P1014')) = turn 8
+card log None = turn 8
 card log None = turn 9
-card log None = turn 10
+card log Matchup(left=Portrait(form_id=802, shiny=False, name='P802'), right=Portrait(form_id=1014, shiny=False, name='P1014')) = turn 10
 card log None = turn 11
-card log Matchup(left=Portrait(form_id=802, shiny=False, name='P802'), right=Portrait(form_id=1014, shiny=False, name='P1014')) = turn 12
-card log Matchup(left=Portrait(form_id=802, shiny=False, name='P802'), right=Portrait(form_id=568, shiny=False, name='P568')) = turn 13
-card log None = turn 14
-turn 1 🔴 P718 메가진화 [정전기]
-turn 1 🔵 P987 › 바디프레스 → P718 65% 효과 굉장
-turn 1 🔴 P718 › 차밍보이스 → P987 85% 효과 굉장
-turn 2 🔵 P987 › 바디프레스 → P718 33% 효과 굉장
-turn 2 🔴 P718 › 차밍보이스 → P987 71% 효과 굉장
-turn 3 🔵 P987 › 바디프레스 → P718 💥 급소 효과 굉장
-turn 3 🔵 P987 [혼연일체] 특공↑
-turn 3 ↪ 🔴 P997 등장
-turn 4 🔵 P987 › 바디프레스 → P997 57%
-turn 4 🔴 P997 › 소울비트 → 자신 공격↑ 자신 방어↑ 자신 특공↑ 자신 특방↑ 자신 스피드↑
-turn 5 🔵 P987 › 바디프레스 → P997 💥
-turn 5 🔵 P987 [혼연일체] 특공↑
-turn 5 ↪ 🔴 P1014 등장 [가뭄] ☀️
-turn 6 🔴 P1014 › 볼트태클 → P987 31% 반동
-turn 6 🔵 P987 › 화룡점정 → P1014 45% 효과 굉장 자신 방어↓
-turn 7 🔴 P1014 › 볼트태클 → P987 💥 반동
-turn 7 ↪ 🔵 P112 등장
+card log Matchup(left=Portrait(form_id=802, shiny=False, name='P802'), right=Portrait(form_id=568, shiny=False, name='P568')) = turn 12
+turn 1 🔴 P718 › 헤비봄버 → P987 78%
+turn 1 🔵 P987 › 절대영도 → 빗나감
+turn 2 🔴 P718 › 헤비봄버 → P987 55%
+turn 2 🔵 P987 › 절대영도 → P718 💥 💀일격필살
+turn 2 🔵 P987 [혼연일체] 특공↑
+turn 2 ↪ 🔴 P997 등장
+turn 3 🔵 P987 › 바디프레스 → P997 58%
+turn 3 🔴 P997 › 소울비트 → 자신 공격↑ 자신 방어↑ 자신 특공↑ 자신 특방↑ 자신 스피드↑
+turn 4 🔵 P987 › 바디프레스 → P997 💥
+turn 4 🔵 P987 [혼연일체] 특공↑
+turn 4 ↪ 🔴 P1014 등장 [가뭄] ☀️
+turn 5 🔴 P1014 › 볼트태클 → P987 💥 급소 반동
+turn 5 ↪ 🔵 P112 등장
+turn 6 🔴 P1014 › 고스트다이브 👻모습을 감췄다
+turn 6 🔵 P112 › 브레이브버드 → 빗나감
+turn 7 🔴 P1014 › 고스트다이브 → P112 26% 효과 굉장
+turn 7 🔵 P112 › 암석포 → 빗나감
 turn 8 🔴 P1014 › 고스트다이브 👻모습을 감췄다
 turn 8 🔵 P112 › 브레이브버드 → 빗나감
-turn 9 🔴 P1014 › 고스트다이브 → P112 24% 효과 굉장
-turn 9 🔵 P112 @치리열매 먹음 공격↑
-turn 9 🔵 P112 › 암석포 → P1014 22% 효과 별로
-turn 10 🔴 P1014 › 고스트다이브 👻모습을 감췄다
-turn 10 🔵 P112 😮‍💨반동으로 못 움직임
-turn 10 ☀️끝
-turn 11 🔴 P1014 › 고스트다이브 → P112 💥 효과 굉장
-turn 11 ↪ 🔵 P802 등장
-turn 12 🔵 P802 › 신통력 → P1014 💥 효과 굉장 @생명의구슬
-turn 12 ↪ 🔴 P568 등장
-turn 13 🔵 P802 › 아쿠아커터 → P568 12% 효과 굉장 @생명의구슬
-turn 13 🔴 P568 › 섀도스틸 → P802 12% 급소 효과 굉장
-turn 14 🔵 P802 › 아쿠아커터 → P568 💥 효과 굉장 @생명의구슬
+turn 9 🔴 P1014 › 고스트다이브 → P112 💥 효과 굉장
+turn 9 ☀️끝
+turn 9 ↪ 🔵 P802 등장
+turn 10 🔵 P802 › 사이코필드 🔮사이코필드가 깔렸다
+turn 10 🔴 P1014 › 볼트태클 → P802 59% 반동
+turn 11 🔵 P802 › 신통력 → P1014 4% 효과 굉장 @생명의구슬
+turn 11 🔴 P1014 › 볼트태클 → P802 9% 반동
+turn 11 💥 P1014 쓰러짐
+turn 11 ↪ 🔴 P568 등장
+turn 12 🔵 P802 › 아쿠아커터 → P568 16% 효과 굉장 @생명의구슬
+turn 12 💥 P802 쓰러짐
 ## pvp-040 9
 Action turn=1 side=0 attacker='P920' defender='P421' move='성스러운칼' defender_hp=76 move_id=533
 Action turn=1 side=1 attacker='P421' defender='P920' move='그래스필드' attacker_hp=76 effect='grassy-terrain' move_id=580

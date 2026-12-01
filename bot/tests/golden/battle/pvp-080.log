@@ -2605,25 +2605,24 @@ Action turn=8 side=0 attacker='P384' defender='P856' move='화룡점정' changes
 SendOut turn=8 side=1 pokemon='P384' member=3
 Action turn=9 side=0 attacker='P384' defender='P384' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=13 move_id=620
 SendOut turn=9 side=1 pokemon='P800' member=4
-MegaEvolution turn=10 side=1 pokemon='P800' ability='무아지경' form_id=10157 kind='ultra'
 Action turn=10 side=1 attacker='P800' defender='P384' move='안다리걸기' defender_hp=0 knockout=True move_id=67
 FieldEnd turn=10 kind='psychic-terrain'
 SendOut turn=10 side=0 pokemon='P993' member=4
-Action turn=11 side=1 attacker='P800' defender='P993' move='안다리걸기' defender_hp=84 move_id=67
-Action turn=11 side=0 attacker='P993' defender='P800' move='태권당수' multiplier=2.0 defender_hp=54 attacker_hp=84 move_id=2
-Action turn=12 side=1 attacker='P800' defender='P993' move='안다리걸기' defender_hp=65 attacker_hp=54 move_id=67
-Action turn=12 side=0 attacker='P993' defender='P800' move='태권당수' multiplier=2.0 defender_hp=13 attacker_hp=65 move_id=2
-Action turn=13 side=1 attacker='P800' defender='P993' move='안다리걸기' defender_hp=48 attacker_hp=13 move_id=67
-Action turn=13 side=0 attacker='P993' defender='P800' move='태권당수' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=48 move_id=2
-SendOut turn=13 side=1 pokemon='P384' member=5
-Action turn=14 side=0 attacker='P993' defender='P384' move='하트스탬프' multiplier=2.0 defender_hp=27 attacker_hp=48 move_id=531
-Action turn=14 side=1 attacker='P384' defender='P993' move='' defender_hp=48 blocked='flinch' attacker_hp=27
-Action turn=15 side=0 attacker='P993' defender='P384' move='하트스탬프' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=48 move_id=531
-result winner=0 turns=15 remaining=((0, 0, 0, 0, 48), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
-header 🏆 A 승 · 5:6 · 15턴
-column '🔵 *A*\nP384(메가) @가벼운돌 💥\nP189 @비행주얼 💥\nP125 Lv48 @플라잉메모리 💥\nP384(메가) @기합의머리띠 💥\nP993 @기합의띠 ▰▰▰▰▰▱▱▱▱▱ 48%'
-column '🔴 *B*\nP784 Lv44 @용아열매 💥\nP573 @고스트주얼 💥\nP856 Lv45 @고스트메모리 💥\nP384 Lv48 💥\nP800(울트라) Lv40 @울트라네크로Z 💥\nP384 Lv41 @그래스시드 💥'
-card title='🏆 A 승' detail='5:6 · 15턴' highlights=('💥 결정타 P993 하트스탬프',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/993.png', 'P993')
+Action turn=11 side=0 attacker='P993' defender='P800' move='섬뜩한주문' changes=(Change(side=1, pokemon='P800', kind='spite', stages=0),) defender_hp=40 move_id=826
+Action turn=11 side=1 attacker='P800' defender='P993' move='안다리걸기' defender_hp=85 attacker_hp=40 move_id=67
+Action turn=12 side=0 attacker='P993' defender='P800' move='섬뜩한주문' defender_hp=0 knockout=True attacker_hp=85 move_id=826
+SendOut turn=12 side=1 pokemon='P384' member=5
+MegaEvolution turn=13 side=1 pokemon='P384' ability=None form_id=10079
+Action turn=13 side=1 attacker='P384' defender='P993' move='포톤가이저' defender_hp=54 move_id=722
+Action turn=13 side=0 attacker='P993' defender='P384' move='섬뜩한주문' changes=(Change(side=1, pokemon='P384', kind='spite', stages=0),) defender_hp=80 attacker_hp=54 move_id=826
+Action turn=14 side=1 attacker='P384' defender='P993' move='포톤가이저' defender_hp=22 attacker_hp=80 move_id=722
+Action turn=14 side=0 attacker='P993' defender='P384' move='섬뜩한주문' defender_hp=60 attacker_hp=22 move_id=826
+Action turn=15 side=1 attacker='P384' defender='P993' move='사우전드애로' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=60 move_id=614
+result winner=1 turns=15 remaining=((0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 60)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
+header 🏆 B 승 · 5:6 · 15턴
+column '🔵 *A*\nP384(메가) @가벼운돌 💥\nP189 @비행주얼 💥\nP125 Lv48 @플라잉메모리 💥\nP384(메가) @기합의머리띠 💥\nP993 @기합의띠 💥'
+column '🔴 *B*\nP784 Lv44 @용아열매 💥\nP573 @고스트주얼 💥\nP856 Lv45 @고스트메모리 💥\nP384(메가) Lv48 💥\nP800 Lv40 @울트라네크로Z 💥\nP384(메가) Lv41 @그래스시드 ▰▰▰▰▰▰▱▱▱▱ 60%'
+card title='🏆 B 승' detail='5:6 · 15턴' highlights=('💥 결정타 P384 사우전드애로',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10079.png', 'P384')
 card log Matchup(left=Portrait(form_id=10079, shiny=False, name='P384'), right=Portrait(form_id=784, shiny=False, name='P784')) = turn 1
 card log None = turn 2
 card log Matchup(left=Portrait(form_id=10079, shiny=False, name='P384'), right=Portrait(form_id=573, shiny=False, name='P573')) = turn 3
@@ -2633,11 +2632,11 @@ card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Por
 card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Portrait(form_id=856, shiny=False, name='P856')) = turn 7
 card log None = turn 8
 card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Portrait(form_id=384, shiny=False, name='P384')) = turn 9
-card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Portrait(form_id=10157, shiny=False, name='P800')) = turn 10
-card log Matchup(left=Portrait(form_id=993, shiny=False, name='P993'), right=Portrait(form_id=10157, shiny=False, name='P800')) = turn 11
+card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Portrait(form_id=800, shiny=False, name='P800')) = turn 10
+card log Matchup(left=Portrait(form_id=993, shiny=False, name='P993'), right=Portrait(form_id=800, shiny=False, name='P800')) = turn 11
 card log None = turn 12
-card log None = turn 13
-card log Matchup(left=Portrait(form_id=993, shiny=False, name='P993'), right=Portrait(form_id=384, shiny=False, name='P384')) = turn 14
+card log Matchup(left=Portrait(form_id=993, shiny=False, name='P993'), right=Portrait(form_id=10079, shiny=False, name='P384')) = turn 13
+card log None = turn 14
 card log None = turn 15
 turn 1 🔵 P384 메가진화
 turn 1 🔵 P384 › 화룡점정 → P784 44% 자신 방어↓ 자신 특방↓
@@ -2672,20 +2671,19 @@ turn 7 🏜️끝
 turn 8 🔵 P384 › 화룡점정 → P856 💥 자신 방어↓ 자신 특방↓
 turn 8 ↪ 🔴 P384 등장
 turn 9 🔵 P384 › 화룡점정 → P384 💥 효과 굉장 자신 방어↓
-turn 9 ↪ 🔴 P800 등장 울트라버스트 [무아지경]
+turn 9 ↪ 🔴 P800 등장
 turn 10 🔴 P800 › 안다리걸기 → P384 💥
 turn 10 🔮사이코필드 끝
 turn 10 ↪ 🔵 P993 등장
-turn 11 🔴 P800 › 안다리걸기 → P993 84%
-turn 11 🔵 P993 › 태권당수 → P800 54% 효과 굉장
-turn 12 🔴 P800 › 안다리걸기 → P993 65%
-turn 12 🔵 P993 › 태권당수 → P800 13% 효과 굉장
-turn 13 🔴 P800 › 안다리걸기 → P993 48%
-turn 13 🔵 P993 › 태권당수 → P800 💥 효과 굉장
-turn 13 ↪ 🔴 P384 등장
-turn 14 🔵 P993 › 하트스탬프 → P384 27% 효과 굉장
-turn 14 🔴 P384 😖풀죽어서 못 움직임
-turn 15 🔵 P993 › 하트스탬프 → P384 💥 효과 굉장
+turn 11 🔵 P993 › 섬뜩한주문 → P800 40% 마지막 기술 PP↓
+turn 11 🔴 P800 › 안다리걸기 → P993 85%
+turn 12 🔵 P993 › 섬뜩한주문 → P800 💥
+turn 12 ↪ 🔴 P384 등장 메가진화
+turn 13 🔴 P384 › 포톤가이저 → P993 54%
+turn 13 🔵 P993 › 섬뜩한주문 → P384 80% 마지막 기술 PP↓
+turn 14 🔴 P384 › 포톤가이저 → P993 22%
+turn 14 🔵 P993 › 섬뜩한주문 → P384 60%
+turn 15 🔴 P384 › 사우전드애로 → P993 💥 효과 굉장
 ## pvp-080 24
 Action turn=1 side=0 attacker='P926' defender='P285' move='물거품아리아' defender_hp=66 move_id=664
 Action turn=1 side=1 attacker='P285' defender='P926' move='파동탄' multiplier=2.0 defender_hp=84 attacker_hp=66 move_id=396
@@ -4124,53 +4122,36 @@ AbilityEntry side=0 pokemon='P384' ability='neutralizing-gas' effect='gas'
 Action turn=7 side=0 attacker='P384' defender='P569' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=620
 SendOut turn=7 side=1 pokemon='P800' member=2
 HazardHit turn=7 side=1 pokemon='P800' hazard='toxic-spikes' change=Change(side=1, pokemon='P800', kind='toxic', stages=0)
-MegaEvolution turn=8 side=1 pokemon='P800' ability='무아지경' form_id=10157 kind='ultra'
-Action turn=8 side=1 attacker='P800' defender='P384' move='치근거리기' multiplier=2.0 defender_hp=0 knockout=True move_id=583
-StatusDamage turn=8 side=1 pokemon='P800' hp=94 fainted=False kind='toxic'
-SendOut turn=8 side=0 pokemon='P158' member=3
-AbilityTrigger side=0 pokemon='P158' ability='orichalcum-pulse' weather='sun'
-Action turn=9 side=1 attacker='P800' defender='P158' move='문포스' multiplier=2.0 changes=(Change(side=0, pokemon='P158', kind='special_attack', stages=-1),) defender_hp=49 attacker_hp=94 move_id=585
-Action turn=9 side=0 attacker='P158' defender='P800' move='성스러운칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=49 move_id=533
+Action turn=8 side=0 attacker='P384' defender='P800' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=12 move_id=620
+Action turn=8 side=1 attacker='P800' defender='P384' move='트릭룸' attacker_hp=12 effect='trick-room' move_id=433
+StatusDamage turn=8 side=1 pokemon='P800' hp=7 fainted=False kind='toxic'
+Action turn=9 side=1 attacker='P800' defender='P384' move='치근거리기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=7 move_id=583
+StatusDamage turn=9 side=1 pokemon='P800' hp=0 fainted=True kind='toxic'
+SendOut turn=9 side=0 pokemon='P158' member=3
 SendOut turn=9 side=1 pokemon='P121' member=3
 HazardHit turn=9 side=1 pokemon='P121' hazard='toxic-spikes' change=Change(side=1, pokemon='P121', kind='toxic', stages=0)
-Action turn=10 side=0 attacker='P158' defender='P121' move='메테오드라이브' defender_hp=58 attacker_hp=49 move_id=713
-Action turn=10 side=1 attacker='P121' defender='P158' move='심판의뭉치' defender_hp=16 attacker_hp=58 move_id=449
-StatusDamage turn=10 side=1 pokemon='P121' hp=52 fainted=False kind='toxic'
-Action turn=11 side=0 attacker='P158' defender='P121' move='메테오드라이브' defender_hp=3 attacker_hp=16 move_id=713
-Action turn=11 side=1 attacker='P121' defender='P158' move='심판의뭉치' defender_hp=0 knockout=True attacker_hp=3 move_id=449
-StatusDamage turn=11 side=1 pokemon='P121' hp=0 fainted=True kind='toxic'
-SendOut turn=11 side=0 pokemon='P744' member=4
+AbilityTrigger side=0 pokemon='P158' ability='orichalcum-pulse' weather='sun'
+MegaEvolution turn=10 side=1 pokemon='P121' ability='우격다짐' form_id=10280
+Action turn=10 side=0 attacker='P158' defender='P121' move='메테오드라이브' defender_hp=25 move_id=713
+Action turn=10 side=1 attacker='P121' defender='P158' move='심판의뭉치' defender_hp=64 attacker_hp=25 move_id=449
+StatusDamage turn=10 side=1 pokemon='P121' hp=19 fainted=False kind='toxic'
+Action turn=11 side=0 attacker='P158' defender='P121' move='메테오드라이브' critical=True defender_hp=0 knockout=True attacker_hp=64 move_id=713
 SendOut turn=11 side=1 pokemon='P36' member=4
 HazardHit turn=11 side=1 pokemon='P36' hazard='toxic-spikes' change=Change(side=1, pokemon='P36', kind='toxic', stages=0)
-Action turn=12 side=1 attacker='P36' defender='P744' move='블러드문' defender_hp=63 move_id=901
-Action turn=12 side=0 attacker='P744' defender='P36' move='트랩셸' failed=True blocked='shell-trap' attacker_hp=63 move_id=704
-StatusDamage turn=12 side=1 pokemon='P36' hp=94 fainted=False kind='toxic'
-Action turn=13 side=0 attacker='P744' defender='P36' move='매지컬샤인' defender_hp=66 attacker_hp=63 move_id=605
-Action turn=13 side=1 attacker='P36' defender='P744' move='플레어송' changes=(Change(side=1, pokemon='P36', kind='special_attack', stages=1),) defender_hp=38 attacker_hp=66 move_id=871
-StatusDamage turn=13 side=1 pokemon='P36' hp=54 fainted=False kind='toxic'
-WeatherEnd turn=13 weather='sun'
-Action turn=14 side=0 attacker='P744' defender='P36' move='매지컬샤인' defender_hp=27 attacker_hp=38 move_id=605
-Action turn=14 side=1 attacker='P36' defender='P744' move='블러드문' defender_hp=0 knockout=True attacker_hp=27 move_id=901
-StatusDamage turn=14 side=1 pokemon='P36' hp=8 fainted=False kind='toxic'
-SendOut turn=14 side=0 pokemon='P19' member=5
-Action turn=15 side=1 attacker='P36' defender='P19' move='초승달춤' attacker_fainted=True attacker_hp=0 effect='healing-wish' move_id=461
-SendOut turn=15 side=1 pokemon='P695' member=5
-HazardHit turn=15 side=1 pokemon='P695' hazard='toxic-spikes' change=Change(side=1, pokemon='P695', kind='toxic', stages=0)
-VolatileTick turn=15 side=1 pokemon='P695' kind='healing-wish'
-Action turn=16 side=1 attacker='P695' defender='P19' move='손톱갈기' changes=(Change(side=1, pokemon='P695', kind='attack', stages=1), Change(side=1, pokemon='P695', kind='accuracy', stages=1)) effect='stages' move_id=468
-Action turn=16 side=0 attacker='P19' defender='P695' move='아쿠아링' effect='aqua-ring' move_id=392
-Action turn=17 side=1 attacker='P695' defender='P19' move='마지막일침' defender_hp=46 move_id=565
-Action turn=17 side=0 attacker='P19' defender='P695' move='데스윙' multiplier=2.0 defender_hp=51 drained=True attacker_item='big-root' move_id=613
-Action turn=18 side=1 attacker='P695' defender='P19' move='마지막일침' critical=True defender_hp=18 attacker_hp=51 move_id=565
-Action turn=18 side=0 attacker='P19' defender='P695' move='데스윙' multiplier=2.0 defender_hp=5 drained=True attacker_hp=76 attacker_item='big-root' move_id=613
-VolatileTick turn=18 side=0 pokemon='P19' kind='aqua-ring' hp=84
-Action turn=19 side=1 attacker='P695' defender='P19' move='마지막일침' defender_hp=33 attacker_hp=5 move_id=565
-Action turn=19 side=0 attacker='P19' defender='P695' move='데스윙' multiplier=2.0 defender_hp=0 knockout=True drained=True attacker_hp=39 attacker_item='big-root' move_id=613
-result winner=0 turns=19 remaining=((0, 0, 0, 0, 0, 39), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, 'poison', 'toxic', 'toxic', 'toxic', None))
-header 🏆 A 승 · 6:6 · 19턴
-column '🔵 *A*\nP483 Lv48 @풍선 💥\nP229(메가) Lv43 💥\nP384 💥\nP158 @돌격조끼 💥\nP744 @바리비열매 💥\nP19 Lv45 @큰뿌리 ▰▰▰▰▱▱▱▱▱▱ 39%'
-column '🔴 *B*\nP249 @조임밴드 💥\nP569 @검은띠 💥\nP800(울트라) Lv43 @울트라네크로Z 💥\nP121 💥\nP36 Lv46 💥\nP695 Lv42 @허탕보험 💥'
-card title='🏆 A 승' detail='6:6 · 19턴' highlights=('💥 결정타 P19 데스윙',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/19.png', 'P19')
+Action turn=12 side=0 attacker='P158' defender='P36' move='성스러운칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=64 move_id=533
+TrickRoomEnd turn=12
+SendOut turn=12 side=1 pokemon='P695' member=5
+HazardHit turn=12 side=1 pokemon='P695' hazard='toxic-spikes' change=Change(side=1, pokemon='P695', kind='toxic', stages=0)
+Action turn=13 side=1 attacker='P695' defender='P158' move='손톱갈기' changes=(Change(side=1, pokemon='P695', kind='attack', stages=1), Change(side=1, pokemon='P695', kind='accuracy', stages=1)) defender_hp=64 effect='stages' move_id=468
+Action turn=13 side=0 attacker='P158' defender='P695' move='메테오드라이브' defender_hp=29 attacker_hp=64 move_id=713
+StatusDamage turn=13 side=1 pokemon='P695' hp=23 fainted=False kind='toxic'
+Action turn=14 side=1 attacker='P695' defender='P158' move='변덕레이저' multiplier=2.0 critical=True defender_hp=12 attacker_hp=23 move_id=907
+Action turn=14 side=0 attacker='P158' defender='P695' move='메테오드라이브' defender_hp=0 knockout=True attacker_hp=12 move_id=713
+result winner=0 turns=14 remaining=((0, 0, 0, 12, None, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, 'poison', 'toxic', 'toxic', 'toxic', 'toxic'))
+header 🏆 A 승 · 6:6 · 14턴
+column '🔵 *A*\nP483 Lv48 @풍선 💥\nP229(메가) Lv43 💥\nP384 💥\nP158 @돌격조끼 ▰▱▱▱▱▱▱▱▱▱ 12%\nP744 @바리비열매 대기\nP19 Lv45 @큰뿌리 대기'
+column '🔴 *B*\nP249 @조임밴드 💥\nP569 @검은띠 💥\nP800 Lv43 @울트라네크로Z 💥\nP121(메가) 💥\nP36 Lv46 💥\nP695 Lv42 @허탕보험 💥'
+card title='🏆 A 승' detail='6:6 · 14턴' highlights=('💥 결정타 P158 메테오드라이브',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/158.png', 'P158')
 card log Matchup(left=Portrait(form_id=483, shiny=False, name='P483'), right=Portrait(form_id=249, shiny=False, name='P249')) = turn 1
 card log None = turn 2
 card log None = turn 3
@@ -4178,18 +4159,13 @@ card log None = turn 4
 card log Matchup(left=Portrait(form_id=10048, shiny=False, name='P229'), right=Portrait(form_id=249, shiny=False, name='P249')) = turn 5
 card log Matchup(left=Portrait(form_id=10048, shiny=False, name='P229'), right=Portrait(form_id=569, shiny=False, name='P569')) = turn 6
 card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Portrait(form_id=569, shiny=False, name='P569')) = turn 7
-card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Portrait(form_id=10157, shiny=False, name='P800')) = turn 8
-card log Matchup(left=Portrait(form_id=158, shiny=False, name='P158'), right=Portrait(form_id=10157, shiny=False, name='P800')) = turn 9
-card log Matchup(left=Portrait(form_id=158, shiny=False, name='P158'), right=Portrait(form_id=121, shiny=False, name='P121')) = turn 10
+card log Matchup(left=Portrait(form_id=384, shiny=False, name='P384'), right=Portrait(form_id=800, shiny=False, name='P800')) = turn 8
+card log None = turn 9
+card log Matchup(left=Portrait(form_id=158, shiny=False, name='P158'), right=Portrait(form_id=10280, shiny=False, name='P121')) = turn 10
 card log None = turn 11
-card log Matchup(left=Portrait(form_id=744, shiny=False, name='P744'), right=Portrait(form_id=36, shiny=False, name='P36')) = turn 12
-card log None = turn 13
+card log Matchup(left=Portrait(form_id=158, shiny=False, name='P158'), right=Portrait(form_id=36, shiny=False, name='P36')) = turn 12
+card log Matchup(left=Portrait(form_id=158, shiny=False, name='P158'), right=Portrait(form_id=695, shiny=False, name='P695')) = turn 13
 card log None = turn 14
-card log Matchup(left=Portrait(form_id=19, shiny=False, name='P19'), right=Portrait(form_id=36, shiny=False, name='P36')) = turn 15
-card log Matchup(left=Portrait(form_id=19, shiny=False, name='P19'), right=Portrait(form_id=695, shiny=False, name='P695')) = turn 16
-card log None = turn 17
-card log None = turn 18
-card log None = turn 19
 turn 1 🔵 P483 [틀깨기] 상대 특성을 무시한다
 turn 1 🔴 P249 › 브레이브차지 → 자신 특공↑ 자신 특방↑
 turn 1 🔵 P483 › 우드해머 → P249 67% 반동
@@ -4213,49 +4189,32 @@ turn 6 ↪ 🔵 P384 등장 [화학변화가스] 상대 특성이 사라졌다
 turn 7 🔵 P384 › 화룡점정 → P569 💥 효과 굉장 자신 방어↓
 turn 7 ↪ 🔴 P800 등장
 turn 7 🔴 P800 ☠️독압정 ☠️맹독
-turn 7 🔴 P800 울트라버스트 [무아지경]
-turn 8 🔴 P800 › 치근거리기 → P384 💥 효과 굉장
-turn 8 🔴 P800 ☠️ 94%
-turn 8 ↪ 🔵 P158 등장 [진홍빛고동] ☀️
-turn 9 🔴 P800 › 문포스 → P158 49% 효과 굉장 특공↓
-turn 9 🔵 P158 › 성스러운칼 → P800 💥 효과 굉장
+turn 8 🔵 P384 › 화룡점정 → P800 12% 자신 방어↓ 자신 특방↓
+turn 8 🔴 P800 › 트릭룸 🔀공간이 뒤틀렸다
+turn 8 🔴 P800 ☠️ 7%
+turn 9 🔴 P800 › 치근거리기 → P384 💥 효과 굉장
+turn 9 🔴 P800 ☠️ 0%
+turn 9 💥 P800 쓰러짐
+turn 9 ↪ 🔵 P158 등장
 turn 9 ↪ 🔴 P121 등장
 turn 9 🔴 P121 ☠️독압정 ☠️맹독
-turn 10 🔵 P158 › 메테오드라이브 → P121 58%
-turn 10 🔴 P121 › 심판의뭉치 → P158 16%
-turn 10 🔴 P121 ☠️ 52%
-turn 11 🔵 P158 › 메테오드라이브 → P121 3%
-turn 11 🔴 P121 › 심판의뭉치 → P158 💥
-turn 11 🔴 P121 ☠️ 0%
-turn 11 💥 P121 쓰러짐
-turn 11 ↪ 🔵 P744 등장
+turn 9 🔵 P158 [진홍빛고동] ☀️
+turn 9 🔴 P121 메가진화 [우격다짐]
+turn 10 🔵 P158 › 메테오드라이브 → P121 25%
+turn 10 🔴 P121 › 심판의뭉치 → P158 64%
+turn 10 🔴 P121 ☠️ 19%
+turn 11 🔵 P158 › 메테오드라이브 → P121 💥 급소
 turn 11 ↪ 🔴 P36 등장
 turn 11 🔴 P36 ☠️독압정 ☠️맹독
-turn 12 🔴 P36 › 블러드문 → P744 63%
-turn 12 🔵 P744 › 트랩셸 → 🐚트랩이 터지지 않았다
-turn 12 🔴 P36 ☠️ 94%
-turn 13 🔵 P744 › 매지컬샤인 → P36 66%
-turn 13 🔴 P36 › 플레어송 → P744 38% 자신 특공↑
-turn 13 🔴 P36 ☠️ 54%
-turn 13 ☀️끝
-turn 14 🔵 P744 › 매지컬샤인 → P36 27%
-turn 14 🔴 P36 › 블러드문 → P744 💥
-turn 14 🔴 P36 ☠️ 8%
-turn 14 ↪ 🔵 P19 등장
-turn 15 🔴 P36 › 초승달춤 🌙몸을 바쳐 다음 동료를 회복시킨다
-turn 15 💥 P36 쓰러짐
-turn 15 ↪ 🔴 P695 등장
-turn 15 🔴 P695 ☠️독압정 ☠️맹독
-turn 15 🔴 P695 🌙치유소원 100%
-turn 16 🔴 P695 › 손톱갈기 → 자신 공격↑ 자신 명중↑
-turn 16 🔵 P19 › 아쿠아링 💧물의 고리를 둘렀다
-turn 17 🔴 P695 › 마지막일침 → P19 46%
-turn 17 🔵 P19 › 데스윙 → P695 51% 효과 굉장 흡수 @큰뿌리
-turn 18 🔴 P695 › 마지막일침 → P19 18% 급소
-turn 18 🔵 P19 › 데스윙 → P695 5% 효과 굉장 흡수 @큰뿌리
-turn 18 🔵 P19 💧물의고리 84%
-turn 19 🔴 P695 › 마지막일침 → P19 33%
-turn 19 🔵 P19 › 데스윙 → P695 💥 효과 굉장 흡수 @큰뿌리
+turn 12 🔵 P158 › 성스러운칼 → P36 💥 효과 굉장
+turn 12 🔀트릭룸 끝
+turn 12 ↪ 🔴 P695 등장
+turn 12 🔴 P695 ☠️독압정 ☠️맹독
+turn 13 🔴 P695 › 손톱갈기 → 자신 공격↑ 자신 명중↑
+turn 13 🔵 P158 › 메테오드라이브 → P695 29%
+turn 13 🔴 P695 ☠️ 23%
+turn 14 🔴 P695 › 변덕레이저 → P158 12% 급소 효과 굉장
+turn 14 🔵 P158 › 메테오드라이브 → P695 💥
 ## pvp-080 38
 Action turn=1 side=1 attacker='P438' defender='P313' move='목숨걸기' defender_hp=17 attacker_fainted=True attacker_hp=0 move_id=515
 SendOut turn=1 side=1 pokemon='P448' member=1

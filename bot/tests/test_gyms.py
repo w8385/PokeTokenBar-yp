@@ -239,8 +239,9 @@ def item_faults(opponent):
     held = list(opponent.items)
     if len(set(held)) != len(held):
         faults.append((opponent.id, "duplicate", held))
-    for species_id, moves, item in zip(opponent.team, opponent.moves, held, strict=True):
-        if not foe_items.fires(item, gyms.holder(species_id, moves)):
+    aces = opponent.aces or (None,) * len(held)
+    for species_id, moves, item, ace in zip(opponent.team, opponent.moves, held, aces, strict=True):
+        if not foe_items.fires(item, gyms.holder(species_id, moves, ace)):
             faults.append((opponent.id, "no-op", species_id, item))
     return faults
 

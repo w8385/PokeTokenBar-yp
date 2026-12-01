@@ -1275,7 +1275,7 @@ side=1 P784 Lv44 ('psychic', 'fire') item=ganlon-berry ability=rock-head nature=
 side=1 P573 Lv50 ('dark',) item=ghost-gem ability=sand-spit nature=jolly moves=[848, 566, 6, 419] mega=None
 side=1 P856 Lv45 ('psychic', 'fire') item=ghost-memory ability=scrappy nature=brave moves=[854, 576, 660, 871] mega=None
 side=1 P384 Lv48 ('fighting',) item=mewtwonite-x ability=sharpness nature=brave moves=[620, 589, 817, 789] mega=None
-side=1 P800 Lv40 ('ground', 'ice') item=ultranecrozium-z ability=shields-down nature=jolly moves=[870, 599, 430, 67] mega=('ultra', 10157, 'gorilla-tactics')
+side=1 P800 Lv40 ('ground', 'ice') item=ultranecrozium-z ability=shields-down nature=jolly moves=[870, 599, 430, 67] mega=None
 side=1 P384 Lv41 ('fighting',) item=grassy-seed ability=sniper nature=modest moves=[620, 614, 722, 387] mega=('mega', 10079, None)
 MegaEvolution turn=1 side=0 pokemon='P384' ability=None form_id=10079
 Action turn=1 side=0 attacker='P384' defender='P784' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=44 move_id=620
@@ -1312,21 +1312,20 @@ Action turn=8 side=0 attacker='P384' defender='P856' move='화룡점정' changes
 SendOut turn=8 side=1 pokemon='P384' member=3
 Action turn=9 side=0 attacker='P384' defender='P384' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True attacker_hp=13 move_id=620
 SendOut turn=9 side=1 pokemon='P800' member=4
-MegaEvolution turn=10 side=1 pokemon='P800' ability='무아지경' form_id=10157 kind='ultra'
 Action turn=10 side=1 attacker='P800' defender='P384' move='안다리걸기' defender_hp=0 knockout=True move_id=67
 FieldEnd turn=10 kind='psychic-terrain'
 SendOut turn=10 side=0 pokemon='P993' member=4
-Action turn=11 side=1 attacker='P800' defender='P993' move='안다리걸기' defender_hp=84 move_id=67
-Action turn=11 side=0 attacker='P993' defender='P800' move='태권당수' multiplier=2.0 defender_hp=54 attacker_hp=84 move_id=2
-Action turn=12 side=1 attacker='P800' defender='P993' move='안다리걸기' defender_hp=65 attacker_hp=54 move_id=67
-Action turn=12 side=0 attacker='P993' defender='P800' move='태권당수' multiplier=2.0 defender_hp=13 attacker_hp=65 move_id=2
-Action turn=13 side=1 attacker='P800' defender='P993' move='안다리걸기' defender_hp=48 attacker_hp=13 move_id=67
-Action turn=13 side=0 attacker='P993' defender='P800' move='태권당수' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=48 move_id=2
-SendOut turn=13 side=1 pokemon='P384' member=5
-Action turn=14 side=0 attacker='P993' defender='P384' move='하트스탬프' multiplier=2.0 defender_hp=27 attacker_hp=48 move_id=531
-Action turn=14 side=1 attacker='P384' defender='P993' move='' defender_hp=48 blocked='flinch' attacker_hp=27
-Action turn=15 side=0 attacker='P993' defender='P384' move='하트스탬프' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=48 move_id=531
-result winner=0 turns=15 remaining=((0, 0, 0, 0, 48), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
+Action turn=11 side=0 attacker='P993' defender='P800' move='섬뜩한주문' changes=(Change(side=1, pokemon='P800', kind='spite', stages=0),) defender_hp=40 move_id=826
+Action turn=11 side=1 attacker='P800' defender='P993' move='안다리걸기' defender_hp=85 attacker_hp=40 move_id=67
+Action turn=12 side=0 attacker='P993' defender='P800' move='섬뜩한주문' defender_hp=0 knockout=True attacker_hp=85 move_id=826
+SendOut turn=12 side=1 pokemon='P384' member=5
+MegaEvolution turn=13 side=1 pokemon='P384' ability=None form_id=10079
+Action turn=13 side=1 attacker='P384' defender='P993' move='포톤가이저' defender_hp=54 move_id=722
+Action turn=13 side=0 attacker='P993' defender='P384' move='섬뜩한주문' changes=(Change(side=1, pokemon='P384', kind='spite', stages=0),) defender_hp=80 attacker_hp=54 move_id=826
+Action turn=14 side=1 attacker='P384' defender='P993' move='포톤가이저' defender_hp=22 attacker_hp=80 move_id=722
+Action turn=14 side=0 attacker='P993' defender='P384' move='섬뜩한주문' defender_hp=60 attacker_hp=22 move_id=826
+Action turn=15 side=1 attacker='P384' defender='P993' move='사우전드애로' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=60 move_id=614
+result winner=1 turns=15 remaining=((0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 60)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
 ## pvp 104
 side=0 P926 Lv50 ('ground', 'ice') item=grip-claw ability=soul-heart nature=timid moves=[883, 664, 386, 342] mega=None
 side=0 P448 Lv42 ('steel', 'poison') item=lucarionite ability=stall nature=timid moves=[894, 675, 205, 583] mega=('mega', 10059, 'victory-star')
@@ -2035,7 +2034,7 @@ side=0 P744 Lv50 ('fighting',) item=babiri-berry ability=pastel-veil nature=quie
 side=0 P19 Lv45 ('fire', 'psychic') item=big-root ability=poison-heal nature=quiet moves=[392, 843, 912, 613] mega=None
 side=1 P249 Lv50 ('dark',) item=binding-band ability=prankster nature=modest moves=[407, 850, 60, 2] mega=None
 side=1 P569 Lv50 ('bug', 'ground') item=black-belt ability=protosynthesis nature=brave moves=[422, 862, 909, 899] mega=None
-side=1 P800 Lv43 ('ground', 'ice') item=ultranecrozium-z ability=quark-drive nature=quiet moves=[433, 873, 585, 583] mega=('ultra', 10157, 'gorilla-tactics')
+side=1 P800 Lv43 ('ground', 'ice') item=ultranecrozium-z ability=quark-drive nature=quiet moves=[433, 873, 585, 583] mega=None
 side=1 P121 Lv50 ('ghost', 'grass') item=starminite ability=rattled nature=quiet moves=[449, 881, 453, 535] mega=('mega', 10280, 'sheer-force')
 side=1 P36 Lv46 ('normal',) item=clefablite ability=rks-system nature=modest moves=[461, 894, 871, 901] mega=('mega', 10278, 'sharpness')
 side=1 P695 Lv42 ('bug', 'ground') item=blunder-policy ability=sand-rush nature=timid moves=[468, 907, 774, 565] mega=None
@@ -2064,49 +2063,32 @@ AbilityEntry side=0 pokemon='P384' ability='neutralizing-gas' effect='gas'
 Action turn=7 side=0 attacker='P384' defender='P569' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=620
 SendOut turn=7 side=1 pokemon='P800' member=2
 HazardHit turn=7 side=1 pokemon='P800' hazard='toxic-spikes' change=Change(side=1, pokemon='P800', kind='toxic', stages=0)
-MegaEvolution turn=8 side=1 pokemon='P800' ability='무아지경' form_id=10157 kind='ultra'
-Action turn=8 side=1 attacker='P800' defender='P384' move='치근거리기' multiplier=2.0 defender_hp=0 knockout=True move_id=583
-StatusDamage turn=8 side=1 pokemon='P800' hp=94 fainted=False kind='toxic'
-SendOut turn=8 side=0 pokemon='P158' member=3
-AbilityTrigger side=0 pokemon='P158' ability='orichalcum-pulse' weather='sun'
-Action turn=9 side=1 attacker='P800' defender='P158' move='문포스' multiplier=2.0 changes=(Change(side=0, pokemon='P158', kind='special_attack', stages=-1),) defender_hp=49 attacker_hp=94 move_id=585
-Action turn=9 side=0 attacker='P158' defender='P800' move='성스러운칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=49 move_id=533
+Action turn=8 side=0 attacker='P384' defender='P800' move='화룡점정' changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=12 move_id=620
+Action turn=8 side=1 attacker='P800' defender='P384' move='트릭룸' attacker_hp=12 effect='trick-room' move_id=433
+StatusDamage turn=8 side=1 pokemon='P800' hp=7 fainted=False kind='toxic'
+Action turn=9 side=1 attacker='P800' defender='P384' move='치근거리기' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=7 move_id=583
+StatusDamage turn=9 side=1 pokemon='P800' hp=0 fainted=True kind='toxic'
+SendOut turn=9 side=0 pokemon='P158' member=3
 SendOut turn=9 side=1 pokemon='P121' member=3
 HazardHit turn=9 side=1 pokemon='P121' hazard='toxic-spikes' change=Change(side=1, pokemon='P121', kind='toxic', stages=0)
-Action turn=10 side=0 attacker='P158' defender='P121' move='메테오드라이브' defender_hp=58 attacker_hp=49 move_id=713
-Action turn=10 side=1 attacker='P121' defender='P158' move='심판의뭉치' defender_hp=16 attacker_hp=58 move_id=449
-StatusDamage turn=10 side=1 pokemon='P121' hp=52 fainted=False kind='toxic'
-Action turn=11 side=0 attacker='P158' defender='P121' move='메테오드라이브' defender_hp=3 attacker_hp=16 move_id=713
-Action turn=11 side=1 attacker='P121' defender='P158' move='심판의뭉치' defender_hp=0 knockout=True attacker_hp=3 move_id=449
-StatusDamage turn=11 side=1 pokemon='P121' hp=0 fainted=True kind='toxic'
-SendOut turn=11 side=0 pokemon='P744' member=4
+AbilityTrigger side=0 pokemon='P158' ability='orichalcum-pulse' weather='sun'
+MegaEvolution turn=10 side=1 pokemon='P121' ability='우격다짐' form_id=10280
+Action turn=10 side=0 attacker='P158' defender='P121' move='메테오드라이브' defender_hp=25 move_id=713
+Action turn=10 side=1 attacker='P121' defender='P158' move='심판의뭉치' defender_hp=64 attacker_hp=25 move_id=449
+StatusDamage turn=10 side=1 pokemon='P121' hp=19 fainted=False kind='toxic'
+Action turn=11 side=0 attacker='P158' defender='P121' move='메테오드라이브' critical=True defender_hp=0 knockout=True attacker_hp=64 move_id=713
 SendOut turn=11 side=1 pokemon='P36' member=4
 HazardHit turn=11 side=1 pokemon='P36' hazard='toxic-spikes' change=Change(side=1, pokemon='P36', kind='toxic', stages=0)
-Action turn=12 side=1 attacker='P36' defender='P744' move='블러드문' defender_hp=63 move_id=901
-Action turn=12 side=0 attacker='P744' defender='P36' move='트랩셸' failed=True blocked='shell-trap' attacker_hp=63 move_id=704
-StatusDamage turn=12 side=1 pokemon='P36' hp=94 fainted=False kind='toxic'
-Action turn=13 side=0 attacker='P744' defender='P36' move='매지컬샤인' defender_hp=66 attacker_hp=63 move_id=605
-Action turn=13 side=1 attacker='P36' defender='P744' move='플레어송' changes=(Change(side=1, pokemon='P36', kind='special_attack', stages=1),) defender_hp=38 attacker_hp=66 move_id=871
-StatusDamage turn=13 side=1 pokemon='P36' hp=54 fainted=False kind='toxic'
-WeatherEnd turn=13 weather='sun'
-Action turn=14 side=0 attacker='P744' defender='P36' move='매지컬샤인' defender_hp=27 attacker_hp=38 move_id=605
-Action turn=14 side=1 attacker='P36' defender='P744' move='블러드문' defender_hp=0 knockout=True attacker_hp=27 move_id=901
-StatusDamage turn=14 side=1 pokemon='P36' hp=8 fainted=False kind='toxic'
-SendOut turn=14 side=0 pokemon='P19' member=5
-Action turn=15 side=1 attacker='P36' defender='P19' move='초승달춤' attacker_fainted=True attacker_hp=0 effect='healing-wish' move_id=461
-SendOut turn=15 side=1 pokemon='P695' member=5
-HazardHit turn=15 side=1 pokemon='P695' hazard='toxic-spikes' change=Change(side=1, pokemon='P695', kind='toxic', stages=0)
-VolatileTick turn=15 side=1 pokemon='P695' kind='healing-wish'
-Action turn=16 side=1 attacker='P695' defender='P19' move='손톱갈기' changes=(Change(side=1, pokemon='P695', kind='attack', stages=1), Change(side=1, pokemon='P695', kind='accuracy', stages=1)) effect='stages' move_id=468
-Action turn=16 side=0 attacker='P19' defender='P695' move='아쿠아링' effect='aqua-ring' move_id=392
-Action turn=17 side=1 attacker='P695' defender='P19' move='마지막일침' defender_hp=46 move_id=565
-Action turn=17 side=0 attacker='P19' defender='P695' move='데스윙' multiplier=2.0 defender_hp=51 drained=True attacker_item='big-root' move_id=613
-Action turn=18 side=1 attacker='P695' defender='P19' move='마지막일침' critical=True defender_hp=18 attacker_hp=51 move_id=565
-Action turn=18 side=0 attacker='P19' defender='P695' move='데스윙' multiplier=2.0 defender_hp=5 drained=True attacker_hp=76 attacker_item='big-root' move_id=613
-VolatileTick turn=18 side=0 pokemon='P19' kind='aqua-ring' hp=84
-Action turn=19 side=1 attacker='P695' defender='P19' move='마지막일침' defender_hp=33 attacker_hp=5 move_id=565
-Action turn=19 side=0 attacker='P19' defender='P695' move='데스윙' multiplier=2.0 defender_hp=0 knockout=True drained=True attacker_hp=39 attacker_item='big-root' move_id=613
-result winner=0 turns=19 remaining=((0, 0, 0, 0, 0, 39), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, 'poison', 'toxic', 'toxic', 'toxic', None))
+Action turn=12 side=0 attacker='P158' defender='P36' move='성스러운칼' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=64 move_id=533
+TrickRoomEnd turn=12
+SendOut turn=12 side=1 pokemon='P695' member=5
+HazardHit turn=12 side=1 pokemon='P695' hazard='toxic-spikes' change=Change(side=1, pokemon='P695', kind='toxic', stages=0)
+Action turn=13 side=1 attacker='P695' defender='P158' move='손톱갈기' changes=(Change(side=1, pokemon='P695', kind='attack', stages=1), Change(side=1, pokemon='P695', kind='accuracy', stages=1)) defender_hp=64 effect='stages' move_id=468
+Action turn=13 side=0 attacker='P158' defender='P695' move='메테오드라이브' defender_hp=29 attacker_hp=64 move_id=713
+StatusDamage turn=13 side=1 pokemon='P695' hp=23 fainted=False kind='toxic'
+Action turn=14 side=1 attacker='P695' defender='P158' move='변덕레이저' multiplier=2.0 critical=True defender_hp=12 attacker_hp=23 move_id=907
+Action turn=14 side=0 attacker='P158' defender='P695' move='메테오드라이브' defender_hp=0 knockout=True attacker_hp=12 move_id=713
+result winner=0 turns=14 remaining=((0, 0, 0, 12, None, None), (0, 0, 0, 0, 0, 0)) statuses=((None, None, None, None, None, None), (None, 'poison', 'toxic', 'toxic', 'toxic', 'toxic'))
 ## pvp 118
 side=0 P313 Lv45 ('poison', 'steel') item=booster-energy ability=schooling nature=timid moves=[474, 915, 877, 831] mega=None
 side=0 P462 Lv50 ('rock',) item=bright-powder ability=shadow-shield nature=brave moves=[483, 14, 707, 737] mega=None
