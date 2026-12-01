@@ -221,10 +221,13 @@ class MirrorArmor(Handler):
 
 @register("abilities", "guard-dog")
 class GuardDog(Handler):
-    """Intimidate raises the holder's Attack instead."""
+    """Intimidate raises the holder's Attack instead, and a phazing move does not drag the holder out."""
 
     def answers_intimidate(self, name, holder, side):
         return _raised(name, holder, (("attack", 1),)) or _act(name, holder, ())
+
+    def anchors(self, name):
+        return True
 
 
 @register("abilities", "opportunist")

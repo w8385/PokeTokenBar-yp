@@ -50,6 +50,7 @@ BLOCKED_TAG = {
     "flinch": "😖풀죽어서 못 움직임", "throat-chop": "🤐소리 기술을 못 씀", "recharge": "😮‍💨반동으로 못 움직임",
     "sky-drop": "🪂하늘에 붙잡혀 못 움직임", "lost-focus": "😵집중이 흐트러졌다", "shell-trap": "🐚트랩이 터지지 않았다",
     "magic-coat": "🪞매직코트로 되받아쳤다", "snatch": "🫳가로채기에 빼앗겼다",
+    "ingrain": "🌱뿌리를 박아 버텼다",
 }
 RECOVERED_TAG = {"sleep": "💤깸", "freeze": "🧊풀림", "confusion": "💫풀림"}
 FORM_CAPTION = {
@@ -105,6 +106,7 @@ EFFECT_TEXT = {
     "stuff-cheeks": "🐿️나무열매를 먹었다",
     "teleport": "✨순간이동으로 물러났다", "baton-pass": "🪄바통을 넘겼다",
     "chilly-reception": "❄️눈을 부르고 물러났다", "chilly-reception-dry": "🥶썰렁한 농담을 하고 물러났다",
+    "force-switch": "🌪️상대를 강제로 교체시켰다",
     "mimic": "🪞상대의 기술을 따라 배웠다", "sketch": "✏️상대의 기술을 스케치했다", "transform": "🔄상대로 변신했다",
     "charge-turn": "⏳힘을 모으는 중", "flying": "🕊️하늘 높이 날아올랐다", "underground": "⛏️땅속으로 파고들었다",
     "sky-drop": "🪂상대를 붙잡고 하늘 높이 날아올랐다",
@@ -170,7 +172,7 @@ ABILITY_EFFECT_TEXT = {
     "trace": "{detail} 복사", "retype": "{detail} 타입이 되었다", "retype-back": "원래 타입으로 돌아왔다",
     "zero": "날씨와 필드가 사라졌다", "disguise": "탈이 대신 맞았다", "spit": "삼킨 것을 뱉었다",
     "paradox": "{detail} 강화", "harvest": "{detail} 수확", "chew": "{detail} 되새김",
-    "clears-weather": "날씨 효과 없음",
+    "clears-weather": "날씨 효과 없음", "anchored": "교체되지 않는다",
 }
 # Text after the ability name when it stopped a move, in place of "에 막힘".
 ABILITY_BLOCKED_TEXT = {

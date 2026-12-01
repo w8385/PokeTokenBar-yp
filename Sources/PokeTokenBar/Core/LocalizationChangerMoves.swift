@@ -154,6 +154,15 @@ extension L {
               "Sai e passa as mudanças de atributos e o Substituto ao próximo Pokémon",
               "Wird ausgetauscht und gibt Statuswertänderungen und Delegator an das nächste Pokémon weiter",
               "Уходит и передаёт изменения характеристик и Замену следующему покемону")
+        case 18, 46:
+            t("상대를 강제로 교체시킴 (대기 중인 포켓몬 중 무작위·가장 늦게 씀)",
+              "Forces the target out for a random waiting Pokémon (moves last)",
+              "相手を 強制的に 交代させる (控えから ランダム・最後に出す)",
+              "Obliga al objetivo a cambiarse por un Pokémon en espera al azar (actúa el último)",
+              "Force la cible à être remplacée par un Pokémon en attente au hasard (agit en dernier)",
+              "Força o alvo a sair por um Pokémon aleatório em espera (age por último)",
+              "Zwingt das Ziel zum Austausch gegen ein zufälliges wartendes Pokémon (handelt zuletzt)",
+              "Заставляет цель смениться на случайного ожидающего покемона (действует последним)")
         case 575:
             t("상대의 공격·특공을 1랭크 내리고 물러남", "Lowers the target's Attack and Sp. Atk by 1 stage, then switches out",
               "相手の攻撃と特攻を1段階下げて 引っ込む",

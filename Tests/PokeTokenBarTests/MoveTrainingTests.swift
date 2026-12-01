@@ -494,7 +494,7 @@ final class LearnableMoveSourceTests: XCTestCase {
 final class StatusMoveGroupingTests: XCTestCase {
     /// The first move of each `case` in the app's status move effect switches; moves sharing a case share a line.
     static let oneMovePerLine = [
-        14, 28, 39, 45, 47, 48, 50, 54, 73, 74, 77, 78, 79, 81, 86, 92, 96, 97, 100, 102, 103, 104, 105, 106, 107, 112,
+        14, 18, 28, 39, 45, 47, 48, 50, 54, 73, 74, 77, 78, 79, 81, 86, 92, 96, 97, 100, 102, 103, 104, 105, 106, 107, 112,
         113, 114, 115, 116, 118, 119, 133, 139, 144, 156, 160, 164, 166, 171, 174, 176, 180, 182, 187, 191, 193, 194, 195,
         199, 203, 204, 207, 214, 215, 219, 220, 226, 227, 230, 234, 244, 254, 256, 259, 260, 261, 262, 267, 268, 269, 271,
         272, 273, 274, 277, 278, 281, 285, 286,

@@ -250,6 +250,7 @@ HOOKS = {
     "prevents_self_ko": "ability: a foe's self-KO move fails on its holder and does not faint its user (Damp)",
     "copies_dance": "ability: its holder repeats a dance the foe facing it just used (Dancer)",
     "switches_user_out": "move: its user switches out after a hit",
+    "anchors": "ability: a foe's phazing move (Roar, Dragon Tail) does not drag its holder out (Suction Cups)",
     "remember": "move: the team notes an effect move that worked, so it is not picked again",
     "blocks_weather_chip": "ability, then item, then state: weather does not chip its holder (Overcoat, Safety "
                            "Goggles, Dig)",

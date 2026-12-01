@@ -9,16 +9,16 @@
  },
  "abilities": {
   "counts": {
-   "implemented": 282,
-   "inert": 92,
+   "implemented": 283,
+   "inert": 91,
    "todo": 0
   },
   "todo": []
  },
  "moves": {
   "counts": {
-   "implemented": 813,
-   "inert": 124,
+   "implemented": 815,
+   "inert": 122,
    "todo": 0
   },
   "todo": []

@@ -5,7 +5,8 @@ stages, five-turn weather, about twenty abilities and one held item per Pokémon
 Yawn, Thunder Wave, the pivot moves) with the field and side states: terrains, Gravity, screens, Tailwind, Safeguard,
 Mist, Lucky Chant and the entry hazards. Abilities, items, move effects and active states act through their handlers
 in `ypoke.effects`, which this turn loop calls at the hook points of `effects.hooks.HOOKS`.
-The next member comes in when one faints; the only other switch is a pivot move's. The first member of a side
+The next member comes in when one faints; the other switches are a pivot move's and a phazing move's (Roar, Dragon
+Tail), which drags a random healthy member in. The first member of a side
 holding its Mega Stone Mega Evolves at the start of its first turn, after its entry ability has acted; a Primal orb
 reverts its holder as it enters.
 This module is the turn loop; the events it logs live in `battle_events` and each Pokémon's state in `fighter`, and
@@ -71,6 +72,8 @@ STEALTH_ROCK_FRACTION = 8
 SWORDS_DANCE_STAGES = 2
 END_OF_TURN = ("cures", "status", "weather", "terrain", "items", "abilities", "volatiles", "yawn", "sides", "trick-room",
                "rooms", "field", "winds", "replace")
+# `_Fighter.memory` key a phazing move sets on the Pokémon it drags out once the action ends.
+DRAGGED = "dragged-out"
 STRUGGLE = Move("발버둥", None, 50, physical=True, id=165)
 CONFUSION_HIT = Move("혼란", None, CONFUSION_SELF_HIT_POWER, physical=True)
 
@@ -110,7 +113,7 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
         for team in teams:
             team.start_turn()
         _mega_evolutions(teams, turn, weather, rng, events)
-        fighters = (teams[0].active, teams[1].active)
+        choosers = fighters = (teams[0].active, teams[1].active)
         choices =(_choose(teams, 0, arena, weather.kind), _choose(teams, 1, arena, weather.kind))
         for fighter, choice in zip(fighters, choices):
             fighter.choice = choice
@@ -118,7 +121,7 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
         claws = _quick_claws(turn, fighters, choices, weather.kind, rng, events, trick_room)
         for side in _turn_order(fighters, choices, rng, weather.kind, claws, trick_room):
             fighters = (teams[0].active, teams[1].active)
-            if fighters[side].hp == 0 or fighters[1 - side].hp == 0:
+            if fighters[side] is not choosers[side] or fighters[side].hp == 0 or fighters[1 - side].hp == 0:
                 continue
             fighters[side].fresh = False
             choices = _overridden(fighters[side], choices, side)
@@ -141,6 +144,9 @@ def simulate(sides: tuple[Combatant | Sequence[Combatant], Combatant | Sequence[
                 loser = _pivot(teams, side, turn, arena, weather, rng, events)
                 if loser is not None:
                     break
+            loser = _drag_out(teams, turn, arena, weather, rng, events)
+            if loser is not None:
+                break
             _item_triggers(turn, (teams[0].active, teams[1].active), events)
             _calm_winds(turn, teams, weather, events)
         if loser is None:
@@ -294,12 +300,37 @@ def _send_in(team: "_Team", side: int, turn: int, arena: "_Arena", events: list[
 def _pivot(teams: tuple["_Team", "_Team"], side: int, turn: int, arena: "_Arena", weather: "_Weather",
            rng: random.Random, events: list[Event]) -> int | None:
     """The pivot move's user goes to the back of its group and the next healthy member of the group comes in."""
+    return _switch(teams, side, teams[side].pivot_target(), turn, arena, weather, rng, events)
+
+
+def _drag_out(teams: tuple["_Team", "_Team"], turn: int, arena: "_Arena", weather: "_Weather",
+              rng: random.Random, events: list[Event]) -> int | None:
+    """Once an action ends, a Pokémon a phazing move marked (`DRAGGED`) and still standing goes to the back of its
+    group, and a random `draggable` member is dragged in. Returns the side that ran out."""
+    for side in (0, 1):
+        team = teams[side]
+        if team.active.memory.pop(DRAGGED, False) and team.active.hp > 0 and draggable(team):
+            loser = _switch(teams, side, rng.choice(draggable(team)), turn, arena, weather, rng, events)
+            if loser is not None:
+                return loser
+    return None
+
+
+def draggable(team: "_Team") -> list[int]:
+    """The members a phazing move can drag in: those waiting in the active member's group, so a gym's finale
+    member never comes in before its turn."""
+    return [index for index in team.queue if team._group(index) == team._group(team.current)]
+
+
+def _switch(teams: tuple["_Team", "_Team"], side: int, member: int, turn: int, arena: "_Arena", weather: "_Weather",
+            rng: random.Random, events: list[Event]) -> int | None:
+    """The active member leaves the field healthy and `member` comes in, through the hazards, then its entry
+    ability. Returns the side that ran out when the hazards knock out its last member."""
     team = teams[side]
-    target = team.pivot_target()
     team.bench_active()
     events.extend(arena.log)
     arena.log.clear()
-    if _send_in(team, side, turn, arena, events, rng, target):
+    if _send_in(team, side, turn, arena, events, rng, member):
         events.extend(_enter_battle((teams[0].active, teams[1].active), weather, rng, (side,)))
         return None
     return _exhausted(teams, (side,))

@@ -19,6 +19,7 @@ EFFECT_KEYS = frozenset({
     "ko-boost", "beast-boost", "soul-heart", "stat-answer", "entry-boost", "supersweet-syrup", "download", "hit-boost",
     "rattled", "half-hp-boost", "anger-point", "charge-on-hit", "tailwind-charge", "tailwind-boost", "cotton-down",
     "speed-boost", "moody", "contrary", "simple", "mirror-armor", "guard-dog", "opportunist", "steadfast", "unnerve",
+    "suction-cups",
     "weather-on-hit", "terrain-on-hit", "hazard-on-hit",
     "prankster", "triage", "stall", "quick-draw", "mycelium-might", "unburden", "truant", "pressure", "damp", "dancer",
     "synchronize", "shed-skin", "hydration", "natural-cure", "poison-heal", "magic-guard", "comatose", "leaf-guard",

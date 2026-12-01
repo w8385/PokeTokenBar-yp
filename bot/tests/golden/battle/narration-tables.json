@@ -109,6 +109,10 @@
   [
    "clears-weather",
    "날씨 효과 없음"
+  ],
+  [
+   "anchored",
+   "교체되지 않는다"
   ]
  ],
  "ABILITY_FORMS": [
@@ -1534,6 +1538,10 @@
    "옹골참"
   ],
   [
+   "suction-cups",
+   "흡반"
+  ],
+  [
    "super-luck",
    "대운"
   ],
@@ -1863,6 +1871,10 @@
   [
    "snatch",
    "🫳가로채기에 빼앗겼다"
+  ],
+  [
+   "ingrain",
+   "🌱뿌리를 박아 버텼다"
   ]
  ],
  "CHANGES_IN_TEXT": [
@@ -2267,6 +2279,10 @@
   [
    "chilly-reception-dry",
    "🥶썰렁한 농담을 하고 물러났다"
+  ],
+  [
+   "force-switch",
+   "🌪️상대를 강제로 교체시켰다"
   ],
   [
    "mimic",

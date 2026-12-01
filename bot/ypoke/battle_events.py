@@ -242,7 +242,8 @@ class VolatileEnd:
 
 @dataclass(frozen=True)
 class SendOut:
-    """A member of `side` comes in during `turn`: after a faint at the end of the turn, or right after a pivot move.
+    """A member of `side` comes in during `turn`: after a faint at the end of the turn, or right after a pivot move or
+    a phazing move (Roar, Dragon Tail).
     `member` is its index in the side's roster (-1: not given)."""
 
     turn: int
