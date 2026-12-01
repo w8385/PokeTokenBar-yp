@@ -452,7 +452,7 @@ To check an action the way the app will, members carry these hints:
 | `ability_slot` | int `1..3`, the individual's ability slot |
 | `ability_hidden` | `true` when it has its hidden ability |
 | `egg_moves` | `true` when the species has attacking egg moves, so a Mirror Herb does something |
-| `form_tool` | inventory key of the item that switches this species' forms (`revealGlass`, `dnaSplicers`, `reinsOfUnity`, `prisonBottle`); the fields below come with it |
+| `form_tool` | inventory key of the item that switches this species' forms (`revealGlass`, `dnaSplicers`, `reinsOfUnity`, `prisonBottle`, `gracidea`, `rotomCatalog`, `meteorite`); the fields below come with it |
 | `form` | its current form (`incarnate`) |
 | `own_ability` | its own ability, which a form without a fixed one uses |
 | `forms` | up to 8 `{"form", "pokemon_id", "ability"}`; `ability` is the form's fixed ability, null for its own. A form with a fixed ability takes no Capsule or Patch |
@@ -464,7 +464,7 @@ current state, and cancels with one of: `gone`, `evolved`, `trade_locked`, `no_i
 `unchanged` (it already has that), `not_applicable` (the action no longer fits, such as another ability target),
 `no_machine`, `no_herb`, `no_data` (the app could not load the ability list or the evolution line), `invalid`, and
 for `evolve`: `wrong_target` (its line has no such step), `not_ready` (the held item or partner the step needs is
-gone), `everstone`. Ops apply in id order, so a Mint or Linking Cord bought with `/상점` and then used by `/트레이닝`
+gone), `everstone`, and for `form`: `night` (Sky Shaymin only while the app's clock is in its day period). Ops apply in id order, so a Mint or Linking Cord bought with `/상점` and then used by `/트레이닝`
 applies both. An `evolve` op applies at most once: the app records its result before the next sync can read it.
 
 ## Gyms (PvE)

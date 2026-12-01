@@ -49,7 +49,9 @@ STALE = "그새 포켓몬이 바뀌었어요. `/트레이닝`을 다시 열어 �
 MOVES_UNAVAILABLE = "기술 목록을 불러오지 못했어요. 잠시 뒤 다시 해 주세요."
 SHORT = "토큰이 모자라요."
 FORM_NAMES = {"incarnate": "화신폼", "therian": "영물폼", "normal": "기본", "black": "블랙", "white": "화이트",
-              "ice": "백마 탄 모습", "shadow": "흑마 탄 모습"}
+              "ice": "백마 탄 모습", "shadow": "흑마 탄 모습", "land": "랜드폼", "sky": "스카이폼", "heat": "히트",
+              "wash": "워시", "frost": "프로스트", "fan": "스핀", "mow": "커트", "attack": "어택폼",
+              "defense": "디펜스폼", "speed": "스피드폼", "confined": "굴레에 빠진 모습", "unbound": "굴레를 벗어난 모습"}
 IV_SHORT = {"hp": "H", "attack": "A", "defense": "B", "special-attack": "C", "special-defense": "D", "speed": "S"}
 
 AbilitiesFor = Callable[[int], list[dict]]
