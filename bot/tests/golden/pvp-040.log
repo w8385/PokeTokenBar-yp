@@ -30,11 +30,11 @@ AbilityTrigger side=1 pokemon='P187' ability='primordial-sea' weather='rain'
 Action turn=9 side=0 attacker='P307' defender='P187' move='둥실둥실폴' multiplier=0.5 defender_hp=71 attacker_hp=85 move_id=731
 Action turn=9 side=1 attacker='P187' defender='P307' move='' defender_hp=85 blocked='flinch' attacker_hp=71
 Action turn=10 side=0 attacker='P307' defender='P187' move='둥실둥실폴' multiplier=0.5 defender_hp=40 attacker_hp=85 move_id=731
-Action turn=10 side=1 attacker='P187' defender='P307' move='나이트헤드' multiplier=2.0 defender_hp=56 attacker_hp=40 move_id=101
+Action turn=10 side=1 attacker='P187' defender='P307' move='나이트헤드' defender_hp=56 attacker_hp=40 move_id=101
 Action turn=11 side=0 attacker='P307' defender='P187' move='둥실둥실폴' missed=True multiplier=0.5 defender_hp=40 attacker_hp=56 move_id=731
-Action turn=11 side=1 attacker='P187' defender='P307' move='나이트헤드' multiplier=2.0 defender_hp=27 attacker_hp=40 move_id=101
+Action turn=11 side=1 attacker='P187' defender='P307' move='나이트헤드' defender_hp=27 attacker_hp=40 move_id=101
 Action turn=12 side=0 attacker='P307' defender='P187' move='둥실둥실폴' multiplier=0.5 defender_hp=8 attacker_hp=27 move_id=731
-Action turn=12 side=1 attacker='P187' defender='P307' move='나이트헤드' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=8 move_id=101
+Action turn=12 side=1 attacker='P187' defender='P307' move='나이트헤드' defender_hp=0 knockout=True attacker_hp=8 move_id=101
 SendOut turn=12 side=0 pokemon='P553' member=2
 HazardHit turn=12 side=0 pokemon='P553' hazard='sticky-web' change=Change(side=0, pokemon='P553', kind='speed', stages=-1)
 Action turn=13 side=1 attacker='P187' defender='P553' move='프리즈드라이' multiplier=2.0 defender_hp=63 attacker_hp=8 move_id=573
@@ -281,7 +281,7 @@ Action turn=71 side=1 attacker='P79' defender='P482' move='꼬리흔들기' chan
 Action turn=71 side=0 attacker='P482' defender='P79' move='아스트랄비트' defender_hp=40 move_id=825
 Action turn=72 side=1 attacker='P79' defender='P482' move='꼬리흔들기' changes=(Change(side=0, pokemon='P482', kind='defense', stages=-1),) attacker_hp=40 effect='stages' move_id=39
 Action turn=72 side=0 attacker='P482' defender='P79' move='아스트랄비트' defender_hp=15 move_id=825
-Action turn=73 side=1 attacker='P79' defender='P482' move='자연의분노' multiplier=2.0 defender_hp=50 attacker_hp=15 move_id=717
+Action turn=73 side=1 attacker='P79' defender='P482' move='자연의분노' defender_hp=50 attacker_hp=15 move_id=717
 Action turn=73 side=0 attacker='P482' defender='P79' move='아스트랄비트' defender_hp=0 knockout=True attacker_hp=50 move_id=825
 SendOut turn=73 side=1 pokemon='P351' member=3
 Action turn=74 side=1 attacker='P351' defender='P482' move='파찌파찌액셀' multiplier=0.5 defender_hp=40 move_id=729
@@ -661,14 +661,14 @@ side=1 P194 Lv41 ('dragon', 'bug') item=odd-incense ability=parental-bond nature
 AbilityField side=1 pokemon='P421' ability='misty-surge' terrain='misty-terrain'
 Action turn=1 side=0 attacker='P920' defender='P421' move='실뿜기' changes=(Change(side=1, pokemon='P421', kind='speed', stages=-2),) effect='stages' move_id=81
 Action turn=1 side=1 attacker='P421' defender='P920' move='돌진' recoil=True defender_hp=81 attacker_hp=96 move_id=36
-Action turn=2 side=0 attacker='P920' defender='P421' move='용의분노' multiplier=0.5 defender_hp=74 attacker_hp=81 move_id=82
+Action turn=2 side=0 attacker='P920' defender='P421' move='용의분노' defender_hp=74 attacker_hp=81 move_id=82
 Action turn=2 side=1 attacker='P421' defender='P920' move='돌진' recoil=True defender_hp=59 attacker_hp=70 move_id=36
-Action turn=3 side=0 attacker='P920' defender='P421' move='용의분노' multiplier=0.5 defender_hp=48 attacker_hp=59 move_id=82
+Action turn=3 side=0 attacker='P920' defender='P421' move='용의분노' defender_hp=48 attacker_hp=59 move_id=82
 Action turn=3 side=1 attacker='P421' defender='P920' move='돌진' recoil=True defender_hp=39 attacker_hp=43 move_id=36
-Action turn=4 side=0 attacker='P920' defender='P421' move='용의분노' multiplier=0.5 defender_hp=22 attacker_hp=39 move_id=82
+Action turn=4 side=0 attacker='P920' defender='P421' move='용의분노' defender_hp=22 attacker_hp=39 move_id=82
 Action turn=4 side=1 attacker='P421' defender='P920' move='돌진' recoil=True defender_hp=19 attacker_hp=18 move_id=36
 ItemEffect turn=4 side=0 pokemon='P920' item='micle-berry' effect='accuracy'
-Action turn=5 side=0 attacker='P920' defender='P421' move='용의분노' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=19 move_id=82
+Action turn=5 side=0 attacker='P920' defender='P421' move='용의분노' defender_hp=0 knockout=True attacker_hp=19 move_id=82
 FieldEnd turn=5 kind='misty-terrain'
 SendOut turn=5 side=1 pokemon='P437' member=1
 Action turn=6 side=0 attacker='P920' defender='P437' move='실뿜기' changes=(Change(side=1, pokemon='P437', kind='speed', stages=-2),) attacker_hp=19 effect='stages' move_id=81
@@ -980,15 +980,15 @@ Action turn=4 side=1 attacker='P505' defender='P384' move='콸콸오라' defende
 SendOut turn=4 side=0 pokemon='P84' member=1
 Action turn=5 side=0 attacker='P84' defender='P505' move='이차원러시' multiplier=2.0 changes=(Change(side=0, pokemon='P84', kind='defense', stages=-1),) defender_hp=0 knockout=True move_id=621
 SendOut turn=5 side=1 pokemon='P752' member=2
-Action turn=6 side=0 attacker='P84' defender='P752' move='용의분노' multiplier=2.0 defender_hp=75 move_id=82
+Action turn=6 side=0 attacker='P84' defender='P752' move='용의분노' defender_hp=75 move_id=82
 Action turn=6 side=1 attacker='P752' defender='P84' move='녹기' changes=(Change(side=1, pokemon='P752', kind='defense', stages=2),) attacker_hp=75 effect='stages' move_id=151
-Action turn=7 side=0 attacker='P84' defender='P752' move='용의분노' multiplier=2.0 defender_hp=50 move_id=82
+Action turn=7 side=0 attacker='P84' defender='P752' move='용의분노' defender_hp=50 move_id=82
 Action turn=7 side=1 attacker='P752' defender='P84' move='사이코웨이브' defender_hp=79 attacker_hp=50 move_id=149
-Action turn=8 side=0 attacker='P84' defender='P752' move='용의분노' multiplier=2.0 defender_hp=25 attacker_hp=79 move_id=82
+Action turn=8 side=0 attacker='P84' defender='P752' move='용의분노' defender_hp=25 attacker_hp=79 move_id=82
 Action turn=8 side=1 attacker='P752' defender='P84' move='사이코웨이브' defender_hp=42 attacker_hp=25 move_id=149
-Action turn=9 side=0 attacker='P84' defender='P752' move='용의분노' multiplier=2.0 defender_hp=1 attacker_hp=42 move_id=82
+Action turn=9 side=0 attacker='P84' defender='P752' move='용의분노' defender_hp=1 attacker_hp=42 move_id=82
 Action turn=9 side=1 attacker='P752' defender='P84' move='사이코웨이브' defender_hp=8 attacker_hp=1 move_id=149
-Action turn=10 side=0 attacker='P84' defender='P752' move='용의분노' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=8 move_id=82
+Action turn=10 side=0 attacker='P84' defender='P752' move='용의분노' defender_hp=0 knockout=True attacker_hp=8 move_id=82
 SendOut turn=10 side=1 pokemon='P100' member=3
 Action turn=11 side=0 attacker='P84' defender='P100' move='이차원러시' multiplier=2.0 changes=(Change(side=0, pokemon='P84', kind='defense', stages=-1),) defender_hp=38 attacker_hp=8 move_id=621
 Action turn=11 side=1 attacker='P100' defender='P84' move='고드름침' defender_hp=0 knockout=True attacker_hp=38 move_id=333
@@ -1217,7 +1217,7 @@ SendOut turn=12 side=1 pokemon='P337' member=4
 Action turn=13 side=0 attacker='P394' defender='P337' move='환상빔' defender_hp=69 attacker_hp=74 move_id=60
 Action turn=13 side=1 attacker='P337' defender='P394' move='뿔드릴' missed=True multiplier=0.5 defender_hp=74 attacker_hp=69 move_id=32
 Action turn=14 side=0 attacker='P394' defender='P337' move='환상빔' defender_hp=43 attacker_hp=74 move_id=60
-Action turn=14 side=1 attacker='P337' defender='P394' move='뿔드릴' multiplier=0.5 changes=(Change(side=0, pokemon='P394', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=43 move_id=32
+Action turn=14 side=1 attacker='P337' defender='P394' move='뿔드릴' changes=(Change(side=0, pokemon='P394', kind='ohko', stages=0),) defender_hp=0 knockout=True attacker_hp=43 move_id=32
 SendOut turn=14 side=0 pokemon='P384' member=3
 MegaEvolution turn=15 side=0 pokemon='P384' ability='철가시' form_id=10079
 Action turn=15 side=0 attacker='P384' defender='P337' move='화룡점정' multiplier=2.0 changes=(Change(side=0, pokemon='P384', kind='defense', stages=-1), Change(side=0, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=0 knockout=True move_id=620
@@ -1319,7 +1319,7 @@ StatusDamage turn=24 side=1 pokemon='P956' hp=20 fainted=False kind='poison'
 Action turn=25 side=1 attacker='P956' defender='P331' move='대폭발' multiplier=0.5 defender_hp=32 attacker_fainted=True attacker_hp=0 move_id=153
 SendOut turn=25 side=1 pokemon='P384' member=4
 MegaEvolution turn=26 side=1 pokemon='P384' ability='철가시' form_id=10079
-Action turn=26 side=1 attacker='P384' defender='P331' move='분노의앞니' multiplier=0.5 defender_hp=16 move_id=162
+Action turn=26 side=1 attacker='P384' defender='P331' move='분노의앞니' defender_hp=16 move_id=162
 Action turn=26 side=0 attacker='P331' defender='P384' move='전기자석파' changes=(Change(side=1, pokemon='P384', kind='paralysis', stages=0),) attacker_hp=16 effect='thunder-wave' move_id=86
 Action turn=27 side=0 attacker='P331' defender='P384' move='얼어붙는시선' defender_hp=83 attacker_hp=16 move_id=821
 Action turn=27 side=1 attacker='P384' defender='P331' move='화룡점정' multiplier=0.5 changes=(Change(side=1, pokemon='P384', kind='defense', stages=-1), Change(side=1, pokemon='P384', kind='special_defense', stages=-1)) defender_hp=4 attacker_hp=83 move_id=620
@@ -1478,7 +1478,7 @@ SendOut turn=4 side=0 pokemon='P595' member=1
 Action turn=5 side=0 attacker='P595' defender='P173' move='해수스파우팅' multiplier=2.0 defender_hp=0 knockout=True move_id=323
 SendOut turn=5 side=1 pokemon='P658' member=1
 MegaEvolution turn=6 side=1 pokemon='P658' ability='되새김질' form_id=10294
-Action turn=6 side=1 attacker='P658' defender='P595' move='절대영도' multiplier=0.5 changes=(Change(side=0, pokemon='P595', kind='ohko', stages=0),) defender_hp=0 knockout=True move_id=329
+Action turn=6 side=1 attacker='P658' defender='P595' move='절대영도' changes=(Change(side=0, pokemon='P595', kind='ohko', stages=0),) defender_hp=0 knockout=True move_id=329
 SendOut turn=6 side=0 pokemon='P175' member=2
 Action turn=7 side=1 attacker='P658' defender='P175' move='불꽃의맹세' multiplier=2.0 defender_hp=71 move_id=519
 Action turn=7 side=0 attacker='P175' defender='P658' move='사이코쇼크' defender_hp=84 attacker_hp=71 move_id=473
@@ -1933,7 +1933,7 @@ side=1 P229 Lv50 ('ghost', 'grass') item=houndoominite ability=illuminate nature
 side=1 P1012 Lv50 ('grass', 'ghost') item=sea-incense ability=inner-focus nature=adamant moves=[902, 903, 754, 822] mega=None
 side=1 P604 Lv49 ('psychic', 'fire') item=eelektrossite ability=iron-fist nature=quiet moves=[910, 911, 233, 452] mega=('mega', 10290, 'compound-eyes')
 Action turn=1 side=0 attacker='P881' defender='P716' move='미스트볼' changes=(Change(side=1, pokemon='P716', kind='special_attack', stages=-1),) defender_hp=39 move_id=296
-Action turn=1 side=1 attacker='P716' defender='P881' move='카타스트로피' multiplier=0.5 defender_hp=50 attacker_hp=39 move_id=877
+Action turn=1 side=1 attacker='P716' defender='P881' move='카타스트로피' defender_hp=50 attacker_hp=39 move_id=877
 Action turn=2 side=0 attacker='P881' defender='P716' move='미스트볼' defender_hp=0 knockout=True attacker_hp=50 move_id=296
 SendOut turn=2 side=1 pokemon='P229' member=1
 MegaEvolution turn=3 side=1 pokemon='P229' ability='먹보' form_id=10048
@@ -2011,7 +2011,7 @@ Action turn=5 side=0 attacker='P628' defender='P682' move='질풍신뢰' defende
 Action turn=5 side=1 attacker='P682' defender='P628' move='물의맹세' defender_hp=0 knockout=True attacker_hp=46 move_id=518
 SendOut turn=5 side=0 pokemon='P127' member=1
 Action turn=6 side=1 attacker='P682' defender='P127' move='HP회복' attacker_hp=96 effect='heal' move_id=105
-Action turn=6 side=0 attacker='P127' defender='P682' move='소닉붐' multiplier=0.5 defender_hp=85 move_id=49
+Action turn=6 side=0 attacker='P127' defender='P682' move='소닉붐' defender_hp=85 move_id=49
 Action turn=7 side=1 attacker='P682' defender='P127' move='물의맹세' multiplier=2.0 defender_hp=38 hits=2 attacker_hp=85 move_id=518
 Action turn=7 side=0 attacker='P127' defender='P682' move='초음파' missed=True defender_hp=85 attacker_hp=38 move_id=48
 Action turn=8 side=1 attacker='P682' defender='P127' move='물의맹세' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=85 move_id=518
@@ -2220,7 +2220,7 @@ ItemEffect turn=12 side=0 pokemon='P316' item='air-balloon' effect='popped'
 Action turn=12 side=0 attacker='P316' defender='P860' move='괴상한바람' multiplier=2.0 defender_hp=0 knockout=True attacker_hp=81 move_id=466
 SendOut turn=12 side=1 pokemon='P448' member=2
 Action turn=13 side=0 attacker='P316' defender='P448' move='이차원홀' defender_hp=81 attacker_hp=81 move_id=593
-Action turn=13 side=1 attacker='P448' defender='P316' move='자연의분노' multiplier=0.5 defender_hp=41 attacker_hp=81 move_id=717
+Action turn=13 side=1 attacker='P448' defender='P316' move='자연의분노' defender_hp=41 attacker_hp=81 move_id=717
 Action turn=14 side=0 attacker='P316' defender='P448' move='이차원홀' defender_hp=64 attacker_hp=41 move_id=593
 Action turn=14 side=1 attacker='P448' defender='P316' move='돌떨구기' multiplier=2.0 defender_hp=13 attacker_hp=64 move_id=88
 Action turn=15 side=0 attacker='P316' defender='P448' move='이차원홀' defender_hp=46 attacker_hp=13 move_id=593

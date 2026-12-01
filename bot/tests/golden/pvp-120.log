@@ -12,7 +12,7 @@ side=1 P846 Lv41 ('normal',) item=float-stone ability=opportunist nature=modest 
 AbilityField side=1 pokemon='P84' ability='misty-surge' terrain='misty-terrain'
 Action turn=1 side=1 attacker='P84' defender='P858' move='아이언롤러' multiplier=2.0 defender_hp=60 move_id=798
 FieldEnd turn=1 kind='misty-terrain' move='아이언롤러'
-Action turn=1 side=0 attacker='P858' defender='P84' move='목숨걸기' multiplier=2.0 defender_hp=3 attacker_fainted=True attacker_hp=0 move_id=515
+Action turn=1 side=0 attacker='P858' defender='P84' move='목숨걸기' defender_hp=3 attacker_fainted=True attacker_hp=0 move_id=515
 SendOut turn=1 side=0 pokemon='P319' member=1
 MegaEvolution turn=2 side=0 pokemon='P319' ability='발광' form_id=10070
 Action turn=2 side=1 attacker='P84' defender='P319' move='아쿠아스텝' multiplier=2.0 changes=(Change(side=1, pokemon='P84', kind='speed', stages=1),) defender_hp=71 attacker_hp=3 move_id=872
@@ -22,7 +22,7 @@ MegaEvolution turn=3 side=1 pokemon='P358' ability='다운로드' form_id=10306
 AbilityEntry side=1 pokemon='P358' ability='download' changes=(Change(side=1, pokemon='P358', kind='special_attack', stages=1),)
 Action turn=3 side=1 attacker='P358' defender='P319' move='화염볼' multiplier=2.0 defender_hp=0 knockout=True move_id=780
 SendOut turn=3 side=0 pokemon='P1022' member=2
-Action turn=4 side=0 attacker='P1022' defender='P358' move='자연의분노' multiplier=0.5 defender_hp=50 move_id=717
+Action turn=4 side=0 attacker='P1022' defender='P358' move='자연의분노' defender_hp=50 move_id=717
 Action turn=4 side=1 attacker='P358' defender='P1022' move='화염볼' defender_hp=47 attacker_hp=50 move_id=780
 Action turn=5 side=0 attacker='P1022' defender='P358' move='찌리리따끔따끔' defender_hp=24 attacker_hp=47 move_id=716
 Action turn=5 side=1 attacker='P358' defender='P1022' move='' defender_hp=47 blocked='flinch' attacker_hp=24
@@ -80,12 +80,12 @@ MegaEvolution turn=14 side=1 pokemon='P658' ability='되새김질' form_id=10294
 Action turn=14 side=1 attacker='P658' defender='P7' move='매그니튜드' multiplier=4.0 defender_hp=0 knockout=True move_id=222
 SendOut turn=14 side=0 pokemon='P932' member=3
 Action turn=15 side=0 attacker='P932' defender='P658' move='덩굴방망이' multiplier=0.25 defender_hp=95 move_id=904
-Action turn=15 side=1 attacker='P658' defender='P932' move='지구던지기' multiplier=0.5 defender_hp=61 attacker_hp=95 move_id=69
+Action turn=15 side=1 attacker='P658' defender='P932' move='지구던지기' defender_hp=61 attacker_hp=95 move_id=69
 Action turn=16 side=0 attacker='P932' defender='P658' move='덩굴방망이' multiplier=0.25 defender_hp=90 attacker_hp=61 move_id=904
-Action turn=16 side=1 attacker='P658' defender='P932' move='지구던지기' multiplier=0.5 defender_hp=21 attacker_hp=90 move_id=69
+Action turn=16 side=1 attacker='P658' defender='P932' move='지구던지기' defender_hp=21 attacker_hp=90 move_id=69
 ItemEffect turn=16 side=0 pokemon='P932' item='ganlon-berry' effect='eaten' changes=(Change(side=0, pokemon='P932', kind='defense', stages=1),)
 Action turn=17 side=0 attacker='P932' defender='P658' move='덩굴방망이' multiplier=0.25 defender_hp=85 attacker_hp=21 move_id=904
-Action turn=17 side=1 attacker='P658' defender='P932' move='지구던지기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=85 move_id=69
+Action turn=17 side=1 attacker='P658' defender='P932' move='지구던지기' defender_hp=0 knockout=True attacker_hp=85 move_id=69
 result winner=1 turns=17 remaining=((0, 0, 0, 0), (0, 0, 0, 85)) statuses=((None, None, None, None), (None, None, None, None))
 ## pvp 122
 side=0 P1017 Lv50 ('flying',) item=teal-mask ability=static nature=timid moves=[99, 100, 326, 719] mega=None
@@ -445,10 +445,10 @@ AbilityAct turn=27 side=0 pokemon='P384' ability='color-change' effect='retype' 
 Action turn=27 side=0 attacker='P384' defender='P253' move='필살앞니' multiplier=0 defender_hp=75 attacker_hp=21 move_id=158
 Action turn=28 side=1 attacker='P253' defender='P384' move='스마트혼' defender_hp=0 knockout=True attacker_hp=75 move_id=684
 SendOut turn=28 side=0 pokemon='P76' member=1
-Action turn=29 side=0 attacker='P76' defender='P253' move='나이트헤드' multiplier=2.0 defender_hp=39 attacker_hp=53 move_id=101
+Action turn=29 side=0 attacker='P76' defender='P253' move='나이트헤드' defender_hp=39 attacker_hp=53 move_id=101
 AbilityAct turn=29 side=1 pokemon='P253' ability='electromorphosis' effect='charge'
 Action turn=29 side=1 attacker='P253' defender='P76' move='나이트버스트' missed=True multiplier=2.0 defender_hp=53 attacker_hp=39 move_id=539
-Action turn=30 side=0 attacker='P76' defender='P253' move='나이트헤드' multiplier=2.0 defender_hp=3 attacker_hp=53 move_id=101
+Action turn=30 side=0 attacker='P76' defender='P253' move='나이트헤드' defender_hp=3 attacker_hp=53 move_id=101
 AbilityAct turn=30 side=1 pokemon='P253' ability='electromorphosis' effect='charge'
 Action turn=30 side=1 attacker='P253' defender='P76' move='텍스처2' defender_hp=53 attacker_hp=3 effect='conversion-2' move_id=176
 Action turn=31 side=0 attacker='P76' defender='P253' move='폭풍' missed=True defender_hp=3 attacker_hp=53 move_id=542
@@ -1057,7 +1057,7 @@ Action turn=2 side=1 attacker='P521' defender='P319' move='변덕레이저' defe
 AbilityAct turn=2 side=1 pokemon='P521' ability='moxie' changes=(Change(side=1, pokemon='P521', kind='attack', stages=1),)
 SendOut turn=2 side=0 pokemon='P388' member=1
 Action turn=3 side=0 attacker='P388' defender='P521' move='브레이브차지' changes=(Change(side=0, pokemon='P388', kind='special_attack', stages=1), Change(side=0, pokemon='P388', kind='special_defense', stages=1)) defender_hp=26 effect='stages' move_id=850
-Action turn=3 side=1 attacker='P521' defender='P388' move='자연의분노' multiplier=0.5 defender_hp=50 attacker_hp=26 move_id=717
+Action turn=3 side=1 attacker='P521' defender='P388' move='자연의분노' defender_hp=50 attacker_hp=26 move_id=717
 Action turn=4 side=0 attacker='P388' defender='P521' move='테라버스트' defender_hp=3 attacker_hp=50 move_id=851
 Action turn=4 side=1 attacker='P521' defender='P388' move='변덕레이저' defender_hp=13 attacker_hp=3 move_id=907
 Action turn=5 side=0 attacker='P388' defender='P521' move='테라버스트' defender_hp=0 knockout=True attacker_hp=13 move_id=851
@@ -1158,16 +1158,16 @@ SendOut turn=4 side=1 pokemon='P42' member=2
 Action turn=5 side=1 attacker='P42' defender='P807' move='진심의공격' defender_hp=0 knockout=True move_id=701
 SendOut turn=5 side=0 pokemon='P871' member=1
 Action turn=6 side=0 attacker='P871' defender='P42' move='모래바람' weather='sandstorm' move_id=201
-Action turn=6 side=1 attacker='P42' defender='P871' move='죽기살기' multiplier=0.5 defender_hp=96 move_id=283
+Action turn=6 side=1 attacker='P42' defender='P871' move='죽기살기' defender_hp=96 move_id=283
 WeatherDamage turn=6 side=1 pokemon='P42' hp=94 fainted=False weather='sandstorm'
 Action turn=7 side=0 attacker='P871' defender='P42' move='아쿠아브레이크' defender_hp=79 attacker_hp=96 move_id=710
-Action turn=7 side=1 attacker='P42' defender='P871' move='죽기살기' multiplier=0.5 defender_hp=76 attacker_hp=79 move_id=283
+Action turn=7 side=1 attacker='P42' defender='P871' move='죽기살기' defender_hp=76 attacker_hp=79 move_id=283
 WeatherDamage turn=7 side=1 pokemon='P42' hp=73 fainted=False weather='sandstorm'
 Action turn=8 side=0 attacker='P871' defender='P42' move='아쿠아브레이크' defender_hp=59 attacker_hp=76 move_id=710
-Action turn=8 side=1 attacker='P42' defender='P871' move='죽기살기' multiplier=0.5 defender_hp=56 attacker_hp=59 move_id=283
+Action turn=8 side=1 attacker='P42' defender='P871' move='죽기살기' defender_hp=56 attacker_hp=59 move_id=283
 WeatherDamage turn=8 side=1 pokemon='P42' hp=53 fainted=False weather='sandstorm'
 Action turn=9 side=0 attacker='P871' defender='P42' move='아쿠아브레이크' changes=(Change(side=1, pokemon='P42', kind='defense', stages=-1),) defender_hp=39 attacker_hp=56 move_id=710
-Action turn=9 side=1 attacker='P42' defender='P871' move='죽기살기' multiplier=0.5 defender_hp=37 attacker_hp=39 move_id=283
+Action turn=9 side=1 attacker='P42' defender='P871' move='죽기살기' defender_hp=37 attacker_hp=39 move_id=283
 WeatherDamage turn=9 side=1 pokemon='P42' hp=33 fainted=False weather='sandstorm'
 Action turn=10 side=0 attacker='P871' defender='P42' move='아쿠아브레이크' defender_hp=11 attacker_hp=37 move_id=710
 Action turn=10 side=1 attacker='P42' defender='P871' move='희망사항' defender_hp=37 attacker_hp=11 effect='wish' move_id=273
@@ -1347,7 +1347,7 @@ FieldEnd turn=8 kind='ion-deluge'
 SendOut turn=8 side=0 pokemon='P329' member=2
 AbilityField side=0 pokemon='P329' ability='misty-surge' terrain='misty-terrain'
 Action turn=9 side=1 attacker='P594' defender='P329' move='플라스마피스트' multiplier=2.0 defender_hp=22 hits=2 attacker_hp=11 move_id=721
-Action turn=9 side=0 attacker='P329' defender='P594' move='목숨걸기' multiplier=2.0 defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 move_id=515
+Action turn=9 side=0 attacker='P329' defender='P594' move='목숨걸기' defender_hp=0 knockout=True attacker_fainted=True attacker_hp=0 move_id=515
 FieldEnd turn=9 kind='ion-deluge'
 SendOut turn=9 side=0 pokemon='P484' member=3
 FormShift turn=9 side=0 pokemon='P484' kind='origin' form_id=10246
@@ -2112,11 +2112,11 @@ AbilityField side=1 pokemon='P358' ability='grassy-surge' terrain='grassy-terrai
 MegaEvolution turn=1 side=1 pokemon='P358' ability='다운로드' form_id=10306
 AbilityEntry side=1 pokemon='P358' ability='download' changes=(Change(side=1, pokemon='P358', kind='special_attack', stages=1),)
 Action turn=1 side=0 attacker='P704' defender='P358' move='병상첨병' multiplier=2.0 defender_hp=70 move_id=506
-Action turn=1 side=1 attacker='P358' defender='P704' move='카타스트로피' multiplier=0.5 defender_hp=50 attacker_hp=70 move_id=877
+Action turn=1 side=1 attacker='P358' defender='P704' move='카타스트로피' defender_hp=50 attacker_hp=70 move_id=877
 TerrainHeal turn=1 side=0 pokemon='P704' hp=56
 TerrainHeal turn=1 side=1 pokemon='P358' hp=76
 Action turn=2 side=0 attacker='P704' defender='P358' move='병상첨병' multiplier=2.0 defender_hp=46 attacker_hp=56 move_id=506
-Action turn=2 side=1 attacker='P358' defender='P704' move='카타스트로피' multiplier=0.5 defender_hp=28 attacker_hp=46 move_id=877
+Action turn=2 side=1 attacker='P358' defender='P704' move='카타스트로피' defender_hp=28 attacker_hp=46 move_id=877
 TerrainHeal turn=2 side=0 pokemon='P704' hp=34
 TerrainHeal turn=2 side=1 pokemon='P358' hp=52
 Action turn=3 side=0 attacker='P704' defender='P358' move='병상첨병' multiplier=2.0 defender_hp=21 attacker_hp=34 move_id=506
