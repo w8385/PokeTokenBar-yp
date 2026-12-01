@@ -67,6 +67,23 @@ read_when:
   every Mega id has its own file, GIF-backed vs static Megas on the animated surfaces). Injecting a broken
   `animatedSpriteIDs` clause fails them (the GIF 404 path made the first run hang, so the test throws from the
   retry hook instead).
+- **A form the bot picks from moves must be drawn from the same moves the bot gets.** A report asked why Rayquaza
+  never Mega Evolves. The bot Mega Evolves it when its uploaded moves include Dragon Ascent (620) and it holds no
+  Mega Stone of any species (`move_mega_form_id`), but the app drew every Mega from a held stone
+  (`megaStone(of:)`), so Rayquaza stayed plain on Home, in the Box and in the Battle tab. **Why the tests missed
+  it:** every app Mega test equipped a stone, and the move rule lived only in the bot's tests. The same sweep found
+  the Battle tab drawing a second Mega in a lineup in its Mega form with only an orange note, while the bot gives a
+  side one Mega: the first fighter in send-in order whose form is ready. Fix: one resolver,
+  `CompanionStore.megaForm(of:speciesID:)` (stone, else `MegaStone.rayquaza` through `MegaStone.form`), which reads
+  `BattleEntry.battleMoves`, the same TM-filtered list the upload sends. `BattleEntryStore.bind(to:)` pushes the
+  choices into `CompanionStore.battleMoveChoices`, whose change refreshes the cached Home and friend subjects.
+  `BattleStatPreview.megaSlotHolder` draws later slot-takers in their base form. Class sweep: in
+  `data/battle/moves.json` only Dragon Ascent carries a form, and the bot's ability forms (`abilities.FORMS`)
+  change mid-battle from a base start, which is what the app draws. With no saved move choice the bot uses its own
+  defaults, which the app does not know offline, so it draws the base form. Tests: `MegaRayquazaTests` (the bot's
+  life-orb, gengarite and no-620 cases, the first holder of a side, a holder further back, a benched holder, a
+  Primal orb or Stellar Crystal taking the slot, a mask keeping its form behind a Mega, the raised and friend
+  subjects flipping both ways, hint copy).
 
 ## 판정·데이터
 
