@@ -60,10 +60,10 @@ struct HeavyHome {
 
         let formatter = LocalUsageReader.localDayFormatter()
         let now = Date()
-        let monthStart = LocalUsageReader.startOfMonth(now)
-        let dayCount = Calendar.current.component(.day, from: now)
+        let dayCount = max(Calendar.current.component(.day, from: now), 3)
+        let firstDay = Calendar.current.date(byAdding: .day, value: -(dayCount - 1), to: now)!
         let series = (0..<dayCount).map { offset -> DailyUsage in
-            let date = Calendar.current.date(byAdding: .day, value: offset, to: monthStart)!
+            let date = Calendar.current.date(byAdding: .day, value: offset, to: firstDay)!
             let tokens = (offset % 6 + 1) * 2_300_000
             return DailyUsage(date: formatter.string(from: date), inputTokens: tokens / 2, outputTokens: tokens / 2,
                               cacheCreationTokens: 0, cacheReadTokens: 0, totalTokens: tokens,

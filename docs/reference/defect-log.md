@@ -2298,6 +2298,7 @@ read_when:
   Class sweep: the other README families were redrawn twice and compared byte for byte; all 65 PNGs
   matched. Remaining `Date()` reads in `PopoverView` (limit rows, pace, reset clock) only draw when
   official limits are loaded, which no README shot does.
+- **A fixture that builds usage from the 1st of the month to today has a 1-day history on the 1st.** `HomeFitRenderingTests.testHeavyHomeShowsEverythingWithoutScrolling` asserted `currentStreak.days > 1` and failed in train 77's CI run on 2026-12-01. Why no test caught it: every earlier run fell on day 2 or later. The fixture now spans at least 3 days ending today, so the month start no longer decides the streak. Class sweep: `ZeroUsageHomeRenderingTests` also builds from the month start but guards its history assertions with `day > 1`; the other `startOfMonth` readers only pass a scan lower bound. A fixture whose assertion depends on the number of days must not take its length from the day of the month.
 - **A stored-friends README render drew Charmander in the evolution strip as the 🥚 placeholder.** The
   shot draws through a scratch `SpriteStore`, and its preload missed the strip's other species (4, 5)
   and the picker entries' GIFs, so those downloaded mid-shot and landed only when the network was fast.
