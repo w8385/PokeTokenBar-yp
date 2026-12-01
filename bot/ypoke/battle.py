@@ -1553,6 +1553,8 @@ def _open_to(ailment: str, fighter: _Fighter, by_foe: bool = False, user: "_Figh
                  and hooks.ability(user, "poisons_any_type", default=False))
     if typed and any(kind in fighter.combatant.types for kind in AILMENT_IMMUNE_TYPES[ailment]):
         return False
+    if ailment == "freeze" and fighter.arena is not None and _sheltered(fighter, fighter.arena.weather.kind) == "sun":
+        return False
     if any(_field(fighter, "guards_ailment", ailment, fighter, by_foe)) or (not later and _hushed(ailment, fighter)):
         return False
     return fighter.confusion_left == 0 if ailment == "confusion" else fighter.status is None
