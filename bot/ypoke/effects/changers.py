@@ -238,8 +238,14 @@ class Ability(StatusMove):
         return self.key, ()
 
     def _after(self, user, foe) -> tuple[str | None, str | None] | None:
-        """The user's and the foe's abilities after the move, None when it fails."""
-        if foe.ability in self.FOE_BLOCKS[self.key] or shielded(foe) and self.targets_foe(None):
+        """The user's and the foe's abilities after the move, None when it fails. Role Play and Doodle read the foe's
+        own ability, also one Gastro Acid took away or Neutralizing Gas keeps quiet."""
+        if not self.targets_foe(None):
+            copied = foe.combatant.ability or foe.memory.get(SUPPRESSED)
+            if copied in self.FOE_BLOCKS[self.key] or user.ability in self.USER_BLOCKS[self.key] or shielded(user):
+                return None
+            return None if copied in (None, user.ability) else (copied, foe.combatant.ability)
+        if foe.ability in self.FOE_BLOCKS[self.key] or shielded(foe):
             return None
         if self.key in self.GIVES:
             given = self.GIVES[self.key]
@@ -248,11 +254,9 @@ class Ability(StatusMove):
             return None
         if self.key == "skill-swap":
             return foe.ability, user.ability
-        if user.ability == foe.ability:
+        if user.ability in (None, foe.ability):
             return None
-        if self.key == "entrainment":
-            return (user.ability, user.ability) if user.ability else None
-        return (foe.ability, foe.ability) if foe.ability else None
+        return user.ability, user.ability
 
 
 def works(ability: str | None) -> bool:
