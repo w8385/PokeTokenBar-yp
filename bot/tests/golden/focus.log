@@ -2183,46 +2183,45 @@ Action turn=2 side=1 attacker='P2' defender='P5' move='화염방사' defender_hp
 Action turn=3 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=50 attacker_hp=68 move_id=58
 Action turn=3 side=1 attacker='P2' defender='P5' move='화염방사' defender_hp=52 attacker_hp=50 move_id=53
 Action turn=4 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 changes=(Change(side=1, pokemon='P2', kind='freeze', stages=0),) defender_hp=30 attacker_hp=52 move_id=58
-Action turn=4 side=1 attacker='P2' defender='P5' move='화염방사' defender_hp=37 recovered=('freeze',) attacker_hp=30 move_id=53
-Action turn=5 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 changes=(Change(side=1, pokemon='P2', kind='freeze', stages=0),) defender_hp=10 attacker_hp=37 move_id=58
-Action turn=5 side=1 attacker='P2' defender='P5' move='화염방사' defender_hp=22 recovered=('freeze',) attacker_hp=10 move_id=53
+Action turn=4 side=1 attacker='P2' defender='P5' move='' defender_hp=52 blocked='freeze' attacker_hp=30
+Action turn=5 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=11 attacker_hp=52 move_id=58
+Action turn=5 side=1 attacker='P2' defender='P5' move='' defender_hp=52 blocked='freeze' attacker_hp=11
 WeatherEnd turn=5 weather='snow'
-Action turn=6 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=22 move_id=58
+Action turn=6 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=52 move_id=58
 SendOut turn=6 side=1 pokemon='P20' member=1
-Action turn=7 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 changes=(Change(side=1, pokemon='P20', kind='freeze', stages=0),) defender_hp=85 attacker_hp=22 move_id=58
-Action turn=7 side=1 attacker='P20' defender='P5' move='' defender_hp=22 blocked='freeze' attacker_hp=85
-Action turn=8 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=66 attacker_hp=22 move_id=58
-Action turn=8 side=1 attacker='P20' defender='P5' move='' defender_hp=22 blocked='freeze' attacker_hp=66
+Action turn=7 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=83 attacker_hp=52 move_id=58
+Action turn=7 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=51 attacker_hp=83 move_id=196
+Action turn=8 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=50 attacker_hp=83 move_id=196
+Action turn=8 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=65 attacker_hp=50 move_id=58
 FieldEnd turn=8 kind='aurora-veil' side=0
-Action turn=9 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=51 attacker_hp=22 move_id=58
-Action turn=9 side=1 attacker='P20' defender='P5' move='' defender_hp=22 blocked='freeze' attacker_hp=51
-Action turn=10 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=34 attacker_hp=22 move_id=58
-Action turn=10 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=19 recovered=('freeze',) attacker_hp=34 move_id=196
-Action turn=11 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=16 attacker_hp=34 move_id=196
-Action turn=11 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=18 attacker_hp=16 move_id=58
-Action turn=12 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=14 attacker_hp=18 move_id=196
-Action turn=12 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=18 failed=True attacker_hp=14 move_id=694
-Action turn=13 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=12 attacker_hp=18 move_id=196
-Action turn=13 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=18 failed=True attacker_hp=12 move_id=694
-Action turn=14 side=1 attacker='P20' defender='P5' move='얼어붙은바람' missed=True multiplier=0.25 defender_hp=12 attacker_hp=18 move_id=196
-Action turn=14 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=18 failed=True attacker_hp=12 move_id=694
-Action turn=15 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=9 attacker_hp=18 move_id=196
-Action turn=15 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=18 failed=True attacker_hp=9 move_id=694
-Action turn=16 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=7 attacker_hp=18 move_id=196
-Action turn=16 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=18 failed=True attacker_hp=7 move_id=694
-Action turn=17 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=5 attacker_hp=18 move_id=196
-Action turn=17 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=18 failed=True attacker_hp=5 move_id=694
-Action turn=18 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=3 attacker_hp=18 move_id=196
-Action turn=18 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=18 failed=True attacker_hp=3 move_id=694
-Action turn=19 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=0 knockout=True attacker_hp=18 move_id=196
-SendOut turn=19 side=0 pokemon='P23' member=1
-Action turn=20 side=1 attacker='P20' defender='P23' move='얼어붙은바람' missed=True multiplier=0.25 attacker_hp=18 move_id=196
-Action turn=20 side=0 attacker='P23' defender='P20' move='흰안개' defender_hp=18 effect='mist' move_id=54
-Action turn=21 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=96 attacker_hp=18 move_id=196
-Action turn=21 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=9 attacker_hp=96 move_id=57
-Action turn=22 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=93 attacker_hp=9 move_id=196
-Action turn=22 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=93 move_id=57
-result winner=0 turns=22 remaining=((0, 93), (0, 0)) statuses=((None, None), (None, None))
+Action turn=9 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=48 attacker_hp=65 move_id=196
+Action turn=9 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=48 attacker_hp=48 move_id=58
+Action turn=10 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=45 attacker_hp=48 move_id=196
+Action turn=10 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=31 attacker_hp=45 move_id=58
+Action turn=11 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=43 attacker_hp=31 move_id=196
+Action turn=11 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=16 attacker_hp=43 move_id=58
+Action turn=12 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=40 attacker_hp=16 move_id=196
+Action turn=12 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=40 move_id=694
+Action turn=13 side=1 attacker='P20' defender='P5' move='얼어붙은바람' missed=True multiplier=0.25 defender_hp=40 attacker_hp=16 move_id=196
+Action turn=13 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=40 move_id=694
+Action turn=14 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=38 attacker_hp=16 move_id=196
+Action turn=14 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=38 move_id=694
+Action turn=15 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=36 attacker_hp=16 move_id=196
+Action turn=15 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=36 move_id=694
+Action turn=16 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=34 attacker_hp=16 move_id=196
+Action turn=16 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=34 move_id=694
+Action turn=17 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=31 attacker_hp=16 move_id=196
+Action turn=17 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=31 move_id=694
+Action turn=18 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=29 attacker_hp=16 move_id=196
+Action turn=18 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=29 move_id=694
+Action turn=19 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=26 attacker_hp=16 move_id=196
+Action turn=19 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=26 move_id=694
+Action turn=20 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=24 attacker_hp=16 move_id=196
+Action turn=20 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=24 move_id=694
+Action turn=21 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 defender_hp=21 attacker_hp=16 move_id=196
+Action turn=21 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=16 failed=True attacker_hp=21 move_id=694
+Action turn=22 side=1 attacker='P20' defender='P5' move='발버둥' recoil=True defender_hp=8 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=0 turns=22 remaining=((8, None), (0, 0)) statuses=((None, None), ('freeze', None))
 ## focus veil-mist 5
 side=0 P5 Lv50 ('ice', 'water') item=light-clay ability=snow-warning nature=None moves=[694, 58] mega=None
 side=0 P23 Lv50 ('ice', 'water') item=None ability=None nature=None moves=[54, 57] mega=None
@@ -2346,50 +2345,51 @@ Action turn=2 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5
 Action turn=2 side=1 attacker='P2' defender='P5' move='화염방사' defender_hp=66 attacker_hp=83 move_id=53
 StatusDamage turn=2 side=0 pokemon='P5' hp=60 fainted=False
 Action turn=3 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 changes=(Change(side=1, pokemon='P2', kind='freeze', stages=0),) defender_hp=63 attacker_hp=60 move_id=58
-Action turn=3 side=1 attacker='P2' defender='P5' move='화염방사' defender_hp=47 recovered=('freeze',) attacker_hp=63 move_id=53
-StatusDamage turn=3 side=0 pokemon='P5' hp=41 fainted=False
-Action turn=4 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 changes=(Change(side=1, pokemon='P2', kind='freeze', stages=0),) defender_hp=44 attacker_hp=41 move_id=58
-Action turn=4 side=1 attacker='P2' defender='P5' move='화염방사' defender_hp=28 recovered=('freeze',) attacker_hp=44 move_id=53
-StatusDamage turn=4 side=0 pokemon='P5' hp=22 fainted=False
-Action turn=5 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=26 attacker_hp=22 move_id=58
-Action turn=5 side=1 attacker='P2' defender='P5' move='화염방사' defender_hp=8 attacker_hp=26 move_id=53
-StatusDamage turn=5 side=0 pokemon='P5' hp=2 fainted=False
+Action turn=3 side=1 attacker='P2' defender='P5' move='' defender_hp=60 blocked='freeze' attacker_hp=63
+StatusDamage turn=3 side=0 pokemon='P5' hp=54 fainted=False
+Action turn=4 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=45 attacker_hp=54 move_id=58
+Action turn=4 side=1 attacker='P2' defender='P5' move='' defender_hp=54 blocked='freeze' attacker_hp=45
+StatusDamage turn=4 side=0 pokemon='P5' hp=48 fainted=False
+Action turn=5 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=28 attacker_hp=48 move_id=58
+Action turn=5 side=1 attacker='P2' defender='P5' move='' defender_hp=48 blocked='freeze' attacker_hp=28
+StatusDamage turn=5 side=0 pokemon='P5' hp=42 fainted=False
 WeatherEnd turn=5 weather='snow'
-Action turn=6 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=9 attacker_hp=2 move_id=58
-Action turn=6 side=1 attacker='P2' defender='P5' move='화염방사' defender_hp=0 knockout=True attacker_hp=9 move_id=53
-SendOut turn=6 side=0 pokemon='P23' member=1
-Action turn=7 side=1 attacker='P2' defender='P23' move='화염방사' defender_hp=75 attacker_hp=9 move_id=53
-Action turn=7 side=0 attacker='P23' defender='P2' move='파도타기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=75 move_id=57
+Action turn=6 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=10 attacker_hp=42 move_id=58
+Action turn=6 side=1 attacker='P2' defender='P5' move='' defender_hp=42 blocked='freeze' attacker_hp=10
+StatusDamage turn=6 side=0 pokemon='P5' hp=36 fainted=False
+Action turn=7 side=0 attacker='P5' defender='P2' move='냉동빔' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=36 move_id=58
+StatusDamage turn=7 side=0 pokemon='P5' hp=30 fainted=False
 SendOut turn=7 side=1 pokemon='P20' member=1
-Action turn=8 side=0 attacker='P23' defender='P20' move='흰안개' attacker_hp=75 effect='mist' move_id=54
-Action turn=8 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=72 move_id=196
+Action turn=8 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 changes=(Change(side=1, pokemon='P20', kind='freeze', stages=0),) defender_hp=85 attacker_hp=30 move_id=58
+Action turn=8 side=1 attacker='P20' defender='P5' move='' defender_hp=30 blocked='freeze' attacker_hp=85
+StatusDamage turn=8 side=0 pokemon='P5' hp=24 fainted=False
 FieldEnd turn=8 kind='aurora-veil' side=0
-Action turn=9 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=92 attacker_hp=72 move_id=57
-Action turn=9 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=68 attacker_hp=92 move_id=196
-Action turn=10 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 critical=True defender_hp=80 attacker_hp=68 move_id=57
-Action turn=10 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=64 attacker_hp=80 move_id=196
-Action turn=11 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=71 attacker_hp=64 move_id=57
-Action turn=11 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=59 attacker_hp=71 move_id=196
-Action turn=12 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=62 attacker_hp=59 move_id=57
-Action turn=12 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=55 attacker_hp=62 move_id=196
-FieldEnd turn=12 kind='mist' side=0
-Action turn=13 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=54 attacker_hp=55 move_id=57
-Action turn=13 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P23', kind='speed', stages=-1),) defender_hp=51 attacker_hp=54 move_id=196
-Action turn=14 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P23', kind='speed', stages=-1),) defender_hp=46 attacker_hp=54 move_id=196
-Action turn=14 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=46 attacker_hp=46 move_id=57
-Action turn=15 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P23', kind='speed', stages=-1),) defender_hp=42 attacker_hp=46 move_id=196
-Action turn=15 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=38 attacker_hp=42 move_id=57
-Action turn=16 side=1 attacker='P20' defender='P23' move='얼어붙은바람' missed=True multiplier=0.25 defender_hp=42 attacker_hp=38 move_id=196
-Action turn=16 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=29 attacker_hp=42 move_id=57
-Action turn=17 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P23', kind='speed', stages=-1),) defender_hp=38 attacker_hp=29 move_id=196
-Action turn=17 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=21 attacker_hp=38 move_id=57
-Action turn=18 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 critical=True changes=(Change(side=0, pokemon='P23', kind='speed', stages=-1),) defender_hp=31 attacker_hp=21 move_id=196
-Action turn=18 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=13 attacker_hp=31 move_id=57
-Action turn=19 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P23', kind='speed', stages=-1),) defender_hp=27 attacker_hp=13 move_id=196
-Action turn=19 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=5 attacker_hp=27 move_id=57
-Action turn=20 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=22 attacker_hp=5 move_id=196
-Action turn=20 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=22 move_id=57
-result winner=0 turns=20 remaining=((0, 22), (0, 0)) statuses=(('burn', None), (None, None))
+Action turn=9 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=69 attacker_hp=24 move_id=58
+Action turn=9 side=1 attacker='P20' defender='P5' move='' defender_hp=24 blocked='freeze' attacker_hp=69
+StatusDamage turn=9 side=0 pokemon='P5' hp=18 fainted=False
+Action turn=10 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=54 attacker_hp=18 move_id=58
+Action turn=10 side=1 attacker='P20' defender='P5' move='' defender_hp=18 blocked='freeze' attacker_hp=54
+StatusDamage turn=10 side=0 pokemon='P5' hp=12 fainted=False
+Action turn=11 side=0 attacker='P5' defender='P20' move='냉동빔' multiplier=0.5 defender_hp=39 attacker_hp=12 move_id=58
+Action turn=11 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=10 recovered=('freeze',) attacker_hp=39 move_id=196
+StatusDamage turn=11 side=0 pokemon='P5' hp=4 fainted=False
+Action turn=12 side=1 attacker='P20' defender='P5' move='얼어붙은바람' multiplier=0.25 changes=(Change(side=0, pokemon='P5', kind='speed', stages=-1),) defender_hp=2 attacker_hp=39 move_id=196
+Action turn=12 side=0 attacker='P5' defender='P20' move='오로라베일' defender_hp=39 failed=True attacker_hp=2 move_id=694
+StatusDamage turn=12 side=0 pokemon='P5' hp=0 fainted=True
+SendOut turn=12 side=0 pokemon='P23' member=1
+Action turn=13 side=0 attacker='P23' defender='P20' move='흰안개' defender_hp=39 effect='mist' move_id=54
+Action turn=13 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=95 attacker_hp=39 move_id=196
+Action turn=14 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=30 attacker_hp=95 move_id=57
+Action turn=14 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=90 attacker_hp=30 move_id=196
+Action turn=15 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=22 attacker_hp=90 move_id=57
+Action turn=15 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=86 attacker_hp=22 move_id=196
+Action turn=16 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=13 attacker_hp=86 move_id=57
+Action turn=16 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=82 attacker_hp=13 move_id=196
+Action turn=17 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=5 attacker_hp=82 move_id=57
+Action turn=17 side=1 attacker='P20' defender='P23' move='얼어붙은바람' multiplier=0.25 defender_hp=78 attacker_hp=5 move_id=196
+FieldEnd turn=17 kind='mist' side=0
+Action turn=18 side=0 attacker='P23' defender='P20' move='파도타기' multiplier=0.5 defender_hp=0 knockout=True attacker_hp=78 move_id=57
+result winner=0 turns=18 remaining=((0, 78), (0, 0)) statuses=(('burn', None), ('freeze', None))
 ## focus gravity-terrain 0
 side=0 P8 Lv50 ('ground', 'ice') item=terrain-extender ability=misty-surge nature=None moves=[356, 89] mega=None
 side=0 P11 Lv50 ('bug', 'ground') item=None ability=None nature=None moves=[281, 89] mega=None

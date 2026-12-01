@@ -46,7 +46,6 @@ HOOKS = {
     "stage_factor": "ability: multiplies every stat stage change on its holder before the guards (Contrary's -1, Simple's 2)",
     "wakes_early": "ability: the extra sleep turns that pass each time its holder tries to act asleep (Early Bird)",
     "acts_asleep": "move: its user uses it while asleep (Sleep Talk); the sleep still counts down",
-    "thaws_user": "move: a frozen user thaws to use it, and a frozen target it hits thaws (Scald)",
     "bans_move": "state: a move that cannot be used at all, after sleep and freeze and before confusion and PP",
     "bans_foe_move": "state: a move the foe facing its holder cannot use (Imprison), with `bans_move`",
     "after_banned": "ability: acts once a state kept its holder from moving (Steadfast after a flinch); returns an "

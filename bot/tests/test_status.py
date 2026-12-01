@@ -8,7 +8,10 @@ from ypoke.battle import (
     Action, Change, Move, StatusDamage, _act, _best_move, _Fighter, _hit_count, _recoil_or_drain, _Weather, simulate,
 )
 from ypoke.moves import battle_moves
+from attacks import attack
 from test_battle import FLAMETHROWER, TACKLE, actions, mon
+
+FLAME_WHEEL = attack(172)
 
 SLEEPER = replace(TACKLE, name="잠재우기", ailment="sleep", ailment_chance=100)
 WEAK_ATTACKER = dict(attack=10, speed=200)
@@ -121,11 +124,11 @@ def test_a_frozen_pokemon_thaws_about_one_turn_in_five():
     assert 50 <= thawed <= 110
 
 
-def test_a_frozen_pokemon_using_a_fire_move_thaws_and_acts():
-    fighters = duel(mon("A", ["fire"], moves=[FLAMETHROWER]), mon("B", ["normal"], **TANK))
+def test_a_frozen_pokemon_using_a_defrost_move_thaws_and_acts():
+    fighters = duel(mon("A", ["fire"], moves=[FLAME_WHEEL]), mon("B", ["normal"], **TANK))
     fighters[0].status = "freeze"
     action = act_once(fighters)
-    assert (action.recovered, action.move, action.blocked) == (("freeze",), "화염방사", "")
+    assert (action.recovered, action.move, action.blocked) == (("freeze",), FLAME_WHEEL.name, "")
 
 
 def test_a_freezing_move_freezes_and_the_target_cannot_move():
