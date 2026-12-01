@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 from attacks import attack
+from status_moves import data_move, resolve
 from test_battle import mon
 from test_held_items_more import FixedRng
 
@@ -14,6 +15,7 @@ from ypoke.effects import hooks
 TACKLE, SURF, EMBER, GROWL = attack(33), attack(57), attack(52), attack(45)
 KINGS_SHIELD, AURA_WHEEL, CLOSE_COMBAT, LICK = attack(588), attack(783), attack(370), attack(122)
 GIGA_DRAIN, DOUBLE_EDGE, ROCK_SMASH = attack(202), attack(38), attack(249)
+YAWN = data_move(281)
 FORM_BASE = BaseStats(80, 150, 50, 150, 50, 100)
 NO_CRIT = 0.5
 WEATHER_FORMS = ("sunny", "rainy", "snowy")
@@ -109,6 +111,14 @@ def test_shields_down_keeps_status_out_until_its_core_shows(kinds, share, blocke
     fighter.hp = fighter.max_hp // share
     entered(fighter, foe, arena)
     assert hooks.ability(fighter, "blocks_ailment", "paralysis", fighter, default=False) == blocked
+
+
+@pytest.mark.parametrize(("share", "drowsy"), [(1, False), (2, True)])
+def test_yawn_fails_on_a_shielded_minior_and_works_once_its_core_shows(share, drowsy):
+    fighter, foe, arena = holder("shields-down", "core")
+    fighter.hp = fighter.max_hp // share
+    entered(fighter, foe, arena)
+    assert resolve(foe, fighter, YAWN, arena).failed is not drowsy and bool(fighter.drowsy_at) is drowsy
 
 
 @pytest.mark.parametrize(("kinds", "completed"), [(("complete",), True), ((), False)])
