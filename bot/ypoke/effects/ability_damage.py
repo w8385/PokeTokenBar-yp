@@ -254,16 +254,22 @@ class Ruin(Handler):
 
 @register("abilities", "parental-bond")
 class ParentalBond(Handler):
-    """A single-hit attack hits twice; the second hit has a quarter of the power."""
+    """A single-hit attack hits twice; the second hit has a quarter of the power. Showdown's `charge` and `futuremove`
+    moves (Solar Beam, Fly, Future Sight) hit once."""
 
     def hit_count(self, name, move):
-        return 2 if move.damaging and move.max_hits <= 1 else None
+        return 2 if _doubled(move) else None
 
     def expected_hits(self, name, move):
-        return 1 + abilities.PARENTAL_BOND_SECOND if move.damaging and move.max_hits <= 1 else move.expected_hits
+        return 1 + abilities.PARENTAL_BOND_SECOND if _doubled(move) else move.expected_hits
 
     def extra_hit_power(self, name):
         return abilities.PARENTAL_BOND_SECOND
+
+
+def _doubled(move) -> bool:
+    return (move.damaging and move.max_hits <= 1
+            and not move.flagged("charge") and not move.flagged("futuremove"))
 
 
 @register("abilities", "skill-link")
