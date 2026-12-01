@@ -18,6 +18,7 @@ ALLURING_VOICE, BURN_UP, SMELLING_SALTS, WAKE_UP_SLAP = attack(914), attack(682)
 FALSE_SWIPE, PLASMA_FISTS, GRAV_APPLE, KNOCK_OFF, EARTHQUAKE = (attack(206), attack(721), attack(788), attack(282),
                                                                attack(89))
 HYPER_VOICE, RECOVER = data_move(304), data_move(105)
+HOLD_BACK = attack(610)
 
 
 def test_thief_takes_the_targets_item_only_when_the_user_holds_none():
@@ -194,11 +195,12 @@ def test_smelling_salts_and_wake_up_slap_double_on_their_status_and_cure_it():
         assert 100 - doubled.defender_hp > (100 - plain) * 1.8 and foe.status is None
 
 
-def test_false_swipe_leaves_one_hp():
-    user, foe, arena = duel()
-    foe.hp = 1
-    resolve(user, foe, FALSE_SWIPE, arena)
-    assert foe.hp == 1
+def test_false_swipe_and_hold_back_leave_one_hp():
+    for move in (FALSE_SWIPE, HOLD_BACK):
+        user, foe, arena = duel()
+        foe.hp = 1
+        resolve(user, foe, move, arena)
+        assert foe.hp == 1
 
 
 def test_plasma_fists_turns_normal_moves_electric_for_the_turn():
