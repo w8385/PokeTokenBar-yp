@@ -6,13 +6,14 @@ from dataclasses import replace
 
 import pytest
 from attacks import attack, duel, hit
-from status_moves import choose, data_move, pair, put, resolve
+from status_moves import choose, data_move, pair, put, resolve, weather
 from test_ability_contact import MISSES, struck
 from test_ability_damage import facing
 from test_battle import TACKLE, mon
 
 from ypoke import battle, move_power
 from ypoke.battle import Move, _Arena
+from ypoke.type_chart import effectiveness
 
 CONVERSION, CONVERSION_2, CAMOUFLAGE, REFLECT_TYPE = data_move(160), data_move(176), data_move(293), data_move(513)
 SOAK, MAGIC_POWDER = data_move(487), data_move(750)
@@ -23,7 +24,8 @@ WATER_GUN = Move("물대포", "water", 40, physical=False, accuracy=100)
 GUST = Move("바람일으키기", "flying", 40, physical=False, accuracy=100)
 TECHNO_BLAST, MULTI_ATTACK, CORE_ENFORCER, CONTACT = attack(546), attack(718), attack(687), attack(33)
 ITEM_MOVES = [(TECHNO_BLAST, "burn-drive"), (MULTI_ATTACK, "fire-memory"), (attack(449), "flame-plate")]
-ARCEUS, SILVALLY, SNORLAX = 493, 773, 143
+ARCEUS, SILVALLY, SNORLAX, STELLAR_TERAPAGOS = 493, 773, 143, 10277
+TERA_STARSTORM, WEATHER_BALL = attack(906), attack(311)
 EMBER_RESISTERS = {("fire",), ("water",), ("rock",), ("dragon",)}
 
 
@@ -177,6 +179,21 @@ def test_conversion_2_never_picks_a_type_the_user_already_has():
         foe.last_used = 0
         resolve(user, foe, CONVERSION_2, arena, seed=seed)
         assert user.combatant.types in EMBER_RESISTERS - {("water",)}
+
+
+@pytest.mark.parametrize(("form_id", "works"), [(STELLAR_TERAPAGOS, False), (None, True)])
+def test_conversion_2_finds_no_type_that_resists_a_stellar_move(form_id, works):
+    user, foe, arena = fighters(foe_moves=(TERA_STARSTORM,))
+    foe.form_id, foe.last_used = form_id, 0
+    assert resolve(user, foe, CONVERSION_2, arena).failed is not works
+
+
+def test_conversion_2_reads_the_type_the_foes_last_move_took():
+    for seed in range(12):
+        user, foe, arena = fighters(foe_moves=(WEATHER_BALL,))
+        arena.weather, foe.last_used = weather("rain"), 0
+        resolve(user, foe, CONVERSION_2, arena, seed=seed)
+        assert effectiveness("water", user.combatant.types) < 1
 
 
 def test_the_chooser_takes_conversion_2_only_when_every_type_it_may_pick_helps():
