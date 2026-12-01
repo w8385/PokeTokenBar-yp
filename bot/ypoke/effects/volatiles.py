@@ -167,29 +167,29 @@ class Curse(Stages):
 
 @register("moves", "destiny-bond", "grudge")
 class Bond(State):
-    """Until the user's next move, a foe's move that knocks it out costs that foe too: it faints (Destiny Bond) or
-    the move loses all its PP (Grudge). It fails right after it worked. Picked by a faster user the foe's best hit
-    would knock out."""
+    """Until the user next tries a move, a foe's move that knocks it out costs that foe too: it faints (Destiny Bond)
+    or the move loses all its PP (Grudge). Destiny Bond used again while it holds fails and ends it; Grudge starts
+    over. Picked by a faster user the foe's best hit would knock out. `fighter.volatiles[key]` is the turn it
+    started."""
 
     hits_foe = False
 
-    def _ready(self, move, user, foe, arena):
-        return user.memory.get(self.key) != arena.turn - 1
+    def _apply(self, move, user, foe, side, turn, arena, rng):
+        if self.key in user.volatiles:
+            del user.volatiles[self.key]
+            if self.key == "destiny-bond":
+                return "", ()
+        user.volatiles[self.key] = turn
+        return self.key, ()
 
     def _worth(self, move, user, foe, team, foes, weather):
         return faster(user, foe, weather) and foe_hit(user, foe, weather) >= user.hp
 
-    def _turns(self, user, foe):
-        return 1 if foe.acted else 2
-
-    def _start(self, move, user, foe, side, turn):
-        user.memory[self.key] = turn
-        return ()
+    def after_own_move(self, name, fighter, move):
+        if fighter.arena is None or fighter.volatiles[name] != fighter.arena.turn:
+            del fighter.volatiles[name]
 
     def volatile_end(self, name, fighter, side, turn, rng):
-        fighter.volatiles[name] -= 1
-        if fighter.volatiles[name] == 0:
-            del fighter.volatiles[name]
         return None
 
     def on_knocked_out(self, name, attacker, move, turn, side):
@@ -242,7 +242,8 @@ class Taunt(State):
 
 @register("moves", "encore")
 class Encore(State):
-    """For three turns the foe repeats the move it used last; fails when it used none or that move has no PP left.
+    """For three turns (four when the foe has moved this turn) the foe repeats the move it used last, from this turn
+    on; it ends early once that move runs out of PP. Fails when the foe used no move or that move has no PP left.
     Picked when that move is a status move or a weak hit on the user."""
 
     turns = 3
@@ -254,9 +255,17 @@ class Encore(State):
         last = last_move(foe)
         return not attacking(last) or effectiveness(last.type, user.combatant.types) < 1
 
+    def _turns(self, user, foe):
+        return self.turns + foe.acted
+
     def _start(self, move, user, foe, side, turn):
         foe.memory[self.key] = foe.last_used
         return ()
+
+    def volatile_end(self, name, fighter, side, turn, rng):
+        if fighter.pp[fighter.memory[name]] == 0:
+            fighter.volatiles[name] = 1
+        return super().volatile_end(name, fighter, side, turn, rng)
 
     def forces_move(self, name, attacker):
         index = attacker.memory.get(name)
@@ -265,13 +274,16 @@ class Encore(State):
 
 @register("moves", "disable")
 class Disable(State):
-    """For four turns the foe cannot use the move it used last. Picked when that move hits the user super
-    effectively."""
+    """For four turns (five when the foe has moved this turn) the foe cannot use the move it used last. Picked when
+    that move hits the user super effectively."""
 
     turns = 4
 
     def _ready(self, move, user, foe, arena):
-        return foe.last_used is not None
+        return foe.last_used is not None and foe.pp[foe.last_used] > 0
+
+    def _turns(self, user, foe):
+        return self.turns + foe.acted
 
     def _worth(self, move, user, foe, team, foes, weather):
         last = last_move(foe)
@@ -344,10 +356,13 @@ class Embargo(State):
 @register("moves", "foresight", "miracle-eye")
 class Foresight(State):
     """Until the foe switches out, its raised evasion stops counting and Normal and Fighting moves hit a Ghost type
-    (Foresight, Odor Sleuth) or Psychic moves a Dark type (Miracle Eye). Picked when the user has such a move for a
-    foe of that type, or the foe has raised its evasion."""
+    (Foresight, Odor Sleuth) or Psychic moves a Dark type (Miracle Eye). Each fails on a foe the other one holds.
+    Picked when the user has such a move for a foe of that type, or the foe has raised its evasion."""
 
     EXPOSED = {"foresight": ("ghost", ("normal", "fighting")), "miracle-eye": ("dark", ("psychic",))}
+
+    def _ready(self, move, user, foe, arena):
+        return not any(key in foe.volatiles for key in self.EXPOSED if key != self.key)
 
     def _worth(self, move, user, foe, team, foes, weather):
         kind, types = self.EXPOSED[self.key]

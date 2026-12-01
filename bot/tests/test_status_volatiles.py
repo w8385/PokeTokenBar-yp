@@ -99,16 +99,6 @@ def test_destiny_bond_takes_the_foe_down_with_the_user_and_grudge_empties_its_mo
     assert foe.hp > 0 and foe.pp[0] == 0
 
 
-def test_destiny_bond_wears_off_and_fails_right_after_it_worked():
-    user, foe, arena = fighters()
-    resolve(user, foe, DESTINY_BOND, arena, turn=1)
-    upkeep(user, foe, 1)
-    upkeep(user, foe, 2)
-    assert "destiny-bond" not in user.volatiles
-    arena.turn = 2
-    assert resolve(user, foe, DESTINY_BOND, arena, turn=2).failed
-
-
 def test_leech_seed_drains_the_foe_to_the_user_and_misses_grass_types():
     teams, arena = pair((LEECH_SEED, TACKLE))
     user, foe = teams[0].active, teams[1].active
