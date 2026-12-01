@@ -787,6 +787,38 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
     }
 
+    func testDrawFormItemsReadmeImage() async throws {
+        guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
+            throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")
+        }
+        let dir = URL(fileURLWithPath: output)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let suite = "readme-form-items-\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        _ = await SpriteLoader.image(speciesID: 479, form: PokemonForm("wash"))
+        for name in ItemKind.allCases.compactMap(\.spriteName) { _ = await SpriteLoader.itemImage(name: name) }
+        for (language, suffix) in languages {
+            let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: { state in
+                state.inventory[ItemKind.rotomCatalog.rawValue] = 1
+                var profile = PokemonProfile.generate(seed: 479, instanceID: "rotom")
+                profile.level = 70
+                state.dex.append(DexEntry(
+                    id: "rotom", baseID: 479, finalID: 479, chainOrder: [479], rarity: .legendary,
+                    caughtAt: Date(timeIntervalSince1970: 1_700_000_700), nature: .timid, profile: profile,
+                    names: [479: ["en": "Rotom", "ko": "로토무", "ja": "ロトム"]], form: PokemonForm("wash")))
+            }, defaults: defaults, provider: ReadmeAbilityProvider(), clock: { Self.pinnedNow })
+            defer { cleanup() }
+            await store.loadPokemonDetails(speciesID: 479)
+            await store.loadFormNames(PokemonForm.nameResources(speciesID: 479))
+            let rotom = try XCTUnwrap(store.boxIndividual(id: "rotom"))
+            let page = BoxDetailView(store: store, individual: rotom, navigation: PopoverNavigation(), onBack: {})
+                .environment(store)
+                .padding(PopoverMetrics.padding)
+            try await shot(page, "screenshot-form-items\(suffix)", in: dir, height: 690)
+        }
+    }
+
     func testDrawUsageRecapImages() async throws {
         guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
             throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")

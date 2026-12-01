@@ -238,9 +238,16 @@ Away from the office, the Slack commands <code>/파티</code>, <code>/박스</co
 <h3>🧪 Ability, nature, IVs and form, like a trainer's team</h3>
 What a gym trainer's team can field, yours can too. The <b>Mint</b> no longer re-rolls: <b>Change</b> next to the nature on Home or a Box page opens a 5×5 chart. Rows raise a stat, columns lower one, and the neutral natures sit on the diagonal. Pick a nature and confirm; with no Mint in the Bag, the confirm buys one and uses it.
 <br><br>
-The Shop's Growth tab adds the <b>Ability Capsule</b> (the other regular ability), the <b>Ability Patch</b> (regular ↔ hidden ability), the <b>Bottle Cap</b> (one IV to 31) and the <b>Gold Bottle Cap</b> (all six IVs). Three key items switch forms and are never used up: the <b>Reveal Glass</b> (Incarnate ↔ Therian), the <b>DNA Splicers</b> (Kyurem) and the <b>Reins of Unity</b> (Calyrex). A form brings its own types, ability and stats to your battles.
+The Shop's Growth tab adds the <b>Ability Capsule</b> (the other regular ability), the <b>Ability Patch</b> (regular ↔ hidden ability), the <b>Bottle Cap</b> (one IV to 31) and the <b>Gold Bottle Cap</b> (all six IVs). Key items switch forms and are never used up: the <b>Reveal Glass</b> (Incarnate ↔ Therian), the <b>DNA Splicers</b> (Kyurem) and the <b>Reins of Unity</b> (Calyrex), and the <b>Gracidea</b>, <b>Rotom Catalog</b> and <b>Meteorite</b> below. A form brings its own types, ability and stats to your battles.
 </td>
 <td width="45%" align="center"><img src="assets/screenshot-nature-picker.png" width="300" alt="An Onix's Box page with the 5×5 nature chart open, the Ability Capsule, Ability Patch and Gold Bottle Cap, and a Bottle Cap on each IV"></td>
+</tr>
+<tr>
+<td width="55%" valign="middle">
+<h3>🌸 Form items for Shaymin, Rotom, Deoxys and Keldeo</h3>
+The <b>Gracidea</b> turns Shaymin to its Sky Forme by day and back to Land at any time. The <b>Rotom Catalog</b> picks one of Rotom's five appliance forms from the form menu on its Box page, and the <b>Meteorite</b> picks one of Deoxys's forms. Rotom's appliance move comes and goes with the form. <b>Keldeo</b> needs no item: it turns Resolute while one of its battle moves is Secret Sword.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-form-items.png" width="300" alt="Rotom's Box page with the form menu next to the Rotom Catalog, set to Wash Rotom"></td>
 </tr>
 <tr>
 <td width="55%" valign="middle">
