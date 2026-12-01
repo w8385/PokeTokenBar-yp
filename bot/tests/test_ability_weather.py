@@ -24,6 +24,7 @@ from ypoke.narration import battle_turns
 
 EMBER, SURF, SOLAR_BEAM, WEATHER_BALL = attack(52), attack(57), attack(76), attack(311)
 RAIN_DANCE = attack(240)
+WORRY_SEED, GASTRO_ACID, SKILL_SWAP = attack(388), attack(380), attack(285)
 
 
 def weathered(kind, user_ability=None, foe_ability=None, **user_stats):
@@ -111,6 +112,15 @@ def test_desolate_land_ends_once_its_holder_is_gone(holder_out, ends):
     battle._calm_winds(1, arena.teams, arena.weather, events)
     assert (events == [WeatherEnd(1, "sun")]) == ends
     assert arena.weather.current == (None if ends else "sun")
+
+
+@pytest.mark.parametrize(("move", "ends"), [(WORRY_SEED, True), (GASTRO_ACID, True), (SKILL_SWAP, False)])
+def test_desolate_land_ends_after_the_move_that_takes_it_from_its_holder(move, ends):
+    holder, foe, arena, _ = primal()
+    resolve(foe, holder, move, arena)
+    events = []
+    battle._calm_winds(1, arena.teams, arena.weather, events)
+    assert (events == [WeatherEnd(1, "sun")], arena.weather.current) == (ends, None if ends else "sun")
 
 
 @pytest.mark.parametrize(("ability", "weather", "healed"), [
