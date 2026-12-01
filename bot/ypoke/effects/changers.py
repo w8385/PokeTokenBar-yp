@@ -3,7 +3,7 @@ what it came in with). `user` and `foe` are `battle._Fighter`s."""
 
 from dataclasses import replace
 
-from ypoke import battle, battle_data, tera_forms
+from ypoke import battle, battle_data, move_power, tera_forms
 from ypoke import field_states as fs
 from ypoke.effects import hooks, loaded, register
 from ypoke.effects.conditions import reaches
@@ -43,7 +43,8 @@ SWITCH_IN_ONLY = frozenset({"imposter", "air-lock", "cloud-nine"})
 @register("moves", "conversion", "conversion-2", "camouflage", "reflect-type")
 class OwnType(StatusMove):
     """The user's type becomes that of its first move unless it has it already (Conversion), a random type it lacks
-    that resists the foe's last move (Conversion 2), the terrain's or Normal (Camouflage), or the foe's (Reflect
+    that resists the foe's last move as the foe types it, with none resisting a Stellar move (Conversion 2), the
+    terrain's or Normal (Camouflage), or the foe's (Reflect
     Type). Picked when the foe's attacks would hit the new type less hard; for Conversion 2, every type it may pick."""
 
     def wanted(self, move, team, foes, side, arena, weather):
@@ -66,7 +67,8 @@ class OwnType(StatusMove):
             kind = user.combatant.moves[0].type
             return (kind,) if kind and kind not in user.combatant.types else None
         if self.key == "conversion-2":
-            options = resisting(last_move(foe), user)
+            last = last_move(foe)
+            options = resisting(last and move_power.typed(last, arena.weather.kind, foe), user)
             return pick(options) if options else None
         if self.key == "camouflage":
             types = (fs.TERRAIN_TYPES.get(arena.terrain, "normal"),)
