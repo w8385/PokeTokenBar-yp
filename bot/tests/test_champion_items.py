@@ -3,10 +3,12 @@ from dataclasses import replace
 
 import pytest
 
-from ypoke import abilities, foe_items, foe_moves, gyms, items, moves, tera_forms
+from status_moves import put
+
+from ypoke import abilities, foe_items, foe_moves, gyms, items, move_power, moves, tera_forms
 from ypoke.battle import (
     AbilityTrigger, BaseStats, BattleResult, Carry, Combatant, FormShift, MegaEvolution, Move, StatusDamage,
-    WeatherEnd, _act, _Fighter, _unrolled_damage, _Weather, simulate,
+    WeatherEnd, _act, _Arena, _Fighter, _unrolled_damage, _Weather, simulate,
 )
 from ypoke.combatants import combatant
 from ypoke.foe_moves import FoeMove
@@ -98,12 +100,12 @@ def test_a_plate_boosts_its_type_on_any_holder():
     assert damage(plated, target, TACKLE) == damage(bare, target, TACKLE)
 
 
-def test_a_plate_gives_arceus_and_judgment_its_type_but_no_one_else():
+def test_a_plate_gives_arceus_its_type_and_no_one_else():
     arceus = build(493, "flame-plate", moves=[JUDGMENT, 33])
     assert arceus.types == ("fire",)
-    assert [move.type for move in arceus.moves] == ["fire", "normal"]
-    other = build(487, "flame-plate", moves=[JUDGMENT])
-    assert other.types == ("ghost", "dragon") and other.moves[0].type == "normal"
+    user = put(arceus, _Arena(), item=arceus.item)
+    assert [move_power.typed(move, None, user).type for move in arceus.moves] == ["fire", "normal"]
+    assert build(487, "flame-plate", moves=[JUDGMENT]).types == ("ghost", "dragon")
 
 
 def test_ivy_cudgel_takes_the_type_of_ogerpons_mask_form():

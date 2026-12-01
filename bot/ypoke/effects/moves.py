@@ -263,6 +263,5 @@ register("moves", *(key for key in POWER_RULES if key not in ("facade", "weather
 elsewhere("moves", "battle: a move with no other key only deals its damage", "damage")
 elsewhere("moves", "battle.STRUGGLE: the typeless move a Pokémon out of PP uses, with its own recoil", "struggle")
 elsewhere("moves", "pokeapi.move_from: the move's poison is toxic", "badly-poisons")
-elsewhere("moves", "combatants: the move takes the type of the user's plate", "judgment")
 elsewhere("moves", "combatants: the move takes the type of Ogerpon's mask", "ivy-cudgel")
 elsewhere("moves", "mega_stones: Rayquaza knowing it Mega Evolves", "dragon-ascent")

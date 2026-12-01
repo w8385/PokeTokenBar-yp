@@ -277,12 +277,20 @@ def item(fighter, hook: str, *args, default=None):
     item idle, and a foe's ability can keep it from eating a berry (Unnerve)."""
     from ypoke import battle
 
-    held = fighter.item
-    if held is not None and (any(battle._field(fighter, "suppresses_items"))
-                             or call("abilities", fighter.ability, "idles_item", default=False)
-                             or battle._unnerved(fighter, held)):
-        held = None
-    return call("items", held, hook, *args, default=default)
+    acting = held(fighter)
+    if acting is not None and battle._unnerved(fighter, acting):
+        acting = None
+    return call("items", acting, hook, *args, default=default)
+
+
+def held(fighter) -> str | None:
+    """The fighter's held item, or None while Magic Room, Embargo or Klutz idles it."""
+    from ypoke import battle
+
+    if fighter.item is None or any(battle._field(fighter, "suppresses_items")) or call(
+            "abilities", fighter.ability, "idles_item", default=False):
+        return None
+    return fighter.item
 
 
 def call(kind: str, name: str | None, hook: str, *args, default=None):

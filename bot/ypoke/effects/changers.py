@@ -36,14 +36,6 @@ FAIL_SKILL_SWAP = frozenset({
     "protosynthesis", "quark-drive", "rks-system", "schooling", "shields-down", "stance-change", "tera-shell",
     "tera-shift", "teraform-zero", "wonder-guard", "zen-mode", "zero-to-hero",
 })
-# Abilities Mummy, Wandering Spirit, Trace and Pickpocket's taker leave alone.
-FIXED_ABILITIES = frozenset({
-    "as-one-glastrier", "as-one-spectrier", "battle-bond", "comatose", "commander", "disguise", "flower-gift",
-    "forecast", "gulp-missile", "hunger-switch", "ice-face", "illusion", "imposter", "multitype", "neutralizing-gas",
-    "poison-puppeteer", "power-construct", "power-of-alchemy", "protosynthesis", "quark-drive", "receiver",
-    "rks-system", "schooling", "shields-down", "stance-change", "tera-shell", "tera-shift", "teraform-zero", "trace",
-    "wonder-guard", "zen-mode", "zero-to-hero",
-})
 
 
 @register("moves", "conversion", "conversion-2", "camouflage", "reflect-type")
