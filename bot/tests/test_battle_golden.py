@@ -205,6 +205,7 @@ def _member(rng, slot):
 
 
 GOLDEN_DIR = Path(__file__).with_name("golden")
+REPLAY_EFFECT_MOVES = GOLDEN_DIR / "replay-effect-moves.json"
 PVP_SCENARIOS = 160
 PVP_PER_FILE = 40
 GYM_PARTIES = 2
@@ -441,6 +442,33 @@ def test_no_focus_case_name_repeats():
 def test_every_replayed_battle_narrates(start):
     for scenario in range(start, start + PVP_PER_FILE):
         assert narration.battle_log(_pvp_battle(scenario)[1])
+
+
+def test_the_pinned_replay_effect_moves_are_sorted_and_learnable():
+    pinned = _effect_move_ids()
+    learnable = {move["id"] for move in _learnable()}
+    assert pinned == sorted(set(pinned))
+    assert [move_id for move_id in pinned if move_id not in learnable] == []
+
+
+def test_an_effect_key_on_an_unrelated_move_leaves_every_replay_party_unchanged(monkeypatch):
+    slots = range(PVP_SCENARIOS * 12)
+    before = _replay_members(slots)
+    unrelated = next(move_id for move_id in _attack_move_ids() if move_id not in _effect_move_ids())
+    moves = {name: dict(entry) for name, entry in battle_data.table("moves").items()}
+    moves[str(unrelated)]["effect"] = ["damage", "flinch"]
+    monkeypatch.setattr(battle_data, "table", lambda kind: moves if kind == "moves" else battle_data.read(kind))
+    for helper in (_effect_move_ids, _attack_move_ids, _learnable, _replay_moves):
+        helper.cache_clear()
+    try:
+        assert _replay_members(slots) == before
+    finally:
+        for helper in (_effect_move_ids, _attack_move_ids, _learnable, _replay_moves):
+            helper.cache_clear()
+
+
+def _replay_members(slots):
+    return [_replay_member(random.Random(slot), slot) for slot in slots]
 
 
 def test_a_move_read_from_the_data_matches_the_move_pokeapi_gives():
@@ -686,9 +714,9 @@ def _stride(count, start):
 
 @cache
 def _effect_move_ids():
-    learnable = {move["id"] for move in _learnable()}
-    return sorted(int(move_id) for move_id, entry in battle_data.table("moves").items()
-                  if int(move_id) in learnable and set(battle_data.keys(entry)) - {"damage"})
+    """The pinned effect moves the replay parties walk. A new effect key never joins on its own, because any change to
+    this list reshuffles every party: cover a new handler with a `FOCUS_CASES` entry instead."""
+    return json.loads(REPLAY_EFFECT_MOVES.read_text())
 
 
 @cache
