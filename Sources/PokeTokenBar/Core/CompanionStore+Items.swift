@@ -101,6 +101,13 @@ extension CompanionStore {
         heldMegaStone(of: instanceID).flatMap { $0.speciesID == speciesID ? $0 : nil }
     }
 
+    /// The Mega form this individual battles and is drawn in: its stone, or Rayquaza's through Dragon Ascent.
+    func megaForm(of instanceID: String, speciesID: Int) -> MegaStone? {
+        MegaStone.form(speciesID: speciesID, heldKey: state.heldItems[instanceID],
+                       moves: BattleEntry.battleMoves(choice: battleMoveChoices[instanceID], pokemonID: speciesID,
+                                                      ownedMachines: MachineMove.ownedIDs(in: state.inventory)))
+    }
+
     /// The bag plus every Pokémon holding it. The shop sells a stone only while this is zero.
     func megaStoneOwnedTotal(_ stone: MegaStone) -> Int {
         megaStoneCount(stone) + state.heldItems.values.filter { $0 == stone.inventoryKey }.count
@@ -155,7 +162,7 @@ extension CompanionStore {
     /// 홈·플로팅 펫·메뉴바가 그릴 메가 스프라이트 id. 표시만 바꾼다 — 종·레벨·저장 데이터는 그대로다.
     func megaSpriteID(instanceID: String?, speciesID: Int?) -> Int? {
         guard let instanceID, let speciesID else { return nil }
-        return megaStone(of: instanceID, speciesID: speciesID)?.spriteID
+        return megaForm(of: instanceID, speciesID: speciesID)?.spriteID
             ?? teraForm(of: instanceID, speciesID: speciesID)?.id
     }
 

@@ -20,6 +20,14 @@ final class CompanionStore {
     private(set) var representativeSubject = RepresentativeSubject(speciesID: nil, isShiny: false)
     /// Graduated Pokémon shown beside the active one. Display only: no growth, stats or save effect beyond the pick.
     var friendSubjects: [FriendSubject] = []
+    /// `BattleEntryStore.moveChoices`, pushed in by `BattleEntryStore.bind(to:)`. Rayquaza's Mega depends on them.
+    var battleMoveChoices: [String: MoveChoice] = [:] {
+        didSet {
+            guard battleMoveChoices != oldValue else { return }
+            refreshRepresentativeSubject()
+            refreshFriendSubjects()
+        }
+    }
     /// The latest stone put on or taken off a matching Pokémon. Surfaces play the Mega Evolution effect from it.
     var megaEvolveEvent: MegaEvolveEvent?
     @ObservationIgnored var megaEvolveCounter = 0

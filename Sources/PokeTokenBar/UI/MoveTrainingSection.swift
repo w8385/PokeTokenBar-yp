@@ -96,6 +96,10 @@ struct MoveTrainingSection: View {
                 slotRow(index: index, move: index < selected.count ? moves.moves.first { $0.id == selected[index] } : nil,
                         selected: selected)
             }
+            if member.pokemonID == MegaStone.rayquaza.speciesID {
+                Text(l.megaRayquazaHint).font(.caption2).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if let editing {
                 picker(moves, editing: editing, selected: selected)
             } else {

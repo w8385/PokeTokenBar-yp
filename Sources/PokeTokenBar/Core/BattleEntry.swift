@@ -188,16 +188,21 @@ enum BattleEntry {
             member.itemKey = key
             member.itemName = name
         }
-        if let choice, choice.pokemonID == member.pokemonID {
-            let usable = choice.moves.filter { !choice.machine.contains($0) || ownedMachines.contains($0) }
-            if !usable.isEmpty {
-                member.moves = usable
-                let machine = usable.filter(choice.machine.contains)
-                if !machine.isEmpty { member.machine = machine }
-            }
+        let usable = battleMoves(choice: choice, pokemonID: member.pokemonID, ownedMachines: ownedMachines)
+        if let choice, !usable.isEmpty {
+            member.moves = usable
+            let machine = usable.filter(choice.machine.contains)
+            if !machine.isEmpty { member.machine = machine }
         }
         if let individual = TrainableIndividual.find(id: id, in: state) { member.addTrainingHints(individual) }
         return member
+    }
+
+    /// The chosen moves the bot gets for `pokemonID`: TM moves only while the TM is owned. Empty means the bot's
+    /// defaults, which the app does not know offline.
+    static func battleMoves(choice: MoveChoice?, pokemonID: Int, ownedMachines: Set<Int>) -> [Int] {
+        guard let choice, choice.pokemonID == pokemonID else { return [] }
+        return choice.moves.filter { !choice.machine.contains($0) || ownedMachines.contains($0) }
     }
 }
 
@@ -228,10 +233,20 @@ final class BattleEntryStore {
 
     /// Moves chosen per owned Pokémon, whether or not it is in the lineup.
     private(set) var moveChoices: [String: MoveChoice] {
-        didSet { defaults.set(try? JSONEncoder().encode(moveChoices), forKey: Self.moveChoicesDefaultsKey) }
+        didSet {
+            defaults.set(try? JSONEncoder().encode(moveChoices), forKey: Self.moveChoicesDefaultsKey)
+            boundStore?.battleMoveChoices = moveChoices
+        }
     }
 
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private weak var boundStore: CompanionStore?
+
+    /// Keeps `store.battleMoveChoices` equal to these choices from now on.
+    func bind(to store: CompanionStore) {
+        boundStore = store
+        store.battleMoveChoices = moveChoices
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults

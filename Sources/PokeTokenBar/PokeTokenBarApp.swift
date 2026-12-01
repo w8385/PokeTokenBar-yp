@@ -129,6 +129,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         }
         store = UsageStore()
         companion = CompanionStore()
+        battleEntry.bind(to: companion)
         Task { await companion.preparePokemonProfiles() }
         updater = UpdateChecker()
         let trades = TradeSync(

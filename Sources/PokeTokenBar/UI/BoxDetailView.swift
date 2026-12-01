@@ -90,7 +90,7 @@ struct BoxDetailView: View {
 
     private var identityHeader: some View {
         let mega = store.boxMegaSpriteID(individual)
-        let stone = store.megaStone(of: individual.id, speciesID: individual.speciesID)
+        let stone = store.megaForm(of: individual.id, speciesID: individual.speciesID)
         let tera = store.teraForm(of: individual.id, speciesID: individual.speciesID)
         return HStack(spacing: 14) {
             MegaEvolveStage(megaSpriteID: mega, size: 104, event: store.megaEvolveEvent) { shown in

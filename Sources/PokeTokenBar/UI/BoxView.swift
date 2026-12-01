@@ -231,7 +231,7 @@ struct BoxCell: View {
 
     private var entry: DexEntry { individual.entry }
     private var held: HeldItemRef? { store.heldItemRef(of: individual.id) }
-    private var megaStone: MegaStone? { store.megaStone(of: individual.id, speciesID: individual.speciesID) }
+    private var megaStone: MegaStone? { store.megaForm(of: individual.id, speciesID: individual.speciesID) }
 
     private var displayName: String {
         let name = store.dexEntryName(entry)
