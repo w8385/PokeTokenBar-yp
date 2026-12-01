@@ -44,6 +44,8 @@ STATUS_EFFECTS = (
 # Damaging moves the chooser may pick for their effect, like a status move.
 CHOSEN_DAMAGE_EFFECTS = ("rapid-spin", "mortal-spin")
 DAMAGE_EFFECTS = ("pivot", "self-ko", *CHOSEN_DAMAGE_EFFECTS)
+# Attacks whose damage is set rather than rolled from power (Showdown basePower 0).
+SET_DAMAGE_KEYS = ("fixed-hp", "level-damage", "psywave", "half-hp", "endeavor", "final-gambit", "retaliate", "ohko")
 # Keys found by the move's id rather than its `effect`.
 ID_KEYS = frozenset({
     "always-crit", "never-miss", "rising-voltage", "expanding-force", "terrain-pulse", "grassy-glide",
@@ -54,7 +56,7 @@ ID_KEYS = frozenset({
       "core-enforcer", "if-raised", "loses-type", "wakes-target", "false-swipe", "plasma-fists", "grav-apple"),
     *("crash", "hp-cost", "hp-cost-on-hit"),
     "rolls-each-hit",
-    *("fixed-hp", "level-damage", "psywave", "half-hp", "endeavor", "final-gambit", "retaliate", "ohko"),
+    *SET_DAMAGE_KEYS,
     *("power-by-target-weight", "power-by-weight-ratio", "power-by-low-hp", "power-by-target-hp", "power-friendship",
       "power-by-speed-ratio", "gyro-ball", "trump-card", "punishment", "spit-up", "hidden-power", "magnitude",
       "present", "fickle-beam", "fury-cutter", "echoed-voice", "assurance", "fusion", "beat-up"),
@@ -82,11 +84,15 @@ POWDER_MOVES = frozenset(int(move_id) for move_id, entry in battle_data.table("m
 
 STATUS_MOVES = {move_id: key for key in STATUS_EFFECTS for move_id in battle_data.with_key("moves", key)}
 EFFECTS = {**STATUS_MOVES, **{move_id: key for key in DAMAGE_EFFECTS for move_id in battle_data.with_key("moves", key)}}
-# Attacks without PokéAPI power whose effect sets their damage or power (Seismic Toss, Low Kick), once it works.
+SET_DAMAGE_MOVES = frozenset(
+    int(move_id) for move_id, entry in battle_data.table("moves").items()
+    if set(battle_data.keys(entry)) & set(SET_DAMAGE_KEYS))
+# Attacks without PokéAPI power whose effect sets their damage or power (Seismic Toss, Low Kick), once it works. PokéAPI
+# gives some set-damage moves a power of 1 (Ruination), which the battle reads as none.
 POWERLESS_ATTACKS = frozenset(
     int(move_id) for move_id, entry in battle_data.table("moves").items()
-    if not entry["power"] and entry["class"] != "status" and battle_data.keys(entry)
-    and not battle_data.is_todo(entry))
+    if (not entry["power"] or int(move_id) in SET_DAMAGE_MOVES) and entry["class"] != "status"
+    and battle_data.keys(entry) and not battle_data.is_todo(entry))
 
 
 def wants_status_moves(move_ids) -> bool:

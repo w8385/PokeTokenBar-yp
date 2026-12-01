@@ -5,7 +5,7 @@ from attacks import attack, duel, first_seed
 from status_moves import put, resolve
 from test_battle import mon
 
-from ypoke import battle, items, narration
+from ypoke import battle, items, move_effects, moves, narration, pokeapi
 from ypoke.battle import _Arena
 
 NIGHT_SHADE, SEISMIC_TOSS, DRAGON_RAGE, SUPER_FANG = attack(101), attack(69), attack(82), attack(162)
@@ -123,6 +123,40 @@ def test_parental_bond_leaves_endeavor_and_final_gambit_at_one_hit():
     assert action.hits == 1 and foe.max_hp - foe.hp == 40 and user.hp == 0
 
 
+@pytest.mark.parametrize("move_id", [153, 120, 802, 205, 301])
+def test_parental_bond_leaves_self_ko_and_rollout_moves_at_one_hit(move_id):
+    user, foe, arena = _parental_bond(foe_hp=900)
+    action = resolve(user, foe, attack(move_id), arena)
+    assert action.hits == 1 and foe.hp > 0
+
+
+def test_parental_bond_still_hits_an_ordinary_attack_twice():
+    user, foe, arena = _parental_bond(foe_hp=900)
+    assert resolve(user, foe, TACKLE, arena).hits == 2
+
+
+@pytest.mark.parametrize("move_id", [877, 894])
+def test_ruination_and_comeuppance_show_no_power_and_are_still_offered_as_attacks(move_id):
+    assert pokeapi.data_move(move_id)["power"] == 0
+    assert pokeapi.move_from(_pokeapi_body(move_id, power=1))["power"] == 0
+    assert move_effects.attacks(move_id, 0, "special")
+    assert moves._move(pokeapi.data_move(move_id)).damaging
+
+
+def test_an_attack_with_power_keeps_the_power_pokeapi_gives():
+    assert pokeapi.move_from(_pokeapi_body(247, power=80))["power"] == 80
+
+
+def _pokeapi_body(move_id, power):
+    entry = pokeapi.battle_data.table("moves")[str(move_id)]
+    return {
+        "id": move_id, "name": entry["slug"], "names": [{"language": {"name": "en"}, "name": entry["names"]["en"]}],
+        "type": {"name": entry["type"]}, "damage_class": {"name": entry["class"]}, "power": power,
+        "accuracy": entry["accuracy"], "priority": entry["priority"], "pp": entry["pp"], "meta": None,
+        "stat_changes": [],
+    }
+
+
 def _psychic_holding(item):
     arena = _Arena()
     user = put(mon("사용자", ("ghost",)), arena)
@@ -130,10 +164,10 @@ def _psychic_holding(item):
     return user, foe, arena
 
 
-def _parental_bond():
+def _parental_bond(foe_hp=200):
     arena = _Arena()
     user = put(mon("사용자", ("normal",)), arena, ability="parental-bond")
-    foe = put(mon("상대", ("normal",), hp=200), arena, 1)
+    foe = put(mon("상대", ("normal",), hp=foe_hp), arena, 1)
     return user, foe, arena
 
 

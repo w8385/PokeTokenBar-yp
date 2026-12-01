@@ -169,8 +169,13 @@ class Pivot(Handler):
 
 @register("moves", "self-ko")
 class SelfKO(Handler):
+    """Explosion, Self-Destruct and Misty Explosion hit once even with Parental Bond."""
+
     def faints_user(self, move):
         return True
+
+    def hit_count(self, move, user):
+        return 1
 
 
 class PowerRule(Handler):
