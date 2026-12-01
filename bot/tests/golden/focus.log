@@ -26961,6 +26961,222 @@ Action turn=19 side=1 attacker='P25' defender='P94' move='10만볼트' multiplie
 Action turn=19 side=0 attacker='P94' defender='P25' move='' defender_hp=1 blocked='paralysis' attacker_hp=61
 VolatileTick turn=19 side=1 pokemon='P25' kind='binding' hp=0 fainted=True
 result winner=0 turns=19 remaining=((0, 0, 0, 61), (0, 0, 0)) statuses=((None, None, None, 'paralysis'), (None, None, None))
+## focus teatime 0
+side=0 P25 Lv50 ('poison', 'steel') item=None ability=None nature=None moves=[752] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=oran-berry ability=None nature=None moves=[33] mega=None
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=91 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=91 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=82 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=82 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=73 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=73 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=65 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=65 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=57 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=57 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=49 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=49 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=40 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=40 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=31 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=31 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=23 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=23 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=14 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=14 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=6 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' recoil=True defender_hp=88 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (88,)) statuses=((None,), (None,))
+## focus teatime 1
+side=0 P25 Lv50 ('poison', 'steel') item=None ability=None nature=None moves=[752] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=oran-berry ability=None nature=None moves=[33] mega=None
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=93 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=86 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=86 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=79 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=79 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 critical=True defender_hp=68 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=68 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=62 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=62 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=56 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=56 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=49 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=49 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 critical=True defender_hp=39 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=39 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=33 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=33 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=26 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=26 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=19 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' recoil=True defender_hp=89 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (89,)) statuses=((None,), (None,))
+## focus teatime 2
+side=0 P25 Lv50 ('poison', 'steel') item=None ability=None nature=None moves=[752] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=oran-berry ability=None nature=None moves=[33] mega=None
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=93 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=86 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=86 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=79 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=79 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=72 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=72 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=64 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=64 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=56 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=56 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=49 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=49 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=40 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=40 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=32 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=32 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=25 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=25 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=18 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' recoil=True defender_hp=90 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (90,)) statuses=((None,), (None,))
+## focus teatime 3
+side=0 P25 Lv50 ('poison', 'steel') item=None ability=None nature=None moves=[752] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=oran-berry ability=None nature=None moves=[33] mega=None
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=93 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=86 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=86 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=78 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=78 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=70 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=70 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=63 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=63 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=56 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=56 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=50 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=50 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=43 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=43 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 critical=True defender_hp=32 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=32 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=25 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=25 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=18 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' recoil=True defender_hp=89 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (89,)) statuses=((None,), (None,))
+## focus teatime 4
+side=0 P25 Lv50 ('poison', 'steel') item=None ability=None nature=None moves=[752] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=oran-berry ability=None nature=None moves=[33] mega=None
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=93 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=86 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=86 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=79 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=79 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=72 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=72 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=64 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=64 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=57 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=57 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=49 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=49 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=42 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=42 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=34 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=34 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=26 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=26 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=19 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' critical=True recoil=True defender_hp=83 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (83,)) statuses=((None,), (None,))
+## focus teatime 5
+side=0 P25 Lv50 ('poison', 'steel') item=None ability=None nature=None moves=[752] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=oran-berry ability=None nature=None moves=[33] mega=None
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=93 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=84 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=84 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=76 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=76 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=67 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=67 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=60 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=60 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=51 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=51 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=43 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=43 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=34 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=34 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 critical=True defender_hp=23 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=23 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=15 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=15 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=7 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' recoil=True defender_hp=90 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (90,)) statuses=((None,), (None,))
+## focus teatime 6
+side=0 P25 Lv50 ('poison', 'steel') item=None ability=None nature=None moves=[752] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=oran-berry ability=None nature=None moves=[33] mega=None
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=93 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 critical=True defender_hp=84 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=84 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=77 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=77 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 critical=True defender_hp=66 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=66 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=60 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=60 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=54 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=54 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=48 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=48 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=42 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=42 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=36 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=36 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=30 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=30 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=24 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' recoil=True defender_hp=88 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (88,)) statuses=((None,), (None,))
+## focus teatime 7
+side=0 P25 Lv50 ('poison', 'steel') item=None ability=None nature=None moves=[752] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=oran-berry ability=None nature=None moves=[33] mega=None
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=93 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=84 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=84 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=77 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=77 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=69 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=69 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=62 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=62 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=54 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=54 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=46 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=46 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=38 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=38 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=30 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=30 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=22 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=22 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=14 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' recoil=True defender_hp=90 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (90,)) statuses=((None,), (None,))
 ## focus psychic-noise 0
 side=0 P65 Lv50 ('bug', 'ground') item=None ability=None nature=None moves=[917] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=leftovers ability=None nature=None moves=[33] mega=None

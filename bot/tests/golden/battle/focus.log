@@ -14944,6 +14944,134 @@ turn 19 🔴 P25 › 10만볼트 → P94 60% 효과 별로
 turn 19 🔴 P25 🪢조이기 0%
 turn 19 💥 P25 쓰러짐
 ## focus 270
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=91 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=91 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=82 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=82 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=73 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=73 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=65 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=65 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=57 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=57 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=49 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=49 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=40 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=40 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=31 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=31 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=23 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=23 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=14 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=14 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=6 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' recoil=True defender_hp=88 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (88,)) statuses=((None,), (None,))
+header 🏆 B 승 · 1:1 · 11턴
+column '🔵 *A*\nP25 💥'
+column '🔴 *B*\nP143 @오랭열매 ▰▰▰▰▰▰▰▰▰▱ 88%'
+card title='🏆 B 승' detail='1:1 · 11턴' highlights=() sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png', 'P143')
+card log Matchup(left=Portrait(form_id=25, shiny=False, name='P25'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 1
+card log None = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+card log None = turn 8
+card log None = turn 9
+card log None = turn 10
+card log None = turn 11
+turn 1 🔴 P143 › 몸통박치기 → P25 91% 효과 별로
+turn 1 🔵 P25 › 다과회 🍵모두 나무열매를 먹었다
+turn 1 🔴 P143 @오랭열매 100%
+turn 2 🔴 P143 › 몸통박치기 → P25 82% 효과 별로
+turn 2 🔵 P25 › 다과회 → 실패
+turn 3 🔴 P143 › 몸통박치기 → P25 73% 효과 별로
+turn 3 🔵 P25 › 다과회 → 실패
+turn 4 🔴 P143 › 몸통박치기 → P25 65% 효과 별로
+turn 4 🔵 P25 › 다과회 → 실패
+turn 5 🔴 P143 › 몸통박치기 → P25 57% 효과 별로
+turn 5 🔵 P25 › 다과회 → 실패
+turn 6 🔴 P143 › 몸통박치기 → P25 49% 효과 별로
+turn 6 🔵 P25 › 다과회 → 실패
+turn 7 🔴 P143 › 몸통박치기 → P25 40% 효과 별로
+turn 7 🔵 P25 › 다과회 → 실패
+turn 8 🔴 P143 › 몸통박치기 → P25 31% 효과 별로
+turn 8 🔵 P25 › 다과회 → 실패
+turn 9 🔴 P143 › 몸통박치기 → P25 23% 효과 별로
+turn 9 🔵 P25 › 다과회 → 실패
+turn 10 🔴 P143 › 몸통박치기 → P25 14% 효과 별로
+turn 10 🔵 P25 › 다과회 → 실패
+turn 11 🔴 P143 › 몸통박치기 → P25 6% 효과 별로
+turn 11 🔵 P25 › 발버둥 → P143 88% 반동
+turn 11 💥 P25 쓰러짐
+## focus 271
+Action turn=1 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P25' defender='P143' move='다과회' attacker_hp=93 effect='teatime' move_id=752
+ItemHeal turn=1 side=1 pokemon='P143' item='oran-berry' hp=100
+Action turn=2 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=86 move_id=33
+Action turn=2 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=86 move_id=752
+Action turn=3 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=79 move_id=33
+Action turn=3 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=79 move_id=752
+Action turn=4 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 critical=True defender_hp=68 move_id=33
+Action turn=4 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=68 move_id=752
+Action turn=5 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=62 move_id=33
+Action turn=5 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=62 move_id=752
+Action turn=6 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=56 move_id=33
+Action turn=6 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=56 move_id=752
+Action turn=7 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=49 move_id=33
+Action turn=7 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=49 move_id=752
+Action turn=8 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 critical=True defender_hp=39 move_id=33
+Action turn=8 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=39 move_id=752
+Action turn=9 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=33 move_id=33
+Action turn=9 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=33 move_id=752
+Action turn=10 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=26 move_id=33
+Action turn=10 side=0 attacker='P25' defender='P143' move='다과회' failed=True attacker_hp=26 move_id=752
+Action turn=11 side=1 attacker='P143' defender='P25' move='몸통박치기' multiplier=0.5 defender_hp=19 move_id=33
+Action turn=11 side=0 attacker='P25' defender='P143' move='발버둥' recoil=True defender_hp=89 attacker_fainted=True attacker_hp=0 move_id=165
+result winner=1 turns=11 remaining=((0,), (89,)) statuses=((None,), (None,))
+header 🏆 B 승 · 1:1 · 11턴
+column '🔵 *A*\nP25 💥'
+column '🔴 *B*\nP143 @오랭열매 ▰▰▰▰▰▰▰▰▰▱ 89%'
+card title='🏆 B 승' detail='1:1 · 11턴' highlights=() sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png', 'P143')
+card log Matchup(left=Portrait(form_id=25, shiny=False, name='P25'), right=Portrait(form_id=143, shiny=False, name='P143')) = turn 1
+card log None = turn 2
+card log None = turn 3
+card log None = turn 4
+card log None = turn 5
+card log None = turn 6
+card log None = turn 7
+card log None = turn 8
+card log None = turn 9
+card log None = turn 10
+card log None = turn 11
+turn 1 🔴 P143 › 몸통박치기 → P25 93% 효과 별로
+turn 1 🔵 P25 › 다과회 🍵모두 나무열매를 먹었다
+turn 1 🔴 P143 @오랭열매 100%
+turn 2 🔴 P143 › 몸통박치기 → P25 86% 효과 별로
+turn 2 🔵 P25 › 다과회 → 실패
+turn 3 🔴 P143 › 몸통박치기 → P25 79% 효과 별로
+turn 3 🔵 P25 › 다과회 → 실패
+turn 4 🔴 P143 › 몸통박치기 → P25 68% 급소 효과 별로
+turn 4 🔵 P25 › 다과회 → 실패
+turn 5 🔴 P143 › 몸통박치기 → P25 62% 효과 별로
+turn 5 🔵 P25 › 다과회 → 실패
+turn 6 🔴 P143 › 몸통박치기 → P25 56% 효과 별로
+turn 6 🔵 P25 › 다과회 → 실패
+turn 7 🔴 P143 › 몸통박치기 → P25 49% 효과 별로
+turn 7 🔵 P25 › 다과회 → 실패
+turn 8 🔴 P143 › 몸통박치기 → P25 39% 급소 효과 별로
+turn 8 🔵 P25 › 다과회 → 실패
+turn 9 🔴 P143 › 몸통박치기 → P25 33% 효과 별로
+turn 9 🔵 P25 › 다과회 → 실패
+turn 10 🔴 P143 › 몸통박치기 → P25 26% 효과 별로
+turn 10 🔵 P25 › 다과회 → 실패
+turn 11 🔴 P143 › 몸통박치기 → P25 19% 효과 별로
+turn 11 🔵 P25 › 발버둥 → P143 89% 반동
+turn 11 💥 P25 쓰러짐
+## focus 272
 Action turn=1 side=1 attacker='P143' defender='P65' move='몸통박치기' defender_hp=87 move_id=33
 Action turn=1 side=0 attacker='P65' defender='P143' move='사이코노이즈' changes=(Change(side=1, pokemon='P143', kind='heal-block', stages=0),) defender_hp=81 attacker_hp=87 move_id=917
 ItemHeal turn=1 side=1 pokemon='P143' item='leftovers' hp=87
@@ -15016,7 +15144,7 @@ turn 8 🔵 P65 › 사이코노이즈 → P143 4%
 turn 8 🔴 P143 @먹다남은음식 10%
 turn 8 🔴 P143 🚫회복봉인 끝
 turn 9 🔴 P143 › 몸통박치기 → P65 💥
-## focus 271
+## focus 273
 Action turn=1 side=1 attacker='P143' defender='P65' move='몸통박치기' defender_hp=90 move_id=33
 Action turn=1 side=0 attacker='P65' defender='P143' move='사이코노이즈' changes=(Change(side=1, pokemon='P143', kind='heal-block', stages=0),) defender_hp=84 attacker_hp=90 move_id=917
 ItemHeal turn=1 side=1 pokemon='P143' item='leftovers' hp=90
@@ -15091,7 +15219,7 @@ turn 8 🔴 P143 @먹다남은음식 15%
 turn 8 🔴 P143 🚫회복봉인 끝
 turn 9 🔴 P143 › 몸통박치기 → P65 7%
 turn 9 🔵 P65 › 사이코노이즈 → P143 💥
-## focus 272
+## focus 274
 Action turn=1 side=0 attacker='P10117' defender='P143' move='물수리검' multiplier=0.5 critical=True defender_hp=93 hits=3 move_id=594
 Action turn=1 side=1 attacker='P143' defender='P10117' move='맹독' missed=True attacker_hp=93 move_id=92
 Action turn=2 side=0 attacker='P10117' defender='P143' move='물수리검' multiplier=0.5 defender_hp=87 hits=3 move_id=594
@@ -15207,7 +15335,7 @@ turn 13 🔵 P10187 › 오라휠 → P76 36% 효과 별로 자신 스피드↑
 turn 13 🔴 P76 › 지진 → P10187 60% 효과 별로
 turn 13 🔵 P10187은(는) 배고픈모양이 되었다!
 turn 14 🔵 P10187 › 오라휠 → P76 💥 효과 굉장 자신 스피드↑
-## focus 273
+## focus 275
 Action turn=1 side=0 attacker='P10117' defender='P143' move='물수리검' multiplier=0.5 defender_hp=94 hits=3 move_id=594
 Action turn=1 side=1 attacker='P143' defender='P10117' move='맹독' changes=(Change(side=0, pokemon='P10117', kind='toxic', stages=0),) attacker_hp=94 effect='inflict' move_id=92
 StatusDamage turn=1 side=0 pokemon='P10117' hp=94 fainted=False kind='toxic'
@@ -15340,7 +15468,7 @@ turn 14 🔴 P76 › 지진 → P10187 30% 효과 별로
 turn 14 🔵 P10187 ☠️ 5%
 turn 14 🔵 P10187은(는) 배고픈모양이 되었다!
 turn 15 🔵 P10187 › 오라휠 → P76 💥 효과 굉장 자신 스피드↑
-## focus 274
+## focus 276
 AbilityTrigger side=1 pokemon='P382' ability='primordial-sea' weather='rain'
 Action turn=1 side=1 attacker='P382' defender='P6' move='몸통박치기' defender_hp=85 move_id=33
 Action turn=1 side=0 attacker='P6' defender='P382' move='불꽃세례' weather='rain' failed=True attacker_hp=85 move_id=52
@@ -15381,7 +15509,7 @@ turn 5 🔵 P6 › 불꽃세례 → 실패 (☔)
 turn 6 🔴 P382 › 몸통박치기 → P6 12%
 turn 6 🔵 P6 › 불꽃세례 → 실패 (☔)
 turn 7 🔴 P382 › 몸통박치기 → P6 💥
-## focus 275
+## focus 277
 AbilityTrigger side=1 pokemon='P382' ability='primordial-sea' weather='rain'
 Action turn=1 side=0 attacker='P6' defender='P382' move='불꽃세례' weather='rain' failed=True move_id=52
 Action turn=1 side=1 attacker='P382' defender='P6' move='몸통박치기' defender_hp=86 move_id=33
@@ -15419,7 +15547,7 @@ turn 5 🔵 P6 › 불꽃세례 → 실패 (☔)
 turn 5 🔴 P382 › 몸통박치기 → P6 14%
 turn 6 🔵 P6 › 불꽃세례 → 실패 (☔)
 turn 6 🔴 P382 › 몸통박치기 → P6 💥
-## focus 276
+## focus 278
 Action turn=1 side=1 attacker='P36' defender='P149' move='몸통박치기' defender_hp=70 move_id=33
 Action turn=1 side=0 attacker='P149' defender='P36' move='드래곤테일' defender_hp=76 attacker_hp=70 move_id=525
 AbilityAct turn=1 side=1 pokemon='P36' ability='suction-cups' effect='anchored'
@@ -15447,7 +15575,7 @@ turn 3 🔴 P36 › 몸통박치기 → P149 13%
 turn 3 🔵 P149 › 드래곤테일 → P36 55%
 turn 3 🔴 P36 [흡반] 교체되지 않는다
 turn 4 🔴 P36 › 몸통박치기 → P149 💥
-## focus 277
+## focus 279
 Action turn=1 side=1 attacker='P36' defender='P149' move='몸통박치기' defender_hp=75 move_id=33
 Action turn=1 side=0 attacker='P149' defender='P36' move='드래곤테일' defender_hp=79 attacker_hp=75 move_id=525
 AbilityAct turn=1 side=1 pokemon='P36' ability='suction-cups' effect='anchored'
