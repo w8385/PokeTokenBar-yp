@@ -37,7 +37,7 @@ Fields from PokéAPI, rewritten on regeneration: `names` (app languages PokéAPI
 moves `slug`, `type`, `class`, `power`, `accuracy`, `priority`, `pp` and `meta`.
 
 The move flags in `SHOWDOWN_FLAGS` (`contact`, `protect`, `reflectable`, `snatch`, `bypasssub`, `powder`, the caller
-flags and others) come from Pokémon Showdown's `data/moves.ts` (`flags`), because PokéAPI has none:
+flags, `charge`, `futuremove`, `noparentalbond` and others) come from Pokémon Showdown's `data/moves.ts` (`flags`), because PokéAPI has none:
 `bot/tools/generate_battle_data.py --showdown-flags <moves.ts>` sets them from the commit in `SHOWDOWN_COMMIT` and
 keeps the other flags.
 Showdown is MIT-licensed; its license is in `LICENSE-showdown`.
