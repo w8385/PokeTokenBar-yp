@@ -301,10 +301,10 @@ Action turn=78 side=0 attacker='P790' defender='P493' move='덩굴방망이' def
 VolatileTick turn=78 side=0 pokemon='P790' kind='leech-seed' hp=44
 VolatileTick turn=78 side=1 pokemon='P493' kind='leech-seed-heal' hp=90
 Action turn=79 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=12 attacker_hp=90 move_id=729
-Action turn=79 side=0 attacker='P790' defender='P493' move='덩굴방망이' defender_hp=72 attacker_hp=12 move_id=904
+Action turn=79 side=0 attacker='P790' defender='P493' move='덩굴방망이' critical=True defender_hp=63 attacker_hp=12 move_id=904
 VolatileTick turn=79 side=0 pokemon='P790' kind='leech-seed' hp=0 fainted=True
-VolatileTick turn=79 side=1 pokemon='P493' kind='leech-seed-heal' hp=84
-result winner=1 turns=79 remaining=((0, 0, 0, 0, 0), (0, 0, 0, 0, 84, None)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
+VolatileTick turn=79 side=1 pokemon='P493' kind='leech-seed-heal' hp=75
+result winner=1 turns=79 remaining=((0, 0, 0, 0, 0), (0, 0, 0, 0, 75, None)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
 ## pvp 43
 side=0 P530 Lv50 ('ground', 'ice') item=excadrite ability=chlorophyll nature=brave moves=[90, 91, 431, 911] mega=('mega', 10287, 'color-change')
 side=0 P282 Lv44 ('rock',) item=expert-belt ability=competitive nature=timid moves=[100, 101, 414, 514] mega=None

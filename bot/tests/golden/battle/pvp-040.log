@@ -423,13 +423,13 @@ Action turn=78 side=0 attacker='P790' defender='P493' move='덩굴방망이' def
 VolatileTick turn=78 side=0 pokemon='P790' kind='leech-seed' hp=44
 VolatileTick turn=78 side=1 pokemon='P493' kind='leech-seed-heal' hp=90
 Action turn=79 side=1 attacker='P493' defender='P790' move='파찌파찌액셀' defender_hp=12 attacker_hp=90 move_id=729
-Action turn=79 side=0 attacker='P790' defender='P493' move='덩굴방망이' defender_hp=72 attacker_hp=12 move_id=904
+Action turn=79 side=0 attacker='P790' defender='P493' move='덩굴방망이' critical=True defender_hp=63 attacker_hp=12 move_id=904
 VolatileTick turn=79 side=0 pokemon='P790' kind='leech-seed' hp=0 fainted=True
-VolatileTick turn=79 side=1 pokemon='P493' kind='leech-seed-heal' hp=84
-result winner=1 turns=79 remaining=((0, 0, 0, 0, 0), (0, 0, 0, 0, 84, None)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
+VolatileTick turn=79 side=1 pokemon='P493' kind='leech-seed-heal' hp=75
+result winner=1 turns=79 remaining=((0, 0, 0, 0, 0), (0, 0, 0, 0, 75, None)) statuses=((None, None, None, None, None), (None, None, None, None, None, None))
 header 🏆 B 승 · 5:6 · 79턴
 column '🔵 *A*\nP787 Lv47 💥\nP969 @아쿠아카세트 💥\nP409 @용의플레이트 💥\nP482 @용의이빨 💥\nP790 @드래곤주얼 💥'
-column '🔴 *B*\nP558 @공포플레이트 💥\nP678 @대지플레이트 💥\nP79 @전기주얼 💥\nP351 Lv42 @일렉트릭메모리 💥\nP493 @정령플레이트 ▰▰▰▰▰▰▰▰▱▱ 84%\nP183 @의문열매 대기'
+column '🔴 *B*\nP558 @공포플레이트 💥\nP678 @대지플레이트 💥\nP79 @전기주얼 💥\nP351 Lv42 @일렉트릭메모리 💥\nP493 @정령플레이트 ▰▰▰▰▰▰▰▰▱▱ 75%\nP183 @의문열매 대기'
 card title='🏆 B 승' detail='5:6 · 79턴' highlights=('💥 결정타 P790 🌱씨뿌리기',) sprite=('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/493.png', 'P493')
 card log Matchup(left=Portrait(form_id=787, shiny=False, name='P787'), right=Portrait(form_id=558, shiny=False, name='P558')) = turn 1
 card log None = turn 2
@@ -641,10 +641,10 @@ turn 78 🔵 P790 › 덩굴방망이 → P493 78%
 turn 78 🔵 P790 🌱씨뿌리기 44%
 turn 78 🔴 P493 🌱씨뿌리기 흡수 90%
 turn 79 🔴 P493 › 파찌파찌액셀 → P790 12%
-turn 79 🔵 P790 › 덩굴방망이 → P493 72%
+turn 79 🔵 P790 › 덩굴방망이 → P493 63% 급소
 turn 79 🔵 P790 🌱씨뿌리기 0%
 turn 79 💥 P790 쓰러짐
-turn 79 🔴 P493 🌱씨뿌리기 흡수 84%
+turn 79 🔴 P493 🌱씨뿌리기 흡수 75%
 ## pvp-040 3
 MegaEvolution turn=1 side=0 pokemon='P530' ability='변색' form_id=10287
 Action turn=1 side=1 attacker='P756' defender='P530' move='버섯포자' changes=(Change(side=0, pokemon='P530', kind='sleep', stages=0),) effect='inflict' move_id=147

@@ -233,7 +233,7 @@ SendOut turn=11 side=1 pokemon='P222' member=2
 Action turn=12 side=0 attacker='P359' defender='P222' move='덩굴방망이' defender_hp=4 attacker_hp=81 move_id=904
 Action turn=12 side=1 attacker='P222' defender='P359' move='섀도애로우즈스트라이크' defender_hp=60 attacker_hp=4 move_id=695
 AbilityAct turn=12 side=1 pokemon='P222' ability='moody' changes=(Change(side=1, pokemon='P222', kind='special_defense', stages=2), Change(side=1, pokemon='P222', kind='speed', stages=-1))
-Action turn=13 side=0 attacker='P359' defender='P222' move='덩굴방망이' defender_hp=0 knockout=True attacker_hp=60 move_id=904
+Action turn=13 side=0 attacker='P359' defender='P222' move='덩굴방망이' critical=True defender_hp=0 knockout=True attacker_hp=60 move_id=904
 result winner=0 turns=13 remaining=((0, 0, 60), (0, 0, 0)) statuses=((None, 'paralysis', None), (None, None, None))
 header 🏆 A 승 · 3:3 · 13턴
 column '🔵 *A*\nP496 Lv40 @불꽃주얼 💥\nP359(메가) 💥\nP359(메가) ▰▰▰▰▰▰▱▱▱▱ 60%'
@@ -280,7 +280,7 @@ turn 11 ↪ 🔴 P222 등장
 turn 12 🔵 P359 › 덩굴방망이 → P222 4%
 turn 12 🔴 P222 › 섀도애로우즈스트라이크 → P359 60%
 turn 12 🔴 P222 [변덕쟁이] 특방↑↑ 스피드↓
-turn 13 🔵 P359 › 덩굴방망이 → P222 💥
+turn 13 🔵 P359 › 덩굴방망이 → P222 💥 급소
 ## pvp-080 3
 Action turn=1 side=0 attacker='P298' defender='P1' move='끈적끈적네트' effect='sticky-web' move_id=564
 Action turn=1 side=1 attacker='P1' defender='P298' move='뼈다귀치기' multiplier=2.0 defender_hp=56 move_id=125

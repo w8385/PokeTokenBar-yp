@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from ypoke import abilities, foe_items, foe_moves, gyms, items, tera_forms
+from ypoke import abilities, foe_items, foe_moves, gyms, items, moves, tera_forms
 from ypoke.battle import (
     AbilityTrigger, BaseStats, BattleResult, Carry, Combatant, FormShift, MegaEvolution, Move, StatusDamage,
     WeatherEnd, _act, _Fighter, _unrolled_damage, _Weather, simulate,
@@ -12,6 +12,7 @@ from ypoke.combatants import combatant
 from ypoke.foe_moves import FoeMove
 from ypoke.move_effects import DRAGON_ASCENT, IVY_CUDGEL, JUDGMENT, PUNCH_MOVES
 from ypoke.narration import battle_turns
+from ypoke.pokeapi import PokeAPIService
 
 IVS = BaseStats(15, 15, 15, 15, 15, 15)
 TACKLE = Move("몸통박치기", "normal", 40, physical=True, accuracy=100)
@@ -109,6 +110,19 @@ def test_ivy_cudgel_takes_the_type_of_ogerpons_mask_form():
     assert [move.type for move in build(1017, "hearthflame-mask", moves=[IVY_CUDGEL, 33]).moves] == ["fire", "normal"]
     assert build(1017, "teal-mask", moves=[IVY_CUDGEL]).moves[0].type == "grass"
     assert build(1017, moves=[IVY_CUDGEL]).moves[0].type == "grass"
+
+
+def test_ivy_cudgel_as_the_bot_serves_it_has_a_raised_critical_hit_stage():
+    served = PokeAPIService(EmptyStore()).move(IVY_CUDGEL)
+    assert served["crit_rate"] == 1 and moves._move(served).crit_stage == 1
+
+
+class EmptyStore:
+    def cached(self, key):
+        return None
+
+    def cache(self, key, data):
+        raise AssertionError(f"{key} was fetched from PokéAPI")
 
 
 def test_an_origin_item_gives_its_own_species_the_origin_forme_with_an_implemented_ability():
