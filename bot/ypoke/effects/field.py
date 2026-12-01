@@ -8,8 +8,10 @@ from dataclasses import replace
 from ypoke import abilities, battle, items
 from ypoke import field_states as fs
 from ypoke.effects import Handler, hooks, register, stats
+from ypoke.effects.after_hit import LIFTING_STATES
 from ypoke.effects.item_moves import burdens
 from ypoke.effects.moves import StatusMove
+from ypoke.effects.protection import aimed, attacking
 from ypoke.type_chart import effectiveness
 
 
@@ -53,8 +55,8 @@ class PsychicTerrain(Terrain):
         return _terrain_boost(move, user, "psychic")
 
     def stops_move(self, name, move, priority, target):
-        attacking = move.effect not in battle.STATUS_EFFECTS and not move.weather
-        return self.key if attacking and priority > 0 and battle._grounded(target) else None
+        aimed_here = attacking(move) or aimed(move)
+        return self.key if aimed_here and priority > 0 and battle._grounded(target) else None
 
 
 @register("moves", "misty-terrain")
@@ -178,7 +180,7 @@ class Gravity(StatusMove):
         if arena.gravity:
             return "", ()
         arena.gravity = fs.GRAVITY_TURNS
-        return self.key, ()
+        return self.key, tuple(filter(None, (_pulled_down(fighter) for fighter in (user, foe))))
 
     def grounds(self, name):
         return True
@@ -344,7 +346,8 @@ class CourtChange(StatusMove):
 
 @register("moves", "tidy-up")
 class TidyUp(StatusMove):
-    """Picked to clear the hazards on its side, or once per entry above half HP like Swords Dance."""
+    """Clears both sides' hazards and both Pokémon's Substitutes, then raises Attack and Speed. Picked to clear the
+    hazards on its side, or once per entry above half HP like Swords Dance."""
 
     def wanted(self, move, team, foes, side, arena, weather):
         user = team.active
@@ -353,7 +356,8 @@ class TidyUp(StatusMove):
 
     def _apply(self, move, user, foe, side, turn, arena, rng):
         user.danced = True
-        gone = [*_cleared(arena, side, fs.HAZARDS, move.name, "hazards"),
+        gone = [*filter(_doll_gone, (user, foe)),
+                *_cleared(arena, side, fs.HAZARDS, move.name, "hazards"),
                 *_cleared(arena, 1 - side, fs.HAZARDS, move.name, "hazards")]
         changes = stats.shift_all(user, side, (("attack", 1), ("speed", 1)))
         return (self.key if gone or changes else ""), changes
@@ -377,15 +381,13 @@ class RapidSpin(Handler):
 
 @register("moves", "mortal-spin")
 class MortalSpin(RapidSpin):
-    """Its poison is not in PokéAPI's data, so it lands here, after the hit."""
+    """Its poison is not in PokéAPI's data, so it lands here as an added effect."""
 
-    def after_hit(self, move, user, target, hit):
-        if not hit.reached:
-            return None
-        self.after_sub_damage(move, user, target, hit)
-        if (target.hp == 0 or not battle._open_to("poison", target, not battle._infiltrates(user), user)
+    def secondary(self, move, user, target, side, rng):
+        if (battle._chance_scale(move, user, target) == 0
+                or not battle._open_to("poison", target, not battle._infiltrates(user), user)
                 or battle._blocks_ailment(target, "poison")):
-            return None
+            return ()
         return (battle._inflict("poison", target, target.side, None, user),)
 
 
@@ -464,10 +466,10 @@ class HazardOnHit(FieldMove):
 
 @register("moves", "screen-breaker")
 class ScreenBreaker(FieldMove):
-    """Breaks the screens even when it then misses, but not on a target its type cannot touch."""
+    """Breaks the screens once past Protect and Fly, even when it then misses or the target's type cannot touch."""
 
     def before_hit(self, move, user, target):
-        if target.arena is not None and effectiveness(move.type, target.combatant.types) > 0:
+        if target.arena is not None:
             _cleared(target.arena, target.side, fs.SCREENS, move.name, "sides")
 
 
@@ -591,6 +593,24 @@ def _spun_free(user, move):
         user.arena.log.append(battle.VolatileEnd(user.arena.turn, user.side, user.combatant.name, "leech-seed"))
     if user.arena is not None:
         _cleared(user.arena, user.side, fs.HAZARDS, move.name, "hazards")
+
+
+def _pulled_down(fighter):
+    """Gravity ends a Magnet Rise or Telekinesis and brings a Pokémon flying up (Fly, Bounce) down, its move lost."""
+    hiding = fighter.volatiles.get("semi-invulnerable")
+    flying = hiding is not None and stats.arg(hiding, "where") == "flying"
+    lifted = [state for state in (*LIFTING_STATES, *("semi-invulnerable",) * flying)
+              if fighter.volatiles.pop(state, None) is not None]
+    return battle.Change(fighter.side, fighter.combatant.name, "grounded") if lifted else None
+
+
+def _doll_gone(fighter):
+    if fighter.volatiles.pop("substitute", None) is None:
+        return False
+    if fighter.arena is not None:
+        fighter.arena.log.append(battle.VolatileEnd(fighter.arena.turn, fighter.side, fighter.combatant.name,
+                                                    "substitute"))
+    return True
 
 
 def _cleared(arena, side, keys, by, where):

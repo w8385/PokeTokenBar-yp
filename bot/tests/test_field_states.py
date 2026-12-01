@@ -231,7 +231,7 @@ def test_aurora_veil_fails_outside_hail_and_snow():
     assert arena.sides[0] == {"aurora-veil": 5}
 
 
-def test_brick_break_breaks_the_screens_before_the_hit_but_not_on_a_ghost():
+def test_brick_break_breaks_the_screens_before_the_hit_even_on_a_ghost():
     arena = _Arena(sides=[{}, {"reflect": 5, "light-screen": 5, "tailwind": 3}])
     user, target = put(mon("격투", ("fighting",)), arena), put(wall("과녁"), arena, 1)
     plain = battle._unrolled_damage(user, target, BRICK_BREAK, 2.0, None)
@@ -240,9 +240,9 @@ def test_brick_break_breaks_the_screens_before_the_hit_but_not_on_a_ghost():
     assert [event.kind for event in arena.log] == ["reflect", "light-screen"]
     assert target.max_hp - target.hp >= int(plain * 0.85) and not action.failed
     ghost_arena = _Arena(sides=[{}, {"reflect": 5}])
-    resolve(put(mon("격투", ("fighting",)), ghost_arena), put(wall("유령", ("ghost",)), ghost_arena, 1), BRICK_BREAK,
-            ghost_arena)
-    assert ghost_arena.sides[1] == {"reflect": 5}
+    ghost = resolve(put(mon("격투", ("fighting",)), ghost_arena), put(wall("유령", ("ghost",)), ghost_arena, 1),
+                    BRICK_BREAK, ghost_arena)
+    assert ghost_arena.sides[1] == {} and ghost.multiplier == 0
 
 
 @pytest.mark.parametrize(("layers", "eighths"), [(1, 3), (2, 4), (3, 6)])
