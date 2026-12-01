@@ -13,6 +13,7 @@ from ypoke.move_effects import POWDER_MOVES
 from ypoke.type_chart import TYPE_NAMES_KO, effectiveness
 
 ADDED_TYPE = "added-type"
+SUPPRESSED = "suppressed-ability"
 SILVALLY = 773
 # Showdown's setType leaves these species' types alone.
 TYPE_LOCKED = frozenset({tera_forms.ARCEUS, SILVALLY})
@@ -106,8 +107,11 @@ def swap_abilities(source, target) -> None:
 
 
 def take_ability(fighter, ability: str | None, foe) -> None:
-    """Showdown's setAbility: the fighter's ability becomes `ability`, which starts at once."""
+    """Showdown's setAbility: the fighter's ability becomes `ability`, which starts at once. One taken away (None,
+    Gastro Acid and Core Enforcer) stays in `SUPPRESSED` for Trace to copy."""
     lost = fighter.combatant.ability
+    if ability is None:
+        fighter.memory[SUPPRESSED] = lost
     if lost != ability:
         reshape(fighter, ability=None)
         restart_after_gas(fighter, lost, foe)

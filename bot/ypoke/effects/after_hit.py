@@ -5,7 +5,7 @@ moves' (`fighter.volatiles[key]` holds the turns left). `user`, `target` and `fi
 from ypoke import battle, items, move_power
 from ypoke.effects import Handler, hooks, register
 from ypoke.effects.ability_damage import sheer_forced
-from ypoke.effects.changers import CANT_SUPPRESS, reshape, restart_after_gas, shielded
+from ypoke.effects.changers import CANT_SUPPRESS, reshape, shielded, take_ability
 from ypoke.effects.item_moves import hold, received, yields
 from ypoke.effects.secondary import afflict
 from ypoke.effects.stats import arg, shift
@@ -275,9 +275,7 @@ class CoreEnforcer(Handler):
     def secondary(self, move, user, target, side, rng):
         if not target.acted or target.ability is None or target.ability in CANT_SUPPRESS or shielded(target):
             return ()
-        lost = target.combatant.ability
-        reshape(target, ability=None)
-        restart_after_gas(target, lost, user)
+        take_ability(target, None, user)
         return (battle.Change(1 - side, target.combatant.name, "ability-lost"),)
 
 
