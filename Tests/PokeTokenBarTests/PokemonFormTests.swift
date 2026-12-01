@@ -81,7 +81,7 @@ final class PokemonFormTests: XCTestCase {
             XCTAssertEqual(entries.first?.formID, speciesID, "#\(speciesID) default is the species' own form")
             XCTAssertTrue(entries.dropFirst().allSatisfy { $0.formID > 10000 }, "#\(speciesID)")
         }
-        XCTAssertEqual(PokemonForm.forms(speciesID: 493).count, 18)
+        XCTAssertEqual(PokemonForm.entries(speciesID: 493).count, 18)
         XCTAssertEqual(PokemonForm.forms(speciesID: 492), [land, sky])
         XCTAssertFalse(PokemonForm.hasForms(speciesID: 414), "Mothim's cloaks share one sprite")
         XCTAssertFalse(PokemonForm.hasForms(speciesID: 172), "Spiky-eared Pichu has no Gen V animation")
@@ -91,11 +91,11 @@ final class PokemonFormTests: XCTestCase {
     func testLinesCarryFormsFromTheirBaseEvenWhenTheBaseLooksTheSame() {
         XCTAssertEqual(PokemonForm.formSpecies(baseID: 412), [412, 413])
         XCTAssertEqual(PokemonForm.lineForms(baseID: 412), [plant, sandy, PokemonForm("trash")])
-        XCTAssertEqual(PokemonForm.formSpecies(baseID: 420), [421])
-        XCTAssertEqual(PokemonForm.lineForms(baseID: 420), [PokemonForm("overcast"), PokemonForm("sunshine")])
-        XCTAssertEqual(PokemonForm.lineForms(baseID: 554), [PokemonForm("standard"), PokemonForm("zen")])
+        XCTAssertEqual(PokemonForm.formSpecies(baseID: 422), [422, 423])
+        XCTAssertEqual(PokemonForm.lineForms(baseID: 585), ["spring", "summer", "autumn", "winter"].map { PokemonForm($0) })
+        XCTAssertEqual(PokemonForm.lineForms(baseID: 554), [], "Zen Mode is a battle forme")
         XCTAssertEqual(PokemonForm.lineForms(baseID: 1), [])
-        XCTAssertEqual(PokemonForm.resolved(baseID: 420, form: nil), PokemonForm("overcast"))
+        XCTAssertEqual(PokemonForm.resolved(baseID: 422, form: nil), PokemonForm("west"))
         XCTAssertNil(PokemonForm.resolved(speciesID: 420, form: PokemonForm("sunshine")), "Cherubi has one look")
     }
 
@@ -318,7 +318,7 @@ final class PokemonFormTests: XCTestCase {
 
     func testUnnamedUsualLooksUseLocalizedNormalForm() {
         let names = PokemonNameDisplayStore()
-        for id in [351, 479, 646, 649] {
+        for id in [479, 646] {
             XCTAssertEqual(PokemonForm.label(speciesID: id, form: nil, language: .fr, names: names), "Forme Normale")
         }
         XCTAssertEqual(PokemonForm.label(speciesID: 479, form: PokemonForm("normal"), language: .de, names: names),

@@ -1376,7 +1376,7 @@ struct CompanionState: Codable, Sendable {
         // active 손상(빈 pathIDs 등) → 알로 폴백하되 도감·인벤토리는 보존.
         active             = c.lenientOptional(MonState.self, forKey: .active)
         representativeSpeciesID = c.lenientOptional(Int.self, forKey: .representativeSpeciesID)
-        representativeForm = PokemonForm.resolved(speciesID: representativeSpeciesID ?? 0,
+        representativeForm = PokemonForm.storedForm(speciesID: representativeSpeciesID ?? 0,
             form: PokemonForm.decoded(from: decoder, keys: "representativeForm", "representativeUnownForm"))
         friendEntryIDs     = c.lenient([String].self, forKey: .friendEntryIDs, default: [])
         raisedEntryID      = c.lenientOptional(String.self, forKey: .raisedEntryID)
@@ -1669,7 +1669,7 @@ struct CompanionState: Codable, Sendable {
             representativeForm = nil
             return
         }
-        representativeForm = PokemonForm.resolved(speciesID: selected, form: representativeForm)
+        representativeForm = PokemonForm.storedForm(speciesID: selected, form: representativeForm)
         if !ownsSpecies(selected, form: representativeForm) {
             representativeSpeciesID = nil
             representativeForm = nil
