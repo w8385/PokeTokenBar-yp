@@ -414,6 +414,8 @@ FOCUS_CASES = {
                    ((130, None, "intimidate", [45, 33]), (113, "eject-pack", None, [33]))),
     "emergency-exit": (((151, None, None, [34, 525]),),
                        ((768, None, "emergency-exit", [33]), (767, None, "wimp-out", [33]), (143, None, None, [33]))),
+    "fling": (((68, "iron-ball", None, [374, 33]), (57, "flame-orb", None, [374]), (151, "white-herb", None, [374])),
+              ((143, None, None, [45, 33]), (113, "leftovers", None, [33]))),
 }
 REPLAY_NAMES = [f"pvp-{start:03d}" for start in range(0, PVP_SCENARIOS, PVP_PER_FILE)] + ["focus"] + [
     f"gyms-{region.id}" for region in gyms.regions()]
@@ -682,7 +684,10 @@ def _event_line(event):
 
 class ReplayAPI(FakePokeAPI):
     def attacking_moves(self, pokemon_id, level, machine_ids=(), status=False):
-        return [move for move in _learnable() if status or move["id"] not in STATUS_MOVES]
+        """A focus case that names Fling knows it, as if a caller had picked it."""
+        fling = [{**_replay_moves()[move_effects.FLING], "level": 1, "source": "level"}] if (
+            move_effects.FLING in machine_ids) else []
+        return [move for move in _learnable() if status or move["id"] not in STATUS_MOVES] + fling
 
 
 def _replay_member(rng, slot, level=None):

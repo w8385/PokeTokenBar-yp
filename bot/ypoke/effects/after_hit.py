@@ -23,6 +23,7 @@ HEAL_BLOCK_TURNS = 2
 GRAV_APPLE_BOOST = 1.5
 LIFTING_STATES = ("magnet-rise", "telekinesis")
 STOLEN = "spectral-thief-stolen"
+SHOWDOWN_STATUSES = {"brn": "burn", "par": "paralysis", "psn": "poison", "tox": "toxic"}
 
 
 @register("moves", "steal-item")
@@ -57,6 +58,58 @@ class EatBerry(Handler):
         log(user).append(hooks.call("items", berry, "eaten", user, user.side, turn(user)))
         user.item = held
         return ()
+
+
+@register("moves", "fling")
+class Fling(Handler):
+    """Throws the user's held item (`items.FLING`): its power, and its status, flinch, berry or herb on the target.
+    The item is used up once the move is used, also into Protect. Fails with no item the user can throw."""
+
+    by_id = True
+
+    def fails(self, move, user, target):
+        return flung(user) is None
+
+    def base_power(self, move, power, scene):
+        item = flung(scene.user)
+        return power if item is None else items.FLING[item]["basePower"]
+
+    def secondary(self, move, user, target, side, rng):
+        item = flung(user)
+        thrown = items.FLING.get(item, {})
+        if hooks.has("items", item, "eaten"):
+            battle._append(log(user), _held_by(target, item, "eaten", target, 1 - side, turn(user)))
+        elif "effect" in thrown:
+            battle._append(log(user), _held_by(target, item, "on_update", target, 1 - side, turn(user)))
+        elif battle._chance_scale(move, user, target) == 0:
+            return ()
+        elif "status" in thrown:
+            change = afflict(SHOWDOWN_STATUSES[thrown["status"]], user, target, side, rng)
+            return () if change is None else (change,)
+        elif "volatileStatus" in thrown and not target.acted and not battle._blocks_ailment(target, "flinch"):
+            target.volatiles["flinch"] = True
+        return ()
+
+    def once_used(self, move, user):
+        item = flung(user)
+        if item is not None:
+            user.item = None
+            log(user).append(battle.ItemEffect(turn(user), user.side, user.combatant.name, item, "flung"))
+        return ()
+
+
+def flung(user) -> str | None:
+    item = hooks.held(user)
+    return item if item in items.FLING and move_power.holds_removable_item(user) else None
+
+
+def _held_by(fighter, item, hook, *args):
+    """The item's `hook` acting on `fighter` as if it held the item, which keeps its own."""
+    held = fighter.item
+    fighter.item = item
+    event = hooks.call("items", item, hook, *args)
+    fighter.item = held
+    return event
 
 
 @register("moves", "burn-berry")

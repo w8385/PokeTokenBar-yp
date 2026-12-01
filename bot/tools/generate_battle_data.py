@@ -18,6 +18,9 @@ one (`hasSheerForceBoost`). `bot/tests/test_showdown_events.py` reads it.
 `python3 tools/generate_battle_data.py --showdown-moves` writes `data/battle/showdown-moves.json`: the raw Showdown entry
 (functions as `"<fn>"`, without text and Z/Max data) of every move here, from the recorder's build in `tools/showdown`
 (`npm ci && npm run build-showdown` there first). `bot/tests/test_move_fidelity.py` reads it.
+
+`python3 tools/generate_battle_data.py --showdown-fling` writes `data/battle/showdown-fling.json` from the same build:
+Showdown's `fling` entry of every item here that has one, which `ypoke.items.FLING` reads.
 """
 
 import json
@@ -170,6 +173,9 @@ def main() -> None:
     if sys.argv[1] == "--showdown-moves":
         _write_showdown_moves()
         return
+    if sys.argv[1] == "--showdown-fling":
+        _write_showdown_fling()
+        return
     store = Store(sys.argv[1])
     for kind, build in (("items", _items), ("abilities", _abilities), ("moves", _moves)):
         old = battle_data.read(kind) if battle_data.path(kind).exists() else {}
@@ -236,11 +242,7 @@ def _write_events(showdown_data: Path) -> None:
 
 
 def _write_showdown_moves() -> None:
-    recorder = Path(__file__).with_name("showdown")
-    pinned = json.loads((recorder / "package.json").read_text())["dependencies"]["pokemon-showdown"].rsplit("/", 1)[1]
-    if pinned != SHOWDOWN_COMMIT:
-        sys.exit(f"tools/showdown/package.json pins {pinned}, not SHOWDOWN_COMMIT {SHOWDOWN_COMMIT}")
-    dump = subprocess.run(["node", str(recorder / "moves.mjs")], check=True, capture_output=True, text=True).stdout
+    dump = _showdown_dump("moves.mjs")
     by_num: dict[str, dict] = {}
     for showdown_id, body in json.loads(dump).items():
         if body.get("num", 0) > 0 and not body.get("isZ") and not body.get("isMax"):
@@ -251,6 +253,29 @@ def _write_showdown_moves() -> None:
     (battle_data.DATA_DIR / "showdown-moves.json").write_text(
         f'{{\n"commit": {json.dumps(SHOWDOWN_COMMIT)},\n"moves": {{\n' + ",\n".join(lines) + "\n}\n}\n")
     print(f"moves: {len(moves)} entries", file=sys.stderr)
+
+
+def _write_showdown_fling() -> None:
+    """Each item here that Showdown lets Fling throw, matched by its slug or English name without punctuation."""
+    showdown = json.loads(_showdown_dump("items.mjs"))
+    fling = {}
+    for slug, entry in battle_data.read("items").items():
+        ids = (slug.replace("-", ""), re.sub(r"[^a-z0-9]", "", entry["names"].get("en", "").lower()))
+        found = next((showdown[showdown_id] for showdown_id in ids if showdown_id in showdown), {})
+        if "fling" in found:
+            fling[slug] = found["fling"]
+    lines = [f"{json.dumps(slug)}: {json.dumps(body)}" for slug, body in fling.items()]
+    (battle_data.DATA_DIR / "showdown-fling.json").write_text(
+        f'{{\n"commit": {json.dumps(SHOWDOWN_COMMIT)},\n"items": {{\n' + ",\n".join(lines) + "\n}\n}\n")
+    print(f"fling: {len(fling)} items", file=sys.stderr)
+
+
+def _showdown_dump(script: str) -> str:
+    recorder = Path(__file__).with_name("showdown")
+    pinned = json.loads((recorder / "package.json").read_text())["dependencies"]["pokemon-showdown"].rsplit("/", 1)[1]
+    if pinned != SHOWDOWN_COMMIT:
+        sys.exit(f"tools/showdown/package.json pins {pinned}, not SHOWDOWN_COMMIT {SHOWDOWN_COMMIT}")
+    return subprocess.run(["node", str(recorder / script)], check=True, capture_output=True, text=True).stdout
 
 
 def _showdown_events(kind: str, source: str) -> dict:

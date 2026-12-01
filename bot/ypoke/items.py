@@ -35,6 +35,7 @@ CHARCOAL = "charcoal"
 STELLAR_CRYSTAL = "stellar-crystal"
 PUNCHING_GLOVE = "punching-glove"
 PROTECTIVE_PADS = "protective-pads"
+FLING = battle_data.table("showdown-fling")["items"]
 BERRY_KEYS = ("stat-berry", "starf-berry", "lansat-berry", "micle-berry", "custap-berry", "flavor-berry", "oran-berry",
               "leppa-berry", "cure-berry", "enigma-berry", "recoil-berry", "guard-berry")
 EFFECT_KEYS = frozenset({

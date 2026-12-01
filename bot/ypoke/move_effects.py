@@ -17,6 +17,7 @@ JUDGMENT = 449
 IVY_CUDGEL = 904
 DRAGON_ASCENT = 620
 FLOWER_TRICK = 870
+FLING = 374
 STATUS_EFFECTS = (
     "sleep-talk", "transform", "trick-room", "stealth-rock", "swords-dance", "yawn", "thunder-wave",
     "electric-terrain", "grassy-terrain", "psychic-terrain", "misty-terrain", "reflect", "light-screen", "aurora-veil",
@@ -51,7 +52,7 @@ ID_KEYS = frozenset({
     "always-crit", "never-miss", "rising-voltage", "expanding-force", "terrain-pulse", "grassy-glide",
     "misty-explosion", "psyblade", "steel-roller", "ice-spinner", "stone-axe", "ceaseless-edge", "screen-breaker",
     *("flinch", "random-ailment", "secret-power", "thaw"),
-    *("steal-item", "eat-berry", "burn-berry", "fell-stinger", "spectral-thief", "clear-smog", "smack-down",
+    *("steal-item", "eat-berry", "fling", "burn-berry", "fell-stinger", "spectral-thief", "clear-smog", "smack-down",
       "hits-airborne", "throat-chop", "salt-cure", "syrup-bomb", "psychic-noise", "sappy-seed", "eerie-spell",
       "core-enforcer", "if-raised", "loses-type", "wakes-target", "false-swipe", "plasma-fists", "grav-apple"),
     *("crash", "hp-cost", "hp-cost-on-hit"),
@@ -102,5 +103,6 @@ def wants_status_moves(move_ids) -> bool:
 
 
 def attacks(move_id: int, power: int | None, damage_class: str) -> bool:
-    """A damaging move the battle can use: one with power, or one whose effect sets its damage or power."""
-    return damage_class != "status" and bool(power or move_id in POWERLESS_ATTACKS)
+    """A damaging move a Pokémon may know: one with power, or one whose effect sets its damage or power. Fling only
+    comes from a caller (Metronome, Copycat)."""
+    return damage_class != "status" and bool(power or move_id in POWERLESS_ATTACKS) and move_id != FLING
