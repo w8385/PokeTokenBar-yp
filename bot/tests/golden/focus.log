@@ -3048,228 +3048,270 @@ Action turn=8 side=0 attacker='P18' defender='P54' move='지진' defender_hp=46 
 Action turn=8 side=1 attacker='P54' defender='P18' move='지진' defender_hp=59 attacker_hp=46 move_id=89
 Action turn=9 side=0 attacker='P18' defender='P54' move='지진' defender_hp=0 knockout=True attacker_hp=59 move_id=89
 result winner=0 turns=9 remaining=((0, 0, 59), (0, 0, 0)) statuses=((None, None, None), (None, None, None))
-## focus ceaseless-edge 0
-side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+## focus ceaseless-edge-samurott 0
+side=0 P503 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[845] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
-Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 move_id=845
+side=1 P6 Lv50 ('fighting',) item=None ability=None nature=None moves=[53] mega=None
+Action turn=1 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=92 move_id=33
+Action turn=1 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=95 attacker_hp=92 move_id=845
 FieldStart turn=1 side=1 kind='spikes'
-Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=90 attacker_hp=91 move_id=33
-Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=90 move_id=845
-FieldStart turn=2 side=1 kind='spikes'
-Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=81 attacker_hp=83 move_id=33
-Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=81 move_id=845
+Action turn=2 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=84 attacker_hp=95 move_id=33
+Action turn=2 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=95 attacker_hp=84 move_id=845
+Action turn=3 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=77 attacker_hp=95 move_id=33
+Action turn=3 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 attacker_hp=77 move_id=845
 FieldStart turn=3 side=1 kind='spikes'
-Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=73 attacker_hp=75 move_id=33
-Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=66 attacker_hp=73 move_id=845
-Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=63 attacker_hp=66 move_id=33
-Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=58 attacker_hp=63 move_id=845
-Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=55 attacker_hp=58 move_id=33
-Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=51 attacker_hp=55 move_id=845
-Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=47 attacker_hp=51 move_id=33
-Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=43 attacker_hp=47 move_id=845
-Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=39 attacker_hp=43 move_id=33
-Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=34 attacker_hp=39 move_id=845
-Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=29 attacker_hp=34 move_id=33
-Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=25 attacker_hp=29 move_id=845
-Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=20 attacker_hp=25 move_id=33
-Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=17 attacker_hp=20 move_id=845
-Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=11 attacker_hp=17 move_id=33
-Action turn=11 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=9 attacker_hp=11 move_id=845
-Action turn=11 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=2 attacker_hp=9 move_id=33
-Action turn=12 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=1 attacker_hp=2 move_id=845
-Action turn=12 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=1 move_id=33
-result winner=1 turns=12 remaining=((0,), (1,)) statuses=((None,), (None,))
-## focus ceaseless-edge 1
-side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
-side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
-Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=92 move_id=845
-FieldStart turn=1 side=1 kind='spikes'
-Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=89 attacker_hp=92 move_id=33
-Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=89 move_id=845
-FieldStart turn=2 side=1 kind='spikes'
-Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=72 attacker_hp=83 move_id=33
-Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=72 move_id=845
-FieldStart turn=3 side=1 kind='spikes'
-Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=61 attacker_hp=75 move_id=33
-Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=66 attacker_hp=61 move_id=845
-Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=47 attacker_hp=66 move_id=33
-Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=66 attacker_hp=47 move_id=845
-Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=35 attacker_hp=66 move_id=33
-Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=57 attacker_hp=35 move_id=845
-Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=24 attacker_hp=57 move_id=33
-Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=48 attacker_hp=24 move_id=845
-Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=13 attacker_hp=48 move_id=33
-Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=40 attacker_hp=13 move_id=845
-Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=2 attacker_hp=40 move_id=33
-Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=31 attacker_hp=2 move_id=845
-Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=31 move_id=33
-result winner=1 turns=9 remaining=((0,), (31,)) statuses=((None,), (None,))
-## focus ceaseless-edge 2
-side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
-side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
-Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 move_id=845
-Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=91 move_id=33
-Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=92 attacker_hp=91 move_id=845
-FieldStart turn=2 side=1 kind='spikes'
-Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=81 attacker_hp=92 move_id=33
-Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=81 move_id=845
-FieldStart turn=3 side=1 kind='spikes'
-Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=71 attacker_hp=83 move_id=33
-Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=71 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=69 attacker_hp=91 move_id=33
+Action turn=4 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=87 attacker_hp=69 move_id=845
 FieldStart turn=4 side=1 kind='spikes'
-Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=60 attacker_hp=75 move_id=33
-Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=67 attacker_hp=60 move_id=845
-Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=50 attacker_hp=67 move_id=33
-Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=60 attacker_hp=50 move_id=845
-Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=40 attacker_hp=60 move_id=33
-Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=60 attacker_hp=40 move_id=845
-Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=29 attacker_hp=60 move_id=33
-Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=52 attacker_hp=29 move_id=845
-Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=19 attacker_hp=52 move_id=33
-Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=43 attacker_hp=19 move_id=845
-Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=9 attacker_hp=43 move_id=33
-Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=43 attacker_hp=9 move_id=845
-Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=43 move_id=33
-result winner=1 turns=10 remaining=((0,), (43,)) statuses=((None,), (None,))
-## focus ceaseless-edge 3
-side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+Action turn=5 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=61 attacker_hp=87 move_id=33
+Action turn=5 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=82 attacker_hp=61 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=53 attacker_hp=82 move_id=33
+Action turn=6 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=78 attacker_hp=53 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=46 attacker_hp=78 move_id=33
+Action turn=7 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=74 attacker_hp=46 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=38 attacker_hp=74 move_id=33
+Action turn=8 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=69 attacker_hp=38 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=30 attacker_hp=69 move_id=33
+Action turn=9 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=64 attacker_hp=30 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=23 attacker_hp=64 move_id=33
+Action turn=10 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=60 attacker_hp=23 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=15 attacker_hp=60 move_id=33
+Action turn=11 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=55 attacker_hp=15 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=7 attacker_hp=55 move_id=33
+Action turn=12 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=51 attacker_hp=7 move_id=845
+Action turn=13 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=51 move_id=33
+result winner=1 turns=13 remaining=((0,), (51, None)) statuses=((None,), (None, None))
+## focus ceaseless-edge-samurott 1
+side=0 P503 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[845] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
-Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 move_id=845
+side=1 P6 Lv50 ('fighting',) item=None ability=None nature=None moves=[53] mega=None
+Action turn=1 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=92 move_id=33
+Action turn=1 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=96 attacker_hp=92 move_id=845
 FieldStart turn=1 side=1 kind='spikes'
-Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=90 attacker_hp=91 move_id=33
-Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=81 attacker_hp=90 move_id=845
+Action turn=2 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=84 attacker_hp=96 move_id=33
+Action turn=2 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 critical=True defender_hp=90 attacker_hp=84 move_id=845
 FieldStart turn=2 side=1 kind='spikes'
-Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=77 attacker_hp=81 move_id=33
-Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=72 attacker_hp=77 move_id=845
+Action turn=3 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=77 attacker_hp=90 move_id=33
+Action turn=3 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=87 attacker_hp=77 move_id=845
 FieldStart turn=3 side=1 kind='spikes'
-Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=67 attacker_hp=72 move_id=33
-Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=63 attacker_hp=67 move_id=845
-Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=56 attacker_hp=63 move_id=33
-Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 critical=True defender_hp=50 attacker_hp=56 move_id=845
-Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=45 attacker_hp=50 move_id=33
-Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=41 attacker_hp=45 move_id=845
-Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=34 attacker_hp=41 move_id=33
-Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=32 attacker_hp=34 move_id=845
-Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=23 attacker_hp=32 move_id=33
-Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=23 attacker_hp=23 move_id=845
-Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=11 attacker_hp=23 move_id=33
-Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=14 attacker_hp=11 move_id=845
-Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=1 attacker_hp=14 move_id=33
-Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=6 attacker_hp=1 move_id=845
-Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=6 move_id=33
-result winner=1 turns=10 remaining=((0,), (6,)) statuses=((None,), (None,))
-## focus ceaseless-edge 4
-side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+Action turn=4 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=68 attacker_hp=87 move_id=33
+Action turn=4 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 critical=True defender_hp=82 attacker_hp=68 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=60 attacker_hp=82 move_id=33
+Action turn=5 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=82 attacker_hp=60 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=51 attacker_hp=82 move_id=33
+Action turn=6 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=82 attacker_hp=51 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=43 attacker_hp=82 move_id=33
+Action turn=7 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=78 attacker_hp=43 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=35 attacker_hp=78 move_id=33
+Action turn=8 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=35 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=26 attacker_hp=75 move_id=33
+Action turn=9 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=71 attacker_hp=26 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=17 attacker_hp=71 move_id=33
+Action turn=10 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=68 attacker_hp=17 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=8 attacker_hp=68 move_id=33
+Action turn=11 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=64 attacker_hp=8 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=64 move_id=33
+result winner=1 turns=12 remaining=((0,), (64, None)) statuses=((None,), (None, None))
+## focus ceaseless-edge-samurott 2
+side=0 P503 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[845] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
-Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=92 move_id=845
+side=1 P6 Lv50 ('fighting',) item=None ability=None nature=None moves=[53] mega=None
+Action turn=1 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=95 attacker_hp=93 move_id=845
 FieldStart turn=1 side=1 kind='spikes'
-Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=90 attacker_hp=92 move_id=33
-Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=84 attacker_hp=90 move_id=845
+Action turn=2 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=84 attacker_hp=95 move_id=33
+Action turn=2 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 attacker_hp=84 move_id=845
 FieldStart turn=2 side=1 kind='spikes'
-Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=80 attacker_hp=84 move_id=33
-Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=76 attacker_hp=80 move_id=845
+Action turn=3 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=76 attacker_hp=91 move_id=33
+Action turn=3 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=87 attacker_hp=76 move_id=845
 FieldStart turn=3 side=1 kind='spikes'
-Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=70 attacker_hp=76 move_id=33
-Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=68 attacker_hp=70 move_id=845
-Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=59 attacker_hp=68 move_id=33
-Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=60 attacker_hp=59 move_id=845
-Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=48 attacker_hp=60 move_id=33
-Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=52 attacker_hp=48 move_id=845
-Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=38 attacker_hp=52 move_id=33
-Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=43 attacker_hp=38 move_id=845
-Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=27 attacker_hp=43 move_id=33
-Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=36 attacker_hp=27 move_id=845
-Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=17 attacker_hp=36 move_id=33
-Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=27 attacker_hp=17 move_id=845
-Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=7 attacker_hp=27 move_id=33
-Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=19 attacker_hp=7 move_id=845
-Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=19 move_id=33
-result winner=1 turns=10 remaining=((0,), (19,)) statuses=((None,), (None,))
-## focus ceaseless-edge 5
-side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+Action turn=4 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=68 attacker_hp=87 move_id=33
+Action turn=4 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=87 attacker_hp=68 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=60 attacker_hp=87 move_id=33
+Action turn=5 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=87 attacker_hp=60 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=53 attacker_hp=87 move_id=33
+Action turn=6 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=53 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=44 attacker_hp=83 move_id=33
+Action turn=7 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=83 attacker_hp=44 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=36 attacker_hp=83 move_id=33
+Action turn=8 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=78 attacker_hp=36 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=28 attacker_hp=78 move_id=33
+Action turn=9 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=74 attacker_hp=28 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=20 attacker_hp=74 move_id=33
+Action turn=10 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=74 attacker_hp=20 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=12 attacker_hp=74 move_id=33
+Action turn=11 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=69 attacker_hp=12 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=4 attacker_hp=69 move_id=33
+Action turn=12 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=65 attacker_hp=4 move_id=845
+Action turn=13 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=65 move_id=33
+result winner=1 turns=13 remaining=((0,), (65, None)) statuses=((None,), (None, None))
+## focus ceaseless-edge-samurott 3
+side=0 P503 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[845] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
-Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 move_id=845
-FieldStart turn=1 side=1 kind='spikes'
-Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=91 attacker_hp=91 move_id=33
-Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=81 attacker_hp=91 move_id=845
-FieldStart turn=2 side=1 kind='spikes'
-Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=82 attacker_hp=81 move_id=33
-Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=72 attacker_hp=82 move_id=845
-FieldStart turn=3 side=1 kind='spikes'
-Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=73 attacker_hp=72 move_id=33
-Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=72 attacker_hp=73 move_id=845
-Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=65 attacker_hp=72 move_id=33
-Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=63 attacker_hp=65 move_id=845
-Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=57 attacker_hp=63 move_id=33
-Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=53 attacker_hp=57 move_id=845
-Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=48 attacker_hp=53 move_id=33
-Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=44 attacker_hp=48 move_id=845
-Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=40 attacker_hp=44 move_id=33
-Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=44 attacker_hp=40 move_id=845
-Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=30 attacker_hp=44 move_id=33
-Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=34 attacker_hp=30 move_id=845
-Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=22 attacker_hp=34 move_id=33
-Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=24 attacker_hp=22 move_id=845
-Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=12 attacker_hp=24 move_id=33
-Action turn=11 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=14 attacker_hp=12 move_id=845
-Action turn=11 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=4 attacker_hp=14 move_id=33
-Action turn=12 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=14 attacker_hp=4 move_id=845
-Action turn=12 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=14 move_id=33
-result winner=1 turns=12 remaining=((0,), (14,)) statuses=((None,), (None,))
-## focus ceaseless-edge 6
-side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+side=1 P6 Lv50 ('fighting',) item=None ability=None nature=None moves=[53] mega=None
+Action turn=1 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=91 move_id=33
+Action turn=1 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 attacker_hp=91 move_id=845
+Action turn=2 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=84 move_id=33
+Action turn=2 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 attacker_hp=84 move_id=845
+Action turn=3 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=76 move_id=33
+Action turn=3 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 attacker_hp=76 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=66 move_id=33
+Action turn=4 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=95 attacker_hp=66 move_id=845
+FieldStart turn=4 side=1 kind='spikes'
+Action turn=5 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=57 attacker_hp=95 move_id=33
+Action turn=5 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 attacker_hp=57 move_id=845
+FieldStart turn=5 side=1 kind='spikes'
+Action turn=6 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=49 attacker_hp=91 move_id=33
+Action turn=6 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 critical=True defender_hp=85 attacker_hp=49 move_id=845
+FieldStart turn=6 side=1 kind='spikes'
+Action turn=7 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=40 attacker_hp=85 move_id=33
+Action turn=7 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=80 attacker_hp=40 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=32 attacker_hp=80 move_id=33
+Action turn=8 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=76 attacker_hp=32 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=23 attacker_hp=76 move_id=33
+Action turn=9 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=72 attacker_hp=23 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=14 attacker_hp=72 move_id=33
+Action turn=10 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=67 attacker_hp=14 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=7 attacker_hp=67 move_id=33
+Action turn=11 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=62 attacker_hp=7 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=62 move_id=33
+result winner=1 turns=12 remaining=((0,), (62, None)) statuses=((None,), (None, None))
+## focus ceaseless-edge-samurott 4
+side=0 P503 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[845] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
-Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=90 move_id=845
+side=1 P6 Lv50 ('fighting',) item=None ability=None nature=None moves=[53] mega=None
+Action turn=1 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=92 move_id=33
+Action turn=1 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=97 attacker_hp=92 move_id=845
 FieldStart turn=1 side=1 kind='spikes'
-Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=85 attacker_hp=90 move_id=33
-Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=80 attacker_hp=85 move_id=845
+Action turn=2 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=85 attacker_hp=97 move_id=33
+Action turn=2 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=93 attacker_hp=85 move_id=845
 FieldStart turn=2 side=1 kind='spikes'
-Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=68 attacker_hp=80 move_id=33
-Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=71 attacker_hp=68 move_id=845
+Action turn=3 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=77 attacker_hp=93 move_id=33
+Action turn=3 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=89 attacker_hp=77 move_id=845
 FieldStart turn=3 side=1 kind='spikes'
-Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=59 attacker_hp=71 move_id=33
-Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=62 attacker_hp=59 move_id=845
-Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=49 attacker_hp=62 move_id=33
-Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=53 attacker_hp=49 move_id=845
-Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=39 attacker_hp=53 move_id=33
-Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=44 attacker_hp=39 move_id=845
-Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=30 attacker_hp=44 move_id=33
-Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=44 attacker_hp=30 move_id=845
-Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=19 attacker_hp=44 move_id=33
-Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=35 attacker_hp=19 move_id=845
-Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=9 attacker_hp=35 move_id=33
-Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=26 attacker_hp=9 move_id=845
-Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=26 move_id=33
-result winner=1 turns=9 remaining=((0,), (26,)) statuses=((None,), (None,))
-## focus ceaseless-edge 7
-side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+Action turn=4 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=69 attacker_hp=89 move_id=33
+Action turn=4 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=85 attacker_hp=69 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=61 attacker_hp=85 move_id=33
+Action turn=5 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=80 attacker_hp=61 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=53 attacker_hp=80 move_id=33
+Action turn=6 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=76 attacker_hp=53 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=45 attacker_hp=76 move_id=33
+Action turn=7 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=72 attacker_hp=45 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=37 attacker_hp=72 move_id=33
+Action turn=8 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=68 attacker_hp=37 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=29 attacker_hp=68 move_id=33
+Action turn=9 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=65 attacker_hp=29 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=21 attacker_hp=65 move_id=33
+Action turn=10 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=61 attacker_hp=21 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=13 attacker_hp=61 move_id=33
+Action turn=11 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=57 attacker_hp=13 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=5 attacker_hp=57 move_id=33
+Action turn=12 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=53 attacker_hp=5 move_id=845
+Action turn=13 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=53 move_id=33
+result winner=1 turns=13 remaining=((0,), (53, None)) statuses=((None,), (None, None))
+## focus ceaseless-edge-samurott 5
+side=0 P503 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[845] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
-Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=93 move_id=845
+side=1 P6 Lv50 ('fighting',) item=None ability=None nature=None moves=[53] mega=None
+Action turn=1 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=92 move_id=33
+Action turn=1 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=95 attacker_hp=92 move_id=845
 FieldStart turn=1 side=1 kind='spikes'
-Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=90 attacker_hp=93 move_id=33
-Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=85 attacker_hp=90 move_id=845
+Action turn=2 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=85 attacker_hp=95 move_id=33
+Action turn=2 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 attacker_hp=85 move_id=845
 FieldStart turn=2 side=1 kind='spikes'
-Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=81 attacker_hp=85 move_id=33
-Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=78 attacker_hp=81 move_id=845
+Action turn=3 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=77 attacker_hp=91 move_id=33
+Action turn=3 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=86 attacker_hp=77 move_id=845
 FieldStart turn=3 side=1 kind='spikes'
-Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=72 attacker_hp=78 move_id=33
-Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=71 attacker_hp=72 move_id=845
-Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=62 attacker_hp=71 move_id=33
-Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=63 attacker_hp=62 move_id=845
-Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=52 attacker_hp=63 move_id=33
-Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=56 attacker_hp=52 move_id=845
-Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=42 attacker_hp=56 move_id=33
-Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=49 attacker_hp=42 move_id=845
-Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=32 attacker_hp=49 move_id=33
-Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=41 attacker_hp=32 move_id=845
-Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=22 attacker_hp=41 move_id=33
-Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=34 attacker_hp=22 move_id=845
-Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=12 attacker_hp=34 move_id=33
-Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=26 attacker_hp=12 move_id=845
-Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=2 attacker_hp=26 move_id=33
-Action turn=11 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=19 attacker_hp=2 move_id=845
-Action turn=11 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=19 move_id=33
-result winner=1 turns=11 remaining=((0,), (19,)) statuses=((None,), (None,))
+Action turn=4 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=69 attacker_hp=86 move_id=33
+Action turn=4 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=81 attacker_hp=69 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P503' move='몸통박치기' critical=True defender_hp=58 attacker_hp=81 move_id=33
+Action turn=5 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=77 attacker_hp=58 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=51 attacker_hp=77 move_id=33
+Action turn=6 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=72 attacker_hp=51 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=43 attacker_hp=72 move_id=33
+Action turn=7 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=72 attacker_hp=43 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=35 attacker_hp=72 move_id=33
+Action turn=8 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=67 attacker_hp=35 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=27 attacker_hp=67 move_id=33
+Action turn=9 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=63 attacker_hp=27 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=18 attacker_hp=63 move_id=33
+Action turn=10 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=58 attacker_hp=18 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=10 attacker_hp=58 move_id=33
+Action turn=11 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=58 attacker_hp=10 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=2 attacker_hp=58 move_id=33
+Action turn=12 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=54 attacker_hp=2 move_id=845
+Action turn=13 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=54 move_id=33
+result winner=1 turns=13 remaining=((0,), (54, None)) statuses=((None,), (None, None))
+## focus ceaseless-edge-samurott 6
+side=0 P503 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+side=1 P6 Lv50 ('fighting',) item=None ability=None nature=None moves=[53] mega=None
+Action turn=1 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=91 move_id=33
+Action turn=1 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 critical=True defender_hp=94 attacker_hp=91 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=83 attacker_hp=94 move_id=33
+Action turn=2 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 critical=True defender_hp=87 attacker_hp=83 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=74 attacker_hp=87 move_id=33
+Action turn=3 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=87 attacker_hp=74 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=66 attacker_hp=87 move_id=33
+Action turn=4 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=66 move_id=845
+FieldStart turn=4 side=1 kind='spikes'
+Action turn=5 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=59 attacker_hp=83 move_id=33
+Action turn=5 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=79 attacker_hp=59 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=51 attacker_hp=79 move_id=33
+Action turn=6 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=51 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=43 attacker_hp=75 move_id=33
+Action turn=7 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=70 attacker_hp=43 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=36 attacker_hp=70 move_id=33
+Action turn=8 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=65 attacker_hp=36 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=28 attacker_hp=65 move_id=33
+Action turn=9 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=61 attacker_hp=28 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=20 attacker_hp=61 move_id=33
+Action turn=10 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=57 attacker_hp=20 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=12 attacker_hp=57 move_id=33
+Action turn=11 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=53 attacker_hp=12 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=4 attacker_hp=53 move_id=33
+Action turn=12 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=49 attacker_hp=4 move_id=845
+Action turn=13 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=49 move_id=33
+result winner=1 turns=13 remaining=((0,), (49, None)) statuses=((None,), (None, None))
+## focus ceaseless-edge-samurott 7
+side=0 P503 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+side=1 P6 Lv50 ('fighting',) item=None ability=None nature=None moves=[53] mega=None
+Action turn=1 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=93 move_id=33
+Action turn=1 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=95 attacker_hp=93 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=86 attacker_hp=95 move_id=33
+Action turn=2 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 attacker_hp=86 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=79 attacker_hp=91 move_id=33
+Action turn=3 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=86 attacker_hp=79 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=4 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=72 attacker_hp=86 move_id=33
+Action turn=4 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=81 attacker_hp=72 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=65 attacker_hp=81 move_id=33
+Action turn=5 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=77 attacker_hp=65 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=58 attacker_hp=77 move_id=33
+Action turn=6 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=72 attacker_hp=58 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=51 attacker_hp=72 move_id=33
+Action turn=7 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=67 attacker_hp=51 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=43 attacker_hp=67 move_id=33
+Action turn=8 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=62 attacker_hp=43 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=36 attacker_hp=62 move_id=33
+Action turn=9 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=58 attacker_hp=36 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=29 attacker_hp=58 move_id=33
+Action turn=10 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=53 attacker_hp=29 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=22 attacker_hp=53 move_id=33
+Action turn=11 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=53 attacker_hp=22 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=14 attacker_hp=53 move_id=33
+Action turn=12 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=48 attacker_hp=14 move_id=845
+Action turn=13 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=8 attacker_hp=48 move_id=33
+Action turn=13 side=0 attacker='P503' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=48 attacker_hp=8 move_id=845
+Action turn=14 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=1 attacker_hp=48 move_id=33
+Action turn=14 side=0 attacker='P503' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=43 attacker_hp=1 move_id=845
+Action turn=15 side=1 attacker='P143' defender='P503' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=43 move_id=33
+result winner=1 turns=15 remaining=((0,), (43, None)) statuses=((None,), (None, None))
 ## focus boost-rest 0
 side=0 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[74, 156, 34] mega=None
 side=0 P3 Lv50 ('electric',) item=None ability=None nature=None moves=[74, 156, 75] mega=None
@@ -4825,6 +4867,228 @@ Action turn=8 side=0 attacker='P900' defender='P143' move='암석액스' defende
 Action turn=8 side=1 attacker='P143' defender='P900' move='몸통박치기' defender_hp=13 attacker_hp=8 move_id=33
 Action turn=9 side=0 attacker='P900' defender='P143' move='암석액스' defender_hp=0 knockout=True attacker_hp=13 move_id=830
 result winner=0 turns=9 remaining=((13,), (0,)) statuses=((None,), (None,))
+## focus ceaseless-edge 0
+side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=90 attacker_hp=91 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=90 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=81 attacker_hp=83 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=81 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=73 attacker_hp=75 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=66 attacker_hp=73 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=63 attacker_hp=66 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=58 attacker_hp=63 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=55 attacker_hp=58 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=51 attacker_hp=55 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=47 attacker_hp=51 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=43 attacker_hp=47 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=39 attacker_hp=43 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=34 attacker_hp=39 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=29 attacker_hp=34 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=25 attacker_hp=29 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=20 attacker_hp=25 move_id=33
+Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=17 attacker_hp=20 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=11 attacker_hp=17 move_id=33
+Action turn=11 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=9 attacker_hp=11 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=2 attacker_hp=9 move_id=33
+Action turn=12 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=1 attacker_hp=2 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=1 move_id=33
+result winner=1 turns=12 remaining=((0,), (1,)) statuses=((None,), (None,))
+## focus ceaseless-edge 1
+side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=92 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=89 attacker_hp=92 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=89 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=72 attacker_hp=83 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=72 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=61 attacker_hp=75 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=66 attacker_hp=61 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=47 attacker_hp=66 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=66 attacker_hp=47 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=35 attacker_hp=66 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=57 attacker_hp=35 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=24 attacker_hp=57 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=48 attacker_hp=24 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=13 attacker_hp=48 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=40 attacker_hp=13 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=2 attacker_hp=40 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=31 attacker_hp=2 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=31 move_id=33
+result winner=1 turns=9 remaining=((0,), (31,)) statuses=((None,), (None,))
+## focus ceaseless-edge 2
+side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 move_id=845
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=91 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=92 attacker_hp=91 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=81 attacker_hp=92 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=83 attacker_hp=81 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=71 attacker_hp=83 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=75 attacker_hp=71 move_id=845
+FieldStart turn=4 side=1 kind='spikes'
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=60 attacker_hp=75 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=67 attacker_hp=60 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=50 attacker_hp=67 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=60 attacker_hp=50 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=40 attacker_hp=60 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=60 attacker_hp=40 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=29 attacker_hp=60 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=52 attacker_hp=29 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=19 attacker_hp=52 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=43 attacker_hp=19 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=9 attacker_hp=43 move_id=33
+Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=43 attacker_hp=9 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=43 move_id=33
+result winner=1 turns=10 remaining=((0,), (43,)) statuses=((None,), (None,))
+## focus ceaseless-edge 3
+side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=90 attacker_hp=91 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=81 attacker_hp=90 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=77 attacker_hp=81 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=72 attacker_hp=77 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=67 attacker_hp=72 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=63 attacker_hp=67 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=56 attacker_hp=63 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 critical=True defender_hp=50 attacker_hp=56 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=45 attacker_hp=50 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=41 attacker_hp=45 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=34 attacker_hp=41 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=32 attacker_hp=34 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=23 attacker_hp=32 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=23 attacker_hp=23 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=11 attacker_hp=23 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=14 attacker_hp=11 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=1 attacker_hp=14 move_id=33
+Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=6 attacker_hp=1 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=6 move_id=33
+result winner=1 turns=10 remaining=((0,), (6,)) statuses=((None,), (None,))
+## focus ceaseless-edge 4
+side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=92 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=90 attacker_hp=92 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=84 attacker_hp=90 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=80 attacker_hp=84 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=76 attacker_hp=80 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=70 attacker_hp=76 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=68 attacker_hp=70 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=59 attacker_hp=68 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=60 attacker_hp=59 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=48 attacker_hp=60 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=52 attacker_hp=48 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=38 attacker_hp=52 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=43 attacker_hp=38 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=27 attacker_hp=43 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=36 attacker_hp=27 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=17 attacker_hp=36 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=27 attacker_hp=17 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=7 attacker_hp=27 move_id=33
+Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=19 attacker_hp=7 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=19 move_id=33
+result winner=1 turns=10 remaining=((0,), (19,)) statuses=((None,), (None,))
+## focus ceaseless-edge 5
+side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=91 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=91 attacker_hp=91 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=81 attacker_hp=91 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=82 attacker_hp=81 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=72 attacker_hp=82 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=73 attacker_hp=72 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=72 attacker_hp=73 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=65 attacker_hp=72 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=63 attacker_hp=65 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=57 attacker_hp=63 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=53 attacker_hp=57 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=48 attacker_hp=53 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=44 attacker_hp=48 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=40 attacker_hp=44 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=44 attacker_hp=40 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=30 attacker_hp=44 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=34 attacker_hp=30 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=22 attacker_hp=34 move_id=33
+Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=24 attacker_hp=22 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=12 attacker_hp=24 move_id=33
+Action turn=11 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=14 attacker_hp=12 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=4 attacker_hp=14 move_id=33
+Action turn=12 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=14 attacker_hp=4 move_id=845
+Action turn=12 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=14 move_id=33
+result winner=1 turns=12 remaining=((0,), (14,)) statuses=((None,), (None,))
+## focus ceaseless-edge 6
+side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=90 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=85 attacker_hp=90 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=80 attacker_hp=85 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' critical=True defender_hp=68 attacker_hp=80 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=71 attacker_hp=68 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=59 attacker_hp=71 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=62 attacker_hp=59 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=49 attacker_hp=62 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=53 attacker_hp=49 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=39 attacker_hp=53 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=44 attacker_hp=39 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=30 attacker_hp=44 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' missed=True multiplier=0.5 defender_hp=44 attacker_hp=30 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=19 attacker_hp=44 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=35 attacker_hp=19 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=9 attacker_hp=35 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=26 attacker_hp=9 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=26 move_id=33
+result winner=1 turns=9 remaining=((0,), (26,)) statuses=((None,), (None,))
+## focus ceaseless-edge 7
+side=0 P903 Lv50 ('electric',) item=None ability=None nature=None moves=[845] mega=None
+side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
+Action turn=1 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=93 move_id=845
+FieldStart turn=1 side=1 kind='spikes'
+Action turn=1 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=90 attacker_hp=93 move_id=33
+Action turn=2 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=85 attacker_hp=90 move_id=845
+FieldStart turn=2 side=1 kind='spikes'
+Action turn=2 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=81 attacker_hp=85 move_id=33
+Action turn=3 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=78 attacker_hp=81 move_id=845
+FieldStart turn=3 side=1 kind='spikes'
+Action turn=3 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=72 attacker_hp=78 move_id=33
+Action turn=4 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=71 attacker_hp=72 move_id=845
+Action turn=4 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=62 attacker_hp=71 move_id=33
+Action turn=5 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=63 attacker_hp=62 move_id=845
+Action turn=5 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=52 attacker_hp=63 move_id=33
+Action turn=6 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=56 attacker_hp=52 move_id=845
+Action turn=6 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=42 attacker_hp=56 move_id=33
+Action turn=7 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=49 attacker_hp=42 move_id=845
+Action turn=7 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=32 attacker_hp=49 move_id=33
+Action turn=8 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=41 attacker_hp=32 move_id=845
+Action turn=8 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=22 attacker_hp=41 move_id=33
+Action turn=9 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=34 attacker_hp=22 move_id=845
+Action turn=9 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=12 attacker_hp=34 move_id=33
+Action turn=10 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=26 attacker_hp=12 move_id=845
+Action turn=10 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=2 attacker_hp=26 move_id=33
+Action turn=11 side=0 attacker='P903' defender='P143' move='비검천중파' multiplier=0.5 defender_hp=19 attacker_hp=2 move_id=845
+Action turn=11 side=1 attacker='P143' defender='P903' move='몸통박치기' defender_hp=0 knockout=True attacker_hp=19 move_id=33
+result winner=1 turns=11 remaining=((0,), (19,)) statuses=((None,), (None,))
 ## focus salt-cure 0
 side=0 P934 Lv50 ('steel', 'poison') item=None ability=None nature=None moves=[864] mega=None
 side=1 P143 Lv50 ('fairy', 'dragon') item=None ability=None nature=None moves=[33] mega=None
