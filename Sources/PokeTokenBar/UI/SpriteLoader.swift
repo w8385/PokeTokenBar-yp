@@ -39,7 +39,7 @@ actor SpriteStore {
         if female, let variety = GenderVariety.pokemonID(speciesID: speciesID, gender: .female) {
             return (variety, nil, false)
         }
-        let folder = female && !PokemonForm.hasForms(speciesID: speciesID)
+        let folder = female && PokemonForm.entries(speciesID: speciesID).isEmpty
             && PokemonAssets.femaleSpriteIDs.contains(speciesID)
         return (speciesID, form, folder)
     }

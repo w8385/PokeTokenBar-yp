@@ -28,7 +28,8 @@ final class FormDisplayTests: XCTestCase {
     private static var formCases: [FormCase] {
         PokemonForm.catalog.flatMap { speciesID, entries in
             entries.compactMap { entry in
-                guard let pokemonID = entry.pokemonID, let data = FormBattleData.byPokemonID[pokemonID] else { return nil }
+                guard entry.kind == .stored, let pokemonID = entry.pokemonID,
+                      let data = FormBattleData.byPokemonID[pokemonID] else { return nil }
                 return FormCase(speciesID: speciesID, form: entry.form, pokemonID: pokemonID, data: data)
             }
         }.sorted { ($0.speciesID, $0.form.rawValue) < ($1.speciesID, $1.form.rawValue) }
@@ -43,7 +44,7 @@ final class FormDisplayTests: XCTestCase {
     }
 
     private static var catalogCases: [CatalogCase] {
-        PokemonForm.catalog.keys.sorted().flatMap { speciesID in
+        PokemonForm.catalog.keys.sorted().filter { PokemonForm.hasForms(speciesID: $0) }.flatMap { speciesID in
             ([nil] + PokemonForm.forms(speciesID: speciesID)).map { CatalogCase(speciesID: speciesID, form: $0) }
         }
     }
@@ -186,7 +187,8 @@ final class FormDisplayTests: XCTestCase {
     }
 
     func testEveryVarietyWithBattleDataIsReachableFromTheFormCatalogAGenderOrAHeldItem() {
-        XCTAssertEqual(Set(Self.formCases.map(\.pokemonID)).union(GenderVariety.femalePokemonIDs.values)
+        XCTAssertEqual(Set(PokemonForm.catalog.values.flatMap { $0.compactMap(\.pokemonID) })
+                        .union(GenderVariety.femalePokemonIDs.values)
                         .union(HeldItemForm.varietyIDs.values),
                        Set(FormBattleData.byPokemonID.keys))
     }

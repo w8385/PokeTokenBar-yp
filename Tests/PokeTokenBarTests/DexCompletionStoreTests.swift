@@ -84,8 +84,8 @@ final class DexCompletionStoreTests: XCTestCase {
             DexEntry(baseID: 201, finalID: 201, chainOrder: [201], rarity: .rare,
                      caughtAt: Date(), form: form)
         }
-        state.dex += PokemonForm.forms(speciesID: 351).map { form in
-            DexEntry(baseID: 351, finalID: 351, chainOrder: [351], rarity: .common,
+        state.dex += PokemonForm.forms(speciesID: 479).map { form in
+            DexEntry(baseID: 479, finalID: 479, chainOrder: [479], rarity: .common,
                      caughtAt: Date(), form: form)
         }
         let url = tempURL()
@@ -101,7 +101,7 @@ final class DexCompletionStoreTests: XCTestCase {
         let complete = CompanionStore(provider: OfflineProvider(), fileURL: url)
         XCTAssertTrue(complete.earnedDexBadges.contains(.unown))
         XCTAssertEqual(complete.dexCompletions.first { $0.region == .johto }?.owned, 1)
-        XCTAssertEqual(complete.dexCompletions.first { $0.region == .hoenn }?.owned, 1)
+        XCTAssertEqual(complete.dexCompletions.first { $0.region == .sinnoh }?.owned, 1)
         XCTAssertEqual(complete.nationalDexProgress.owned, 2)
         XCTAssertEqual(complete.formSpecies(speciesID: 201).filter { $0.hasNormal || $0.isShiny }.count, 28)
         XCTAssertTrue(complete.state.notifiedDexCompletions.contains("unown"))

@@ -28,14 +28,20 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
     /// Shaymin); nil means the static sprite is named like the animated one (`412-sandy.png`).
     /// `formID` is the PokéAPI `pokemon-form` resource that carries the localized form names.
     struct Entry: Sendable {
+        /// What gives the form, as Showdown files it: only `.stored` forms belong to an individual (hatch,
+        /// dex slot, save). The others are drawn while a battle, a held item or a known move gives them.
+        enum Kind: Sendable { case stored, battle, heldItem, move }
+
         let form: PokemonForm
         let formID: Int
         let pokemonID: Int?
+        let kind: Kind
 
-        init(_ rawValue: String, formID: Int, pokemonID: Int? = nil) {
+        init(_ rawValue: String, formID: Int, pokemonID: Int? = nil, kind: Kind = .stored) {
             form = PokemonForm(rawValue)
             self.formID = formID
             self.pokemonID = pokemonID
+            self.kind = kind
         }
     }
 
@@ -49,29 +55,30 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         }
         return [
             unownSpeciesID: unown,
-            351: [.init("normal", formID: 351), .init("sunny", formID: 10028, pokemonID: 10013),
-                  .init("rainy", formID: 10029, pokemonID: 10014), .init("snowy", formID: 10030, pokemonID: 10015)],
+            351: [.init("normal", formID: 351), .init("sunny", formID: 10028, pokemonID: 10013, kind: .battle),
+                  .init("rainy", formID: 10029, pokemonID: 10014, kind: .battle),
+                  .init("snowy", formID: 10030, pokemonID: 10015, kind: .battle)],
             386: [.init("normal", formID: 386), .init("attack", formID: 10031, pokemonID: 10001),
                   .init("defense", formID: 10032, pokemonID: 10002), .init("speed", formID: 10033, pokemonID: 10003)],
             412: [.init("plant", formID: 412), .init("sandy", formID: 10034), .init("trash", formID: 10035)],
             413: [.init("plant", formID: 413), .init("sandy", formID: 10036, pokemonID: 10004),
                   .init("trash", formID: 10037, pokemonID: 10005)],
-            421: [.init("overcast", formID: 421), .init("sunshine", formID: 10038)],
+            421: [.init("overcast", formID: 421), .init("sunshine", formID: 10038, kind: .battle)],
             422: [.init("west", formID: 422), .init("east", formID: 10039)],
             423: [.init("west", formID: 423), .init("east", formID: 10040)],
             479: [.init("normal", formID: 479), .init("heat", formID: 10058, pokemonID: 10008),
                   .init("wash", formID: 10059, pokemonID: 10009), .init("frost", formID: 10060, pokemonID: 10010),
                   .init("fan", formID: 10061, pokemonID: 10011), .init("mow", formID: 10062, pokemonID: 10012)],
-            487: [.init("altered", formID: 487), .init("origin", formID: 10063, pokemonID: 10007)],
+            487: [.init("altered", formID: 487), .init("origin", formID: 10063, pokemonID: 10007, kind: .heldItem)],
             492: [.init("land", formID: 492), .init("sky", formID: 10064, pokemonID: 10006)],
-            493: [.init("normal", formID: 493), .init("fighting", formID: 10045), .init("flying", formID: 10047),
-                  .init("poison", formID: 10052), .init("ground", formID: 10050), .init("rock", formID: 10054),
-                  .init("bug", formID: 10041), .init("ghost", formID: 10048), .init("steel", formID: 10055),
-                  .init("fire", formID: 10046), .init("water", formID: 10056), .init("grass", formID: 10049),
-                  .init("electric", formID: 10044), .init("psychic", formID: 10053), .init("ice", formID: 10051),
-                  .init("dragon", formID: 10043), .init("dark", formID: 10042), .init("fairy", formID: 10085)],
+            493: [.init("normal", formID: 493)] + [
+                ("fighting", 10045), ("flying", 10047), ("poison", 10052), ("ground", 10050), ("rock", 10054),
+                ("bug", 10041), ("ghost", 10048), ("steel", 10055), ("fire", 10046), ("water", 10056),
+                ("grass", 10049), ("electric", 10044), ("psychic", 10053), ("ice", 10051), ("dragon", 10043),
+                ("dark", 10042), ("fairy", 10085),
+            ].map { Entry($0, formID: $1, kind: .heldItem) },
             550: [.init("red-striped", formID: 550), .init("blue-striped", formID: 10066, pokemonID: 10016)],
-            555: [.init("standard", formID: 555), .init("zen", formID: 10067, pokemonID: 10017)],
+            555: [.init("standard", formID: 555), .init("zen", formID: 10067, pokemonID: 10017, kind: .battle)],
             585: [.init("spring", formID: 585), .init("summer", formID: 10068),
                   .init("autumn", formID: 10069), .init("winter", formID: 10070)],
             586: [.init("spring", formID: 586), .init("summer", formID: 10071),
@@ -81,10 +88,11 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             645: [.init("incarnate", formID: 645), .init("therian", formID: 10081, pokemonID: 10021)],
             646: [.init("normal", formID: 646), .init("black", formID: 10082, pokemonID: 10022),
                   .init("white", formID: 10083, pokemonID: 10023)],
-            647: [.init("ordinary", formID: 647), .init("resolute", formID: 10084, pokemonID: 10024)],
-            648: [.init("aria", formID: 648), .init("pirouette", formID: 10074, pokemonID: 10018)],
-            649: [.init("normal", formID: 649), .init("douse", formID: 10075), .init("shock", formID: 10076),
-                  .init("burn", formID: 10077), .init("chill", formID: 10078)],
+            647: [.init("ordinary", formID: 647), .init("resolute", formID: 10084, pokemonID: 10024, kind: .move)],
+            648: [.init("aria", formID: 648), .init("pirouette", formID: 10074, pokemonID: 10018, kind: .battle)],
+            649: [.init("normal", formID: 649), .init("douse", formID: 10075, kind: .heldItem),
+                  .init("shock", formID: 10076, kind: .heldItem), .init("burn", formID: 10077, kind: .heldItem),
+                  .init("chill", formID: 10078, kind: .heldItem)],
             720: [.init("confined", formID: 720), .init("unbound", formID: 10188, pokemonID: 10086)],
             892: [.init("single-strike", formID: 892), .init("rapid-strike", formID: 10360, pokemonID: 10191)],
             898: [.init("normal", formID: 898), .init("ice", formID: 10362, pokemonID: 10193),
@@ -95,7 +103,7 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
 
     /// Catalogued species whose line starts elsewhere. The individual's form is chosen at hatch,
     /// so Cherubi and Darumaka eggs already know which Cherrim or Darmanitan they will become.
-    private static let lineBaseIDs: [Int: Int] = [413: 412, 421: 420, 423: 422, 555: 554, 586: 585, 892: 891]
+    private static let lineBaseIDs: [Int: Int] = [413: 412, 423: 422, 586: 585, 892: 891]
 
     /// Lines whose form the evolution step picks (`EvolutionRule.itemForms`/`towerForms`), so their eggs draw none.
     private static let pickedAtEvolution: Set<Int> = [891]
@@ -105,16 +113,25 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         pickedAtEvolution.contains(baseID) ? [] : lineForms(baseID: baseID)
     }
 
+    /// Every form the species can be drawn in, default first.
     static func entries(speciesID: Int) -> [Entry] { catalog[speciesID] ?? [] }
 
-    /// The species' forms, default first. Empty when the species has a single appearance.
-    static func forms(speciesID: Int) -> [PokemonForm] { entries(speciesID: speciesID).map(\.form) }
+    /// The forms an individual of the species can carry, default first. Empty when it has a single appearance.
+    static func forms(speciesID: Int) -> [PokemonForm] {
+        let stored = entries(speciesID: speciesID).filter { $0.kind == .stored }
+        return stored.count > 1 ? stored.map(\.form) : []
+    }
 
-    static func hasForms(speciesID: Int) -> Bool { catalog[speciesID] != nil }
+    static func hasForms(speciesID: Int) -> Bool { !forms(speciesID: speciesID).isEmpty }
 
     /// Species of the line that change appearance with the individual's form, in line order.
     static func formSpecies(baseID: Int) -> [Int] {
-        catalog.keys.filter { (lineBaseIDs[$0] ?? $0) == baseID }.sorted()
+        catalog.keys.filter { (lineBaseIDs[$0] ?? $0) == baseID && hasForms(speciesID: $0) }.sorted()
+    }
+
+    private static func isDrawnOnly(speciesID: Int, form: PokemonForm) -> Bool {
+        entries(speciesID: speciesID).contains { $0.form == form && $0.kind != .stored }
+            || HeldItemForm.isUncataloguedForm(speciesID: speciesID, form: form)
     }
 
     /// Everything an individual of this line can carry, default first.
@@ -124,9 +141,14 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
     }
 
     /// The appearance of an individual at one species: its own form when that species has it,
-    /// otherwise the species default. Nil for species without forms.
+    /// otherwise the species default. Nil for species without forms. A form given by a battle, a held
+    /// item or a move is kept for drawing; `storedForm` is the one an individual may keep.
     static func resolved(speciesID: Int, form: PokemonForm?) -> PokemonForm? {
-        if let form, HeldItemForm.isUncataloguedForm(speciesID: speciesID, form: form) { return form }
+        if let form, isDrawnOnly(speciesID: speciesID, form: form) { return form }
+        return storedForm(speciesID: speciesID, form: form)
+    }
+
+    static func storedForm(speciesID: Int, form: PokemonForm?) -> PokemonForm? {
         let forms = forms(speciesID: speciesID)
         guard let first = forms.first else { return nil }
         return form.flatMap { forms.contains($0) ? $0 : nil } ?? first
@@ -217,9 +239,9 @@ extension PokemonForm {
 }
 
 extension PokemonForm {
-    /// Castform, Rotom, Kyurem, Genesect and Calyrex have no official name for their usual look:
+    /// Rotom, Kyurem and Calyrex have no official name for their usual look:
     /// PokéAPI only says "Forme de Motisma" or nothing at all.
-    private static let unnamedDefaultSpecies: Set<Int> = [351, 479, 646, 649, 898]
+    private static let unnamedDefaultSpecies: Set<Int> = [479, 646, 898]
 
     private static func hasUnnamedDefault(speciesID: Int, form: PokemonForm?) -> Bool {
         unnamedDefaultSpecies.contains(speciesID) && isDefault(form, speciesID: speciesID)
