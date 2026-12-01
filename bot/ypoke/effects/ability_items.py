@@ -58,8 +58,12 @@ class Harvest(Handler):
 
 @register("abilities", "klutz")
 class Klutz(Handler):
-    def idles_item(self, name):
-        return True
+    # Showdown's `ignoreKlutz` items.
+    KEPT = frozenset({"ability-shield", "macho-brace", "power-anklet", "power-band", "power-belt", "power-bracer",
+                      "power-lens", "power-weight"})
+
+    def idles_item(self, name, item):
+        return item not in self.KEPT
 
 
 @register("abilities", "ripen")
