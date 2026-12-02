@@ -60,7 +60,8 @@ default form first:
 | Sinistcha #1013 | unremarkable, masterpiece; set by the teacup at evolution |
 
 Battle, held-item and move formes (Castform's weather, Arceus plates…) are drawn
-but never hatched or kept (`Entry.Kind`).
+but never hatched or kept (`Entry.Kind`). Fused formes (Black/White Kyurem, Ice/Shadow Rider Calyrex, Dusk
+Mane/Dawn Wings Necrozma) are kept but never hatched (`Entry.hatches`): only their form tool makes them.
 
 Left out on purpose: Arceus `unknown`, spiky-eared Pichu and cap Pikachu (they
 cannot evolve, which the line's evolution does not model), gender differences
