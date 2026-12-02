@@ -81,6 +81,18 @@ final class FormKeyItemsBatch3Tests: XCTestCase {
         XCTAssertEqual(paired.store.changeForm(of: "necrozma", to: PokemonForm("dawn")), .unavailable)
     }
 
+    func testTheNLunarizerFusesNecrozmaOnlyWithAnOwnedLunala() async throws {
+        let alone = try await rig("necrozma", speciesID: 800, inventory: ["nLunarizer": 1], partners: [791])
+        XCTAssertEqual(alone.store.changeForm(of: "necrozma", to: PokemonForm("dawn")), .noPartner)
+        XCTAssertEqual(try uploaded(alone, "necrozma").pokemonID, 800)
+
+        let paired = try await rig("necrozma", speciesID: 800, inventory: ["nLunarizer": 1], partners: [792])
+        XCTAssertEqual(paired.store.changeForm(of: "necrozma", to: PokemonForm("dawn")), .changed)
+        XCTAssertEqual(try uploaded(paired, "necrozma").pokemonID, 10156)
+        XCTAssertEqual(paired.store.changeForm(of: "necrozma", to: PokemonForm("normal")), .changed)
+        XCTAssertEqual(try uploaded(paired, "necrozma").pokemonID, 800)
+    }
+
     func testDuskManeToDawnWingsTakesBothFusionItemsAndLunala() async throws {
         let dusk = PokemonForm("dusk")
         let lunarizerOnly = try await rig("necrozma", speciesID: 800, inventory: ["nLunarizer": 1], form: dusk,
@@ -176,6 +188,13 @@ final class FormKeyItemsBatch3Tests: XCTestCase {
         _ = await names.load(PokemonNameResource(kind: .pokemonForm, name: "10220"), provider: Names(["en": "10% Forme"]))
         XCTAssertEqual(PokemonForm.label(speciesID: 718, form: PokemonForm("ten-power-construct"), language: .en,
                                          names: names), "10% Forme · Power Construct")
+        let formOnly = PokemonNameDisplayStore()
+        _ = await formOnly.load(PokemonNameResource(kind: .pokemonForm, name: "10220"), provider: Names(["en": "10% Forme"]))
+        let identifier = PokemonNameLocalization.identifier("ten-power-construct")
+        XCTAssertEqual(PokemonForm.label(speciesID: 718, form: PokemonForm("ten-power-construct"), language: .en,
+                                         names: formOnly), identifier)
+        XCTAssertEqual(PokemonForm.label(speciesID: 718, form: PokemonForm("ten-power-construct"), language: .en,
+                                         names: PokemonNameDisplayStore()), identifier)
         XCTAssertTrue(PokemonForm.nameResources(speciesID: 718).contains(PokemonForm.powerConstruct))
         XCTAssertFalse(PokemonForm.nameResources(speciesID: 741).contains(PokemonForm.powerConstruct))
     }
