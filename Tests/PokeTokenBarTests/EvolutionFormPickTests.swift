@@ -352,4 +352,54 @@ final class EvolutionFormPickBoxTests: StoredLineHarness {
             XCTAssertEqual(PokemonForm.varietyID(speciesID: 745, form: entry.form, gender: nil), variety)
         }
     }
+
+    func testABoxBasculinWithAnOldBasculegionPlanGraduatesUnlessWhiteStriped() async throws {
+        for (form, graduates) in [(redStriped, true), (blueStriped, true), (whiteStriped, false)] {
+            var state = baseState()
+            var basculin = storedMon("basculin", path: [550, 902])
+            basculin.form = form
+            basculin.usedAtStage = basculin.phaseThreshold
+            store(basculin, in: &state)
+            let store = try makeStore(state)
+            await store.checkExpShareEvolution()
+            let kept = store.state.dex.first { $0.id == "basculin" && !$0.isReleased }
+            XCTAssertEqual(store.state.storedLines["basculin"] == nil, graduates, "\(form)")
+            XCTAssertEqual(kept?.finalID, graduates ? 550 : nil, "\(form)")
+            XCTAssertNotEqual(store.state.storedLines["basculin"]?.mon.currentID, 902, "\(form)")
+        }
+    }
+
+    func testARaisedGraduateBasculinCanGrowOnlyWhenWhiteStriped() async throws {
+        for (form, grows) in [(redStriped, false), (blueStriped, false), (whiteStriped, true)] {
+            var state = baseState()
+            var basculin = graduate("basculin", species: 550, seed: 42, caught: 4_000)
+            basculin.form = form
+            state.dex.append(basculin)
+            state.raisedEntryID = "basculin"
+            state.parkedSpentTokens = 0
+            let store = try makeStore(state)
+            await store.checkRaisedGraduateEvolution()
+            let line = try XCTUnwrap(store.raisedGraduateLine, "\(form)")
+            let entry = try XCTUnwrap(store.state.dex.first { $0.id == "basculin" })
+            XCTAssertEqual(store.graduateOptions(entry, in: line).map(\.speciesID), grows ? [902] : [], "\(form)")
+            XCTAssertEqual(entry.finalID, 550)
+        }
+    }
+}
+
+final class EvolutionFormPickHatchTests: StoredLineHarness {
+    func testABasculinEggPlansBasculegionOnlyWhenWhiteStriped() async throws {
+        for (form, plan) in [(redStriped, [550]), (blueStriped, [550]), (whiteStriped, [550, 902])] {
+            var state = baseState()
+            state.active = nil
+            state.pendingHatchID = 550
+            state.pendingForm = form
+            let store = try makeStore(state)
+            store.state.eggUsage = store.eggHatchThreshold
+            await store.hatchIfNeeded()
+            let active = try XCTUnwrap(store.state.active, "\(form)")
+            XCTAssertEqual(active.form, form)
+            XCTAssertEqual(active.plannedPathIDs, plan, "\(form)")
+        }
+    }
 }
