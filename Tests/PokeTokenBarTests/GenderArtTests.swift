@@ -45,12 +45,14 @@ final class GenderArtTests: XCTestCase {
         var mismatched: [String] = []
         for speciesID in PokemonAssets.supportedSpeciesIDs {
             for variant in Self.variants {
-                let still = file(speciesID, animated: false, shiny: variant.shiny, back: variant.back, female: true)
-                let animated = file(speciesID, animated: true, shiny: variant.shiny, back: variant.back, female: true)
-                if still.hasPrefix("female/") != animated.hasPrefix("female/")
-                    || still.split(separator: "/").last?.split(separator: ".").first
-                        != animated.split(separator: "/").last?.split(separator: ".").first {
-                    mismatched.append("#\(speciesID) \(variant): \(still) vs \(animated)")
+                func drawnAsFemale(animated: Bool) -> (Bool, String) {
+                    let female = file(speciesID, animated: animated, shiny: variant.shiny, back: variant.back, female: true)
+                    let male = file(speciesID, animated: animated, shiny: variant.shiny, back: variant.back, female: false)
+                    return (female != male, female)
+                }
+                let still = drawnAsFemale(animated: false), animated = drawnAsFemale(animated: true)
+                if still.0 != animated.0 {
+                    mismatched.append("#\(speciesID) \(variant): \(still.1) vs \(animated.1)")
                 }
             }
         }
