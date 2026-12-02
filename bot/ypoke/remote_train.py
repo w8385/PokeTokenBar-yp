@@ -206,11 +206,16 @@ def _form_change(view: View, member: dict, payload: dict):
     form = next((form for form in member.get("forms", []) if form["form"] == payload.get("form")), None)
     if form is None or form["pokemon_id"] != payload.get("to_pokemon_id"):
         return None, NOT_APPLICABLE
-    if item_count(view, member.get("form_tool", "")) < 1:
+    if not owns_form_tools(view, member, form):
         return None, NO_ITEM
     if form["pokemon_id"] == member["pokemon_id"]:
         return None, UNCHANGED
     return lambda copy, entry: _set_form(copy, entry, form), None
+
+
+def owns_form_tools(view: View, member: dict, form: dict) -> bool:
+    """Whether the bag holds every item the change to `form` takes: its `tools`, else the species' `form_tool`."""
+    return all(item_count(view, tool) > 0 for tool in form.get("tools") or [member.get("form_tool", "")])
 
 
 def _moves_change(view: View, member: dict, payload: dict):

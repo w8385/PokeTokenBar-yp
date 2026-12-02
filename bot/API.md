@@ -434,7 +434,7 @@ lineup cancels with `no_item` unless the bag has another copy.
 | `capsule`, `patch` | `ability: {"name", "slot", "hidden"}` | one `abilityCapsule` / `abilityPatch` | `ability`, `ability_slot`, `ability_hidden` |
 | `cap` | `stat` (`hp`, `attack`, `defense`, `special-attack`, `special-defense`, `speed`) | one `bottleCap` | that IV to 31 |
 | `gold_cap` | | one `goldBottleCap` | every IV to 31 |
-| `form` | `form`, `to_pokemon_id` | nothing (`form_tool` must be in the bag; it is not used up) | `pokemon_id`, `form`, `ability`; chosen moves reset |
+| `form` | `form`, `to_pokemon_id` | nothing (the form's `tools`, else `form_tool`, must be in the bag; they are not used up) | `pokemon_id`, `form`, `ability`; chosen moves reset |
 | `moves` | `moves`, `machine`, `egg` | nothing | the chosen moves; empty means the level's defaults |
 | `evolve` | `item` (`linkingCord`), `to_pokemon_id`, `to_name` | one `item` from the bag | `pokemon_id`; chosen moves reset; the held item goes when the step uses it. `ability` stays |
 
@@ -453,10 +453,10 @@ To check an action the way the app will, members carry these hints:
 | `ability_slot` | int `1..3`, the individual's ability slot |
 | `ability_hidden` | `true` when it has its hidden ability |
 | `egg_moves` | `true` when the species has attacking egg moves, so a Mirror Herb does something |
-| `form_tool` | inventory key of the item that switches this species' forms (`revealGlass`, `dnaSplicers`, `reinsOfUnity`, `prisonBottle`, `gracidea`, `rotomCatalog`, `meteorite`); the fields below come with it |
+| `form_tool` | inventory key of the item that switches this species' forms (`revealGlass`, `dnaSplicers`, `reinsOfUnity`, `prisonBottle`, `gracidea`, `rotomCatalog`, `meteorite`, `redNectar`, `yellowNectar`, `pinkNectar`, `purpleNectar`, `nSolarizer`, `nLunarizer`, `zygardeCube`): one the bag has, else the first; the fields below come with it |
 | `form` | its current form (`incarnate`) |
 | `own_ability` | its own ability, which a form without a fixed one uses |
-| `forms` | up to 8 `{"form", "pokemon_id", "ability"}`; `ability` is the form's fixed ability, null for its own. A form with a fixed ability takes no Capsule or Patch |
+| `forms` | up to 8 `{"form", "pokemon_id", "ability", "tools"?}`; `ability` is the form's fixed ability, null for its own. A form with a fixed ability takes no Capsule or Patch. `tools` lists the inventory keys the change to that form takes, all of them, when the species has more than one tool (Oricorio's Nectars, Necrozma's N-Solarizer and N-Lunarizer: Dawn Wings to Dusk Mane takes both); without it, `form_tool`. A Necrozma fusion whose partner (Solgaleo, Lunala) the player does not own is left out. Apps before it send no `tools` |
 | `evolution` | `{"item", "pokemon_id", "held_item"?}`: an evolution the player can start by hand now, as in the Box detail. `item` is the inventory key it spends, `pokemon_id` the evolved form, `held_item` the held-item slug the step uses up. Sent whether or not the bag has the item, so a `/상점` buy counts. Left out for the raised Pokémon, one in a trade or holding an Everstone, and by apps before it |
 
 The Capsule's target is the other regular ability of the current `pokemon_id`; the Patch's is the hidden one, or the
@@ -465,7 +465,7 @@ current state, and cancels with one of: `gone`, `evolved`, `trade_locked`, `no_i
 `unchanged` (it already has that), `not_applicable` (the action no longer fits, such as another ability target),
 `no_machine`, `no_herb`, `no_data` (the app could not load the ability list or the evolution line), `invalid`, and
 for `evolve`: `wrong_target` (its line has no such step), `not_ready` (the held item or partner the step needs is
-gone), `everstone`, and for `form`: `night` (Sky Shaymin only while the app's clock is in its day period). Ops apply in id order, so a Mint or Linking Cord bought with `/상점` and then used by `/트레이닝`
+gone), `everstone`, and for `form`: `night` (Sky Shaymin only while the app's clock is in its day period) and `not_ready` (the Solgaleo or Lunala a Necrozma fusion needs is gone). Ops apply in id order, so a Mint or Linking Cord bought with `/상점` and then used by `/트레이닝`
 applies both. An `evolve` op applies at most once: the app records its result before the next sync can read it.
 
 ## Gyms (PvE)
