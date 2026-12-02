@@ -265,6 +265,13 @@ Vivillon, Alcremie, Furfrou, Flabébé and its line, Squawkabilly, Tatsugiri, Mi
 </tr>
 <tr>
 <td width="55%" valign="middle">
+<h3>🌺 Oricorio, Necrozma and Zygarde change formes</h3>
+The four <b>Nectars</b> change Oricorio's style. <b>N-Solarizer</b> and <b>N-Lunarizer</b> fuse Necrozma with a Solgaleo or Lunala you own. The <b>Zygarde Cube</b> switches Zygarde between 10%, 50% and Power Construct. Zygardite and Ultranecrozium Z now work on the formes that can use them. Eggs no longer hatch fused Kyurem, Calyrex or Necrozma formes.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-nectar-forms.png" width="300" alt="An Oricorio Box page with the Sensu Style selected next to the Baile Style button"></td>
+</tr>
+<tr>
+<td width="55%" valign="middle">
 <h3>🌱 Egg moves with the Mirror Herb</h3>
 The move picker now lists a Pokémon's attacking <b>egg moves</b> after its TMs. They stay locked until you use a <b>Mirror Herb</b> on that Pokémon. One herb unlocks them for good, along with the egg moves of what it evolved from. Press <b>Use Mirror Herb</b> in the picker, or use one from the Bag. With none in the Bag, the confirm buys one and uses it.
 </td>
