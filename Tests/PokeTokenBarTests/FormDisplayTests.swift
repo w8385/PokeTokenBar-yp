@@ -50,7 +50,7 @@ final class FormDisplayTests: XCTestCase {
     }
 
     private static func lineBase(of speciesID: Int) -> Int {
-        (1...speciesID).first { PokemonForm.formSpecies(baseID: $0).contains(speciesID) } ?? speciesID
+        (1...1025).first { PokemonForm.formSpecies(baseID: $0).contains(speciesID) } ?? speciesID
     }
 
     private func assertComplete(_ details: PokemonDetails?, _ catalogCase: CatalogCase, _ screen: String,

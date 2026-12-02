@@ -96,12 +96,13 @@ struct MegaStone: Hashable, Sendable {
     }
 
     /// The Mega form `speciesID` fights in, as the bot decides it: its own held stone, else Rayquaza's when
-    /// `moves` has Dragon Ascent and it holds no Mega Stone at all. `pokemonID` is the individual's variety.
+    /// `moves` has Dragon Ascent and it holds no Mega Stone at all. `pokemonID` is the individual's variety, nil for
+    /// the species itself: a stone outside `varietyHolders` fits only the species (Galarian Slowbro has no Mega).
     static func form(speciesID: Int, heldKey: String?, moves: [Int], pokemonID: Int? = nil) -> MegaStone? {
         let held = heldKey.flatMap(stone(inventoryKey:))
         if let held {
             guard held.speciesID == speciesID else { return nil }
-            guard let holders = varietyHolders[held.slug] else { return held }
+            guard let holders = varietyHolders[held.slug] else { return pokemonID == nil ? held : nil }
             let variety = pokemonID ?? speciesID
             return (holders[variety] ?? powerConstruct[variety].flatMap { holders[$0] }).map(held.evolving(into:))
         }

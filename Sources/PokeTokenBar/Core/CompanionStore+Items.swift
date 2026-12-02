@@ -104,10 +104,9 @@ extension CompanionStore {
     /// The Mega form this individual battles and is drawn in: its stone, or Rayquaza's through Dragon Ascent.
     func megaForm(of instanceID: String, speciesID: Int) -> MegaStone? {
         let heldKey = state.heldItems[instanceID]
-        let pokemonID = heldKey.flatMap(MegaStone.stone(inventoryKey:)).flatMap { MegaStone.varietyHolders[$0.slug] }
-            .flatMap { _ in varietyID(of: instanceID, speciesID: speciesID) }
         return MegaStone.form(speciesID: speciesID, heldKey: heldKey,
-                              moves: battleMoves(of: instanceID, speciesID: speciesID), pokemonID: pokemonID)
+                              moves: battleMoves(of: instanceID, speciesID: speciesID),
+                              pokemonID: varietyID(of: instanceID, speciesID: speciesID))
     }
 
     /// The PokéAPI variety the individual uploads as (Meowstic ♀ is 10025), or nil for the species itself.

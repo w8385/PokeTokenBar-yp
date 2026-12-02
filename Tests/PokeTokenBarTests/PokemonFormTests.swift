@@ -73,7 +73,7 @@ final class PokemonFormTests: XCTestCase {
     // MARK: Catalog
 
     func testCatalogListsDefaultFirstWithinTheHatchableRange() {
-        XCTAssertEqual(PokemonForm.catalog.count, 53)
+        XCTAssertEqual(PokemonForm.catalog.count, 106)
         let miniorRedCore = 10255
         for (speciesID, entries) in PokemonForm.catalog {
             XCTAssertTrue(PokemonAssets.supportedSpeciesIDs.contains(speciesID))
@@ -95,7 +95,8 @@ final class PokemonFormTests: XCTestCase {
         XCTAssertEqual(PokemonForm.lineForms(baseID: 412), [plant, sandy, PokemonForm("trash")])
         XCTAssertEqual(PokemonForm.formSpecies(baseID: 422), [422, 423])
         XCTAssertEqual(PokemonForm.lineForms(baseID: 585), ["spring", "summer", "autumn", "winter"].map { PokemonForm($0) })
-        XCTAssertEqual(PokemonForm.lineForms(baseID: 554), [], "Zen Mode is a battle forme")
+        XCTAssertEqual(PokemonForm.lineForms(baseID: 554), [PokemonForm("standard"), PokemonForm("galar")],
+                       "Zen Mode is a battle forme")
         XCTAssertEqual(PokemonForm.lineForms(baseID: 1), [])
         XCTAssertEqual(PokemonForm.resolved(baseID: 422, form: nil), PokemonForm("west"))
         XCTAssertNil(PokemonForm.resolved(speciesID: 420, form: PokemonForm("sunshine")), "Cherubi has one look")
