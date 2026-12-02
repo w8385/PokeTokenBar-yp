@@ -46,9 +46,11 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         let fightsAsSpecies: Bool
         /// Relative hatch weight within the line, before the collected-form adjustment.
         let weight: Int
+        /// A fused forme (Black Kyurem, a Rider Calyrex, Dusk Mane Necrozma) is stored but only a form tool makes it.
+        let hatches: Bool
 
         init(_ rawValue: String, formID: Int, pokemonID: Int? = nil, kind: Kind = .stored,
-             animation: Animation = .standard, fightsAsSpecies: Bool = false, weight: Int = 1) {
+             animation: Animation = .standard, fightsAsSpecies: Bool = false, weight: Int = 1, hatches: Bool = true) {
             form = PokemonForm(rawValue)
             self.formID = formID
             self.pokemonID = pokemonID
@@ -56,6 +58,7 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             self.animation = animation
             self.fightsAsSpecies = fightsAsSpecies
             self.weight = weight
+            self.hatches = hatches
         }
 
         /// Drawn with the species' own `<id>.png`/`<id>.gif`, so its cache files keep the plain `<id>` names.
@@ -102,8 +105,8 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             641: [.init("incarnate", formID: 641), .init("therian", formID: 10079, pokemonID: 10019)],
             642: [.init("incarnate", formID: 642), .init("therian", formID: 10080, pokemonID: 10020)],
             645: [.init("incarnate", formID: 645), .init("therian", formID: 10081, pokemonID: 10021)],
-            646: [.init("normal", formID: 646), .init("black", formID: 10082, pokemonID: 10022),
-                  .init("white", formID: 10083, pokemonID: 10023)],
+            646: [.init("normal", formID: 646), .init("black", formID: 10082, pokemonID: 10022, hatches: false),
+                  .init("white", formID: 10083, pokemonID: 10023, hatches: false)],
             647: [.init("ordinary", formID: 647), .init("resolute", formID: 10084, pokemonID: 10024, kind: .move)],
             648: [.init("aria", formID: 648), .init("pirouette", formID: 10074, pokemonID: 10018, kind: .battle)],
             649: [.init("normal", formID: 649), .init("douse", formID: 10075, kind: .heldItem),
@@ -133,8 +136,8 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             774: ["red", "orange", "yellow", "green", "blue", "indigo", "violet"].enumerated().map { index, color in
                 Entry(color, formID: 10255 + index, pokemonID: 10136 + index, fightsAsSpecies: true)
             },
-            800: [.init("normal", formID: 800), .init("dusk", formID: 10314, pokemonID: 10155),
-                  .init("dawn", formID: 10315, pokemonID: 10156)],
+            800: [.init("normal", formID: 800), .init("dusk", formID: 10314, pokemonID: 10155, hatches: false),
+                  .init("dawn", formID: 10315, pokemonID: 10156, hatches: false)],
             801: [.init("normal", formID: 801), .init("original", formID: 10266, pokemonID: 10147)],
             854: [.init("phony", formID: 854), .init("antique", formID: 10344, animation: .none)],
             849: [.init("amped", formID: 849), .init("low-key", formID: 10343, pokemonID: 10184)],
@@ -155,8 +158,8 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             1012: [.init("counterfeit", formID: 1012), .init("artisan", formID: 10447, animation: .none)],
             1013: [.init("unremarkable", formID: 1013), .init("masterpiece", formID: 10448, animation: .none)],
             892: [.init("single-strike", formID: 892), .init("rapid-strike", formID: 10360, pokemonID: 10191)],
-            898: [.init("normal", formID: 898), .init("ice", formID: 10362, pokemonID: 10193),
-                  .init("shadow", formID: 10363, pokemonID: 10194)],
+            898: [.init("normal", formID: 898), .init("ice", formID: 10362, pokemonID: 10193, hatches: false),
+                  .init("shadow", formID: 10363, pokemonID: 10194, hatches: false)],
             905: [.init("incarnate", formID: 905), .init("therian", formID: 10418, pokemonID: 10249)],
         ]
     }()
@@ -204,11 +207,13 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
     /// draws one of their forms.
     static let pickedAtEvolution: Set<Int> = [745, 849, 892, 1013]
 
-    /// The forms an egg of this line may hatch in; empty when the line has none or its evolution picks every form.
+    /// The forms an egg of this line may hatch in; empty when fewer than two are left, so the egg hatches plain.
     static func hatchForms(baseID: Int) -> [PokemonForm] {
         var seen = Set<PokemonForm>()
-        return formSpecies(baseID: baseID).filter { !pickedAtEvolution.contains($0) }
-            .flatMap(forms(speciesID:)).filter { seen.insert($0).inserted }
+        let forms = formSpecies(baseID: baseID).filter { !pickedAtEvolution.contains($0) }
+            .flatMap { entries(speciesID: $0).filter { $0.kind == .stored && $0.hatches }.map(\.form) }
+            .filter { seen.insert($0).inserted }
+        return forms.count > 1 ? forms : []
     }
 
     /// Every form the species can be drawn in, default first.

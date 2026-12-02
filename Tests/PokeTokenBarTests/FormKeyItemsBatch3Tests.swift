@@ -219,16 +219,27 @@ final class FormKeyItemsBatch3Tests: XCTestCase {
         }
     }
 
+    func testFusedFormesNeverHatchButStayStoredForms() {
+        for baseID in [646, 800, 898] {
+            XCTAssertEqual(PokemonForm.hatchForms(baseID: baseID), [], "#\(baseID)")
+            XCTAssertEqual(PokemonForm.forms(speciesID: baseID).count, 3, "#\(baseID)")
+        }
+        XCTAssertEqual(PokemonForm.hatchForms(baseID: 741).map(\.rawValue), ["baile", "pom-pom", "pau", "sensu"])
+        XCTAssertEqual(PokemonForm.hatchForms(baseID: 718).map(\.rawValue),
+                       ["fifty", "ten", "ten-power-construct", "fifty-power-construct"])
+    }
+
     func testTheNewToolsAndFormsSurviveASaveRoundTrip() throws {
         var state = TrainingFixture.state(
             dex: [TrainingFixture.graduate("o", speciesID: 741, form: PokemonForm("sensu")),
                   TrainingFixture.graduate("n", speciesID: 800, form: PokemonForm("dawn")),
-                  TrainingFixture.graduate("z", speciesID: 718, form: PokemonForm("ten-power-construct"))],
+                  TrainingFixture.graduate("z", speciesID: 718, form: PokemonForm("ten-power-construct")),
+                  TrainingFixture.graduate("k", speciesID: 646, form: PokemonForm("black")),
+                  TrainingFixture.graduate("c", speciesID: 898, form: PokemonForm("shadow"))],
             inventory: ["purpleNectar": 1, "nLunarizer": 1, "zygardeCube": 1])
         state.raisedEntryID = nil
         let again = try JSONDecoder().decode(CompanionState.self, from: JSONEncoder().encode(state))
-        XCTAssertEqual(again.dex.map(\.form),
-                       [PokemonForm("sensu"), PokemonForm("dawn"), PokemonForm("ten-power-construct")])
+        XCTAssertEqual(again.dex.map(\.form?.rawValue), ["sensu", "dawn", "ten-power-construct", "black", "shadow"])
         XCTAssertEqual(again.inventory, ["purpleNectar": 1, "nLunarizer": 1, "zygardeCube": 1])
     }
 }
