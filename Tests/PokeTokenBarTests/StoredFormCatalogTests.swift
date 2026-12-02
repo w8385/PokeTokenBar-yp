@@ -44,8 +44,8 @@ final class StoredFormCatalogTests: XCTestCase {
         423: "gastrodon", 479: "rotom", 487: "giratina", 492: "shaymin", 493: "arceus", 550: "basculin",
         555: "darmanitan", 585: "deerling", 586: "sawsbuck", 641: "tornadus", 642: "thundurus", 645: "landorus",
         646: "kyurem", 647: "keldeo", 648: "meloetta", 649: "genesect", 666: "vivillon", 669: "flabebe", 670: "floette",
-        671: "florges", 676: "furfrou", 710: "pumpkaboo", 711: "gourgeist", 720: "hoopa", 744: "rockruff",
-        745: "lycanroc", 774: "minior", 801: "magearna", 849: "toxtricity", 854: "sinistea", 855: "polteageist",
+        671: "florges", 676: "furfrou", 710: "pumpkaboo", 711: "gourgeist", 718: "zygarde", 720: "hoopa",
+        741: "oricorio", 744: "rockruff", 745: "lycanroc", 774: "minior", 800: "necrozma", 801: "magearna", 849: "toxtricity", 854: "sinistea", 855: "polteageist",
         869: "alcremie", 1012: "poltchageist", 1013: "sinistcha", 892: "urshifu", 893: "zarude", 898: "calyrex", 905: "enamorus",
         925: "maushold", 931: "squawkabilly", 978: "tatsugiri", 982: "dudunsparce", 999: "gimmighoul",
     ]

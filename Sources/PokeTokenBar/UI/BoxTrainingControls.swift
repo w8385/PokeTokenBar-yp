@@ -38,7 +38,8 @@ struct BoxTrainingControls: View {
                             itemButton(.goldBottleCap, enabled: !maxed) { store.useGoldBottleCap(on: individualID) }
                         }
                     }
-                    if let formTool { formPicker(formTool, current: individual.form) }
+                    let forms = store.reachableForms(of: individual, ignoringPartners: true)
+                    if let formTool, forms.count > 1 { formPicker(formTool, forms: forms, current: individual.form) }
                     if (capsule || patch), store.abilityOptions(of: individual) != nil,
                        store.capsuleTarget(of: individual) == nil, store.patchTarget(of: individual) == nil {
                         note(l.abilityNothingToSwitch)
@@ -54,7 +55,7 @@ struct BoxTrainingControls: View {
             message = nil
             switch use() {
             case .changed: onChange()
-            case .unchanged, .unavailable, .short, .night: message = l.trainingUnavailable
+            case .unchanged, .unavailable, .short, .night, .noPartner: message = l.trainingUnavailable
             }
         } label: {
             Label { Text("\(l.itemName(kind)) ×\(store.itemCount(kind))") } icon: { ItemIconView(kind: kind, size: 14) }
@@ -64,7 +65,7 @@ struct BoxTrainingControls: View {
         .help(l.trainingItemHelp(kind))
     }
 
-    private func formPicker(_ tool: ItemKind, current: PokemonForm?) -> some View {
+    private func formPicker(_ tool: ItemKind, forms: [PokemonForm], current: PokemonForm?) -> some View {
         let selection = Binding<PokemonForm?>(
             get: { PokemonForm.resolved(speciesID: speciesID, form: current) },
             set: { form in
@@ -73,22 +74,24 @@ struct BoxTrainingControls: View {
                 switch store.changeForm(of: individualID, to: form) {
                 case .changed: onChange()
                 case .night: message = l.trainingOnlyByDay
+                case .noPartner:
+                    message = FormTool.partner(speciesID: speciesID, form: form).map(l.trainingNeedsPartner)
                 case .unchanged, .unavailable, .short: break
                 }
             })
         return HStack(spacing: Spacing.sm) {
             ItemIconView(kind: tool, size: 18).help(l.trainingItemHelp(tool))
             ViewThatFits(in: .horizontal) {
-                formChoices(tool, selection).pickerStyle(.segmented).fixedSize()
-                formChoices(tool, selection).pickerStyle(.menu).fixedSize()
+                formChoices(tool, forms, selection).pickerStyle(.segmented).fixedSize()
+                formChoices(tool, forms, selection).pickerStyle(.menu).fixedSize()
             }
             .labelsHidden().controlSize(.small)
         }
     }
 
-    private func formChoices(_ tool: ItemKind, _ selection: Binding<PokemonForm?>) -> some View {
+    private func formChoices(_ tool: ItemKind, _ forms: [PokemonForm], _ selection: Binding<PokemonForm?>) -> some View {
         Picker(l.itemName(tool), selection: selection) {
-            ForEach(PokemonForm.forms(speciesID: speciesID), id: \.self) { form in
+            ForEach(forms, id: \.self) { form in
                 Text(formLabel(form)).tag(Optional(form))
             }
         }

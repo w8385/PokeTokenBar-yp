@@ -85,6 +85,10 @@ struct MegaStone: Hashable, Sendable {
         "zygardite": [10120: 10301],
     ]
 
+    /// Zygarde's Power Construct varieties turn Complete (10120) in battle before they Mega Evolve
+    /// (`args.forms` of `power-construct` in `data/battle/abilities.json`).
+    static let powerConstruct: [Int: Int] = [10118: 10120, 10119: 10120]
+
     /// The forme a stone in `varietyHolders` needs, when the species' own forme cannot use it.
     var requiredVarietyID: Int? {
         guard let holders = Self.varietyHolders[slug], holders[speciesID] == nil else { return nil }
@@ -98,7 +102,8 @@ struct MegaStone: Hashable, Sendable {
         if let held {
             guard held.speciesID == speciesID else { return nil }
             guard let holders = varietyHolders[held.slug] else { return held }
-            return holders[pokemonID ?? speciesID].map(held.evolving(into:))
+            let variety = pokemonID ?? speciesID
+            return (holders[variety] ?? powerConstruct[variety].flatMap { holders[$0] }).map(held.evolving(into:))
         }
         return speciesID == rayquaza.speciesID && moves.contains(dragonAscentMoveID) ? rayquaza : nil
     }

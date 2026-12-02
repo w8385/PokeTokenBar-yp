@@ -153,6 +153,7 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
     case abilityCapsule, abilityPatch, bottleCap, goldBottleCap
     /// Key items: bought once, never used up. Each switches the forms of its own species.
     case revealGlass, dnaSplicers, reinsOfUnity, prisonBottle, gracidea, rotomCatalog, meteorite
+    case redNectar, yellowNectar, pinkNectar, purpleNectar, nSolarizer, nLunarizer, zygardeCube
     /// Unlocks one individual's attacking egg moves for good; used up.
     case mirrorHerb
     /// The rest of the battle items, whose bot slug is the case name in kebab case (`ChampionItems.swift`).
@@ -340,7 +341,8 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
         switch self {
         case .rareCandy, .mint, .shinyCharm, .expShare, .linkingCord: return nil
         case .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap, .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle,
-             .gracidea, .rotomCatalog, .meteorite, .mirrorHerb: return nil
+             .gracidea, .rotomCatalog, .meteorite, .redNectar, .yellowNectar, .pinkNectar, .purpleNectar, .nSolarizer,
+             .nLunarizer, .zygardeCube, .mirrorHerb: return nil
         case .leftovers, .choiceScarf, .choiceBand, .focusSash, .lifeOrb, .expertBelt, .charcoal, .everstone: return nil
         case .choiceSpecs, .assaultVest, .eviolite, .rockyHelmet, .sitrusBerry, .lumBerry, .whiteHerb, .blackSludge,
              .shellBell, .bigRoot, .muscleBand, .wiseGlasses, .scopeLens, .quickClaw, .brightPowder, .wideLens,
@@ -401,7 +403,8 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
         case .expShare: return "exp-share"
         case .linkingCord: return "linking-cord"
         case .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap, .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle,
-             .gracidea, .rotomCatalog, .meteorite, .mirrorHerb:
+             .gracidea, .rotomCatalog, .meteorite, .redNectar, .yellowNectar, .pinkNectar, .purpleNectar, .nSolarizer,
+             .nLunarizer, .zygardeCube, .mirrorHerb:
             return trainingSlug
         case .stellarCrystal: return nil   // drawn in the app (`StellarCrystalArt`)
         case .ultranecroziumZ: return loreSlug
@@ -426,6 +429,10 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
         case .gracidea: return "🌸"
         case .rotomCatalog: return "📖"
         case .meteorite: return "☄️"
+        case .redNectar, .yellowNectar, .pinkNectar, .purpleNectar: return "🍯"
+        case .nSolarizer: return "☀️"
+        case .nLunarizer: return "🌙"
+        case .zygardeCube: return "🧊"
         case .mirrorHerb: return "🌱"
         case .ovalStone, .razorClaw, .razorFang, .strawberrySweet: return "🎒"
         case _ where isHeldItem || isTradeEvolutionItem: return "🎒"
@@ -444,7 +451,8 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
         case .abilityPatch: return AbilityPatch.price
         case .bottleCap: return BottleCap.price
         case .goldBottleCap: return BottleCap.goldPrice
-        case .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle, .gracidea, .rotomCatalog, .meteorite:
+        case .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle, .gracidea, .rotomCatalog, .meteorite,
+             .redNectar, .yellowNectar, .pinkNectar, .purpleNectar, .nSolarizer, .nLunarizer, .zygardeCube:
             return FormTool.price
         case .mirrorHerb: return MirrorHerb.price
         case _ where isHeldItem: return HeldItem.price(of: self)
@@ -494,7 +502,8 @@ extension ItemKind {
         switch self {
         case .rareCandy, .mint, .shinyCharm, .expShare: return .growth
         case .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap, .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle,
-             .gracidea, .rotomCatalog, .meteorite, .mirrorHerb:
+             .gracidea, .rotomCatalog, .meteorite, .redNectar, .yellowNectar, .pinkNectar, .purpleNectar, .nSolarizer,
+             .nLunarizer, .zygardeCube, .mirrorHerb:
             return .growth
         case .stellarCrystal: return .megaStone
         case _ where isHeldItem: return .heldItem
@@ -507,7 +516,8 @@ extension ItemKind {
         switch self {
         case .rareCandy, .mint, .shinyCharm, .expShare, .linkingCord: return nil
         case .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap, .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle,
-             .gracidea, .rotomCatalog, .meteorite, .mirrorHerb: return nil
+             .gracidea, .rotomCatalog, .meteorite, .redNectar, .yellowNectar, .pinkNectar, .purpleNectar, .nSolarizer,
+             .nLunarizer, .zygardeCube, .mirrorHerb: return nil
         case .fireStone, .waterStone, .thunderStone, .leafStone, .moonStone,
              .sunStone, .shinyStone, .duskStone, .dawnStone, .iceStone: return nil
         case .tartApple, .sweetApple, .syrupyApple, .crackedPot, .chippedPot, .auspiciousArmor, .maliciousArmor,

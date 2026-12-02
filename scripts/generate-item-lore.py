@@ -57,6 +57,8 @@ ITEMS = [
     "dread-plate", "iron-plate", "pixie-plate",
     "ability-capsule", "ability-patch", "bottle-cap", "gold-bottle-cap",
     "reveal-glass", "dna-splicers", "reins-of-unity", "prison-bottle", "gracidea", "rotom-catalog", "meteorite",
+    "red-nectar", "yellow-nectar", "pink-nectar", "purple-nectar", "n-solarizer--merge", "n-lunarizer--merge",
+    "zygarde-cube",
     "mirror-herb",
     "ability-shield", "absorb-bulb", "adamant-orb", "adrenaline-orb", "aguav-berry", "air-balloon", "apicot-berry",
     "aspear-berry", "binding-band", "blunder-policy", "booster-energy", "bug-gem", "bug-memory", "burn-drive",

@@ -10,6 +10,8 @@ enum TrainingResult: Equatable {
     case unavailable
     /// The picked form can only be taken by day.
     case night
+    /// The picked form fuses with a species the player does not own.
+    case noPartner
 }
 
 /// How a nature change would be paid.
@@ -38,6 +40,29 @@ struct TrainableIndividual: Equatable {
             return TrainableIndividual(speciesID: entry.finalID, nature: entry.nature, profile: profile, form: entry.form)
         }
         return nil
+    }
+}
+
+extension CompanionState {
+    /// The bag holds every key item it takes to turn the species from `current` into `target`.
+    func ownsFormTools(speciesID: Int, from current: PokemonForm?, to target: PokemonForm) -> Bool {
+        let tools = FormTool.tools(speciesID: speciesID, from: current, to: target)
+        return !tools.isEmpty && tools.allSatisfy { (inventory[$0.rawValue] ?? 0) > 0 }
+    }
+
+    func ownsPartner(speciesID: Int, form: PokemonForm) -> Bool {
+        FormTool.partner(speciesID: speciesID, form: form).map(ownedSpeciesIDs.contains) ?? true
+    }
+
+    /// Its current form and every other one its owned key items reach; unless `ignoringPartners`, a fused form only
+    /// while its partner is owned.
+    func reachableForms(of individual: TrainableIndividual, ignoringPartners: Bool = false) -> [PokemonForm] {
+        let speciesID = individual.speciesID
+        let current = PokemonForm.resolved(speciesID: speciesID, form: individual.form)
+        return PokemonForm.forms(speciesID: speciesID).filter { form in
+            form == current || ownsFormTools(speciesID: speciesID, from: current, to: form)
+                && (ignoringPartners || ownsPartner(speciesID: speciesID, form: form))
+        }
     }
 }
 
@@ -90,9 +115,13 @@ extension CompanionStore {
         pokemonDetailsByID[speciesID]?.applying(FormBattleData.of(speciesID: speciesID, form: form, gender: gender))
     }
 
-    /// The key item that switches this species' forms, when the player owns it.
+    /// The first key item the player owns that switches this species' forms.
     func ownedFormTool(speciesID: Int) -> ItemKind? {
-        FormTool.tool(forSpecies: speciesID).flatMap { itemCount($0) > 0 ? $0 : nil }
+        FormTool.tools(forSpecies: speciesID).first { itemCount($0) > 0 }
+    }
+
+    func reachableForms(of individual: TrainableIndividual, ignoringPartners: Bool = false) -> [PokemonForm] {
+        state.reachableForms(of: individual, ignoringPartners: ignoringPartners)
     }
 
     /// Who a training item can be used on from the Bag: the raised Pokémon first, then the Box. A form key item
@@ -208,13 +237,16 @@ extension CompanionStore {
         }
     }
 
-    /// Switches the individual to `form` with the key item its species needs; the item stays in the bag.
+    /// Switches the individual to `form` with the key items it takes; they stay in the bag.
     @discardableResult
     func changeForm(of id: String, to form: PokemonForm) -> TrainingResult {
         guard let individual = trainable(id: id), ownedFormTool(speciesID: individual.speciesID) != nil,
               PokemonForm.forms(speciesID: individual.speciesID).contains(form) else { return .unavailable }
-        guard PokemonForm.resolved(speciesID: individual.speciesID, form: individual.form) != form else { return .unchanged }
-        if FormTool.needsDay(speciesID: individual.speciesID, form: form), DayPeriod.at(clock()) != .day { return .night }
+        let speciesID = individual.speciesID
+        guard PokemonForm.resolved(speciesID: speciesID, form: individual.form) != form else { return .unchanged }
+        guard state.ownsFormTools(speciesID: speciesID, from: individual.form, to: form) else { return .unavailable }
+        guard state.ownsPartner(speciesID: speciesID, form: form) else { return .noPartner }
+        if FormTool.needsDay(speciesID: speciesID, form: form), DayPeriod.at(clock()) != .day { return .night }
         return train(id, pay: { true }) { $0.form = form }
     }
 

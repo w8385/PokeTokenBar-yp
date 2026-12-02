@@ -47,10 +47,12 @@ struct RemoteEvolution: Encodable, Equatable, Sendable {
 }
 
 /// A form a form-tool species can switch to. `ability` is the form's fixed ability; nil keeps the individual's own.
+/// `tools` are the inventory keys this form takes when the species has several tools; nil means `formTool`.
 struct RemoteFormOption: Encodable, Equatable, Sendable {
     let form: String
     let pokemonID: Int
     var ability: String? = nil
+    var tools: [String]? = nil
 }
 
 struct PartyPayload: Encodable, Equatable, Sendable {

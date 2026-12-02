@@ -36,10 +36,13 @@ default form first:
 | Flabébé #669, Floette #670, Florges #671 | red, yellow, orange, blue, white |
 | Furfrou #676 | natural and the 9 trims |
 | Pumpkaboo #710, Gourgeist #711 | average, small, large, super (own stats) |
+| Zygarde #718 | fifty, ten, ten-power-construct, fifty-power-construct; the Zygarde Cube switches them. Complete and Mega are battle-only |
 | Hoopa #720 | confined, unbound |
+| Oricorio #741 | baile, pom-pom, pau, sensu; each Nectar gives its style |
 | Rockruff #744 | normal, own-tempo (1 in 4) |
 | Lycanroc #745 | midday, midnight, dusk; picked at evolution (below) |
 | Minior #774 | the 7 cores (Meteor is battle-only) |
+| Necrozma #800 | normal, dusk, dawn; N-Solarizer fuses Dusk Mane with an owned Solgaleo #791, N-Lunarizer Dawn Wings with an owned Lunala #792, and the same item splits it. Ultra is battle-only |
 | Magearna #801 | normal, original |
 | Sinistea #854, Polteageist #855 | phony, antique; only the pot that fits the form evolves it (Cracked Pot for phony, Chipped Pot for antique) |
 | Toxtricity #849 | amped, low-key; picked at evolution by nature |

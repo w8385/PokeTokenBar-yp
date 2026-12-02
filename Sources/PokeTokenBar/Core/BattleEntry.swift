@@ -27,6 +27,9 @@ struct MoveChoice: Codable, Equatable, Sendable {
         FormMoves(varieties: [479, 10008, 10009, 10010, 10011, 10012],
                   signature: [10008: 315, 10009: 56, 10010: 59, 10011: 403, 10012: 437], learned: true),
         FormMoves(varieties: [ResoluteKeldeo.speciesID, ResoluteKeldeo.pokemonID]),
+        FormMoves(varieties: [800, 10155, 10156], signature: [10155: 713, 10156: 714], learned: true),
+        FormMoves(varieties: [718, 10181, 10118, 10119]),
+        FormMoves(varieties: [741, 10123, 10124, 10125]),
     ]
 
     /// This choice for the same individual seen as `pokemonID`: itself, or, after a form change between varieties
@@ -232,7 +235,7 @@ enum BattleEntry {
         if let resolute = ResoluteKeldeo.pokemonID(speciesID: member.pokemonID, moves: usable) {
             member.pokemonID = resolute
         }
-        if let individual = TrainableIndividual.find(id: id, in: state) { member.addTrainingHints(individual) }
+        if let individual = TrainableIndividual.find(id: id, in: state) { member.addTrainingHints(individual, in: state) }
         return member
     }
 

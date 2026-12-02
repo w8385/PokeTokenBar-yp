@@ -125,7 +125,7 @@ struct NaturePicker: View {
             onClose()
         case .unchanged: picked = nil
         case .short: refusal = l.mintPaymentLine(store.mintPayment)
-        case .unavailable, .night: refusal = l.trainingUnavailable
+        case .unavailable, .night, .noPartner: refusal = l.trainingUnavailable
         }
     }
 }

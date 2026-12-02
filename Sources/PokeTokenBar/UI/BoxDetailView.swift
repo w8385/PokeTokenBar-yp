@@ -525,10 +525,12 @@ struct HeldItemSlot: View {
         } else if case .item(let kind) = held, let owner = kind.holderSpeciesID, owner != speciesID {
             caption(l.megaStoneWrongHolder(l.itemName(kind), speciesName), color: .orange)
         } else if case .item(let kind) = held {
-            caption(kind.isHeldItem ? l.heldItemEffect(kind) : l.itemAppNote(kind), color: .secondary)
+            let unfused = kind == .ultranecroziumZ && store.heldItemForm(of: individualID, speciesID: speciesID) == nil
+            caption(kind.isHeldItem ? l.heldItemEffect(kind) : l.itemAppNote(kind), color: unfused ? .orange : .secondary)
         } else if case .stone(let stone) = held {
             let matches = stone.speciesID == speciesID
-            let needs = matches ? l.megaStoneNeedsForm(stone) : nil
+            let fits = store.megaForm(of: individualID, speciesID: speciesID) != nil
+            let needs = matches && !fits ? l.megaStoneNeedsForm(stone) : nil
             caption(needs ?? (matches ? l.megaStoneEffect : l.megaStoneWrongHolder(l.megaStoneName(stone), speciesName)),
                     color: matches && needs == nil ? .secondary : .orange)
         } else if !hasSpare {
