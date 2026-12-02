@@ -128,6 +128,17 @@ final class PokemonFormTests: XCTestCase {
                        "\(base)/versions/generation-v/black-white/animated/414.gif")
     }
 
+    func testAFormGenVNeverDrewAnimatesWithItsShowdownGIFOnAGenVSpecies() {
+        let base = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon"
+        let whiteStriped = PokemonForm("white-striped"), blueStriped = PokemonForm("blue-striped")
+        func gif(_ form: PokemonForm, shiny: Bool = false, back: Bool = false) -> String {
+            SpriteStore.spriteURL(speciesID: 550, animated: true, shiny: shiny, form: form, back: back).absoluteString
+        }
+        XCTAssertEqual(gif(whiteStriped), "\(base)/other/showdown/10247.gif")
+        XCTAssertEqual(gif(whiteStriped, shiny: true, back: true), "\(base)/other/showdown/back/shiny/10247.gif")
+        XCTAssertEqual(gif(blueStriped), "\(base)/versions/generation-v/black-white/animated/550-blue-striped.gif")
+    }
+
     func testCacheKeysSeparateFormsAndKeepDefaultKeys() {
         XCTAssertEqual(SpriteStore.cacheKey(speciesID: 492, animated: false, shiny: false, form: sky), "492-sky-s")
         XCTAssertEqual(SpriteStore.cacheKey(speciesID: 492, animated: true, shiny: true, form: sky), "492-sky-sha")

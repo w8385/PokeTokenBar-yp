@@ -36,9 +36,35 @@ struct GenderFixture: Decodable {
 final class GenderArtTests: XCTestCase {
     private static let variants: [(shiny: Bool, back: Bool)] = [(false, false), (true, false), (false, true), (true, true)]
 
-    private func file(_ speciesID: Int, animated: Bool, shiny: Bool = false, back: Bool = false, female: Bool) -> String {
-        let url = SpriteStore.spriteURL(speciesID: speciesID, animated: animated, shiny: shiny, back: back, female: female)
+    private func file(_ speciesID: Int, animated: Bool, shiny: Bool = false, form: PokemonForm? = nil, back: Bool = false,
+                      female: Bool) -> String {
+        let url = SpriteStore.spriteURL(speciesID: speciesID, animated: animated, shiny: shiny, form: form, back: back,
+                                        female: female)
         return url.pathComponents.suffix(2).joined(separator: "/")
+    }
+
+    func testAFemaleOfAnotherFormIsDrawnFromTheFemaleFolderOnlyWhereItsVarietyHasEveryFemaleFile() throws {
+        let folders = try GenderFixture.load().spriteFolders
+        let variants = ["female", "shiny/female", "back/female", "back/shiny/female"]
+        var drawnFemale: Set<Int> = [], complete: Set<Int> = []
+        for (speciesID, entries) in PokemonForm.catalog {
+            for entry in entries.dropFirst() where entry.kind == .stored {
+                guard let pokemonID = entry.pokemonID else {
+                    XCTAssertFalse(file(speciesID, animated: false, form: entry.form, female: true).hasPrefix("female/"),
+                                   "#\(speciesID) \(entry.form.rawValue)")
+                    continue
+                }
+                if file(speciesID, animated: false, form: entry.form, female: true).hasPrefix("female/"),
+                   file(speciesID, animated: true, form: entry.form, female: true).hasPrefix("female/") {
+                    drawnFemale.insert(pokemonID)
+                }
+                if variants.allSatisfy({ folders[$0]?.contains(pokemonID) == true
+                    && folders["other/showdown/" + $0]?.contains(pokemonID) == true }) {
+                    complete.insert(pokemonID)
+                }
+            }
+        }
+        XCTAssertEqual(drawnFemale, complete)
     }
 
     func testAFemaleIsDrawnWithTheSameGenderArtStillAndAnimated() {
