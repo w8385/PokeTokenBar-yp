@@ -269,7 +269,10 @@ extension CompanionStore {
     private func stoneTarget(_ kind: ItemKind) -> EvoNode? {
         guard let item = kind.evolutionItemName, let a = state.active, !isLineParked,
               let node = currentLine?.tree.node(withID: a.currentID) else { return nil }
-        return node.children(for: a.profile?.gender).first { $0.evolves(withItem: item) }
+        return node.children(for: a.profile?.gender).first {
+            $0.evolves(withItem: item)
+                && EvolutionRules.admits($0.speciesID, parentID: node.speciesID, form: a.form, via: .item(kind))
+        }
     }
 
     /// 돌 1개로 그 돌의 갈래로 바로 진화 — 현재 단계 XP는 그대로 이어진다. 안 맞는 돌이면 소모 없이 wrongStone.
@@ -285,7 +288,7 @@ extension CompanionStore {
             let context = evolutionContext(for: a)
             guard rest.allSatisfy({ $0.isMet(in: context) }) else { return .notReady }
         }
-        spendEvolutionRequirements(of: rest, into: next.speciesID, instanceID: a.profile?.instanceID)
+        spendEvolutionRequirements(of: rest, into: next.speciesID, instanceID: a.profile?.instanceID, form: a.form)
         state.inventory[kind.rawValue] = itemCount(kind) - 1
         replanEvolution(from: node, to: next, base: a)
         completeEvolution(of: a, to: next, through: rest + [.bag(kind)], in: line, usedAtStage: a.usedAtStage)

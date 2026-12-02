@@ -271,7 +271,7 @@ extension CompanionStore {
                 mon.plannedPathIDs = replannedPath(from: step.node, to: step.next, base: mon)
                 mon.totalForms = mon.plannedPathIDs.count
             }
-            spendHeldEvolutionItem(of: id, into: step.next.speciesID)
+            spendHeldEvolutionItem(of: id, into: step.next.speciesID, form: mon.form)
             completeStoredEvolution(id: id, mon, to: step.next, in: line, spentAtStore: stored.spentAtStore)
             evolved = true
         }
@@ -494,7 +494,7 @@ extension CompanionStore {
 
     /// Children growth reaches by itself. Item-only forms (an apple, an armor) are reached by using the item.
     func growthOptions(of node: EvoNode, gender: PokemonGender?, form: PokemonForm?) -> [EvoNode] {
-        EvolutionRules.admitted(EvolutionRules.growthChildren(node.children(for: gender)), from: node.speciesID, form: form)
+        EvolutionRules.growthChildren(node.children(for: gender), from: node.speciesID, form: form)
     }
 
     func evolutionTraits(of mon: MonState) -> EvolutionTraits? {
@@ -554,13 +554,14 @@ extension CompanionStore {
         // Evolutions already taken stay, whatever the gender rules say now.
         let realized = longestValidPath(saved.pathIDs, from: root, gender: nil)
         let candidate = longestValidPath(saved.plannedPathIDs, from: root, gender: gender, admitting: .some(saved.form))
-        let aheadIsItemOnly = candidate.path.dropFirst(realized.path.count).contains {
-            EvolutionRules.rule(for: $0)?.isItemOnly == true
+        let ahead = candidate.path.dropFirst(max(0, realized.path.count - 1))
+        let aheadNeedsMoreThanGrowth = zip(ahead, ahead.dropFirst()).contains {
+            !EvolutionRules.grows(into: $1, from: $0, form: saved.form)
         }
         let canReusePlan = candidate.path == saved.plannedPathIDs
             && candidate.path.starts(with: realized.path)
             && growthOptions(of: candidate.lastNode, gender: gender, form: saved.form).isEmpty
-            && !aheadIsItemOnly
+            && !aheadNeedsMoreThanGrowth
         let plan: [Int]
         if canReusePlan {
             plan = candidate.path

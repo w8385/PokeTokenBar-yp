@@ -805,10 +805,10 @@ struct EvoNode: Codable, Sendable {
                 methods: methods, requiredGender: requiredGender)
     }
 
-    /// The evolution a trade gives this species, if any. `heldItem` is what it holds, `partners` the species it
-    /// is traded for (or, with a Linking Cord, the species the player has as friends).
-    func tradeEvolution(heldItem: ItemKind? = nil, partners: Set<Int> = []) -> EvoNode? {
-        children.first { child in
+    /// The evolution a trade gives this species in `form`, if any. `heldItem` is what it holds, `partners` the
+    /// species it is traded for (or, with a Linking Cord, the species the player has as friends).
+    func tradeEvolution(form: PokemonForm?, heldItem: ItemKind? = nil, partners: Set<Int> = []) -> EvoNode? {
+        tradeChildren(form: form).first { child in
             switch EvolutionRules.rule(for: child.speciesID)?.trade {
             case .plain: return true
             case .holding(let kind): return heldItem == kind
@@ -818,9 +818,13 @@ struct EvoNode: Codable, Sendable {
         }
     }
 
-    /// Whether a trade (or the Linking Cord) could ever evolve this species.
-    var evolvesByTrade: Bool {
-        children.contains { EvolutionRules.rule(for: $0.speciesID)?.trade != nil || $0.viaTrade }
+    /// Whether a trade (or the Linking Cord) could ever evolve this species in `form`.
+    func evolvesByTrade(form: PokemonForm?) -> Bool {
+        tradeChildren(form: form).contains { EvolutionRules.rule(for: $0.speciesID)?.trade != nil || $0.viaTrade }
+    }
+
+    private func tradeChildren(form: PokemonForm?) -> [EvoNode] {
+        children.filter { EvolutionRules.admits($0.speciesID, parentID: speciesID, form: form, via: .trade) }
     }
 
     /// 최장 경로 길이(형태 수). 분기는 보통 같은 깊이라 대표값으로 사용.

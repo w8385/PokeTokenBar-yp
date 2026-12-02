@@ -47,7 +47,7 @@ extension CompanionStore {
         if individual.releasedAt == nil, state.storedLines[individual.id] == nil,
            individual.profile != nil, individual.finalID == speciesID,
            !isActiveDexEntry(individual), individual.id != state.raisedEntryID {
-            for rule in tradeSteps(from: speciesID) {
+            for rule in tradeSteps(from: speciesID, form: individual.form) {
                 cards.append(EvolutionCard(rule: rule, context: nil, isNextStep: true, individualID: individual.id))
             }
         }
@@ -67,8 +67,11 @@ extension CompanionStore {
         return cards
     }
 
-    func tradeSteps(from speciesID: Int) -> [EvolutionRule] {
-        EvolutionRules.table.filter { $0.trade != nil && $0.from == speciesID }
+    func tradeSteps(from speciesID: Int, form: PokemonForm?) -> [EvolutionRule] {
+        EvolutionRules.table.filter {
+            $0.trade != nil && $0.from == speciesID
+                && EvolutionRules.admits($0.species, parentID: speciesID, form: form, via: .trade)
+        }
     }
 }
 

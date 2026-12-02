@@ -104,19 +104,6 @@ final class EvolutionItemSpendTests: XCTestCase {
         XCTAssertEqual(s.itemCount(.prismScale), 0)
     }
 
-    func testSlowpokeUsingAGalaricaWreathUsesUpTheKingsRockItHolds() async throws {
-        let s = try store(tree: node(79, [node(80), node(199, item: "galarica-wreath")]),
-                          inventory: [.kingsRock: 1, .galaricaWreath: 1])
-        await s.hatch(baseID: 79)
-        let id = try XCTUnwrap(s.state.active?.profile?.instanceID)
-        XCTAssertTrue(s.equip(.kingsRock, to: id))
-        XCTAssertEqual(s.useEvolutionStone(.galaricaWreath), .evolved)
-        XCTAssertEqual(s.currentSpeciesID, 199)
-        XCTAssertNil(s.heldItem(of: id))
-        XCTAssertEqual(s.itemCount(.kingsRock), 0)
-        XCTAssertEqual(s.itemCount(.galaricaWreath), 0)
-    }
-
     func testAnOldOnixPlannedThroughSteelixUsesUpTheMetalCoatWhenItGrowsThere() async throws {
         let onix = EvoNode(speciesID: 95, children: [
             EvoNode(speciesID: 208, children: [], methods: [EvoMethod(trigger: "trade", item: nil, heldItem: "metal-coat")]),

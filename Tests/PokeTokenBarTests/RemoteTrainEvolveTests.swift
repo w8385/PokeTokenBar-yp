@@ -73,7 +73,8 @@ final class RemoteTrainEvolveTests: XCTestCase {
         for (id, tree, held) in [("bold", roggenrola, nil), ("onix", onix, ItemKind.metalCoat), ("bare", onix, nil),
                                  ("karra", karrablast, nil)] as [(String, EvoNode, ItemKind?)] {
             let entry = try XCTUnwrap(store.state.dex.first { $0.id == id })
-            let step = tree.node(withID: entry.finalID)?.tradeEvolution(heldItem: held, partners: partners)
+            let step = tree.node(withID: entry.finalID)?
+                .tradeEvolution(form: entry.form, heldItem: held, partners: partners)
             XCTAssertEqual(RemoteTrain.cordEvolution(of: id, store: store)?.pokemonID, step?.speciesID, id)
         }
         XCTAssertEqual(RemoteTrain.cordEvolution(of: "onix", store: store)?.heldItem, "metal-coat")
