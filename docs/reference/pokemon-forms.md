@@ -25,7 +25,7 @@ default form first:
 | Shaymin #492 | land, sky |
 | Arceus #493 | the 18 types |
 | Basculin #550 | red-striped, blue-striped, white-striped; only white-striped grows into Basculegion #902 |
-| Darmanitan #555 | standard, zen |
+| Darumaka #554, Darmanitan #555 | standard, galar; Zen Mode (and Galarian Zen) is battle-only, and a saved Zen Darmanitan loads as Standard |
 | Deerling #585, Sawsbuck #586 | spring, summer, autumn, winter |
 | Tornadus #641, Thundurus #642, Landorus #645 | incarnate, therian |
 | Kyurem #646 | normal, black, white |
@@ -58,6 +58,18 @@ default form first:
 | Gimmighoul #999 | chest, roaming |
 | Poltchageist #1012 | counterfeit, artisan; Unremarkable Teacup evolves counterfeit, Masterpiece Teacup evolves artisan |
 | Sinistcha #1013 | unremarkable, masterpiece; set by the teacup at evolution |
+| Regional formes (54 species) | normal plus alola, galar, hisui or paldea (below) |
+
+Regional formes: every Alolan, Galarian, Hisuian and Paldean forme, 57 in 54
+species, including the three Paldean Tauros breeds. The usual look is `normal`
+(`standard` for Darumaka and Darmanitan); it has no name of its own on screen.
+A regional forme uploads and fights as its own PokéAPI variety (types, stats,
+ability, moves), and a species' plain Mega Stone fits only its usual look.
+Species 1–649 have no Gen V GIF for these formes, so they animate with the
+Showdown GIF (`Entry.Animation.showdown`). Only Hisuian Sneasel has female art.
+PokéAPI lacks some names (Hisui in ko and es, Paldea in ko, es and de, and the
+three Tauros breeds share one ja name); `PokemonForm.localFormNames` fills them
+from the official local names.
 
 Battle, held-item and move formes (Castform's weather, Arceus plates…) are drawn
 but never hatched or kept (`Entry.Kind`). Fused formes (Black/White Kyurem, Ice/Shadow Rider Calyrex, Dusk
@@ -70,9 +82,7 @@ patterns (same sprite), Mega and Gigantamax. Eternal Flower Floette (10061) is
 out too: it is one story Pokémon that no game hatches or catches, and the form is
 rolled at Flabébé's hatch for the whole line while Flabébé and Florges have no
 Eternal form. So no individual can hold Floettite to Mega Evolve, and its Box
-caption says only Eternal Flower Floette can. Hisuian and other regional
-evolution formes (Hisuian Goodra, Overqwil, Sneasler…) come with the regional
-forms slice.
+caption says only Eternal Flower Floette can.
 
 Some forms are picked when the Pokémon evolves, never drawn from an egg
 (`PokemonForm.pickedAtEvolution`, `EvolutionRule.formPick`, `itemForms`):
@@ -85,7 +95,10 @@ Lycanroc, Toxtricity or Basculegion caught before this kept its own form.
 
 Hatch odds are even across a line's forms except where the games roll otherwise
 (`Entry.weight`): Family of Three Maushold and Three-Segment Dudunsparce are 1 in
-100 (PokéAPI `condition_expression`).
+100 (PokéAPI `condition_expression`). In a regional line the regional formes
+together take 1 in 4 eggs before the collection adjustment below: the usual look
+weighs 3 per regional forme, each regional forme 1 (Rattata: 25% Alolan; Meowth:
+12.5% Alolan, 12.5% Galarian; Tauros: about 8.3% per breed).
 
 ## Drawing a form
 
@@ -95,9 +108,26 @@ cached before hatching) or at hatch time without preparation. Cherubi, Darumaka
 and Burmy eggs therefore already know which Cherrim, Darmanitan or Wormadam
 they will become. Each species of the line shows the form when it has it and
 its default otherwise: a sandy Burmy that evolves into Mothim keeps `sandy` on
-record but looks like Mothim. Evolution paths are unchanged, except that a
-child only one form can grow into (Basculegion, Sinistcha's teacups) is planned
-only for that form (`EvolutionRule.fromForms`, `.form` path requirements).
+record but looks like Mothim. Likewise a Cubone of an Alolan line grows into
+Alolan Marowak. Evolution paths are unchanged, except that a child only some
+forms can grow into is planned only for those forms (`EvolutionRules.fromForms`,
+keyed by the child; Sinistcha's teacups use `.form` path requirements):
+
+| Child | Grows only from |
+| --- | --- |
+| Perrserker #863 | Galarian Meowth |
+| Persian #53 | Kantonian or Alolan Meowth |
+| Sirfetch'd #865, Mr. Rime #866, Cursola #864, Obstagoon #862, Runerigus #867 | the Galarian forme |
+| Cofagrigus #563 | Unovan Yamask |
+| Clodsire #980 / Quagsire #195 | Paldean / Johtonian Wooper |
+| Overqwil #904 | Hisuian Qwilfish |
+| Sneasler #903 / Weavile #461 | Hisuian / Johtonian Sneasel |
+| Basculegion #902 | White-Striped Basculin |
+
+Kleavor, Wyrdeer and Ursaluna have no regional pre-evolution forme, so they stay
+open to every Scyther, Stantler and Ursaring. A Pokémon that already took a step
+the table now closes stays as it is; a saved plan through a closed step is
+replanned when the line loads.
 
 The draw reuses the species selector's collected-weight adjustment: each
 uncollected form has twice its base weight and each collected form its base weight. Ownership
@@ -125,12 +155,12 @@ keep Unown's letter; their sprite already shows the form. Names are loaded with
 the egg's sprites, when the raised Pokémon's line loads, and by the views that
 show them.
 
-Forms change appearance, names and collection slots. Types, stats, abilities,
-height, weight and moves continue to use the species' default-form data. When
-these details are loaded for a non-default form, Home and the Pokédex show a
-localized "Data uses the default form" note beside the type badges. The note
-also applies to the remaining detail sections; selecting a form does not reroll
-the individual's profile or fetch separate battle metadata.
+Forms change appearance, names and collection slots. A form with its own
+`FormBattleData` (regional formes, Rotom's appliances…) shows its own types,
+stats and abilities; height and weight stay the species'. Any other form uses
+the species' default-form data, and Home and the Pokédex show a localized "Data
+uses the default form" note beside the type badges. Selecting a form does not
+reroll the individual's profile.
 
 ## Saves
 
