@@ -151,6 +151,7 @@ that do not know these fields ignore them, and an old bot omits them.
 | `coworkers` | The first Pokémon of every other user's latest upload from the last 30 days, newest upload first, at most 30 |
 | `name`, `pokemon_id`, `level`, `shiny` | `name` is the Slack display name or `null`; `level` is the real level, not the battle level |
 | `id` | An opaque id for the coworker, the same one the trade endpoints use; send it as `coworker_id` for a [ghost battle](#coworker-ghosts). Older bots and bots without trades leave it out |
+| `held_item` | The lead's held item slug as uploaded, so the app can draw the forme or Mega it gives; left out when the lead holds nothing |
 
 ## `GET /v1/party`
 

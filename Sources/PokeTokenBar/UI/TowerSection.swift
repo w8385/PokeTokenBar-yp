@@ -239,7 +239,10 @@ struct TowerSection: View {
     private func rentalCard(_ member: TowerRental, selected: Bool) -> some View {
         VStack(spacing: Spacing.xxs) {
             ZStack(alignment: .bottomTrailing) {
-                SpriteView(speciesID: member.pokemonId, size: 40, shiny: false).frame(width: 40, height: 40)
+                let sprite = BattleInfo.spriteTarget(pokemonID: member.pokemonId, heldItem: member.heldItem)
+                    ?? (member.pokemonId, nil, false)
+                SpriteView(speciesID: sprite.speciesID, size: 40, shiny: false, form: sprite.form,
+                           female: sprite.female).frame(width: 40, height: 40)
                 if let item = member.item { HeldItemBadge(ref: item, size: 16) }
             }
             if let name = store.speciesIndex?.entry(member.pokemonId).flatMap({ language.resolveName($0.names) }) {
@@ -262,8 +265,10 @@ struct TowerSection: View {
             VStack(spacing: Spacing.xxs) {
                 if let member {
                     let dexEntry = store.dexEntry(for: member)
-                    SpriteView(speciesID: member.speciesID, size: 44, shiny: member.member.shiny,
-                               form: dexEntry?.form, female: dexEntry?.profile?.gender == .female)
+                    let sprite = store.drawnSprite(instanceID: member.id, speciesID: member.speciesID,
+                                                   form: dexEntry?.form, female: dexEntry?.profile?.gender == .female)
+                    SpriteView(speciesID: sprite.speciesID, size: 44, shiny: member.member.shiny,
+                               form: sprite.form, female: sprite.female)
                         .frame(width: 44, height: 44)
                     Text("Lv\(BattleEntry.battleLevel)").font(.caption2).foregroundStyle(.secondary)
                 } else {

@@ -227,6 +227,7 @@ def battle_overview(store: Store, user_id: str, name_for: NameFor, remote: Remot
     ]
     coworkers = [
         {"name": name_for(lead.user_id), "pokemon_id": lead.pokemon_id, "level": lead.level, "shiny": lead.shiny,
+         **({"held_item": lead.held_item} if lead.held_item else {}),
          **({"id": handle_for(lead.user_id)} if handle_for else {})}
         for lead in coworker_leads(remote, user_id, now)
     ]

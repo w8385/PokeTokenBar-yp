@@ -345,6 +345,15 @@ def test_response_lists_the_other_users_current_leads(server):
     ]
 
 
+def test_a_lead_holding_an_item_lists_it_so_the_app_draws_its_forme(server):
+    store, base, _ = server
+    token = store.issue_token("U1")
+    store.issue_token("U2")
+    store.save_party("U2", [{"pokemon_id": 493, "level": 80, "shiny": False, "ivs": {}, "held_item": "flame-plate"}])
+    (coworker,) = upload_overview(base, token, PIKACHU)["coworkers"]
+    assert coworker["held_item"] == "flame-plate"
+
+
 def test_stale_uploads_drop_out_of_the_coworker_list(server):
     store, base, _ = server
     token = store.issue_token("U1")

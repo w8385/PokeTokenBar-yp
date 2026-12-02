@@ -118,6 +118,7 @@ class Lead:
     pokemon_id: int
     level: int
     shiny: bool
+    held_item: str | None = None
 
 
 class Store:
@@ -272,7 +273,8 @@ class Store:
         leads = []
         for user_id, party_json in rows:
             lead = json.loads(party_json)[0]
-            leads.append(Lead(user_id, lead["pokemon_id"], lead["level"], lead.get("shiny", False)))
+            leads.append(Lead(user_id, lead["pokemon_id"], lead["level"], lead.get("shiny", False),
+                              lead.get("held_item")))
         return leads
 
     def records_since(self, since: datetime) -> dict[str, Record]:

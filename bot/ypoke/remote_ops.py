@@ -130,7 +130,7 @@ class RemoteOps:
             stored = self.party(lead.user_id)
             first = stored.party[0] if stored and stored.party else None
             leads.append(lead if first is None else Lead(lead.user_id, first["pokemon_id"], first["level"],
-                                                         first.get("shiny", False)))
+                                                         first.get("shiny", False), first.get("held_item")))
         return leads
 
     def party(self, user_id: str) -> StoredParty | None:

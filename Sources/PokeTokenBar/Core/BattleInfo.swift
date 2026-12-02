@@ -30,9 +30,31 @@ struct BattleInfo: Codable, Equatable, Sendable {
         var shiny: Bool = false
         /// The bot's opaque id for a ghost battle; nil from a bot before ghosts.
         var id: String? = nil
+        /// The lead's held item slug (`bot/API.md` `held_item`); nil from a bot before it sent one.
+        var heldItem: String? = nil
 
         /// The name the Coworkers list shows; every screen that names a coworker uses it.
         func label(_ l: L) -> String { name ?? l.battleUnnamed }
+
+        var sprite: (speciesID: Int, form: PokemonForm?, female: Bool)? {
+            BattleInfo.spriteTarget(pokemonID: pokemonId, heldItem: heldItem)
+        }
+    }
+
+    /// A bot-side Pokémon as it is drawn: its Mega or the forme its held item slug gives it, else `spriteTarget`.
+    static func spriteTarget(pokemonID: Int, heldItem: String?) -> (speciesID: Int, form: PokemonForm?, female: Bool)? {
+        guard let target = spriteTarget(pokemonID: pokemonID) else { return nil }
+        guard let heldItem else { return target }
+        let variety = pokemonID == target.speciesID ? nil : pokemonID
+        if let stone = MegaStone.stone(slug: heldItem) {
+            let mega = MegaStone.form(speciesID: target.speciesID, heldKey: stone.inventoryKey, moves: [],
+                                      pokemonID: variety)
+            return mega.map { ($0.megaID, nil, false) } ?? target
+        }
+        let item = ItemKind.allCases.first { $0.heldItemSlug == heldItem }
+        guard let held = HeldItemForm.of(item, speciesID: target.speciesID, pokemonID: variety) else { return target }
+        if let spriteID = held.spriteID { return (spriteID, nil, false) }
+        return (target.speciesID, held.form, target.female)
     }
 
     /// The sprite for a bot-side Pokémon id: the species itself, or the species and form that own an

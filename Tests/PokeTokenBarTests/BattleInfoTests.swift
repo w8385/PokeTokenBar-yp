@@ -73,6 +73,26 @@ final class BattleInfoDecodingTests: XCTestCase {
         XCTAssertNil(BattleInfo.spriteTarget(pokemonID: 0))
     }
 
+    func testACoworkerLeadIsDrawnInTheFormeItsHeldItemGivesIt() throws {
+        func sprite(_ id: Int, _ item: String?) throws -> (speciesID: Int, form: PokemonForm?, female: Bool)? {
+            let json = #"{"coworkers": [{"pokemon_id": \#(id), "level": 50, "shiny": false"# + (item.map { #", "held_item": "\#($0)""# } ?? "")
+                + "}]}"
+            return try XCTUnwrap(BattleInfo.decode(Data(json.utf8))?.coworkers.first).sprite
+        }
+        XCTAssertEqual(try sprite(493, "flame-plate")?.form, PokemonForm("fire"))
+        XCTAssertEqual(try sprite(493, "flame-plate")?.speciesID, 493)
+        XCTAssertNil(try sprite(493, nil)?.form)
+        XCTAssertNil(try sprite(493, "leftovers")?.form)
+        XCTAssertEqual(try sprite(382, "blue-orb")?.speciesID, 10077)
+        XCTAssertEqual(try sprite(6, "charizardite-x")?.speciesID, 10034)
+        XCTAssertEqual(try sprite(3, "charizardite-x")?.speciesID, 3, "a stone of another species changes nothing")
+        XCTAssertEqual(try sprite(10025, "meowsticite")?.speciesID, 10326, "female Meowstic has its own Mega")
+        XCTAssertEqual(try sprite(10258, "tatsugirinite")?.speciesID, 10323)
+        XCTAssertEqual(try sprite(10147, "magearnite")?.speciesID, 10318)
+        XCTAssertEqual(try sprite(670, "floettite")?.speciesID, 670, "only Eternal Flower Floette Mega Evolves")
+        XCTAssertEqual(BattleInfo.spriteTarget(pokemonID: 773, heldItem: "water-memory")?.form, PokemonForm("water"))
+    }
+
     @MainActor
     func testEmptyStatesSayPendingBeforeAnyReplyAndEmptyAfterOne() {
         let l = L(.en)
