@@ -5,6 +5,8 @@ enum EvolutionOriginal: Equatable, Sendable {
     case happiness(Int)
     case affection(Int)
     case time(DayPeriod)
+    /// A special Rockruff (Own Tempo) levelling up at dusk.
+    case dusk
     case fullMoon
     case knownMove(String)
     case knownMoveType(String)
@@ -68,6 +70,26 @@ enum EvolutionRequirement: Equatable, Sendable {
     case candies(Int)
     /// The individual's own form at this species (`PokemonForm.resolved`); a path for one form's item.
     case form(PokemonForm)
+    /// An individual in this form waits for dusk (`DayPeriod.isDusk`); any other form passes.
+    case duskFor(PokemonForm)
+}
+
+/// How a step picks the evolved form from the individual as it evolves, when no item or tower names it.
+enum EvolutionFormPick: Equatable, Sendable {
+    /// `from` at the parent becomes `gives`; any other form takes the form of the period it evolves in.
+    case time(day: PokemonForm, night: PokemonForm, from: PokemonForm, gives: PokemonForm)
+    /// The nature as it evolves; an individual with no nature keeps its own form.
+    case nature([PokemonNature: PokemonForm])
+
+    func form(in ctx: EvolutionContext) -> PokemonForm? {
+        switch self {
+        case let .time(day, night, from, gives):
+            if ctx.form == from { return gives }
+            return ctx.period == .day ? day : night
+        case .nature(let forms):
+            return ctx.nature.flatMap { forms[$0] }
+        }
+    }
 }
 
 /// Picks one child of a branching step when the plan is made. Never a gate: the branch is settled once.
@@ -126,14 +148,23 @@ struct EvolutionRule: Sendable {
     /// The form each way into this step gives: the bag item used, or the tower picked (`EvolutionProgress.tower`).
     var itemForms: [ItemKind: PokemonForm] = [:]
     var towerForms: [String: PokemonForm] = [:]
+    var formPick: EvolutionFormPick?
+    /// The parent's forms that take this step at all; nil lets every form through.
+    var fromForms: Set<PokemonForm>?
 
-    /// The form the step gives through `path`; nil keeps the individual's own.
-    func form(through path: [EvolutionRequirement], progress: EvolutionProgress) -> PokemonForm? {
+    /// The form the step gives through `path`; nil keeps the individual's own. `ctx` is the parent as it evolves.
+    func form(through path: [EvolutionRequirement], in ctx: EvolutionContext) -> PokemonForm? {
         for requirement in path {
             if case .bag(let kind) = requirement, let form = itemForms[kind] { return form }
-            if requirement == .towerChosen, let tower = progress.tower, let form = towerForms[tower] { return form }
+            if requirement == .towerChosen, let tower = ctx.progress.tower, let form = towerForms[tower] { return form }
         }
-        return nil
+        return formPick?.form(in: ctx)
+    }
+
+    /// Whether an individual in `form` at the parent species may take this step.
+    func admits(parentID: Int, form: PokemonForm?) -> Bool {
+        guard let fromForms else { return true }
+        return PokemonForm.resolved(speciesID: parentID, form: form).map(fromForms.contains) ?? false
     }
 
     /// Reached only by using an item: left out of the plan while a sibling can be reached by growth.
@@ -216,6 +247,11 @@ enum EvolutionRules {
     /// The children growth can reach; an item-only child is reached by using its item on the current form.
     static func growthChildren(_ options: [EvoNode]) -> [EvoNode] {
         options.filter { rule(for: $0.speciesID)?.isItemOnly != true }
+    }
+
+    /// The children an individual in `form` at `parentID` may evolve into at all (Basculegion only from White-Striped).
+    static func admitted(_ options: [EvoNode], from parentID: Int, form: PokemonForm?) -> [EvoNode] {
+        options.filter { rule(for: $0.speciesID)?.admits(parentID: parentID, form: form) ?? true }
     }
 
     /// At the moment of evolving, a branch chosen by a selector follows the traits as they are now (a mint

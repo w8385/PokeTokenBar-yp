@@ -176,11 +176,13 @@ extension CompanionStore {
     func isKnownFinalForm(_ mon: MonState) -> Bool {
         guard !mon.plannedPathIDs.indices.contains(mon.stageIndex + 1),
               let node = expShareLines[mon.baseID].flatMap({ growthNode(of: mon, in: $0) }) else { return false }
-        return growthOptions(of: node, gender: mon.profile?.gender).isEmpty
+        return growthOptions(of: node, gender: mon.profile?.gender, form: mon.form).isEmpty
     }
 
     private func graduateXPLeft(_ entry: DexEntry) -> Int? {
-        let rules = (EvolutionRules.byFromSpecies[entry.finalID] ?? []).filter { !$0.paths.isEmpty && !$0.isItemOnly }
+        let rules = (EvolutionRules.byFromSpecies[entry.finalID] ?? []).filter {
+            !$0.paths.isEmpty && !$0.isItemOnly && $0.admits(parentID: entry.finalID, form: entry.form)
+        }
         guard !rules.isEmpty, entry.profile != nil, entry.tradeEvolutionPending != true, !isTradeLocked(entry.id),
               !holdsEverstone(entry.id), !isKeptWaiting(entry.id, species: entry.finalID) else { return nil }
         let context = graduateContext(entry)
@@ -214,7 +216,7 @@ extension CompanionStore {
             let mon = stored.mon
             guard let line = expShareLines[mon.baseID], let node = growthNode(of: mon, in: line),
                   mon.dittoDisguise == nil || mon.dittoRevealed, !holdsEverstone(id) else { return false }
-            let options = growthOptions(of: node, gender: mon.profile?.gender)
+            let options = growthOptions(of: node, gender: mon.profile?.gender, form: mon.form)
             guard !options.isEmpty, mon.usedAtStage >= stageThreshold(for: mon) else { return false }
             let next = lineStep(of: mon, at: node, among: options).next
             guard let rule = EvolutionRules.rule(for: next.speciesID), !rule.paths.isEmpty else { return false }

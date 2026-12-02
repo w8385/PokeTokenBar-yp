@@ -21,16 +21,19 @@ extension CompanionStore {
 
     /// Everything the evolution rules read about `mon` right now.
     func evolutionContext(for mon: MonState, thresholdOverride: Int? = nil) -> EvolutionContext {
-        evolutionContext(progress: mon.evolution, speciesID: mon.currentID, form: mon.form, profile: mon.profile,
-                         stageXP: mon.usedAtStage, stageThreshold: thresholdOverride ?? stageThreshold(for: mon))
+        evolutionContext(progress: mon.evolution, speciesID: mon.currentID, form: mon.form, nature: mon.nature,
+                         profile: mon.profile, stageXP: mon.usedAtStage,
+                         stageThreshold: thresholdOverride ?? stageThreshold(for: mon))
     }
 
-    func evolutionContext(progress: EvolutionProgress, speciesID: Int, form: PokemonForm?, profile: PokemonProfile?,
-                                  stageXP: Int, stageThreshold: Int) -> EvolutionContext {
+    func evolutionContext(progress: EvolutionProgress, speciesID: Int, form: PokemonForm?, nature: PokemonNature?,
+                          profile: PokemonProfile?, stageXP: Int, stageThreshold: Int) -> EvolutionContext {
         var context = EvolutionContext()
         context.progress = progress
         context.form = PokemonForm.resolved(speciesID: speciesID, form: form)
         context.period = DayPeriod.at(clock())
+        context.isDusk = DayPeriod.isDusk(clock())
+        context.nature = nature
         context.level = profile?.level ?? 5
         if let details = pokemonDetailsByID[speciesID] {
             context.knownMoves = Set(details.levelUpMoves(through: context.level).map(\.name))
@@ -81,7 +84,7 @@ extension CompanionStore {
         if raisedGraduate != nil { return raisedGraduateGate() }
         guard let a = state.active, let node = currentLine?.tree.node(withID: a.currentID) else { return nil }
         let gender = a.profile?.gender
-        let options = growthOptions(of: node, gender: gender)
+        let options = growthOptions(of: node, gender: gender, form: a.form)
         let traits = evolutionTraits(of: a)
         let nextIndex = a.stageIndex + 1
         let planned = a.plannedPathIDs.indices.contains(nextIndex)
@@ -204,7 +207,7 @@ extension CompanionStore {
     /// The forms the graduate's current form can grow into, resolved for the clock and its traits now.
     func graduateOptions(_ entry: DexEntry, in line: EvoLine) -> [EvoNode] {
         guard let node = line.tree.node(withID: entry.finalID) else { return [] }
-        let options = growthOptions(of: node, gender: entry.profile?.gender).filter { !$0.isTradeOnly }
+        let options = growthOptions(of: node, gender: entry.profile?.gender, form: entry.form).filter { !$0.isTradeOnly }
         let traits = entry.profile.map { EvolutionTraits(seed: $0.seed, ivs: $0.ivs, nature: entry.nature) }
         return EvolutionRules.plannable(options, traits: traits).map { option in
             let timed = EvoNode.resolvingTimeOfDay(option, among: options, at: DayPeriod.at(clock()))
@@ -218,8 +221,9 @@ extension CompanionStore {
         let progress = state.graduateEvolution[entry.id] ?? EvolutionProgress(spentBaseline: state.spentTokens)
         let forms = max(1, entry.chainOrder.count)
         let threshold = PokemonBalance.phaseThreshold(rarity: entry.rarity, totalForms: forms + 1, stageIndex: forms - 1)
-        return evolutionContext(progress: progress, speciesID: entry.finalID, form: entry.form, profile: entry.profile,
-                                stageXP: threshold + progress.graduateXP, stageThreshold: threshold)
+        return evolutionContext(progress: progress, speciesID: entry.finalID, form: entry.form, nature: entry.nature,
+                                profile: entry.profile, stageXP: threshold + progress.graduateXP,
+                                stageThreshold: threshold)
     }
 
     /// The raised graduate, when its line is loaded and its form can still evolve.
@@ -277,7 +281,7 @@ extension CompanionStore {
             }.first
             guard let step else { break }
             spendEvolutionRequirements(of: step.path, into: step.speciesID, instanceID: entry.id)
-            evolveGraduate(at: index, to: step.speciesID, through: step.path, in: line, progress: context.progress,
+            evolveGraduate(at: index, to: step.speciesID, through: step.path, in: line, context: context,
                            celebrate: celebrate)
             evolved = true
         }

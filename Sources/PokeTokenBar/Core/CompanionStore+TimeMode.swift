@@ -195,7 +195,7 @@ extension CompanionStore {
                 break
             }
             let gender = a.profile?.gender
-            let options = growthOptions(of: node, gender: gender)
+            let options = growthOptions(of: node, gender: gender, form: a.form)
             if options.isEmpty {
                 graduate()
                 let leftover = a.usedAtStage - thr
@@ -236,6 +236,7 @@ extension CompanionStore {
         switch block {
         case .open: return
         case .clock: blocking = []
+        case .dusk: blocking = rule.unmetRequirements(in: context)
         case .conditions(let conditions): blocking = conditions
         }
         let key = ([String(next.speciesID)] + blocking.map { String(describing: $0) }).joined(separator: "|")
@@ -251,7 +252,8 @@ extension CompanionStore {
         let what = blocking.map {
             l.evolutionRequirementText($0, speciesName: { speciesIndex?.entry($0)?.names[language.rawValue] ?? "#\($0)" })
         }.joined(separator: " + ")
-        notifyCompanionEvent(l.notifEvolveStuckTitle, l.notifEvolveStuckSkippableBody(name, what))
+        notifyCompanionEvent(l.notifEvolveStuckTitle, block == .dusk ? l.notifEvolveStuckBody(name, what)
+                                                                     : l.notifEvolveStuckSkippableBody(name, what))
     }
 
     static func minutes(_ seconds: TimeInterval) -> Int { max(1, Int((seconds / 60).rounded(.up))) }
@@ -263,7 +265,8 @@ extension CompanionStore {
         let traits = evolutionTraits(of: a)
         let planned = a.plannedPathIDs.indices.contains(nextIndex)
             ? options.first(where: { $0.speciesID == a.plannedPathIDs[nextIndex] }) : nil
-        let picked = planned ?? pickPlannedChild(node, baseID: a.baseID, gender: a.profile?.gender, traits: traits)
+        let picked = planned ?? pickPlannedChild(node, baseID: a.baseID, gender: a.profile?.gender, form: a.form,
+                                                 traits: traits)
         let timed = EvoNode.resolvingTimeOfDay(picked, among: options, at: DayPeriod.at(clock()))
         let next = EvolutionRules.resolvingSelector(timed, among: options, traits: traits)
         return (next, planned == nil || next.speciesID != picked.speciesID)
@@ -278,14 +281,15 @@ extension CompanionStore {
     /// 실제로 간 갈래가 계획과 다르면 계획을 그 갈래 아래로 다시 세운다.
     func replannedPath(from node: EvoNode, to next: EvoNode, base a: MonState) -> [Int] {
         let fallbackRoute = [node.speciesID]
-            + makeEvolutionPlan(from: next, baseID: a.baseID, gender: a.profile?.gender, traits: evolutionTraits(of: a))
+            + makeEvolutionPlan(from: next, baseID: a.baseID, gender: a.profile?.gender, form: a.form,
+                                traits: evolutionTraits(of: a))
         return Self.repairedPlan(realizedPath: a.pathIDs, stageIndex: a.stageIndex, fallbackRoute: fallbackRoute)
     }
 
     /// 다음 형태로 넘어가는 공통 처리 — 경로·단계·프로필·연출·알림. 저장은 호출부가 한다.
     func completeEvolution(of a: MonState, to next: EvoNode, through path: [EvolutionRequirement], in line: EvoLine,
                            usedAtStage: Int) {
-        let form = EvolutionRules.rule(for: next.speciesID)?.form(through: path, progress: a.evolution) ?? a.form
+        let form = EvolutionRules.rule(for: next.speciesID)?.form(through: path, in: evolutionContext(for: a)) ?? a.form
         state.active!.pathIDs = Array(a.pathIDs.prefix(a.stageIndex + 1)) + [next.speciesID]
         state.active!.stageIndex += 1
         state.active!.usedAtStage = usedAtStage

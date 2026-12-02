@@ -29,6 +29,27 @@ private func loadSteps() throws -> [FixtureStep] {
     }
 }
 
+/// The parent as one fixture detail describes it: one context per allowed nature, at the detail's time of day.
+private func fixtureContexts(_ detail: [String: Any], parent: Int) -> [EvolutionContext] {
+    var base = EvolutionContext()
+    let required = detail["required_pokemon_form"] as? String ?? ""
+    let named = PokemonForm.forms(speciesID: parent).first { required.hasSuffix("-\($0.rawValue)") }
+    base.form = PokemonForm.resolved(speciesID: parent, form: named)
+    switch detail["time_of_day"] as? String {
+    case "night": base.period = .night
+    case "dusk": base.isDusk = true
+    default: break
+    }
+    let natures = (detail["allowed_natures"] as? [[String: Any]] ?? []).compactMap {
+        ($0["name"] as? String).flatMap(PokemonNature.init(rawValue:))
+    }
+    return natures.isEmpty ? [base] : natures.map { nature in
+        var ctx = base
+        ctx.nature = nature
+        return ctx
+    }
+}
+
 private func node(_ id: Int) -> EvoNode { EvoNode(speciesID: id, children: []) }
 
 private func traits(seed: UInt64 = 0, attackIV: Int, defenseIV: Int, nature: PokemonNature? = nil) -> EvolutionTraits {
@@ -52,11 +73,7 @@ final class EvolutionRulesTests: XCTestCase {
     }
 
     func testEveryStepWhoseResultFormDependsOnHowItEvolvedKeepsThatFormOrIsListedAsNotKept() throws {
-        let notKept: [Int: String] = [
-            745: "open: time of day picks the variety",
-            849: "open: nature picks the variety", 665: "Spewpa draws one sprite for every pattern",
-            1013: "Poltchageist and Sinistcha name their forms differently, and a line shares one form name",
-        ]
+        let notKept: [Int: String] = [665: "Spewpa draws one sprite for every pattern"]
         var unlisted: [String] = [], wrong: [String] = []
         var multiForm: Set<Int> = []
         for step in try loadSteps() {
@@ -80,8 +97,21 @@ final class EvolutionRulesTests: XCTestCase {
                         wrong.append("\(step.name): \(detail) gives \(given ?? "nothing")")
                     }
                 }
-                if !PokemonForm.hatchForms(baseID: step.parent ?? 0).isEmpty {
+                let everyPathNeedsAForm = rule.paths.allSatisfy { path in
+                    path.contains { if case .form = $0 { true } else { false } }
+                }
+                if !PokemonForm.hatchForms(baseID: step.parent ?? 0).isEmpty, !everyPathNeedsAForm {
                     wrong.append("\(step.name): its eggs draw a form the evolution then replaces")
+                }
+            } else if let pick = rule?.formPick {
+                for detail in step.details {
+                    let expected = detail["evolved_pokemon_form"] as? String ?? ""
+                    let given = Set(fixtureContexts(detail, parent: step.parent ?? 0).map {
+                        pick.form(in: $0).map { "\(step.name)-\($0.rawValue)" } ?? "nothing"
+                    })
+                    if given != [expected] || !catalog.contains(expected) {
+                        wrong.append("\(step.name): \(detail) gives \(given.sorted())")
+                    }
                 }
             } else if !results.isSubset(of: catalog), notKept[step.species] == nil {
                 unlisted.append("\(step.species) \(step.name): \(results.sorted())")
@@ -129,7 +159,8 @@ final class EvolutionRulesTests: XCTestCase {
         for rule in EvolutionRules.all {
             let step = try XCTUnwrap(bySpecies[rule.species], "rule for \(rule.species) has no step")
             let present = step.gatedSignatures ?? []
-            XCTAssertNotNil(step.gatedSignatures, "\(rule.species) also grows by a plain level or stone")
+            XCTAssertTrue(step.gatedSignatures != nil || rule.formPick != nil,
+                          "\(rule.species) also grows by a plain level or stone")
             XCTAssertEqual(rule.covers.subtracting(present), [], "\(rule.species) covers a signature the step lacks")
             XCTAssertEqual(present.subtracting(rule.covers), [], "\(rule.species)")
         }

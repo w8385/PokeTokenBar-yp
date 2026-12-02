@@ -73,7 +73,7 @@ final class PokemonFormTests: XCTestCase {
     // MARK: Catalog
 
     func testCatalogListsDefaultFirstWithinTheHatchableRange() {
-        XCTAssertEqual(PokemonForm.catalog.count, 45)
+        XCTAssertEqual(PokemonForm.catalog.count, 50)
         let miniorRedCore = 10255
         for (speciesID, entries) in PokemonForm.catalog {
             XCTAssertTrue(PokemonAssets.supportedSpeciesIDs.contains(speciesID))

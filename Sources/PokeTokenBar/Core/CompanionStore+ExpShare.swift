@@ -227,7 +227,7 @@ extension CompanionStore {
         let threshold = stageThreshold(for: mon)
         guard line.baseID == mon.baseID, mon.usedAtStage >= threshold, mon.dittoDisguise == nil || mon.dittoRevealed,
               !holdsEverstone(mon.profile?.instanceID), let node = growthNode(of: mon, in: line) else { return nil }
-        let options = growthOptions(of: node, gender: mon.profile?.gender)
+        let options = growthOptions(of: node, gender: mon.profile?.gender, form: mon.form)
         guard !options.isEmpty else { return nil }
         let step = lineStep(of: mon, at: node, among: options)
         guard EvolutionRules.pathOpenByItself(into: step.next.speciesID, in: storedLineContext(stored)) != nil else {
@@ -242,7 +242,7 @@ extension CompanionStore {
         guard let mon = state.storedLines[id]?.mon, line.baseID == mon.baseID, !isTradeLocked(id),
               mon.dittoDisguise == nil || mon.dittoRevealed, mon.usedAtStage >= stageThreshold(for: mon),
               let node = growthNode(of: mon, in: line) else { return false }
-        return growthOptions(of: node, gender: mon.profile?.gender).isEmpty
+        return growthOptions(of: node, gender: mon.profile?.gender, form: mon.form).isEmpty
     }
 
     /// Moves a stored line to the graduates under the same id: it keeps its friend slot, held items and Exp. Share.
@@ -285,6 +285,7 @@ extension CompanionStore {
         mon.stageIndex += 1
         mon.usedAtStage = a.usedAtStage - stageThreshold(for: a)
         mon.evolution = a.evolution.nextForm(spentBaseline: spentAtStore)
+        mon.form = EvolutionRules.rule(for: next.speciesID)?.form(through: [], in: evolutionContext(for: a)) ?? a.form
         if let details = pokemonDetailsByID[next.speciesID] {
             mon.profile?.enrich(with: details)
         } else if detailProvider != nil {
@@ -294,6 +295,7 @@ extension CompanionStore {
         if let index = state.dex.firstIndex(where: { $0.id == id && $0.isReleased }) {
             state.dex[index].chainOrder = Array(mon.pathIDs.prefix(mon.stageIndex + 1))
             state.dex[index].finalID = next.speciesID
+            state.dex[index].form = mon.form
             Self.mergeNames(of: line, into: &state.dex[index])
         }
         if let companion = EvolutionRules.companions[next.speciesID] {
@@ -301,7 +303,7 @@ extension CompanionStore {
         }
         let oldName = formDisplayName(line.localizedName(a.currentID, state.language), speciesID: a.currentID, form: a.form)
         let newName = formDisplayName(line.localizedName(next.speciesID, state.language), speciesID: next.speciesID,
-                                      form: a.form)
+                                      form: mon.form)
         notifyCompanionEvent(l.notifEvolveTitle, l.notifEvolveBody(from: oldName, to: newName))
     }
 
@@ -322,7 +324,7 @@ extension CompanionStore {
             return (rule, storedLineContext(stored))
         }
         let mon = stored.mon
-        let options = growthOptions(of: node, gender: mon.profile?.gender)
+        let options = growthOptions(of: node, gender: mon.profile?.gender, form: mon.form)
         let traits = evolutionTraits(of: mon)
         let nextIndex = mon.stageIndex + 1
         let planned = mon.plannedPathIDs.indices.contains(nextIndex)
@@ -349,13 +351,14 @@ extension CompanionStore {
     /// The same individual (id, profile, shininess, held item) becomes the next species; the old one stays in
     /// its chain, so the Pokédex still counts it.
     func evolveGraduate(at index: Int, to speciesID: Int, through path: [EvolutionRequirement], in line: EvoLine,
-                        progress: EvolutionProgress, celebrate: Bool) {
+                        context: EvolutionContext, celebrate: Bool) {
+        let progress = context.progress
         var entry = state.dex[index]
         let fromID = entry.finalID
         let fromForm = entry.form
         if !entry.chainOrder.contains(speciesID) { entry.chainOrder.append(speciesID) }
         entry.finalID = speciesID
-        if let form = EvolutionRules.rule(for: speciesID)?.form(through: path, progress: progress) { entry.form = form }
+        if let form = EvolutionRules.rule(for: speciesID)?.form(through: path, in: context) { entry.form = form }
         Self.mergeNames(of: line, into: &entry)
         if let details = pokemonDetailsByID[speciesID] {
             entry.profile?.enrich(with: details)
@@ -490,17 +493,17 @@ extension CompanionStore {
     }
 
     /// Children growth reaches by itself. Item-only forms (an apple, an armor) are reached by using the item.
-    func growthOptions(of node: EvoNode, gender: PokemonGender?) -> [EvoNode] {
-        EvolutionRules.growthChildren(node.children(for: gender))
+    func growthOptions(of node: EvoNode, gender: PokemonGender?, form: PokemonForm?) -> [EvoNode] {
+        EvolutionRules.admitted(EvolutionRules.growthChildren(node.children(for: gender)), from: node.speciesID, form: form)
     }
 
     func evolutionTraits(of mon: MonState) -> EvolutionTraits? {
         mon.profile.map { EvolutionTraits(seed: $0.seed, ivs: $0.ivs, nature: mon.nature) }
     }
 
-    func pickPlannedChild(_ node: EvoNode, baseID: Int, gender: PokemonGender?,
+    func pickPlannedChild(_ node: EvoNode, baseID: Int, gender: PokemonGender?, form: PokemonForm?,
                                   traits: EvolutionTraits?) -> EvoNode {
-        let options = EvolutionRules.plannable(growthOptions(of: node, gender: gender), traits: traits)
+        let options = EvolutionRules.plannable(growthOptions(of: node, gender: gender, form: form), traits: traits)
         let fresh = options.filter { ch in
             ch.finalIDs(for: gender).contains { !state.collectedFinals.contains("\(baseID):\($0)") }
         }
@@ -508,12 +511,12 @@ extension CompanionStore {
         return pool[Int(rng.next() % UInt64(pool.count))]
     }
 
-    func makeEvolutionPlan(from root: EvoNode, baseID: Int, gender: PokemonGender?,
+    func makeEvolutionPlan(from root: EvoNode, baseID: Int, gender: PokemonGender?, form: PokemonForm?,
                                    traits: EvolutionTraits? = nil) -> [Int] {
         var plan = [root.speciesID]
         var node = root
-        while !growthOptions(of: node, gender: gender).isEmpty {
-            let next = pickPlannedChild(node, baseID: baseID, gender: gender, traits: traits)
+        while !growthOptions(of: node, gender: gender, form: form).isEmpty {
+            let next = pickPlannedChild(node, baseID: baseID, gender: gender, form: form, traits: traits)
             plan.append(next.speciesID)
             node = next
         }
@@ -529,13 +532,15 @@ extension CompanionStore {
     }
 
     /// 루트부터 실제로 이어지는 가장 긴 ID 경로와 마지막 유효 노드. 첫 ID가 루트와 다르면 루트로 복구한다.
-    private func longestValidPath(_ ids: [Int], from root: EvoNode,
-                                  gender: PokemonGender?) -> (path: [Int], lastNode: EvoNode) {
+    private func longestValidPath(_ ids: [Int], from root: EvoNode, gender: PokemonGender?,
+                                  admitting form: PokemonForm?? = nil) -> (path: [Int], lastNode: EvoNode) {
         var path = [root.speciesID]
         var node = root
         guard ids.first == root.speciesID else { return (path, node) }
         for id in ids.dropFirst() {
-            guard let child = node.children(for: gender).first(where: { $0.speciesID == id }) else { break }
+            var children = node.children(for: gender)
+            if let form { children = EvolutionRules.admitted(children, from: node.speciesID, form: form) }
+            guard let child = children.first(where: { $0.speciesID == id }) else { break }
             path.append(id)
             node = child
         }
@@ -548,20 +553,20 @@ extension CompanionStore {
         let gender = saved.profile?.gender
         // Evolutions already taken stay, whatever the gender rules say now.
         let realized = longestValidPath(saved.pathIDs, from: root, gender: nil)
-        let candidate = longestValidPath(saved.plannedPathIDs, from: root, gender: gender)
+        let candidate = longestValidPath(saved.plannedPathIDs, from: root, gender: gender, admitting: .some(saved.form))
         let aheadIsItemOnly = candidate.path.dropFirst(realized.path.count).contains {
             EvolutionRules.rule(for: $0)?.isItemOnly == true
         }
         let canReusePlan = candidate.path == saved.plannedPathIDs
             && candidate.path.starts(with: realized.path)
-            && growthOptions(of: candidate.lastNode, gender: gender).isEmpty
+            && growthOptions(of: candidate.lastNode, gender: gender, form: saved.form).isEmpty
             && !aheadIsItemOnly
         let plan: [Int]
         if canReusePlan {
             plan = candidate.path
         } else {
             let suffix = makeEvolutionPlan(from: realized.lastNode, baseID: saved.baseID, gender: gender,
-                                           traits: evolutionTraits(of: saved))
+                                           form: saved.form, traits: evolutionTraits(of: saved))
             plan = realized.path + suffix.dropFirst()
         }
         normalized.pathIDs = realized.path

@@ -55,7 +55,7 @@ final class DexNextEvolutionTests: XCTestCase {
             XCTAssertNil(card?.context, "nobody is raised")
             parents.insert(from)
         }
-        XCTAssertEqual(parents.count, 86)
+        XCTAssertEqual(parents.count, 87)
         for parent in parents {
             let ids = s.evolutionCards(for: parent).map(\.id)
             XCTAssertEqual(ids.count, Set(ids).count, "#\(parent) has two cards with one id")

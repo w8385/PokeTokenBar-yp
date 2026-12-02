@@ -70,6 +70,8 @@ struct EvolutionProgress: Codable, Equatable, Sendable {
 struct EvolutionContext: Sendable {
     var progress = EvolutionProgress()
     var period = DayPeriod.day
+    var isDusk = false
+    var nature: PokemonNature?
     var level = 5
     var knownMoves: Set<String> = []
     /// Level-up moves the species can ever learn; empty when its details are not loaded.
@@ -124,6 +126,14 @@ extension EvolutionRequirement {
             return (max(0, ctx.spentTokens - ctx.progress.spentBaseline), n)
         case .candies(let n): return (ctx.progress.candies, n)
         case .form(let form): return (ctx.form == form ? 1 : 0, 1)
+        case .duskFor(let form): return (ctx.form != form || ctx.isDusk ? 1 : 0, 1)
+        }
+    }
+
+    var isClock: Bool {
+        switch self {
+        case .time, .duskFor: true
+        default: false
         }
     }
 
@@ -135,7 +145,7 @@ extension EvolutionRequirement {
     /// Met without the player doing anything, so a Pokémon waiting in the Box may take a step that needs only these.
     var opensByItself: Bool {
         switch self {
-        case .time, .knownMove, .knownFairyMove, .friendLine, .friendType, .anyFriend, .longStage, .form: true
+        case .time, .knownMove, .knownFairyMove, .friendLine, .friendType, .anyFriend, .longStage, .form, .duskFor: true
         case .pets, .holds, .bag, .flipped, .spun, .tokenRain, .battles, .towerChosen, .spent, .candies: false
         }
     }
@@ -143,7 +153,7 @@ extension EvolutionRequirement {
     /// Will be met by more stage XP, a higher level or the clock alone, with nothing asked of the player.
     func opensWithoutPlayer(in ctx: EvolutionContext) -> Bool {
         switch self {
-        case .time, .longStage: true
+        case .time, .longStage, .duskFor: true
         case .knownMove(let name, let fallback): !ctx.learnableMoves.contains(name) && ctx.level < fallback
         case .knownFairyMove(let fallback): ctx.learnableMoves.isDisjoint(with: Self.fairyMoves) && ctx.level < fallback
         default: false
@@ -154,6 +164,7 @@ extension EvolutionRequirement {
 enum EvolutionBlock: Equatable {
     case open
     case clock(DayPeriod)
+    case dusk
     case conditions([EvolutionRequirement])
 }
 
@@ -187,8 +198,9 @@ extension EvolutionRule {
     func block(in ctx: EvolutionContext) -> EvolutionBlock {
         guard !isOpen(in: ctx) else { return .open }
         let unmet = unmetRequirements(in: ctx)
-        let conditions = unmet.filter { if case .time = $0 { return false } else { return true } }
+        let conditions = unmet.filter { !$0.isClock }
         if conditions.isEmpty, case .time(let period)? = unmet.first { return .clock(period) }
+        if conditions.isEmpty, case .duskFor? = unmet.first { return .dusk }
         return .conditions(conditions)
     }
 
