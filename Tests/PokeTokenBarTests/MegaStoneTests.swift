@@ -45,6 +45,15 @@ final class MegaStoneTests: XCTestCase {
         XCTAssertEqual(MegaStone.stones(for: 6).map(\.slug), ["charizardite-x", "charizardite-y"])
     }
 
+    func testEveryMegaNamesTheAbilityShowdownGivesIt() {
+        XCTAssertEqual(MegaStone.all.filter { $0.abilityName(in: .en) == nil }.map(\.slug), [])
+        let showdown = [10301: "Aura Break", 10311: "Flash Fire", 10312: "Bad Dreams", 10317: "Soul-Heart",
+                        10319: "Volt Absorb", 10322: "Commander"]
+        for (megaID, ability) in showdown {
+            XCTAssertEqual(MegaStone.all.first { $0.megaID == megaID }?.abilityName(in: .en), ability, "\(megaID)")
+        }
+    }
+
     func testLookupByInventoryKeyAndNames() {
         XCTAssertEqual(MegaStone.stone(inventoryKey: "mega-stone:charizardite-x"), charizardX)
         XCTAssertNil(MegaStone.stone(inventoryKey: "mega-stone:nothing"))
