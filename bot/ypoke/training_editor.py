@@ -18,7 +18,7 @@ from ypoke.lineup_editor import (
 from ypoke.remote_ops import OLD_APP_REFUSAL, RemoteOps, View
 from ypoke.remote_train import (
     CAP, CAPSULE, EVOLVE, EVOLVE_ITEMS, FORM, GOLD_CAP, HERB, ITEM_KEYS, MAX_IV, MOVES, NATURE, NO_TOKENS, PATCH, REASONS,
-    STAT_NAMES, STATS, TRAIN, describe, form_ability, item_count, owned, shop_price, train,
+    STAT_NAMES, STATS, TRAIN, describe, form_ability, item_count, owned, owns_form_tools, shop_price, train,
 )
 from ypoke.remote_views import RemoteViews, Screen, ability_name, sync_line, text_screen
 from ypoke.trades import NATURE_NAMES_KO, PICKER_LIMIT, option_labels
@@ -51,7 +51,10 @@ SHORT = "토큰이 모자라요."
 FORM_NAMES = {"incarnate": "화신폼", "therian": "영물폼", "normal": "기본", "black": "블랙", "white": "화이트",
               "ice": "백마 탄 모습", "shadow": "흑마 탄 모습", "land": "랜드폼", "sky": "스카이폼", "heat": "히트",
               "wash": "워시", "frost": "프로스트", "fan": "스핀", "mow": "커트", "attack": "어택폼",
-              "defense": "디펜스폼", "speed": "스피드폼", "confined": "굴레에 빠진 모습", "unbound": "굴레를 벗어난 모습"}
+              "defense": "디펜스폼", "speed": "스피드폼", "confined": "굴레에 빠진 모습", "unbound": "굴레를 벗어난 모습",
+              "baile": "이글이글스타일", "pom-pom": "파칙파칙스타일", "pau": "훌라훌라스타일", "sensu": "하늘하늘스타일",
+              "dusk": "황혼의 갈기", "dawn": "새벽의 날개", "fifty": "50%폼", "ten": "10%폼",
+              "ten-power-construct": "10%폼·스웜체인지", "fifty-power-construct": "50%폼·스웜체인지"}
 IV_SHORT = {"hp": "H", "attack": "A", "defense": "B", "special-attack": "C", "special-defense": "D", "speed": "S"}
 
 AbilitiesFor = Callable[[int], list[dict]]
@@ -347,8 +350,9 @@ def _herb_button(view: View, member: dict) -> dict | None:
 
 
 def _form_select(view: View, member: dict) -> dict | None:
-    forms = [form for form in member.get("forms", []) if form["pokemon_id"] != member["pokemon_id"]]
-    if not forms or not item_count(view, member.get("form_tool", "")):
+    forms = [form for form in member.get("forms", [])
+             if form["pokemon_id"] != member["pokemon_id"] and owns_form_tools(view, member, form)]
+    if not forms:
         return None
     return kit.static_select(FORM_ACTION, "폼 바꾸기", [
         kit.option(FORM_NAMES.get(form["form"], form["form"]), join_value(member["id"], form["form"])) for form in forms])

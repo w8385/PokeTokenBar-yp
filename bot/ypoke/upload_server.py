@@ -717,7 +717,14 @@ def _form_option(form: object) -> dict | None:
     ability = form.get("ability")
     if ability is not None and not (isinstance(ability, str) and ABILITY_NAME.fullmatch(ability)):
         return None
-    return {"form": form["form"], "pokemon_id": form["pokemon_id"], "ability": ability}
+    option = {"form": form["form"], "pokemon_id": form["pokemon_id"], "ability": ability}
+    tools = form.get("tools")
+    if tools is None:
+        return option
+    if not (isinstance(tools, list) and 0 < len(tools) <= MAX_FORMS
+            and all(isinstance(tool, str) and FORM_KEY.fullmatch(tool) for tool in tools)):
+        return None
+    return option | {"tools": tools}
 
 
 def _rental_change(payload: dict) -> tuple[list[int] | None, tuple[int, int] | None]:
