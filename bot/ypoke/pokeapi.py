@@ -37,6 +37,10 @@ _STAT_KEYS = {
     "evasion": "evasion",
 }
 _BATTLE_STAT_KEYS = set(_STAT_KEYS) - {"hp"}
+# Showdown gen9 `abilities[0]` of the Megas PokéAPI lists no ability for; Mega Evolution sets that one.
+_MEGA_ABILITIES = {10301: "aura-break", 10311: "flash-fire", 10312: "bad-dreams", 10317: "soul-heart",
+                   10318: "soul-heart", 10319: "volt-absorb", 10322: "commander", 10323: "commander",
+                   10324: "commander"}
 _AILMENTS = {"burn", "paralysis", "poison", "toxic", "sleep", "freeze", "confusion"}
 EFFECT_KEYS = frozenset({"badly-poisons", "weather", "always-hits-in"})
 _TOXIC_MOVE_IDS = battle_data.ids("moves", "badly-poisons")
@@ -52,8 +56,8 @@ class PokeAPIService:
 
     def mega_form(self, pokemon_id: int) -> dict:
         """`pokemon()` of a Mega form plus its first non-hidden ability as `"ability_id"` (slug) and `"ability"`
-        (Korean name); both None if PokéAPI lists none."""
-        key = f"mega-v2/{pokemon_id}"
+        (Korean name), else Showdown's for the Megas PokéAPI lists none for; both None when neither has one."""
+        key = f"mega-v3/{pokemon_id}"
         cached = self._store.cached(key)
         if cached is not None:
             return cached
@@ -193,9 +197,13 @@ class PokeAPIService:
     def _ability(self, pokemon_id: int) -> tuple[str | None, str | None]:
         abilities = _get_json(f"{API_BASE}/pokemon/{pokemon_id}")["abilities"]
         slots = [entry for entry in abilities if not entry["is_hidden"]] or abilities
-        if not slots:
+        if slots:
+            url = slots[0]["ability"]["url"]
+        elif pokemon_id in _MEGA_ABILITIES:
+            url = f"{API_BASE}/ability/{_MEGA_ABILITIES[pokemon_id]}"
+        else:
             return None, None
-        ability = _get_json(slots[0]["ability"]["url"])
+        ability = _get_json(url)
         names = {entry["language"]["name"]: entry["name"] for entry in ability["names"]}
         return ability["name"], names.get("ko") or names.get("en") or ability["name"]
 

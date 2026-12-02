@@ -232,6 +232,22 @@ def test_mega_form_reads_stats_types_and_the_visible_ability_once(service):
     assert len(fetched) == calls
 
 
+@pytest.mark.parametrize(("mega_id", "ability_id"), [(10301, "aura-break"), (10311, "flash-fire"), (10322, "commander")])
+def test_a_mega_pokeapi_lists_no_ability_for_takes_showdowns_first_one(tmp_path, monkeypatch, mega_id, ability_id):
+    def get_json(url):
+        if "pokemon-species" in url:
+            return {"names": []}
+        if "/ability/" in url:
+            slug = url.rsplit("/", 1)[-1]
+            return {"name": slug, "names": [{"language": {"name": "ko"}, "name": f"ko-{slug}"}]}
+        return {"name": "mega", "species": {"url": "https://pokeapi.co/api/v2/pokemon-species/1/"}, "types": [],
+                "weight": 1, "stats": [], "abilities": []}
+
+    monkeypatch.setattr(pokeapi, "_get_json", get_json)
+    form = PokeAPIService(Store(str(tmp_path / "ypoke.db"), fixed_now)).mega_form(mega_id)
+    assert (form["ability_id"], form["ability"]) == (ability_id, f"ko-{ability_id}")
+
+
 def test_a_battle_with_a_stone_holder_carries_the_mega_form_image(tmp_path):
     from test_commands import FakePokeAPI, handler, member
 
