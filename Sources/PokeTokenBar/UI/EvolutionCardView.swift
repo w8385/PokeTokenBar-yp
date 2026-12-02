@@ -35,6 +35,9 @@ struct EvolutionCardView: View {
                     if !card.rule.paths.isEmpty { Text(l.evolutionOr).foregroundStyle(.secondary) }
                     tradeRows(trade)
                 }
+                if card.itemBeforeGraduation {
+                    Text(l.evolutionItemBeforeGraduation).font(.caption).foregroundStyle(.secondary)
+                }
             }
             if card.offersSkip {
                 Divider()

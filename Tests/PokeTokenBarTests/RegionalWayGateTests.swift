@@ -100,6 +100,7 @@ final class RegionalWayGateRuleTests: XCTestCase {
             } ?? false
             if byRulePath { continue }
             differing.insert(step.child)
+            XCTAssertEqual(EvolutionRules.wayForms[step.child]?.from, step.parent, "#\(step.child)")
             let all = sets.reduce(Set<EvolutionWay>()) { $0.union($1) }
             for form in [nil] + PokemonForm.forms(speciesID: step.parent) {
                 let own = step.byForm[PokemonForm.resolved(speciesID: step.parent, form: form) ?? normal] ?? []
@@ -275,10 +276,59 @@ final class RegionalWayGateStoreTests: XCTestCase {
         }
     }
 
+    func testTheBoxCardsShowOnlyTheWaysEachSlowpokeFormeTakes() throws {
+        let s = try store { state in
+            state.dex = [Self.graduate("kanto", form: normal), Self.graduate("galar", form: galar),
+                         Self.graduate("bro-kanto", form: normal, chain: [79, 80]),
+                         Self.graduate("bro-galar", form: galar, chain: [79, 80]),
+                         Self.graduate("king-kanto", form: normal, chain: [79, 199]),
+                         Self.graduate("king-galar", form: galar, chain: [79, 199])]
+        }
+        func cards(_ id: String) throws -> [CompanionStore.EvolutionCard] {
+            let entry = try XCTUnwrap(s.state.dex.first { $0.id == id })
+            return s.evolutionCards(for: entry.finalID, individual: entry)
+        }
+        let kingsRockTrade = [EvolutionOriginal.tradeHolding("kings-rock")]
+
+        let kanto = try cards("kanto")
+        XCTAssertEqual(kanto.map(\.rule.species), [199])
+        XCTAssertEqual(kanto.first?.rule.original, kingsRockTrade)
+        XCTAssertEqual(kanto.first?.rule.paths.isEmpty, true, "no Galarica Wreath for a Kantonian Slowpoke")
+        XCTAssertEqual(kanto.first?.rule.trade, .holding(.kingsRock))
+        XCTAssertFalse(kanto.contains { $0.itemBeforeGraduation })
+
+        let galarian = try cards("galar")
+        XCTAssertEqual(galarian.map(\.rule.species), [80, 199])
+        XCTAssertEqual(galarian.map(\.rule.paths), [[[.bag(.galaricaCuff)]], [[.bag(.galaricaWreath)]]])
+        XCTAssertEqual(galarian.map(\.rule.original), [[.useItem("galarica-cuff")], [.useItem("galarica-wreath")]])
+        XCTAssertTrue(galarian.allSatisfy { $0.itemBeforeGraduation && $0.isNextStep && $0.rule.trade == nil })
+
+        XCTAssertEqual(try cards("bro-kanto").map(\.rule.species), [])
+        let broGalar = try cards("bro-galar")
+        XCTAssertEqual(broGalar.map(\.rule.paths), [[[.bag(.galaricaCuff)]]])
+        XCTAssertEqual(broGalar.map(\.isNextStep), [false])
+
+        let kingKanto = try XCTUnwrap(try cards("king-kanto").first)
+        XCTAssertEqual(kingKanto.rule.original, kingsRockTrade)
+        XCTAssertEqual(kingKanto.rule.paths.isEmpty, true)
+        XCTAssertEqual(kingKanto.rule.trade, .holding(.kingsRock))
+        let kingGalar = try XCTUnwrap(try cards("king-galar").first)
+        XCTAssertEqual(kingGalar.rule.original, [.useItem("galarica-wreath")])
+        XCTAssertEqual(kingGalar.rule.paths, [[.bag(.galaricaWreath)]])
+        XCTAssertNil(kingGalar.rule.trade, "a Galarian Slowking is not reached by a King's Rock trade")
+    }
+
+    func testTheStoneLineCardsStayOffForEveryForme() {
+        for (parent, form) in [(37, alola), (37, normal), (27, alola), (100, hisui), (554, galar)] {
+            XCTAssertEqual(EvolutionRules.itemSteps(from: parent, form: form).map(\.species), [],
+                           "#\(parent) \(form.rawValue) still grows by XP")
+        }
+    }
+
     // MARK: Helpers
 
-    private static func graduate(_ id: String, form: PokemonForm) -> DexEntry {
-        var entry = DexEntry(id: id, baseID: 79, finalID: 79, chainOrder: [79], rarity: .common,
+    private static func graduate(_ id: String, form: PokemonForm, chain: [Int] = [79]) -> DexEntry {
+        var entry = DexEntry(id: id, baseID: 79, finalID: chain.last!, chainOrder: chain, rarity: .common,
                              caughtAt: Date(timeIntervalSince1970: 100), isShiny: false, nature: .adamant,
                              profile: PokemonProfile.generate(seed: 11, instanceID: id), names: [:],
                              originalTrainer: nil)

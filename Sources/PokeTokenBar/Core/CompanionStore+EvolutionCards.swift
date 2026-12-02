@@ -12,6 +12,8 @@ extension CompanionStore {
         var individualID: String?
         /// The active Pokémon is ready but this step is held by a condition, so it may graduate as it is.
         var offersSkip = false
+        /// The step takes a bag item and growth never reaches it, so the item has to be used before graduating.
+        var itemBeforeGraduation = false
         var id: String { "\(rule.species)-\(isNextStep)" }
     }
 
@@ -31,24 +33,32 @@ extension CompanionStore {
             && (isLineParked ? individual.id == state.raisedEntryID : isActiveDexEntry(individual))
         let pending = raised ? pendingEvolutionGate() : nil
         let skippable = raised && !isLineParked && canSkipEvolution
+        let form = individual.form
         var cards: [EvolutionCard] = []
-        if let rule = EvolutionRules.rule(for: speciesID), rule.hasCard {
+        if let rule = EvolutionRules.rule(for: speciesID) ?? EvolutionRules.itemStep(into: speciesID, form: form),
+           rule.hasCard {
             let live = pending?.rule.species == speciesID ? pending?.context : nil
-            cards.append(EvolutionCard(rule: rule, context: live, isNextStep: false))
+            cards.append(EvolutionCard(rule: rule.shown(to: form), context: live, isNextStep: false))
         }
         if let pending, pending.rule.species != speciesID {
-            cards.append(EvolutionCard(rule: pending.rule, context: pending.context, isNextStep: true,
+            cards.append(EvolutionCard(rule: pending.rule.shown(to: form), context: pending.context, isNextStep: true,
                                        offersSkip: skippable))
         }
         if state.storedLines[individual.id] != nil, individual.finalID == speciesID,
            let gate = storedLineGate(id: individual.id), gate.rule.species != speciesID {
-            cards.append(EvolutionCard(rule: gate.rule, context: gate.context, isNextStep: true))
+            cards.append(EvolutionCard(rule: gate.rule.shown(to: form), context: gate.context, isNextStep: true))
+        }
+        if individual.releasedAt == nil, individual.finalID == speciesID {
+            for rule in EvolutionRules.itemSteps(from: speciesID, form: form) {
+                cards.append(EvolutionCard(rule: rule, context: nil, isNextStep: true, itemBeforeGraduation: true))
+            }
         }
         if individual.releasedAt == nil, state.storedLines[individual.id] == nil,
            individual.profile != nil, individual.finalID == speciesID,
            !isActiveDexEntry(individual), individual.id != state.raisedEntryID {
-            for rule in tradeSteps(from: speciesID, form: individual.form) {
-                cards.append(EvolutionCard(rule: rule, context: nil, isNextStep: true, individualID: individual.id))
+            for rule in tradeSteps(from: speciesID, form: form) {
+                cards.append(EvolutionCard(rule: rule.shown(to: form), context: nil, isNextStep: true,
+                                           individualID: individual.id))
             }
         }
         return cards
