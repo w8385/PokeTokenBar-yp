@@ -149,8 +149,6 @@ struct EvolutionRule: Sendable {
     var itemForms: [ItemKind: PokemonForm] = [:]
     var towerForms: [String: PokemonForm] = [:]
     var formPick: EvolutionFormPick?
-    /// The parent's forms that take this step at all; nil lets every form through.
-    var fromForms: Set<PokemonForm>?
 
     /// The form the step gives through `path`; nil keeps the individual's own. `ctx` is the parent as it evolves.
     func form(through path: [EvolutionRequirement], in ctx: EvolutionContext) -> PokemonForm? {
@@ -163,8 +161,7 @@ struct EvolutionRule: Sendable {
 
     /// Whether an individual in `form` at the parent species may take this step.
     func admits(parentID: Int, form: PokemonForm?) -> Bool {
-        guard let fromForms else { return true }
-        return PokemonForm.resolved(speciesID: parentID, form: form).map(fromForms.contains) ?? false
+        EvolutionRules.admits(species, parentID: parentID, form: form)
     }
 
     /// Reached only by using an item: left out of the plan while a sibling can be reached by growth.
@@ -249,9 +246,21 @@ enum EvolutionRules {
         options.filter { rule(for: $0.speciesID)?.isItemOnly != true }
     }
 
-    /// The children an individual in `form` at `parentID` may evolve into at all (Basculegion only from White-Striped).
+    /// The children an individual in `form` at `parentID` may evolve into at all.
     static func admitted(_ options: [EvoNode], from parentID: Int, form: PokemonForm?) -> [EvoNode] {
-        options.filter { rule(for: $0.speciesID)?.admits(parentID: parentID, form: form) ?? true }
+        options.filter { admits($0.speciesID, parentID: parentID, form: form) }
+    }
+
+    /// The parent's forms that may grow into each species; a species missing here takes every form.
+    static let fromForms: [Int: Set<PokemonForm>] = [
+        53: ["normal", "alola"], 195: ["normal"], 461: ["normal"], 563: ["normal"],
+        862: ["galar"], 863: ["galar"], 864: ["galar"], 865: ["galar"], 866: ["galar"], 867: ["galar"],
+        902: ["white-striped"], 903: ["hisui"], 904: ["hisui"], 980: ["paldea"],
+    ].mapValues { Set($0.map { PokemonForm($0) }) }
+
+    static func admits(_ species: Int, parentID: Int, form: PokemonForm?) -> Bool {
+        guard let forms = fromForms[species] else { return true }
+        return PokemonForm.resolved(speciesID: parentID, form: form).map(forms.contains) ?? false
     }
 
     /// At the moment of evolving, a branch chosen by a selector follows the traits as they are now (a mint

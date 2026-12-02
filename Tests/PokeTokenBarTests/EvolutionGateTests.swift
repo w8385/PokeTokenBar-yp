@@ -184,12 +184,13 @@ final class EvolutionGateStoreTests: XCTestCase {
         for _ in 0..<100 where s.currentLine == nil { await Task.yield() }
     }
 
-    private func savedMon(base: Int, plan: [Int], nature: PokemonNature? = nil, ivs: (Int, Int)? = nil) -> CompanionState {
+    private func savedMon(base: Int, plan: [Int], nature: PokemonNature? = nil, ivs: (Int, Int)? = nil,
+                          form: PokemonForm? = nil) -> CompanionState {
         var profile = PokemonProfile.generate(seed: 7)
         if let ivs { profile.ivs.attack = ivs.0; profile.ivs.defense = ivs.1 }
         var state = CompanionState()
         state.active = MonState(baseID: base, pathIDs: [base], plannedPathIDs: plan, stageIndex: 0, usedAtStage: 0,
-                                rarity: .common, totalForms: plan.count, nature: nature, profile: profile)
+                                rarity: .common, totalForms: plan.count, nature: nature, profile: profile, form: form)
         return state
     }
 
@@ -323,7 +324,7 @@ final class EvolutionGateStoreTests: XCTestCase {
 
     func testBattlesBeforeTheFirstReadAreNotCreditedAndLaterOnesCountOnce() async throws {
         let clock = GateClock()
-        let s = try store(tree: node(83, [node(865)]), clock: clock, state: savedMon(base: 83, plan: [83, 865]))
+        let s = try store(tree: node(83, [node(865)]), clock: clock, state: savedMon(base: 83, plan: [83, 865], form: PokemonForm("galar")))
         await loadLine(s)
         s.applyUsage(s.tokensToNext)
         let old = (0..<5).map { battle(clock.now.addingTimeInterval(-Double(3600 + $0 * 60))) }
@@ -343,12 +344,13 @@ final class EvolutionGateStoreTests: XCTestCase {
 
     func testLossesCountOnlyTowardLossGates() async throws {
         let clock = GateClock()
-        let s = try store(tree: node(540, [node(867)]), clock: clock, state: savedMon(base: 540, plan: [540, 867]))
+        let s = try store(tree: node(562, [node(867)]), clock: clock,
+                          state: savedMon(base: 562, plan: [562, 867], form: PokemonForm("galar")))
         await loadLine(s)
         s.syncBattles([])
         s.applyUsage(s.tokensToNext)
         s.syncBattles([battle(clock.now.addingTimeInterval(60))])
-        XCTAssertEqual(s.currentSpeciesID, 540, "867 asks for a loss")
+        XCTAssertEqual(s.currentSpeciesID, 562, "867 asks for a loss")
         s.syncBattles([battle(clock.now.addingTimeInterval(120), win: false)])
         XCTAssertEqual(s.currentSpeciesID, 867)
     }

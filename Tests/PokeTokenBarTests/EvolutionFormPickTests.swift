@@ -80,7 +80,7 @@ final class EvolutionFormPickRuleTests: XCTestCase {
             XCTAssertEqual(EvolutionRules.admitted(children, from: 550, form: form).map(\.speciesID), [],
                            "\(String(describing: form))")
         }
-        XCTAssertEqual(try rule(902).fromForms, [whiteStriped])
+        XCTAssertEqual(EvolutionRules.fromForms[902], [whiteStriped])
     }
 
     func testSinistchaNeedsTheTeacupThatFitsItsPoltchageist() throws {
