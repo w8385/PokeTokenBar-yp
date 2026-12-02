@@ -70,7 +70,8 @@ final class PlayerToolShotTests: XCTestCase {
                 ForEach([ItemKind.mint, .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap]
                         + ItemKind.formTools, id: \.self) { ShopItemCard(store: store, kind: $0) }
             }
-            try await capture(cards.environment(store), height: 1700,
+            let cardsHeight = LayoutMeasure.size(cards.environment(store), width: PopoverMetrics.contentWidth).height
+            try await capture(cards.environment(store), height: cardsHeight.rounded(.up),
                               to: dir.appendingPathComponent("shop-training-cards\(suffix).png"))
             try await capture(BagView(store: store, nav: PopoverNavigation(), initialCategory: .growth).environment(store),
                               height: 520, to: dir.appendingPathComponent("bag-growth\(suffix).png"))
