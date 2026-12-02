@@ -58,8 +58,10 @@ actor SpriteStore {
         let art = art(speciesID: speciesID, form: form, female: female)
         let speciesID = art.speciesID, form = art.form
         let blackWhite = PokemonAssets.blackWhiteAnimatedIDs.contains(speciesID)
-        let name = animated && blackWhite ? PokemonForm.assetName(speciesID: speciesID, form: form)
-                                          : PokemonForm.staticAssetName(speciesID: speciesID, form: form)
+        let still = PokemonForm.staticAssetName(speciesID: speciesID, form: form)
+        let name = !animated ? still
+            : blackWhite ? PokemonForm.assetName(speciesID: speciesID, form: form)
+            : PokemonForm.showdownAssetName(speciesID: speciesID, form: form) ?? still
         let path: String
         if !animated {
             path = ""
@@ -77,8 +79,7 @@ actor SpriteStore {
 
     func data(speciesID: Int, animated: Bool, shiny: Bool = false, form: PokemonForm? = nil,
               back: Bool = false, female: Bool = false) async -> Data? {
-        if animated, !PokemonAssets.hasAnimatedSprite(speciesID: Self.art(speciesID: speciesID, form: form,
-                                                                          female: female).speciesID) { return nil }
+        if animated, !PokemonAssets.hasAnimatedSprite(speciesID: speciesID, form: form, female: female) { return nil }
         let key = Self.cacheKey(speciesID: speciesID, animated: animated, shiny: shiny, form: form,
                                 back: back, female: female)
         if let d = mem[key] { touch(key); return d }
@@ -288,7 +289,7 @@ enum SpriteLoader {
     ) async -> [(image: NSImage, delay: TimeInterval)] {
         guard !Task.isCancelled else { return [] }
         // Unsupported species have no GIF endpoint; a static fallback is their final state.
-        guard PokemonAssets.hasAnimatedSprite(speciesID: speciesID) else {
+        guard PokemonAssets.hasAnimatedSprite(speciesID: speciesID, form: form, female: female) else {
             await onUnavailable()
             return []
         }

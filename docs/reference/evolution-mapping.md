@@ -87,7 +87,7 @@ Steps the games list with no condition at all keep growing by XP: Manaphy (#490)
 | Polteageist (#855) | Use Cracked Pot; Use Chipped Pot | Use Cracked Pot **or** Use Chipped Pot | Mapped |
 | Sirfetchd (#865) | Land 3 critical hits in one battle, then level up | Win 3 battles **or** Fill the growth bar to 200% | Mapped |
 | Runerigus (#867) | Take at least 49 damage in battle, then level up | Lose 1 battles **or** Fill the growth bar to 200% | Mapped |
-| Alcremie (#869) | Level up while holding Strawberry Sweet; Hold a sweet and spin around | Hold Strawberry Sweet + Spin the Home sprite (right-click it) | Mapped (form not drawn in the dex) |
+| Alcremie (#869) | Level up while holding Strawberry Sweet; Hold a sweet and spin around | Hold Strawberry Sweet + Spin the Home sprite (right-click it) | Mapped |
 | Frosmoth (#873) | Level up with high friendship; Level up at night | Pet it 30 times + At night | Mapped |
 | Urshifu (#892) | Clear the Tower of Darkness or the Tower of Waters; Use Scroll of Darkness; Use Scroll of Waters | Choose a tower **or** Use Scroll of Darkness **or** Use Scroll of Waters | Mapped |
 | Wyrdeer (#899) | Use Psyshield Bash 20 times, then level up | Fight 20 battles **or** Fill the growth bar to 200% | Mapped |
@@ -97,7 +97,7 @@ Steps the games list with no condition at all keep growing by XP: Manaphy (#490)
 | Sneasler (#903) | Level up while holding Razor Claw; Level up during the day | Hold Razor Claw + During the day | Mapped |
 | Overqwil (#904) | Level up while knowing Barb Barrage; Use Barb Barrage 20 times, then level up | Know Barb Barrage **or** Fight 20 battles **or** Fill the growth bar to 200% | Mapped |
 | Pawmot (#923) | Level up after walking 1000 steps with it in the lead | Pet it 50 times | Mapped |
-| Maushold (#925) | Random (set per individual) |  | Mapped (form not drawn in the dex) |
+| Maushold (#925) | Random (set per individual) |  | Mapped |
 | Armarouge (#936) | Use Auspicious Armor | Use Auspicious Armor | Mapped |
 | Ceruledge (#937) | Use Malicious Armor | Use Malicious Armor | Mapped |
 | Brambleghast (#947) | Level up after walking 1000 steps with it in the lead | Pet it 50 times | Mapped |
@@ -105,7 +105,7 @@ Steps the games list with no condition at all keep growing by XP: Manaphy (#490)
 | Palafin (#964) | Level up while playing together (Union Circle) | Have a friend | Mapped |
 | Annihilape (#979) | Use Rage Fist 20 times, then level up | Fight 20 battles **or** Fill the growth bar to 200% | Mapped |
 | Farigiraf (#981) | Level up while knowing Twin Beam | Know Twin Beam | Mapped |
-| Dudunsparce (#982) | Level up while knowing Hyper Drill; Random (set per individual) | Know Hyper Drill | Mapped (form not drawn in the dex) |
+| Dudunsparce (#982) | Level up while knowing Hyper Drill; Random (set per individual) | Know Hyper Drill | Mapped |
 | Kingambit (#983) | Defeat 3 group-leading Bisharp, then level up | Win 5 battles **or** Fill the growth bar to 200% | Mapped |
 | Gholdengo (#1000) | Collect 999 coins, then level up | Spend 20M tokens in the shop | Mapped |
 | Dipplin (#1011) | Use Syrupy Apple | Use Syrupy Apple | Mapped |

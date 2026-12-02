@@ -20,6 +20,6 @@ extension PokemonForm {
     static func varietyID(speciesID: Int, form: PokemonForm?, gender: PokemonGender?) -> Int? {
         if let id = GenderVariety.pokemonID(speciesID: speciesID, gender: gender) { return id }
         let resolved = resolved(speciesID: speciesID, form: form)
-        return entries(speciesID: speciesID).first { $0.form == resolved }?.pokemonID
+        return entries(speciesID: speciesID).first { $0.form == resolved && !$0.fightsAsSpecies }?.pokemonID
     }
 }

@@ -32,22 +32,37 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         /// dex slot, save). The others are drawn while a battle, a held item or a known move gives them.
         enum Kind: Sendable { case stored, battle, heldItem, move }
 
+        /// The animated sprite upstream: the Gen V GIF named like the form, or the Showdown GIF named like the
+        /// static sprite (`.standard`); a Showdown GIF spelled differently (`666-highplains`); or none, so the
+        /// form is drawn with its static sprite.
+        enum Animation: Sendable, Equatable { case standard, named(String), none }
+
         let form: PokemonForm
         let formID: Int
         let pokemonID: Int?
         let kind: Kind
+        let animation: Animation
+        /// The individual fights as the species itself; `pokemonID` only names its sprites (Minior's cores).
+        let fightsAsSpecies: Bool
+        /// Relative hatch weight within the line, before the collected-form adjustment.
+        let weight: Int
 
-        init(_ rawValue: String, formID: Int, pokemonID: Int? = nil, kind: Kind = .stored) {
+        init(_ rawValue: String, formID: Int, pokemonID: Int? = nil, kind: Kind = .stored,
+             animation: Animation = .standard, fightsAsSpecies: Bool = false, weight: Int = 1) {
             form = PokemonForm(rawValue)
             self.formID = formID
             self.pokemonID = pokemonID
             self.kind = kind
+            self.animation = animation
+            self.fightsAsSpecies = fightsAsSpecies
+            self.weight = weight
         }
+
+        /// Drawn with the species' own `<id>.png`/`<id>.gif`, so its cache files keep the plain `<id>` names.
+        var drawsPlainSprites: Bool { pokemonID == nil && animation == .standard }
     }
 
-    /// Every catalogued species lists its default appearance first; that one keeps the plain
-    /// `<id>.png`/`<id>.gif` sprites. Only forms with an animated sprite are listed: Gen V GIFs, or
-    /// Showdown GIFs named by the variety id. Gender differences are not forms.
+    /// Every catalogued species lists its default appearance first. Gender differences are not forms.
     static let catalog: [Int: [Entry]] = {
         let letters = "abcdefghijklmnopqrstuvwxyz".map(String.init) + ["exclamation", "question"]
         let unown = letters.enumerated().map { index, letter in
@@ -93,7 +108,36 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             649: [.init("normal", formID: 649), .init("douse", formID: 10075, kind: .heldItem),
                   .init("shock", formID: 10076, kind: .heldItem), .init("burn", formID: 10077, kind: .heldItem),
                   .init("chill", formID: 10078, kind: .heldItem)],
+            666: vivillon,
+            669: flowerColors(speciesID: 669, firstFormID: 10103),
+            670: flowerColors(speciesID: 670, firstFormID: 10107),
+            671: flowerColors(speciesID: 671, firstFormID: 10111),
+            676: [.init("natural", formID: 676), .init("heart", formID: 10115), .init("star", formID: 10116),
+                  .init("diamond", formID: 10117), .init("debutante", formID: 10118), .init("matron", formID: 10119),
+                  .init("dandy", formID: 10120), .init("la-reine", formID: 10121, animation: .named("676-lareine")),
+                  .init("kabuki", formID: 10122), .init("pharaoh", formID: 10123)],
+            710: [.init("average", formID: 710), .init("small", formID: 10126, pokemonID: 10027),
+                  .init("large", formID: 10127, pokemonID: 10028), .init("super", formID: 10128, pokemonID: 10029)],
+            711: [.init("average", formID: 711), .init("small", formID: 10129, pokemonID: 10030),
+                  .init("large", formID: 10130, pokemonID: 10031), .init("super", formID: 10131, pokemonID: 10032)],
             720: [.init("confined", formID: 720), .init("unbound", formID: 10188, pokemonID: 10086)],
+            774: ["red", "orange", "yellow", "green", "blue", "indigo", "violet"].enumerated().map { index, color in
+                Entry(color, formID: 10255 + index, pokemonID: 10136 + index, fightsAsSpecies: true)
+            },
+            801: [.init("normal", formID: 801), .init("original", formID: 10266, pokemonID: 10147)],
+            869: alcremie,
+            893: [.init("normal", formID: 893), .init("dada", formID: 10361, pokemonID: 10192, fightsAsSpecies: true)],
+            925: [.init("family-of-four", formID: 925, animation: .named("925-four"), weight: 99),
+                  .init("family-of-three", formID: 10426, pokemonID: 10257, animation: .named("925"),
+                        fightsAsSpecies: true)],
+            931: [.init("green-plumage", formID: 931), .init("blue-plumage", formID: 10429, pokemonID: 10260),
+                  .init("yellow-plumage", formID: 10430, pokemonID: 10261),
+                  .init("white-plumage", formID: 10431, pokemonID: 10262)],
+            978: [.init("curly", formID: 978), .init("droopy", formID: 10427, pokemonID: 10258),
+                  .init("stretchy", formID: 10428, pokemonID: 10259)],
+            982: [.init("two-segment", formID: 982, weight: 99),
+                  .init("three-segment", formID: 10424, pokemonID: 10255, fightsAsSpecies: true)],
+            999: [.init("chest", formID: 999), .init("roaming", formID: 10432, pokemonID: 10263)],
             892: [.init("single-strike", formID: 892), .init("rapid-strike", formID: 10360, pokemonID: 10191)],
             898: [.init("normal", formID: 898), .init("ice", formID: 10362, pokemonID: 10193),
                   .init("shadow", formID: 10363, pokemonID: 10194)],
@@ -101,9 +145,43 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         ]
     }()
 
+    private static let vivillon: [Entry] = [.init("meadow", formID: 666)] + [
+        ("icy-snow", 10086), ("polar", 10087), ("tundra", 10088), ("continental", 10089), ("garden", 10090),
+        ("elegant", 10091), ("modern", 10092), ("marine", 10093), ("archipelago", 10094), ("high-plains", 10095),
+        ("sandstorm", 10096), ("river", 10097), ("monsoon", 10098), ("savanna", 10099), ("sun", 10100),
+        ("ocean", 10101), ("jungle", 10102), ("fancy", 10161), ("poke-ball", 10162),
+    ].map { pattern, formID in
+        let gif: [String: Entry.Animation] = ["icy-snow": .none, "high-plains": .named("666-highplains"),
+                                              "poke-ball": .named("666-pokeball")]
+        return Entry(pattern, formID: formID, animation: gif[pattern] ?? .standard)
+    }
+
+    private static func flowerColors(speciesID: Int, firstFormID: Int) -> [Entry] {
+        [.init("red", formID: speciesID)] + ["yellow", "orange", "blue", "white"].enumerated().map { index, color in
+            Entry(color, formID: firstFormID + index)
+        }
+    }
+
+    /// PokéAPI numbers Strawberry Sweet's creams 10346… after the default (869); the other sweets get nine ids each.
+    private static let alcremie: [Entry] = {
+        let creams = ["vanilla-cream", "ruby-cream", "matcha-cream", "mint-cream", "lemon-cream", "salted-cream",
+                      "ruby-swirl", "caramel-swirl", "rainbow-swirl"]
+        let sweets = [("strawberry", 10345), ("berry", 10449), ("love", 10458), ("star", 10467),
+                      ("clover", 10476), ("flower", 10485), ("ribbon", 10494)]
+        return sweets.flatMap { sweet, firstFormID in
+            creams.enumerated().map { index, cream in
+                let isDefault = sweet == "strawberry" && index == 0
+                return Entry("\(cream)-\(sweet)-sweet", formID: isDefault ? 869 : firstFormID + index,
+                             animation: isDefault ? .standard : .named("869-\(cream)-\(sweet)"))
+            }
+        }
+    }()
+
     /// Catalogued species whose line starts elsewhere. The individual's form is chosen at hatch,
     /// so Cherubi and Darumaka eggs already know which Cherrim or Darmanitan they will become.
-    private static let lineBaseIDs: [Int: Int] = [413: 412, 423: 422, 586: 585, 892: 891]
+    private static let lineBaseIDs: [Int: Int] = [
+        413: 412, 423: 422, 586: 585, 666: 664, 670: 669, 671: 669, 711: 710, 869: 868, 892: 891, 925: 924, 982: 206,
+    ]
 
     /// Lines whose form the evolution step picks (`EvolutionRule.itemForms`/`towerForms`), so their eggs draw none.
     private static let pickedAtEvolution: Set<Int> = [891]
@@ -171,9 +249,15 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         return forms(speciesID: speciesID).firstIndex(of: form) ?? 0
     }
 
-    /// Chosen only after the species roll: uncollected forms weigh 2, collected forms weigh 1.
-    static func roll(_ roll: UInt64, among forms: [PokemonForm], collected: Set<PokemonForm>) -> PokemonForm {
-        let weights = forms.map { CollectionWeight.adjusted(2, isCollected: collected.contains($0)) }
+    /// The hatch weight of a form of the line: Family of Four Maushold is 99 to Family of Three's 1.
+    static func lineWeight(baseID: Int, form: PokemonForm) -> Int {
+        formSpecies(baseID: baseID).flatMap(entries(speciesID:)).filter { $0.form == form }.map(\.weight).max() ?? 1
+    }
+
+    /// Chosen only after the species roll: an uncollected form weighs twice its base weight, a collected one its base.
+    static func roll(_ roll: UInt64, among forms: [PokemonForm], collected: Set<PokemonForm>,
+                     baseWeight: (PokemonForm) -> Int = { _ in 1 }) -> PokemonForm {
+        let weights = forms.map { CollectionWeight.adjusted(2 * baseWeight($0), isCollected: collected.contains($0)) }
         var remaining = Int(roll % UInt64(weights.reduce(0, +)))
         for (form, weight) in zip(forms.dropLast(), weights) {
             remaining -= weight
@@ -184,22 +268,40 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
 
     // MARK: Sprites and names
 
-    /// Animated GIFs and cache files use `<id>-<form>`; the default keeps the plain `<id>` names
-    /// (and so the cache keys of saves written before forms existed).
+    private static func entry(speciesID: Int, form: PokemonForm?) -> Entry? {
+        let resolved = resolved(speciesID: speciesID, form: form)
+        return entries(speciesID: speciesID).first { $0.form == resolved }
+    }
+
+    /// Cache files and Gen V GIFs use `<id>-<form>`; a default drawn with the plain sprites keeps the plain `<id>`
+    /// names (and so the cache keys of saves written before forms existed).
     static func assetName(speciesID: Int, form: PokemonForm?) -> String {
-        guard let form = resolved(speciesID: speciesID, form: form), !isDefault(form, speciesID: speciesID) else {
-            return String(speciesID)
-        }
-        return "\(speciesID)-\(form.rawValue)"
+        guard let resolved = resolved(speciesID: speciesID, form: form),
+              !isDefault(resolved, speciesID: speciesID) || entry(speciesID: speciesID, form: resolved)?.drawsPlainSprites == false
+        else { return String(speciesID) }
+        return "\(speciesID)-\(resolved.rawValue)"
     }
 
     /// Static PNGs of forms that are separate PokéAPI varieties live under the variety id.
     static func staticAssetName(speciesID: Int, form: PokemonForm?) -> String {
-        let resolved = resolved(speciesID: speciesID, form: form)
-        if let pokemonID = entries(speciesID: speciesID).first(where: { $0.form == resolved })?.pokemonID {
-            return String(pokemonID)
+        if let pokemonID = entry(speciesID: speciesID, form: form)?.pokemonID { return String(pokemonID) }
+        guard let resolved = resolved(speciesID: speciesID, form: form), !isDefault(resolved, speciesID: speciesID)
+        else { return String(speciesID) }
+        return "\(speciesID)-\(resolved.rawValue)"
+    }
+
+    /// The Showdown GIF name of a form, nil when upstream has none and the static sprite stands in.
+    static func showdownAssetName(speciesID: Int, form: PokemonForm?) -> String? {
+        switch entry(speciesID: speciesID, form: form)?.animation ?? .standard {
+        case .standard: return staticAssetName(speciesID: speciesID, form: form)
+        case .named(let name): return name
+        case .none: return nil
         }
-        return assetName(speciesID: speciesID, form: form)
+    }
+
+    /// False for a form upstream has only a static sprite for; its species may still animate.
+    static func hasAnimation(speciesID: Int, form: PokemonForm?) -> Bool {
+        entry(speciesID: speciesID, form: form)?.animation != Entry.Animation.none
     }
 
     /// PokéAPI `pokemon-form` id holding the localized form names. Nil for species without forms.
@@ -241,7 +343,7 @@ extension PokemonForm {
 extension PokemonForm {
     /// Rotom, Kyurem and Calyrex have no official name for their usual look:
     /// PokéAPI only says "Forme de Motisma" or nothing at all.
-    private static let unnamedDefaultSpecies: Set<Int> = [479, 646, 898]
+    private static let unnamedDefaultSpecies: Set<Int> = [479, 646, 801, 893, 898]
 
     private static func hasUnnamedDefault(speciesID: Int, form: PokemonForm?) -> Bool {
         unnamedDefaultSpecies.contains(speciesID) && isDefault(form, speciesID: speciesID)

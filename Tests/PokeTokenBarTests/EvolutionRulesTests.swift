@@ -54,9 +54,8 @@ final class EvolutionRulesTests: XCTestCase {
     func testEveryStepWhoseResultFormDependsOnHowItEvolvedKeepsThatFormOrIsListedAsNotKept() throws {
         let notKept: [Int: String] = [
             745: "open: time of day picks the variety",
-            849: "open: nature picks the variety", 711: "open: size picks the variety",
-            665: "cosmetic only", 666: "cosmetic only", 670: "cosmetic only", 671: "cosmetic only",
-            855: "cosmetic only", 869: "cosmetic only", 925: "cosmetic only", 982: "cosmetic only", 1013: "cosmetic only",
+            849: "open: nature picks the variety", 665: "Spewpa draws one sprite for every pattern",
+            855: "cosmetic only", 1013: "cosmetic only",
         ]
         var unlisted: [String] = [], wrong: [String] = []
         var multiForm: Set<Int> = []
@@ -153,7 +152,9 @@ final class EvolutionRulesTests: XCTestCase {
     func testEveryRuleHasSomethingToCheckOrChoose() {
         for rule in EvolutionRules.all {
             let gate = !rule.paths.isEmpty
-            XCTAssertTrue(gate || rule.selector != nil || rule.formNotShown || rule.trade != nil, "\(rule.species) does nothing")
+            let formFromEgg = PokemonForm.hasForms(speciesID: rule.species)
+            XCTAssertTrue(gate || rule.selector != nil || rule.formNotShown || formFromEgg || rule.trade != nil,
+                          "\(rule.species) does nothing")
             XCTAssertFalse(rule.original.isEmpty, "\(rule.species) names no original condition")
             XCTAssertTrue(rule.paths.allSatisfy { !$0.isEmpty }, "\(rule.species) has an empty path")
         }
