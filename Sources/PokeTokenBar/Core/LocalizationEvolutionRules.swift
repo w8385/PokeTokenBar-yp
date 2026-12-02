@@ -173,6 +173,17 @@ extension L {
         t("또는", "or", "または", "o", "ou", "ou", "oder", "или")
     }
 
+    var evolutionItemBeforeGraduation: String {
+        t("레벨업으로는 진화하지 않아요. 졸업하기 전에 써야 해요. 안 쓰면 지금 모습으로 졸업해요.",
+          "It doesn't evolve by levelling up. Use the item before it graduates, or it graduates as it is.",
+          "レベルアップでは進化しません。卒業する前に使ってください。使わないとこの姿で卒業します。",
+          "No evoluciona al subir de nivel. Usa el objeto antes de que se gradúe o se graduará tal como está.",
+          "Il n'évolue pas en montant de niveau. Utilisez l'objet avant son diplôme, sinon il sera diplômé tel quel.",
+          "Não evolui ao subir de nível. Use o item antes da formatura, ou ele se forma como está.",
+          "Es entwickelt sich nicht durch Levelaufstiege. Nutze das Item vor dem Abschluss, sonst schließt es so ab.",
+          "Не эволюционирует при повышении уровня. Используйте предмет до выпуска, иначе он выпустится как есть.")
+    }
+
     var evolutionTowerDarkness: String {
         t("악의 탑", "Tower of Darkness", "あくのとう", "Torre Oscura", "Tour Ténèbres", "Torre das Trevas",
           "Dunkelturm", "Башня Тьмы")
