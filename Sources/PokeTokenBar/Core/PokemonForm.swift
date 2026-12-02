@@ -125,6 +125,8 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
                 Entry(color, formID: 10255 + index, pokemonID: 10136 + index, fightsAsSpecies: true)
             },
             801: [.init("normal", formID: 801), .init("original", formID: 10266, pokemonID: 10147)],
+            854: [.init("phony", formID: 854), .init("antique", formID: 10344, animation: .none)],
+            855: [.init("phony", formID: 855), .init("antique", formID: 10345)],
             869: alcremie,
             893: [.init("normal", formID: 893), .init("dada", formID: 10361, pokemonID: 10192, fightsAsSpecies: true)],
             925: [.init("family-of-four", formID: 925, animation: .named("925-four"), weight: 99),
@@ -180,7 +182,7 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
     /// Catalogued species whose line starts elsewhere. The individual's form is chosen at hatch,
     /// so Cherubi and Darumaka eggs already know which Cherrim or Darmanitan they will become.
     private static let lineBaseIDs: [Int: Int] = [
-        413: 412, 423: 422, 586: 585, 666: 664, 670: 669, 671: 669, 711: 710, 869: 868, 892: 891, 925: 924, 982: 206,
+        413: 412, 423: 422, 586: 585, 666: 664, 670: 669, 671: 669, 711: 710, 855: 854, 869: 868, 892: 891, 925: 924, 982: 206,
     ]
 
     /// Lines whose form the evolution step picks (`EvolutionRule.itemForms`/`towerForms`), so their eggs draw none.

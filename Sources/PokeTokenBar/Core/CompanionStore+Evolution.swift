@@ -21,14 +21,15 @@ extension CompanionStore {
 
     /// Everything the evolution rules read about `mon` right now.
     func evolutionContext(for mon: MonState, thresholdOverride: Int? = nil) -> EvolutionContext {
-        evolutionContext(progress: mon.evolution, speciesID: mon.currentID, profile: mon.profile,
+        evolutionContext(progress: mon.evolution, speciesID: mon.currentID, form: mon.form, profile: mon.profile,
                          stageXP: mon.usedAtStage, stageThreshold: thresholdOverride ?? stageThreshold(for: mon))
     }
 
-    func evolutionContext(progress: EvolutionProgress, speciesID: Int, profile: PokemonProfile?,
+    func evolutionContext(progress: EvolutionProgress, speciesID: Int, form: PokemonForm?, profile: PokemonProfile?,
                                   stageXP: Int, stageThreshold: Int) -> EvolutionContext {
         var context = EvolutionContext()
         context.progress = progress
+        context.form = PokemonForm.resolved(speciesID: speciesID, form: form)
         context.period = DayPeriod.at(clock())
         context.level = profile?.level ?? 5
         if let details = pokemonDetailsByID[speciesID] {
@@ -217,7 +218,7 @@ extension CompanionStore {
         let progress = state.graduateEvolution[entry.id] ?? EvolutionProgress(spentBaseline: state.spentTokens)
         let forms = max(1, entry.chainOrder.count)
         let threshold = PokemonBalance.phaseThreshold(rarity: entry.rarity, totalForms: forms + 1, stageIndex: forms - 1)
-        return evolutionContext(progress: progress, speciesID: entry.finalID, profile: entry.profile,
+        return evolutionContext(progress: progress, speciesID: entry.finalID, form: entry.form, profile: entry.profile,
                                 stageXP: threshold + progress.graduateXP, stageThreshold: threshold)
     }
 

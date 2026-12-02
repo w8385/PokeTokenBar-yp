@@ -307,4 +307,28 @@ final class FormDisplayTests: XCTestCase {
         let context = store.evolutionContext(for: try XCTUnwrap(store.state.active))
         XCTAssertEqual(context.friendTypes, ["fighting", "water"])
     }
+
+    func testOnlyTheSinisteaWhoseFormThePotFitsEvolvesWithIt() async throws {
+        let rule = try XCTUnwrap(EvolutionRules.rule(for: 855))
+        for (form, fits, wrong) in [(nil, ItemKind.crackedPot, ItemKind.chippedPot), ("phony", .crackedPot, .chippedPot),
+                                    ("antique", .chippedPot, .crackedPot)] {
+            var state = CompanionState()
+            state.active = MonState(baseID: 854, pathIDs: [854, 855], stageIndex: 0, usedAtStage: 0, rarity: .common,
+                                    totalForms: 2, profile: PokemonProfile.generate(seed: 854, instanceID: "sinistea"),
+                                    form: form.map { PokemonForm($0) })
+            var context = try await store(state, loading: []).evolutionContext(for: try XCTUnwrap(state.active))
+            XCTAssertEqual(rule.playerRequirements(in: context), [.bag(fits)], "\(form ?? "nil") is told its own pot")
+            XCTAssertEqual(rule.unmetRequirements(in: context), [.bag(fits)])
+            context.bag = [fits: 1]
+            XCTAssertTrue(rule.isOpen(in: context), "\(form ?? "nil") with \(fits)")
+            context.bag = [wrong: 1]
+            XCTAssertFalse(rule.isOpen(in: context), "\(form ?? "nil") with \(wrong)")
+        }
+        let antique = try await graduateStore(854, form: PokemonForm("antique"))
+        var graduate = antique.graduateContext(try XCTUnwrap(antique.state.dex.first))
+        graduate.bag = [.chippedPot: 1]
+        XCTAssertTrue(rule.isOpen(in: graduate))
+        graduate.bag = [.crackedPot: 1]
+        XCTAssertFalse(rule.isOpen(in: graduate))
+    }
 }

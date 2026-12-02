@@ -39,6 +39,7 @@ default form first:
 | Hoopa #720 | confined, unbound |
 | Minior #774 | the 7 cores (Meteor is battle-only) |
 | Magearna #801 | normal, original |
+| Sinistea #854, Polteageist #855 | phony, antique; only the pot that fits the form evolves it (Cracked Pot for phony, Chipped Pot for antique) |
 | Alcremie #869 | 9 creams × 7 sweets |
 | Urshifu #892 | single-strike, rapid-strike |
 | Zarude #893 | normal, dada |
@@ -56,7 +57,13 @@ but never hatched or kept (`Entry.Kind`).
 Left out on purpose: Arceus `unknown`, spiky-eared Pichu and cap Pikachu (they
 cannot evolve, which the line's evolution does not model), gender differences
 such as female Frillish (not forms), Mothim's cloaks and Scatterbug/Spewpa
-patterns (same sprite), Mega and Gigantamax.
+patterns (same sprite), Mega and Gigantamax. Eternal Flower Floette (10061) is
+out too: it is one story Pokémon that no game hatches or catches, and the form is
+rolled at Flabébé's hatch for the whole line while Flabébé and Florges have no
+Eternal form. So no individual can hold Floettite to Mega Evolve, and its Box
+caption says only Eternal Flower Floette can. Poltchageist and Sinistcha are out
+for now: their forms have different names (counterfeit/artisan, then
+unremarkable/masterpiece), and a line shares one form name per individual.
 
 Hatch odds are even across a line's forms except where the games roll otherwise
 (`Entry.weight`): Family of Three Maushold and Three-Segment Dudunsparce are 1 in
