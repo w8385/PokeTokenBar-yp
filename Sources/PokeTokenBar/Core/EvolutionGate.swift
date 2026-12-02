@@ -82,6 +82,7 @@ struct EvolutionContext: Sendable {
     var spentTokens = 0
     var stageXP = 0
     var stageThreshold = 1
+    var form: PokemonForm?
 }
 
 extension EvolutionRequirement {
@@ -122,6 +123,7 @@ extension EvolutionRequirement {
         case .spent(let n):
             return (max(0, ctx.spentTokens - ctx.progress.spentBaseline), n)
         case .candies(let n): return (ctx.progress.candies, n)
+        case .form(let form): return (ctx.form == form ? 1 : 0, 1)
         }
     }
 
@@ -133,7 +135,7 @@ extension EvolutionRequirement {
     /// Met without the player doing anything, so a Pokémon waiting in the Box may take a step that needs only these.
     var opensByItself: Bool {
         switch self {
-        case .time, .knownMove, .knownFairyMove, .friendLine, .friendType, .anyFriend, .longStage: true
+        case .time, .knownMove, .knownFairyMove, .friendLine, .friendType, .anyFriend, .longStage, .form: true
         case .pets, .holds, .bag, .flipped, .spun, .tokenRain, .battles, .towerChosen, .spent, .candies: false
         }
     }

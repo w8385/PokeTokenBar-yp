@@ -520,6 +520,11 @@ extension L {
             return t("\(name) \(n)개 사용", "Use \(n) \(name)", "\(name)を\(n)個使う", "Usar \(n) \(name)",
                      "Utiliser \(n) \(name)", "Usar \(n) \(name)", "\(n) \(name) verwenden",
                      "Использовать \(name): \(n)")
+        case .form:
+            return t("이 도구에 맞는 모습일 것", "Be in the form this item fits", "このどうぐに合うすがたである",
+                     "Tener la forma que encaja con este objeto", "Avoir la forme qui va avec cet objet",
+                     "Estar na forma que combina com este item", "Die Form haben, zu der dieses Item passt",
+                     "Быть в форме, которая подходит к этому предмету")
         }
     }
 

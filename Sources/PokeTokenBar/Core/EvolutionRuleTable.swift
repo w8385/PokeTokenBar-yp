@@ -108,7 +108,7 @@ extension EvolutionRules {
              [.useItem("galarica-wreath"), .tradeHolding("kings-rock")], [[.bag(.galaricaWreath)]],
              trade: .holding(.kingsRock)),
         make(855, ["use-item:cracked-pot", "use-item:chipped-pot"], [.useItem("cracked-pot"), .useItem("chipped-pot")],
-             [[.bag(.crackedPot)], [.bag(.chippedPot)]]),
+             [[.bag(.crackedPot), .form(PokemonForm("phony"))], [.bag(.chippedPot), .form(PokemonForm("antique"))]]),
         make(1013, ["use-item:unremarkable-teacup", "use-item:masterpiece-teacup"],
              [.useItem("unremarkable-teacup"), .useItem("masterpiece-teacup")],
              [[.bag(.unremarkableTeacup)], [.bag(.masterpieceTeacup)]]),

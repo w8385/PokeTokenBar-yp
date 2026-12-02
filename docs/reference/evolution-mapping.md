@@ -84,7 +84,7 @@ Steps the games list with no condition at all keep growing by XP: Manaphy (#490)
 | Appletun (#842) | Use Sweet Apple | Use Sweet Apple | Mapped |
 | Toxtricity (#849) | The form depends on its nature |  | Mapped (form not drawn in the dex) |
 | Grapploct (#853) | Level up while knowing Taunt | Know Taunt | Mapped |
-| Polteageist (#855) | Use Cracked Pot; Use Chipped Pot | Use Cracked Pot **or** Use Chipped Pot | Mapped |
+| Polteageist (#855) | Use Cracked Pot; Use Chipped Pot | Use Cracked Pot + Be in the form this item fits **or** Use Chipped Pot + Be in the form this item fits | Mapped |
 | Sirfetchd (#865) | Land 3 critical hits in one battle, then level up | Win 3 battles **or** Fill the growth bar to 200% | Mapped |
 | Runerigus (#867) | Take at least 49 damage in battle, then level up | Lose 1 battles **or** Fill the growth bar to 200% | Mapped |
 | Alcremie (#869) | Level up while holding Strawberry Sweet; Hold a sweet and spin around | Hold Strawberry Sweet + Spin the Home sprite (right-click it) | Mapped |

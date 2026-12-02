@@ -66,6 +66,8 @@ enum EvolutionRequirement: Equatable, Sendable {
     case towerChosen
     case spent(Int)
     case candies(Int)
+    /// The individual's own form at this species (`PokemonForm.resolved`); a path for one form's item.
+    case form(PokemonForm)
 }
 
 /// Picks one child of a branching step when the plan is made. Never a gate: the branch is settled once.

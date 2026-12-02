@@ -55,7 +55,7 @@ final class EvolutionRulesTests: XCTestCase {
         let notKept: [Int: String] = [
             745: "open: time of day picks the variety",
             849: "open: nature picks the variety", 665: "Spewpa draws one sprite for every pattern",
-            855: "cosmetic only", 1013: "cosmetic only",
+            1013: "Poltchageist and Sinistcha name their forms differently, and a line shares one form name",
         ]
         var unlisted: [String] = [], wrong: [String] = []
         var multiForm: Set<Int> = []
