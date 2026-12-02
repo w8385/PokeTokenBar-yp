@@ -137,16 +137,10 @@ extension EvolutionRules {
         return rule
     }()
 
-    private static let basculegion: EvolutionRule = {
-        var rule = make(902, ["recoil-damage+min_damage_taken"], [.recoil(294)], [[.battles(.lost, 5)], stretch])
-        rule.fromForms = [PokemonForm("white-striped")]
-        return rule
-    }()
-
     private static let battles: [EvolutionRule] = [
         make(865, ["three-critical-hits"], [.criticalHits(3)], [[.battles(.won, 3)], stretch]),
         make(867, ["take-damage+location+min_damage_taken"], [.damageTaken(49)], [[.battles(.lost, 1)], stretch]),
-        basculegion,
+        make(902, ["recoil-damage+min_damage_taken"], [.recoil(294)], [[.battles(.lost, 5)], stretch]),
         make(983, ["three-defeated-bisharp"], [.defeatedBisharp(3)], [[.battles(.won, 5)], stretch]),
         make(899, ["agile-style-move+min_move_count+used_move"], [.moveUses("psyshield-bash", 20)],
              [[.battles(.played, 20)], stretch]),

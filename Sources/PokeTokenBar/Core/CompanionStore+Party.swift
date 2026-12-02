@@ -153,7 +153,12 @@ extension CompanionStore {
     var isFinalStage: Bool {
         if raisedGraduate != nil { return true }
         guard let a = state.active, let line = currentLine else { return false }
-        return line.tree.node(withID: a.currentID)?.children(for: a.profile?.gender).isEmpty ?? true
+        guard let node = line.tree.node(withID: a.currentID) else { return true }
+        return Self.nextStages(of: node, gender: a.profile?.gender, form: a.form).isEmpty
+    }
+
+    private static func nextStages(of node: EvoNode, gender: PokemonGender?, form: PokemonForm?) -> [EvoNode] {
+        EvolutionRules.admitted(node.children(for: gender), from: node.speciesID, form: form)
     }
     var stageText: String {
         if let graduate = raisedGraduate {
@@ -199,12 +204,13 @@ extension CompanionStore {
             var node = current
             var guaranteedPrefix: [EvoNode] = []
             let gender = a.profile?.gender
-            while node.children(for: gender).count == 1, let child = node.children(for: gender).first {
+            while Self.nextStages(of: node, gender: gender, form: a.form).count == 1,
+                  let child = Self.nextStages(of: node, gender: gender, form: a.form).first {
                 guaranteedPrefix.append(child)
                 node = child
             }
 
-            if node.children(for: gender).count > 1 {
+            if Self.nextStages(of: node, gender: gender, form: a.form).count > 1 {
                 out += guaranteedPrefix.map { EvoLineItem(.species($0.speciesID), .future) }
                 out.append(EvoLineItem(.mystery, .future))
             } else {
