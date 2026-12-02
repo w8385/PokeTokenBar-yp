@@ -12,7 +12,8 @@ extension ItemKind {
     static let abilityItems: [ItemKind] = [.abilityCapsule, .abilityPatch]
     static let bottleCaps: [ItemKind] = [.bottleCap, .goldBottleCap]
     static let formTools: [ItemKind] = [.revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle, .gracidea, .rotomCatalog,
-                                        .meteorite]
+                                        .meteorite, .redNectar, .yellowNectar, .pinkNectar, .purpleNectar,
+                                        .nSolarizer, .nLunarizer, .zygardeCube]
 
     /// Items the shop's price-sorted list keeps side by side. `listOrder` is built from the same arrays.
     static let shopFamilies: [[ItemKind]] = [abilityItems, bottleCaps, formTools]

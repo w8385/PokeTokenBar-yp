@@ -121,13 +121,20 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
                   .init("large", formID: 10127, pokemonID: 10028), .init("super", formID: 10128, pokemonID: 10029)],
             711: [.init("average", formID: 711), .init("small", formID: 10129, pokemonID: 10030),
                   .init("large", formID: 10130, pokemonID: 10031), .init("super", formID: 10131, pokemonID: 10032)],
+            718: [.init("fifty", formID: 718), .init("ten", formID: 10340, pokemonID: 10181),
+                  .init("ten-power-construct", formID: 10220, pokemonID: 10118),
+                  .init("fifty-power-construct", formID: 10221, pokemonID: 10119)],
             720: [.init("confined", formID: 720), .init("unbound", formID: 10188, pokemonID: 10086)],
+            741: [.init("baile", formID: 741), .init("pom-pom", formID: 10225, pokemonID: 10123),
+                  .init("pau", formID: 10226, pokemonID: 10124), .init("sensu", formID: 10227, pokemonID: 10125)],
             744: [.init("normal", formID: 744, weight: 3), .init("own-tempo", formID: 10310, pokemonID: 10151)],
             745: [.init("midday", formID: 745), .init("midnight", formID: 10228, pokemonID: 10126),
                   .init("dusk", formID: 10311, pokemonID: 10152)],
             774: ["red", "orange", "yellow", "green", "blue", "indigo", "violet"].enumerated().map { index, color in
                 Entry(color, formID: 10255 + index, pokemonID: 10136 + index, fightsAsSpecies: true)
             },
+            800: [.init("normal", formID: 800), .init("dusk", formID: 10314, pokemonID: 10155),
+                  .init("dawn", formID: 10315, pokemonID: 10156)],
             801: [.init("normal", formID: 801), .init("original", formID: 10266, pokemonID: 10147)],
             854: [.init("phony", formID: 854), .init("antique", formID: 10344, animation: .none)],
             849: [.init("amped", formID: 849), .init("low-key", formID: 10343, pokemonID: 10184)],
@@ -356,7 +363,11 @@ extension PokemonForm {
 extension PokemonForm {
     /// Rotom, Kyurem and Calyrex have no official name for their usual look:
     /// PokéAPI only says "Forme de Motisma" or nothing at all.
-    private static let unnamedDefaultSpecies: Set<Int> = [479, 646, 801, 893, 898]
+    private static let unnamedDefaultSpecies: Set<Int> = [479, 646, 800, 801, 893, 898]
+
+    /// PokéAPI names Zygarde's Power Construct forms exactly like its Aura Break ones.
+    private static let powerConstructFormIDs: Set<Int> = [10220, 10221]
+    static let powerConstruct = PokemonNameResource(kind: .ability, name: "power-construct")
 
     private static func hasUnnamedDefault(speciesID: Int, form: PokemonForm?) -> Bool {
         unnamedDefaultSpecies.contains(speciesID) && isDefault(form, speciesID: speciesID)
@@ -372,7 +383,8 @@ extension PokemonForm {
 
     /// Every form of the species, for pickers that label all of them.
     static func nameResources(speciesID: Int) -> [PokemonNameResource] {
-        forms(speciesID: speciesID).compactMap { nameResource(speciesID: speciesID, form: $0) }
+        let forms = forms(speciesID: speciesID).compactMap { nameResource(speciesID: speciesID, form: $0) }
+        return forms.contains { powerConstructFormIDs.contains(Int($0.name) ?? 0) } ? forms + [powerConstruct] : forms
     }
 
     /// Localized form name ("Forme Céleste"), Unown's letter, or the identifier until PokéAPI answers.
@@ -383,8 +395,11 @@ extension PokemonForm {
         guard let form = resolved(speciesID: speciesID, form: form) else { return nil }
         if speciesID == unownSpeciesID { return form.symbol }
         if hasUnnamedDefault(speciesID: speciesID, form: form) { return L(language).normalForm }
-        let translations = nameResource(speciesID: speciesID, form: form).flatMap { names.names[$0] }
-        return translations.flatMap(language.resolveName) ?? PokemonNameLocalization.identifier(form.rawValue)
+        let resource = nameResource(speciesID: speciesID, form: form)
+        let identifier = PokemonNameLocalization.identifier(form.rawValue)
+        guard let name = resource.flatMap({ names.names[$0] }).flatMap(language.resolveName) else { return identifier }
+        guard let id = resource.flatMap({ Int($0.name) }), powerConstructFormIDs.contains(id) else { return name }
+        return names.names[powerConstruct].flatMap(language.resolveName).map { "\(name) · \($0)" } ?? identifier
     }
 
     @MainActor

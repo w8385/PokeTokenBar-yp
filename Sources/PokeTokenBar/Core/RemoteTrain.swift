@@ -209,7 +209,9 @@ enum RemoteTrain {
         guard let entry = PokemonForm.entries(speciesID: speciesID).first(where: { $0.form.rawValue == payload.form }),
               FormTool.tool(forSpecies: speciesID) != nil, (entry.pokemonID ?? speciesID) == payload.toPokemonID
         else { return Reason.notApplicable }
-        guard store.ownedFormTool(speciesID: speciesID) != nil else { return Reason.noItem }
+        let current = PokemonForm.resolved(speciesID: speciesID, form: individual.form)
+        guard current == entry.form || store.state.ownsFormTools(speciesID: speciesID, from: current, to: entry.form)
+        else { return Reason.noItem }
         return reason(store.changeForm(of: payload.id, to: entry.form))
     }
 
@@ -235,26 +237,35 @@ enum RemoteTrain {
         case .short: Reason.noTokens
         case .unavailable: Reason.notApplicable
         case .night: Reason.night
+        case .noPartner: Reason.notReady
         }
     }
 }
 
 extension PartyMember {
     /// Adds what `/트레이닝` reads: the ability slot, whether egg moves exist, and the forms a form-tool species has.
-    mutating func addTrainingHints(_ individual: TrainableIndividual) {
+    /// A fused form whose partner the player does not own is left out.
+    mutating func addTrainingHints(_ individual: TrainableIndividual, in state: CompanionState) {
         let profile = individual.profile
         abilitySlot = profile.abilitySlot
         abilityHidden = profile.abilityIsHidden ? true : nil
         eggMoves = EggMoves.hasAttacking(speciesID: individual.speciesID) ? true : nil
         let speciesID = individual.speciesID
-        guard let tool = FormTool.tool(forSpecies: speciesID) else { return }
-        form = PokemonForm.resolved(speciesID: speciesID, form: individual.form)?.rawValue
+        let tools = FormTool.tools(forSpecies: speciesID)
+        guard let tool = tools.first(where: { (state.inventory[$0.rawValue] ?? 0) > 0 }) ?? tools.first else { return }
+        let current = PokemonForm.resolved(speciesID: speciesID, form: individual.form)
+        form = current?.rawValue
         formTool = tool.rawValue
         ownAbility = profile.abilityName
-        forms = PokemonForm.entries(speciesID: speciesID).map { entry in
-            RemoteFormOption(form: entry.form.rawValue, pokemonID: entry.pokemonID ?? speciesID,
-                             ability: FormBattleData.of(speciesID: speciesID, form: entry.form,
-                                                        gender: profile.gender)?.abilities.first?.name)
+        forms = PokemonForm.entries(speciesID: speciesID).compactMap { entry in
+            guard entry.form == current || state.ownsPartner(speciesID: speciesID, form: entry.form) else { return nil }
+            let needed = FormTool.tools(speciesID: speciesID, from: entry.form == current ? nil : current,
+                                        to: entry.form)
+            return RemoteFormOption(form: entry.form.rawValue, pokemonID: entry.pokemonID ?? speciesID,
+                                    ability: FormBattleData.of(speciesID: speciesID, form: entry.form,
+                                                               gender: profile.gender)?.abilities.first?.name,
+                                    tools: tools.count > 1 && !needed.isEmpty
+                                        ? tools.filter(needed.contains).map(\.rawValue) : nil)
         }
     }
 }

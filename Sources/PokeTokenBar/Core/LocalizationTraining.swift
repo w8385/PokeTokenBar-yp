@@ -35,6 +35,26 @@ extension L {
               "Rotom-Katalog", "Каталог Ротома")
         case .meteorite:
             t("운석", "Meteorite", "いんせき", "Meteorito", "Météorite", "Meteorito", "Meteorit", "Метеорит")
+        case .redNectar:
+            t("다홍꿀", "Red Nectar", "くれないのミツ", "Néctar Rojo", "Nectar Rouge", "Néctar Vermelho", "Roter Nektar",
+              "Красный нектар")
+        case .yellowNectar:
+            t("진노랑꿀", "Yellow Nectar", "やまぶきのミツ", "Néctar Amarillo", "Nectar Jaune", "Néctar Amarelo",
+              "Gelber Nektar", "Жёлтый нектар")
+        case .pinkNectar:
+            t("연분홍꿀", "Pink Nectar", "うすもものミツ", "Néctar Rosa", "Nectar Rose", "Néctar Rosa", "Rosa Nektar",
+              "Розовый нектар")
+        case .purpleNectar:
+            t("보라꿀", "Purple Nectar", "むらさきのミツ", "Néctar Violeta", "Nectar Mauve", "Néctar Roxo",
+              "Purpurner Nektar", "Фиолетовый нектар")
+        case .nSolarizer:
+            t("네크로플러스솔", "N-Solarizer", "ネクロプラスソル", "Necrosol", "Necrosol", "Necrosol", "Necrosol", "Некросол")
+        case .nLunarizer:
+            t("네크로플러스루나", "N-Lunarizer", "ネクロプラスルナ", "Necroluna", "Necroluna", "Necroluna", "Necrolun",
+              "Некролуна")
+        case .zygardeCube:
+            t("지가르데큐브", "Zygarde Cube", "ジガルデキューブ", "Arca de Zygarde", "Boîte Zygarde", "Cubo Zygarde",
+              "Zygarde-Würfel", "Куб Зигарда")
         case .mirrorHerb: mirrorHerbName
         default: nil
         }
@@ -151,9 +171,68 @@ extension L {
               "Troca Deoxys entre Forma Normal, Ataque, Defesa e Velocidade. Nunca se gasta.",
               "Wechselt Deoxys zwischen Normal-, Angriffs-, Verteidigungs- und Initiativeform. Wird nicht verbraucht.",
               "Переключает Деоксиса между нормальной, атакующей, защитной и скоростной формой. Не расходуется.")
+        case .redNectar:
+            nectarEffect("이글이글스타일", "Baile Style", "めらめらスタイル", "Estilo Apasionado", "Style Flamenco",
+                         "Estilo Baile", "Flamenco-Stil", "стиль Байле")
+        case .yellowNectar:
+            nectarEffect("파칙파칙스타일", "Pom-Pom Style", "ぱちぱちスタイル", "Estilo Animado", "Style Pom-Pom",
+                         "Estilo Pompom", "Cheerleading-Stil", "стиль Пом-пом")
+        case .pinkNectar:
+            nectarEffect("훌라훌라스타일", "Pa’u Style", "ふらふらスタイル", "Estilo Plácido", "Style Hula", "Estilo Pa’u",
+                         "Hula-Stil", "стиль Пау")
+        case .purpleNectar:
+            nectarEffect("하늘하늘스타일", "Sensu Style", "まいまいスタイル", "Estilo Refinado", "Style Buyō",
+                         "Estilo Sensu", "Buyo-Stil", "стиль Сэнсу")
+        case .nSolarizer:
+            t("네크로즈마를 솔가레오와 합체시켜 황혼의 갈기로 바꾸고, 다시 쓰면 나눠요. 솔가레오가 있어야 해요. 쓰지 않아도 없어지지 않아요.",
+              "Fuses Necrozma with Solgaleo into Dusk Mane, and splits them again. Needs a Solgaleo. Never used up.",
+              "ネクロズマをソルガレオと合体させて、たそがれのたてがみにします。もう一度使うと分かれます。ソルガレオが必要です。なくなりません。",
+              "Fusiona a Necrozma con Solgaleo en Melena Crepuscular y los separa de nuevo. Necesita un Solgaleo. No se gasta.",
+              "Fusionne Necrozma avec Solgaleo en Crinière du Couchant, puis les sépare. Il faut un Solgaleo. Jamais consommé.",
+              "Funde Necrozma com Solgaleo em Juba do Crepúsculo e os separa de novo. Precisa de um Solgaleo. Nunca se gasta.",
+              "Verschmilzt Necrozma mit Solgaleo zur Abendmähne und trennt sie wieder. Braucht ein Solgaleo. Wird nicht verbraucht.",
+              "Сливает Некрозму с Солгалео в Закатную гриву и снова разделяет. Нужен Солгалео. Не расходуется.")
+        case .nLunarizer:
+            t("네크로즈마를 루나아라와 합체시켜 새벽의 날개로 바꾸고, 다시 쓰면 나눠요. 루나아라가 있어야 해요. 쓰지 않아도 없어지지 않아요.",
+              "Fuses Necrozma with Lunala into Dawn Wings, and splits them again. Needs a Lunala. Never used up.",
+              "ネクロズマをルナアーラと合体させて、あかつきのつばさにします。もう一度使うと分かれます。ルナアーラが必要です。なくなりません。",
+              "Fusiona a Necrozma con Lunala en Alas del Alba y los separa de nuevo. Necesita un Lunala. No se gasta.",
+              "Fusionne Necrozma avec Lunala en Ailes de l’Aurore, puis les sépare. Il faut un Lunala. Jamais consommé.",
+              "Funde Necrozma com Lunala em Asas da Alvorada e os separa de novo. Precisa de um Lunala. Nunca se gasta.",
+              "Verschmilzt Necrozma mit Lunala zu Morgenschwingen und trennt sie wieder. Braucht ein Lunala. Wird nicht verbraucht.",
+              "Сливает Некрозму с Лунаалой в Рассветные крылья и снова разделяет. Нужна Лунаала. Не расходуется.")
+        case .zygardeCube:
+            t("지가르데를 10%폼·50%폼, 오라브레이크·스웜체인지 사이에서 바꿔요. 스웜체인지 지가르데는 싸움에서 HP가 반 아래로 떨어지면 퍼펙트폼이 돼요. 쓰지 않아도 없어지지 않아요.",
+              "Switches Zygarde between 10% and 50% Forme, and between Aura Break and Power Construct. With Power Construct it turns Complete in battle below half HP. Never used up.",
+              "ジガルデを10%と50%フォルム、オーラブレイクとスワームチェンジの間で変えます。スワームチェンジならバトルでHPが半分を切るとパーフェクトフォルムになります。なくなりません。",
+              "Cambia a Zygarde entre Forma 10% y 50%, y entre Rompeaura y Agrupamiento. Con Agrupamiento pasa a Forma Completa en combate bajo la mitad de PS. No se gasta.",
+              "Fait passer Zygarde de Forme 10 % à 50 %, et d’Aura Inversée à Rassemblement. Avec Rassemblement, il devient Parfait en combat sous la moitié des PV. Jamais consommé.",
+              "Troca Zygarde entre Forma 10% e 50%, e entre Aura Break e Power Construct. Com Power Construct vira Forma Completa em batalha abaixo da metade do HP. Nunca se gasta.",
+              "Wechselt Zygarde zwischen 10%- und 50%-Form sowie zwischen Aura-Umkehr und Scharwandel. Mit Scharwandel wird es im Kampf unter halben KP zur Optimum-Form. Wird nicht verbraucht.",
+              "Переключает Зигарда между формами 10% и 50%, а также между Aura Break и Power Construct. С Power Construct в бою ниже половины HP становится Полной формой. Не расходуется.")
         case .mirrorHerb: mirrorHerbEffect
         default: nil
         }
+    }
+
+    private func nectarEffect(_ ko: String, _ en: String, _ ja: String, _ es: String, _ fr: String, _ pt: String,
+                              _ de: String, _ ru: String) -> String {
+        t("춤추새를 \(ko)로 바꿔요. 쓰지 않아도 없어지지 않아요.", "Turns Oricorio to \(en). Never used up.",
+          "オドリドリを\(ja)に変えます。なくなりません。", "Cambia a Oricorio al \(es). No se gasta.",
+          "Fait passer Plumeline au \(fr). Jamais consommé.", "Muda Oricorio para o \(pt). Nunca se gasta.",
+          "Ändert Choreogel zum \(de). Wird nicht verbraucht.", "Переводит Орикорио в \(ru). Не расходуется.")
+    }
+
+    func trainingNeedsPartner(_ partnerSpeciesID: Int) -> String {
+        partnerSpeciesID == 791
+            ? t("솔가레오가 있어야 합체할 수 있어요.", "It needs a Solgaleo to fuse with.", "合体にはソルガレオが必要です。",
+                "Necesita un Solgaleo para fusionarse.", "Il faut un Solgaleo pour fusionner.",
+                "Precisa de um Solgaleo para fundir.", "Zum Verschmelzen braucht es ein Solgaleo.",
+                "Для слияния нужен Солгалео.")
+            : t("루나아라가 있어야 합체할 수 있어요.", "It needs a Lunala to fuse with.", "合体にはルナアーラが必要です。",
+                "Necesita un Lunala para fusionarse.", "Il faut un Lunala pour fusionner.",
+                "Precisa de um Lunala para fundir.", "Zum Verschmelzen braucht es ein Lunala.",
+                "Для слияния нужна Лунаала.")
     }
 
     func trainingItemHelp(_ kind: ItemKind) -> String { trainingEffect(kind) ?? itemName(kind) }

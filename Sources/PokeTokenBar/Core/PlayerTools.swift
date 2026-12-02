@@ -39,12 +39,47 @@ enum FormTool {
         case .gracidea: [492]
         case .rotomCatalog: [479]
         case .meteorite: [386]
+        case .redNectar, .yellowNectar, .pinkNectar, .purpleNectar: [741]
+        case .nSolarizer, .nLunarizer: [800]
+        case .zygardeCube: [718]
         default: nil
         }
     }
 
-    static func tool(forSpecies speciesID: Int) -> ItemKind? {
-        ItemKind.allCases.first { species(of: $0)?.contains(speciesID) == true }
+    /// The one form a Nectar or a Necrozma fusion item gives; nil for a tool that switches between all of them.
+    static func form(of kind: ItemKind) -> PokemonForm? {
+        switch kind {
+        case .redNectar: PokemonForm("baile")
+        case .yellowNectar: PokemonForm("pom-pom")
+        case .pinkNectar: PokemonForm("pau")
+        case .purpleNectar: PokemonForm("sensu")
+        case .nSolarizer: PokemonForm("dusk")
+        case .nLunarizer: PokemonForm("dawn")
+        default: nil
+        }
+    }
+
+    /// An N-Solarizer or N-Lunarizer also splits its fused Necrozma back.
+    private static let fusions: Set<ItemKind> = [.nSolarizer, .nLunarizer]
+
+    static func tools(forSpecies speciesID: Int) -> [ItemKind] {
+        ItemKind.allCases.filter { species(of: $0)?.contains(speciesID) == true }
+    }
+
+    static func tool(forSpecies speciesID: Int) -> ItemKind? { tools(forSpecies: speciesID).first }
+
+    /// The key items it takes to turn the species from `current` into `target`; empty when none does.
+    static func tools(speciesID: Int, from current: PokemonForm?, to target: PokemonForm) -> Set<ItemKind> {
+        let all = tools(forSpecies: speciesID)
+        guard all.contains(where: { form(of: $0) != nil }) else { return Set(all.prefix(1)) }
+        let current = PokemonForm.resolved(speciesID: speciesID, form: current)
+        return Set(all.filter { form(of: $0) == target || (fusions.contains($0) && form(of: $0) == current) })
+    }
+
+    /// The species a fused form takes in, which the player must own: Solgaleo for Dusk Mane, Lunala for Dawn Wings.
+    static func partner(speciesID: Int, form: PokemonForm) -> Int? {
+        guard speciesID == 800 else { return nil }
+        return [PokemonForm("dusk"): 791, PokemonForm("dawn"): 792][form]
     }
 
     /// Gracidea turns Shaymin to Sky Forme only by day; going back to Land works any time.
@@ -86,6 +121,13 @@ extension ItemKind {
         case .gracidea: "gracidea"
         case .rotomCatalog: "rotom-catalog"
         case .meteorite: "meteorite"
+        case .redNectar: "red-nectar"
+        case .yellowNectar: "yellow-nectar"
+        case .pinkNectar: "pink-nectar"
+        case .purpleNectar: "purple-nectar"
+        case .nSolarizer: "n-solarizer--merge"
+        case .nLunarizer: "n-lunarizer--merge"
+        case .zygardeCube: "zygarde-cube"
         case .mirrorHerb: "mirror-herb"
         default: nil
         }
@@ -157,7 +199,15 @@ struct FormBattleData: Sendable, Equatable {
         10254: .init(["normal"], [115, 90, 70, 59, 90, 65], abilities: ["aroma-veil", "gluttony", "thick-fat"]),
         10077: .init(["water"], [100, 150, 90, 180, 160, 90], ability: "primordial-sea"),
         10078: .init(["ground", "fire"], [100, 180, 160, 150, 90, 90], ability: "desolate-land"),
+        10155: .init(["psychic", "steel"], [97, 157, 127, 113, 109, 77], ability: "prism-armor"),
+        10156: .init(["psychic", "ghost"], [97, 113, 109, 157, 127, 77], ability: "prism-armor"),
         10157: .init(["psychic", "dragon"], [97, 167, 97, 167, 97, 129], ability: "neuroforce"),
+        10123: .init(["electric", "flying"], [75, 70, 70, 98, 70, 93], ability: "dancer"),
+        10124: .init(["psychic", "flying"], [75, 70, 70, 98, 70, 93], ability: "dancer"),
+        10125: .init(["ghost", "flying"], [75, 70, 70, 98, 70, 93], ability: "dancer"),
+        10181: .init(["dragon", "ground"], [54, 100, 71, 61, 85, 115], ability: "aura-break"),
+        10118: .init(["dragon", "ground"], [54, 100, 71, 61, 85, 115], ability: "power-construct"),
+        10119: .init(["dragon", "ground"], [108, 100, 121, 81, 95, 95], ability: "power-construct"),
         10245: .init(["steel", "dragon"], [100, 100, 120, 150, 120, 90], ability: "pressure", hidden: "telepathy"),
         10246: .init(["water", "dragon"], [90, 100, 100, 150, 120, 120], ability: "pressure", hidden: "telepathy"),
         10188: .init(["fairy", "steel"], [92, 150, 115, 80, 115, 148], ability: "intrepid-sword"),

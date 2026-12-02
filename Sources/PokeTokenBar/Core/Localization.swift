@@ -2351,14 +2351,14 @@ struct L {
     func megaStoneNeedsForm(_ stone: MegaStone) -> String? {
         switch stone.requiredVarietyID {
         case 10120:
-            return t("퍼펙트폼 지가르데만 이 돌로 메가진화해요.",
-                     "Only Zygarde in its Complete Forme can Mega Evolve with it.",
-                     "このいしでメガシンカできるのはパーフェクトフォルムのジガルデだけです。",
-                     "Solo Zygarde en su Forma Completa puede megaevolucionar con ella.",
-                     "Seul Zygarde en Forme Parfaite peut méga-évoluer avec elle.",
-                     "Só Zygarde na Forma Completa pode Mega Evoluir com ela.",
-                     "Nur Zygarde in seiner Optimum-Form kann damit mega-entwickeln.",
-                     "Мега-эволюционировать с ним может только Зигард в Совершенной форме.")
+            return t("퍼펙트폼 지가르데만 이 돌로 메가진화해요. 지가르데큐브로 스웜체인지를 주면 싸움에서 퍼펙트폼이 된 뒤 메가진화해요.",
+                     "Only Zygarde in its Complete Forme can Mega Evolve with it. Give it Power Construct with the Zygarde Cube and it turns Complete in battle, then Mega Evolves.",
+                     "このいしでメガシンカできるのはパーフェクトフォルムのジガルデだけです。ジガルデキューブでスワームチェンジにすると、バトルでパーフェクトフォルムになってからメガシンカします。",
+                     "Solo Zygarde en su Forma Completa puede megaevolucionar con ella. Dale Agrupamiento con el Arca de Zygarde y en combate pasa a Forma Completa y luego megaevoluciona.",
+                     "Seul Zygarde en Forme Parfaite peut méga-évoluer avec elle. Avec Rassemblement, donné par la Boîte Zygarde, il devient Parfait en combat puis méga-évolue.",
+                     "Só Zygarde na Forma Completa pode Mega Evoluir com ela. Dê Power Construct com o Cubo Zygarde e em batalha ele vira Forma Completa e depois Mega Evolui.",
+                     "Nur Zygarde in seiner Optimum-Form kann damit mega-entwickeln. Mit Scharwandel aus dem Zygarde-Würfel wird es im Kampf zur Optimum-Form und mega-entwickelt dann.",
+                     "Мега-эволюционировать с ним может только Зигард в Совершенной форме. Дайте ему Power Construct Кубом Зигарда — в бою он станет Совершенным и мега-эволюционирует.")
         case 10061:
             return t("영원의 꽃 플라엣테만 이 돌로 메가진화해요.",
                      "Only Eternal Flower Floette can Mega Evolve with it.",

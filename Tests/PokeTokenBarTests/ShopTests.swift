@@ -214,7 +214,8 @@ final class ShopTests: XCTestCase {
     /// 상점 목록은 가격 오름차순이고, 가족(`ItemKind.shopFamilies`)은 가장 싼 멤버 자리에 붙어 있다.
     static let cheapItems: [ItemKind] = [.mint, .mirrorHerb, .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap,
                                          .rareCandy, .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle,
-                                         .gracidea, .rotomCatalog, .meteorite]
+                                         .gracidea, .rotomCatalog, .meteorite, .redNectar, .yellowNectar, .pinkNectar,
+                                         .purpleNectar, .nSolarizer, .nLunarizer, .zygardeCube]
     static let cheapEntries: [ShopEntry] = cheapItems.map { .item($0) } + [.egg(nil), .egg(.uncommon)]
 
     func testItemsSortedByPriceAscending() {

@@ -40,14 +40,14 @@ extension L {
                         "Necrozma Melena Crepuscular o Alas del Alba", "Necrozma Crinière du Couchant ou Ailes de l'Aurore",
                         "Necrozma Juba do Crepúsculo ou Asas da Alvorada", "Abendmähne- oder Morgenschwingen-Necrozma",
                         "Некрозма Закатная Грива или Рассветные Крылья")
-        return t("\(species)만 쓸 수 있어요. 배틀을 시작하면 울트라버스트해요. 메가진화와 합쳐 한 배틀에 한 마리만 변하고, 앞선 포켓몬이 먼저 해요.",
-                 "Only \(species) can use it. It Ultra Bursts when a battle starts. It shares the one-per-battle limit with Mega Evolution, and an earlier Pokémon goes first.",
-                 "使えるのは\(species)だけ。バトル開始時にウルトラバーストします。メガシンカと合わせて1バトルに1匹だけで、先に出たポケモンが優先です。",
-                 "Solo \(species) puede usarlo. Usa el Ultraestallido al empezar el combate. Comparte con la megaevolución el límite de uno por combate, y va primero el de delante.",
-                 "Seul \(species) peut l'utiliser. Il déclenche l'Ultra-Explosion au début du combat. Il partage avec la méga-évolution la limite d'un seul par combat, et le premier en ligne passe devant.",
-                 "Só \(species) pode usá-lo. Ele usa a Ultra Explosão no início da batalha. Divide com a Mega Evolução o limite de um por batalha, e o da frente vai primeiro.",
-                 "Nur \(species) kann ihn nutzen. Es löst zu Kampfbeginn den Ultra-Burst aus. Mit der Mega-Entwicklung teilt er sich das Limit von einem pro Kampf, das vordere Pokémon zuerst.",
-                 "Только \(species) может его использовать. В начале боя происходит Ультравзрыв. Делит с мега-эволюцией лимит «один за бой», сначала тот, кто впереди.")
+        return t("\(species)만 쓸 수 있어요. 배틀을 시작하면 울트라버스트해요. 메가진화와 합쳐 한 배틀에 한 마리만 변하고, 앞선 포켓몬이 먼저 해요. 네크로플러스솔·네크로플러스루나로 합체시켜요.",
+                 "Only \(species) can use it. It Ultra Bursts when a battle starts. It shares the one-per-battle limit with Mega Evolution, and an earlier Pokémon goes first. Fuse it with an N-Solarizer or N-Lunarizer.",
+                 "使えるのは\(species)だけ。バトル開始時にウルトラバーストします。メガシンカと合わせて1バトルに1匹だけで、先に出たポケモンが優先です。ネクロプラスソル・ネクロプラスルナで合体させます。",
+                 "Solo \(species) puede usarlo. Usa el Ultraestallido al empezar el combate. Comparte con la megaevolución el límite de uno por combate, y va primero el de delante. Se fusiona con Necrosol o Necroluna.",
+                 "Seul \(species) peut l'utiliser. Il déclenche l'Ultra-Explosion au début du combat. Il partage avec la méga-évolution la limite d'un seul par combat, et le premier en ligne passe devant. La fusion se fait avec Necrosol ou Necroluna.",
+                 "Só \(species) pode usá-lo. Ele usa a Ultra Explosão no início da batalha. Divide com a Mega Evolução o limite de um por batalha, e o da frente vai primeiro. A fusão usa Necrosol ou Necroluna.",
+                 "Nur \(species) kann ihn nutzen. Es löst zu Kampfbeginn den Ultra-Burst aus. Mit der Mega-Entwicklung teilt er sich das Limit von einem pro Kampf, das vordere Pokémon zuerst. Verschmolzen wird mit Necrosol oder Necrolun.",
+                 "Только \(species) может его использовать. В начале боя происходит Ультравзрыв. Делит с мега-эволюцией лимит «один за бой», сначала тот, кто впереди. Слияние — Некросолом или Некролуной.")
     }
 
     private func resistBerryEffect(_ type: String) -> String {
