@@ -272,6 +272,13 @@ The four <b>Nectars</b> change Oricorio's style. <b>N-Solarizer</b> and <b>N-Lun
 </tr>
 <tr>
 <td width="55%" valign="middle">
+<h3>🏝️ Regional formes hatch</h3>
+Every Alolan, Galarian, Hisuian and Paldean forme can now come from an egg of its line, about 1 in 4 eggs of those lines, and formes you haven't collected come twice as often. They fight with their own types, stats, ability and moves. Perrserker, Sirfetch'd, Mr. Rime and the other regional-only evolutions grow only from the regional forme, and Persian, Quagsire, Weavile and Cofagrigus only from the usual one. Pokémon you already evolved stay.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-regional-forms.png" width="300" alt="A Box page for an Alolan Raichu with Electric and Psychic types and its own stats"></td>
+</tr>
+<tr>
+<td width="55%" valign="middle">
 <h3>🌱 Egg moves with the Mirror Herb</h3>
 The move picker now lists a Pokémon's attacking <b>egg moves</b> after its TMs. They stay locked until you use a <b>Mirror Herb</b> on that Pokémon. One herb unlocks them for good, along with the egg moves of what it evolved from. Press <b>Use Mirror Herb</b> in the picker, or use one from the Bag. With none in the Bag, the confirm buys one and uses it.
 </td>

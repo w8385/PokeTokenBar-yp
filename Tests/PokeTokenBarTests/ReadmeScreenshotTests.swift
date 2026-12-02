@@ -851,6 +851,36 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
     }
 
+    func testDrawRegionalFormReadmeImage() async throws {
+        guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
+            throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")
+        }
+        let dir = URL(fileURLWithPath: output)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let suite = "readme-regional-form-\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        _ = await SpriteLoader.image(speciesID: 26, form: PokemonForm("alola"))
+        for (language, suffix) in languages {
+            let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: { state in
+                var profile = PokemonProfile.generate(seed: 26, instanceID: "raichu")
+                profile.level = 70
+                state.dex.append(DexEntry(
+                    id: "raichu", baseID: 172, finalID: 26, chainOrder: [172, 25, 26], rarity: .rare,
+                    caughtAt: Date(timeIntervalSince1970: 1_700_000_700), nature: .modest, profile: profile,
+                    names: [26: ["en": "Raichu", "ko": "라이츄", "ja": "ライチュウ"]], form: PokemonForm("alola")))
+            }, defaults: defaults, provider: ReadmeAbilityProvider(), clock: { Self.pinnedNow })
+            defer { cleanup() }
+            await store.loadPokemonDetails(speciesID: 26)
+            await store.loadFormNames(PokemonForm.nameResources(speciesID: 26))
+            let raichu = try XCTUnwrap(store.boxIndividual(id: "raichu"))
+            let page = BoxDetailView(store: store, individual: raichu, navigation: PopoverNavigation(), onBack: {})
+                .environment(store)
+                .padding(PopoverMetrics.padding)
+            try await shot(page, "screenshot-regional-forms\(suffix)", in: dir, height: 690)
+        }
+    }
+
     func testDrawHeldItemFormReadmeImage() async throws {
         guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
             throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")
