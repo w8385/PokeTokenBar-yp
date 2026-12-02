@@ -24,7 +24,7 @@ default form first:
 | Giratina #487 | altered, origin |
 | Shaymin #492 | land, sky |
 | Arceus #493 | the 18 types |
-| Basculin #550 | red-striped, blue-striped |
+| Basculin #550 | red-striped, blue-striped, white-striped; only white-striped grows into Basculegion #902 |
 | Darmanitan #555 | standard, zen |
 | Deerling #585, Sawsbuck #586 | spring, summer, autumn, winter |
 | Tornadus #641, Thundurus #642, Landorus #645 | incarnate, therian |
@@ -37,9 +37,12 @@ default form first:
 | Furfrou #676 | natural and the 9 trims |
 | Pumpkaboo #710, Gourgeist #711 | average, small, large, super (own stats) |
 | Hoopa #720 | confined, unbound |
+| Rockruff #744 | normal, own-tempo (1 in 4) |
+| Lycanroc #745 | midday, midnight, dusk; picked at evolution (below) |
 | Minior #774 | the 7 cores (Meteor is battle-only) |
 | Magearna #801 | normal, original |
 | Sinistea #854, Polteageist #855 | phony, antique; only the pot that fits the form evolves it (Cracked Pot for phony, Chipped Pot for antique) |
+| Toxtricity #849 | amped, low-key; picked at evolution by nature |
 | Alcremie #869 | 9 creams × 7 sweets |
 | Urshifu #892 | single-strike, rapid-strike |
 | Zarude #893 | normal, dada |
@@ -50,6 +53,8 @@ default form first:
 | Tatsugiri #978 | curly, droopy, stretchy |
 | Dudunsparce #982 | two-segment, three-segment (1 in 100) |
 | Gimmighoul #999 | chest, roaming |
+| Poltchageist #1012 | counterfeit, artisan; Unremarkable Teacup evolves counterfeit, Masterpiece Teacup evolves artisan |
+| Sinistcha #1013 | unremarkable, masterpiece; set by the teacup at evolution |
 
 Battle, held-item and move formes (Castform's weather, Arceus plates…) are drawn
 but never hatched or kept (`Entry.Kind`).
@@ -61,9 +66,18 @@ patterns (same sprite), Mega and Gigantamax. Eternal Flower Floette (10061) is
 out too: it is one story Pokémon that no game hatches or catches, and the form is
 rolled at Flabébé's hatch for the whole line while Flabébé and Florges have no
 Eternal form. So no individual can hold Floettite to Mega Evolve, and its Box
-caption says only Eternal Flower Floette can. Poltchageist and Sinistcha are out
-for now: their forms have different names (counterfeit/artisan, then
-unremarkable/masterpiece), and a line shares one form name per individual.
+caption says only Eternal Flower Floette can. Hisuian and other regional
+evolution formes (Hisuian Goodra, Overqwil, Sneasler…) come with the regional
+forms slice.
+
+Some forms are picked when the Pokémon evolves, never drawn from an egg
+(`PokemonForm.pickedAtEvolution`, `EvolutionRule.formPick`, `itemForms`):
+Lycanroc takes Midday by day and Midnight by night; an Own Tempo Rockruff waits
+for dusk, the last 2 minutes of each day (`DayPeriod.isDusk`), and becomes Dusk.
+Toxtricity is Low Key for the 12 natures the games list and Amped for the rest.
+Sinistcha takes the teacup's form; a teacup that does not fit the Poltchageist
+is refused and stays in the Bag. The picked form is saved on the individual, so a
+Lycanroc, Toxtricity or Basculegion caught before this kept its own form.
 
 Hatch odds are even across a line's forms except where the games roll otherwise
 (`Entry.weight`): Family of Three Maushold and Three-Segment Dudunsparce are 1 in
@@ -77,7 +91,9 @@ cached before hatching) or at hatch time without preparation. Cherubi, Darumaka
 and Burmy eggs therefore already know which Cherrim, Darmanitan or Wormadam
 they will become. Each species of the line shows the form when it has it and
 its default otherwise: a sandy Burmy that evolves into Mothim keeps `sandy` on
-record but looks like Mothim. Evolution paths are unchanged.
+record but looks like Mothim. Evolution paths are unchanged, except that a
+child only one form can grow into (Basculegion, Sinistcha's teacups) is planned
+only for that form (`EvolutionRule.fromForms`, `.form` path requirements).
 
 The draw reuses the species selector's collected-weight adjustment: each
 uncollected form has twice its base weight and each collected form its base weight. Ownership
