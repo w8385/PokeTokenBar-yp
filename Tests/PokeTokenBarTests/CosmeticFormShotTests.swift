@@ -32,6 +32,7 @@ final class CosmeticFormShotTests: XCTestCase {
         ("maushold-2", [924, 925], "family-of-three"),
         ("gourgeist", [710, 711], "super"),
         ("minior", [774], "green"),
+        ("polteageist", [854, 855], "antique"),
     ]
 
     func testCaptureCosmeticFormPages() async throws {
@@ -70,7 +71,7 @@ final class CosmeticFormShotTests: XCTestCase {
             }
         }
         let nav = PopoverNavigation()
-        for species in [869, 666, 925] {
+        for species in [869, 666, 925, 855] {
             let dex = try XCTUnwrap(store.dexSpecies.first { $0.id == species })
             try await capture(PokemonDetailView(store: store, species: dex, onBack: {}),
                               to: directory.appendingPathComponent("dex-\(species).png"), height: 640)
