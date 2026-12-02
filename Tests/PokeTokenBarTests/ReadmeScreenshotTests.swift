@@ -850,6 +850,37 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
     }
 
+    func testDrawCosmeticFormReadmeImage() async throws {
+        guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
+            throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")
+        }
+        let dir = URL(fileURLWithPath: output)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let suite = "readme-cosmetic-form-\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let form = PokemonForm("super")
+        for animated in [false, true] { _ = await SpriteLoader.image(speciesID: 711, animated: animated, form: form) }
+        for (language, suffix) in languages {
+            let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: { state in
+                var profile = PokemonProfile.generate(seed: 711, instanceID: "gourgeist")
+                profile.level = 60
+                state.dex.append(DexEntry(
+                    id: "gourgeist", baseID: 710, finalID: 711, chainOrder: [710, 711], rarity: .rare,
+                    caughtAt: Date(timeIntervalSince1970: 1_700_000_700), nature: .adamant, profile: profile,
+                    names: [710: (try? SpeciesFacts.names(710)) ?? [:], 711: (try? SpeciesFacts.names(711)) ?? [:]],
+                    form: form))
+            }, defaults: defaults, provider: ReadmeAbilityProvider(), clock: { Self.pinnedNow })
+            defer { cleanup() }
+            await store.loadPokemonDetails(speciesID: 711)
+            let gourgeist = try XCTUnwrap(store.boxIndividual(id: "gourgeist"))
+            let page = BoxDetailView(store: store, individual: gourgeist, navigation: PopoverNavigation(), onBack: {})
+                .environment(store)
+                .padding(PopoverMetrics.padding)
+            try await shot(page, "screenshot-cosmetic-forms\(suffix)", in: dir, height: 690)
+        }
+    }
+
     func testDrawUsageRecapImages() async throws {
         guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
             throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")

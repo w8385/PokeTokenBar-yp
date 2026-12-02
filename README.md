@@ -258,6 +258,13 @@ A Pokémon that holds a <b>Primal Orb</b>, an <b>Origin</b> item, the <b>Rusted 
 </tr>
 <tr>
 <td width="55%" valign="middle">
+<h3>🎀 Cosmetic formes now hatch</h3>
+Vivillon, Alcremie, Furfrou, Flabébé and its line, Squawkabilly, Tatsugiri, Minior, Pumpkaboo and Gourgeist, Antique Sinistea and Polteageist, and more now hatch in a forme of their own, with their own Pokédex slots and shiny sprites. A Pokémon with no animated sprite uses a static one. Held-item formes also show on the Exp. Share picker, the Bag, the Tower and coworker rows.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-cosmetic-forms.png" width="300" alt="A Box page for a Super Size Gourgeist drawn with its own sprite"></td>
+</tr>
+<tr>
+<td width="55%" valign="middle">
 <h3>🌱 Egg moves with the Mirror Herb</h3>
 The move picker now lists a Pokémon's attacking <b>egg moves</b> after its TMs. They stay locked until you use a <b>Mirror Herb</b> on that Pokémon. One herb unlocks them for good, along with the egg moves of what it evolved from. Press <b>Use Mirror Herb</b> in the picker, or use one from the Bag. With none in the Bag, the confirm buys one and uses it.
 </td>
