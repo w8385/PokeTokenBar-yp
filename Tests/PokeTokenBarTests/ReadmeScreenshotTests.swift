@@ -819,6 +819,38 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
     }
 
+    func testDrawNectarFormReadmeImage() async throws {
+        guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
+            throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")
+        }
+        let dir = URL(fileURLWithPath: output)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let suite = "readme-nectar-form-\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        _ = await SpriteLoader.image(speciesID: 741, form: PokemonForm("sensu"))
+        for name in ItemKind.allCases.compactMap(\.spriteName) { _ = await SpriteLoader.itemImage(name: name) }
+        for (language, suffix) in languages {
+            let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: { state in
+                state.inventory[ItemKind.redNectar.rawValue] = 1
+                var profile = PokemonProfile.generate(seed: 741, instanceID: "oricorio")
+                profile.level = 70
+                state.dex.append(DexEntry(
+                    id: "oricorio", baseID: 741, finalID: 741, chainOrder: [741], rarity: .rare,
+                    caughtAt: Date(timeIntervalSince1970: 1_700_000_700), nature: .modest, profile: profile,
+                    names: [741: ["en": "Oricorio", "ko": "춤추새", "ja": "オドリドリ"]], form: PokemonForm("sensu")))
+            }, defaults: defaults, provider: ReadmeAbilityProvider(), clock: { Self.pinnedNow })
+            defer { cleanup() }
+            await store.loadPokemonDetails(speciesID: 741)
+            await store.loadFormNames(PokemonForm.nameResources(speciesID: 741))
+            let oricorio = try XCTUnwrap(store.boxIndividual(id: "oricorio"))
+            let page = BoxDetailView(store: store, individual: oricorio, navigation: PopoverNavigation(), onBack: {})
+                .environment(store)
+                .padding(PopoverMetrics.padding)
+            try await shot(page, "screenshot-nectar-forms\(suffix)", in: dir, height: 690)
+        }
+    }
+
     func testDrawHeldItemFormReadmeImage() async throws {
         guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
             throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")
