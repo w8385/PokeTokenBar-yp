@@ -33,9 +33,10 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         enum Kind: Sendable { case stored, battle, heldItem, move }
 
         /// The animated sprite upstream: the Gen V GIF named like the form, or the Showdown GIF named like the
-        /// static sprite (`.standard`); a Showdown GIF spelled differently (`666-highplains`); or none, so the
-        /// form is drawn with its static sprite.
-        enum Animation: Sendable, Equatable { case standard, named(String), none }
+        /// static sprite (`.standard`); the Showdown GIF of a form Gen V never drew, on a species it did
+        /// (`.showdown`: Alolan Rattata, White-Striped Basculin); a Showdown GIF spelled differently
+        /// (`666-highplains`); or none, so the form is drawn with its static sprite.
+        enum Animation: Sendable, Equatable { case standard, showdown, named(String), none }
 
         let form: PokemonForm
         let formID: Int
@@ -48,9 +49,12 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         let weight: Int
         /// A fused forme (Black Kyurem, a Rider Calyrex, Dusk Mane Necrozma) is stored but only a form tool makes it.
         let hatches: Bool
+        /// Upstream has `female/<pokemonID>` sprites for this variety (Hisuian Sneasel).
+        let femaleArt: Bool
 
         init(_ rawValue: String, formID: Int, pokemonID: Int? = nil, kind: Kind = .stored,
-             animation: Animation = .standard, fightsAsSpecies: Bool = false, weight: Int = 1, hatches: Bool = true) {
+             animation: Animation = .standard, fightsAsSpecies: Bool = false, weight: Int = 1, hatches: Bool = true,
+             femaleArt: Bool = false) {
             form = PokemonForm(rawValue)
             self.formID = formID
             self.pokemonID = pokemonID
@@ -59,6 +63,7 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             self.fightsAsSpecies = fightsAsSpecies
             self.weight = weight
             self.hatches = hatches
+            self.femaleArt = femaleArt
         }
 
         /// Drawn with the species' own `<id>.png`/`<id>.gif`, so its cache files keep the plain `<id>` names.
@@ -96,7 +101,7 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
                 ("dark", 10042), ("fairy", 10085),
             ].map { Entry($0, formID: $1, kind: .heldItem) },
             550: [.init("red-striped", formID: 550), .init("blue-striped", formID: 10066, pokemonID: 10016),
-                  .init("white-striped", formID: 10416, pokemonID: 10247)],
+                  .init("white-striped", formID: 10416, pokemonID: 10247, animation: .showdown)],
             555: [.init("standard", formID: 555), .init("zen", formID: 10067, pokemonID: 10017, kind: .battle)],
             585: [.init("spring", formID: 585), .init("summer", formID: 10068),
                   .init("autumn", formID: 10069), .init("winter", formID: 10070)],
@@ -318,7 +323,7 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
     /// The Showdown GIF name of a form, nil when upstream has none and the static sprite stands in.
     static func showdownAssetName(speciesID: Int, form: PokemonForm?) -> String? {
         switch entry(speciesID: speciesID, form: form)?.animation ?? .standard {
-        case .standard: return staticAssetName(speciesID: speciesID, form: form)
+        case .standard, .showdown: return staticAssetName(speciesID: speciesID, form: form)
         case .named(let name): return name
         case .none: return nil
         }
@@ -327,6 +332,15 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
     /// False for a form upstream has only a static sprite for; its species may still animate.
     static func hasAnimation(speciesID: Int, form: PokemonForm?) -> Bool {
         entry(speciesID: speciesID, form: form)?.animation != Entry.Animation.none
+    }
+
+    /// Whether the animated sprite comes from the Showdown folder even though the species animates with Gen V GIFs.
+    static func animatesFromShowdown(speciesID: Int, form: PokemonForm?) -> Bool {
+        entry(speciesID: speciesID, form: form)?.animation == .showdown
+    }
+
+    static func hasFemaleArt(speciesID: Int, form: PokemonForm?) -> Bool {
+        entry(speciesID: speciesID, form: form)?.femaleArt == true
     }
 
     /// PokéAPI `pokemon-form` id holding the localized form names. Nil for species without forms.

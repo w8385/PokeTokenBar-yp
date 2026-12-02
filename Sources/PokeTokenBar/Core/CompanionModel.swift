@@ -753,6 +753,12 @@ enum PokemonAssets {
         400, 401, 402, 403, 404, 405, 407, 415, 417, 418, 419, 424, 443, 444, 445, 449, 450, 453, 454, 456, 457,
         459, 460, 461, 464, 465, 473, 521, 592, 593, 668,
     ]
+
+    /// The species' `female/` sprites draw only its default form; another form needs female art of its own.
+    static func hasFemaleSprite(speciesID: Int, form: PokemonForm?) -> Bool {
+        PokemonForm.isDefault(form, speciesID: speciesID) ? femaleSpriteIDs.contains(speciesID)
+            : PokemonForm.hasFemaleArt(speciesID: speciesID, form: form)
+    }
 }
 
 /// PokéAPI evolution-chain 을 파싱한 트리. 분기(evolves_to 다수)를 children 으로.
