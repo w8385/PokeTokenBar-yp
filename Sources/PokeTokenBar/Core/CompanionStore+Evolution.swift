@@ -66,16 +66,17 @@ extension CompanionStore {
     }
 
     /// The bag items a satisfied path used up, and the held item the new form names.
-    func spendEvolutionRequirements(of path: [EvolutionRequirement], into speciesID: Int, instanceID: String?) {
+    func spendEvolutionRequirements(of path: [EvolutionRequirement], into speciesID: Int, instanceID: String?,
+                                    form: PokemonForm?) {
         for case .bag(let kind) in path {
             state.inventory[kind.rawValue] = max(0, itemCount(kind) - 1)
         }
-        spendHeldEvolutionItem(of: instanceID, into: speciesID)
+        spendHeldEvolutionItem(of: instanceID, into: speciesID, form: form)
     }
 
-    func spendHeldEvolutionItem(of instanceID: String?, into speciesID: Int) {
+    func spendHeldEvolutionItem(of instanceID: String?, into speciesID: Int, form: PokemonForm?) {
         guard let instanceID, let held = heldItem(of: instanceID),
-              EvolutionRules.rule(for: speciesID)?.heldItemsUsed.contains(held) == true else { return }
+              EvolutionRules.rule(for: speciesID)?.heldItemsUsed(by: form).contains(held) == true else { return }
         state.heldItems[instanceID] = nil
     }
 
@@ -280,7 +281,7 @@ extension CompanionStore {
                 EvolutionRules.openPath(into: option.speciesID, in: context).map { (speciesID: option.speciesID, path: $0) }
             }.first
             guard let step else { break }
-            spendEvolutionRequirements(of: step.path, into: step.speciesID, instanceID: entry.id)
+            spendEvolutionRequirements(of: step.path, into: step.speciesID, instanceID: entry.id, form: entry.form)
             evolveGraduate(at: index, to: step.speciesID, through: step.path, in: line, context: context,
                            celebrate: celebrate)
             evolved = true

@@ -265,8 +265,8 @@ extension CompanionStore {
         let partners: Set<Int> = withCord
             ? Set(state.friendEntryIDs.compactMap { friendEntry(forKey: $0)?.finalID })
             : Set(entry.tradePartnerID.map { [$0] } ?? [])
-        let next = node?.tradeEvolution(heldItem: held, partners: partners)
-        if withCord, next == nil, node?.evolvesByTrade == true { return .notReady }
+        let next = node?.tradeEvolution(form: entry.form, heldItem: held, partners: partners)
+        if withCord, next == nil, node?.evolvesByTrade(form: entry.form) == true { return .notReady }
         let fromID = entry.finalID
         if let next {
             if !entry.chainOrder.contains(next.speciesID) { entry.chainOrder.append(next.speciesID) }

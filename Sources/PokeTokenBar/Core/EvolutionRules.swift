@@ -180,6 +180,19 @@ struct EvolutionRule: Sendable {
         if case .holding(let kind)? = trade { items.insert(kind) }
         return items
     }
+
+    /// `heldItemsUsed` for an individual in `form`: the trade item only when that form takes the trade.
+    func heldItemsUsed(by form: PokemonForm?) -> Set<ItemKind> {
+        guard case .holding(let kind)? = trade, let from,
+              !EvolutionRules.admits(species, parentID: from, form: form, via: .trade) else { return heldItemsUsed }
+        return heldItemsUsed.subtracting([kind])
+    }
+}
+
+/// One way into a species, for `EvolutionRules.wayForms`.
+enum EvolutionWay: Hashable, Sendable {
+    case growth, trade
+    case item(ItemKind)
 }
 
 /// Maps the PokéAPI evolution conditions the XP loop cannot read to app-native conditions. Keyed by the evolved
@@ -242,8 +255,8 @@ enum EvolutionRules {
     }
 
     /// The children growth can reach; an item-only child is reached by using its item on the current form.
-    static func growthChildren(_ options: [EvoNode]) -> [EvoNode] {
-        options.filter { rule(for: $0.speciesID)?.isItemOnly != true }
+    static func growthChildren(_ options: [EvoNode], from parentID: Int, form: PokemonForm?) -> [EvoNode] {
+        options.filter { grows(into: $0.speciesID, from: parentID, form: form) }
     }
 
     /// The children an individual in `form` at `parentID` may evolve into at all.
@@ -261,6 +274,28 @@ enum EvolutionRules {
     static func admits(_ species: Int, parentID: Int, form: PokemonForm?) -> Bool {
         guard let forms = fromForms[species] else { return true }
         return PokemonForm.resolved(speciesID: parentID, form: form).map(forms.contains) ?? false
+    }
+
+    /// The one parent form each way into a species is for (PokéAPI `required_pokemon_form`); a way missing here
+    /// takes every form `admits` lets in.
+    static let wayForms: [Int: [EvolutionWay: PokemonForm]] = [
+        28: [.item(.iceStone): PokemonForm("alola")],
+        38: [.item(.fireStone): PokemonForm("normal"), .item(.iceStone): PokemonForm("alola")],
+        80: [.growth: PokemonForm("normal"), .item(.galaricaCuff): PokemonForm("galar")],
+        101: [.item(.leafStone): PokemonForm("hisui")],
+        199: [.trade: PokemonForm("normal"), .item(.galaricaWreath): PokemonForm("galar")],
+        555: [.item(.iceStone): PokemonForm("galar")],
+    ]
+
+    static func admits(_ species: Int, parentID: Int, form: PokemonForm?, via way: EvolutionWay) -> Bool {
+        guard admits(species, parentID: parentID, form: form) else { return false }
+        guard let only = wayForms[species]?[way] else { return true }
+        return PokemonForm.resolved(speciesID: parentID, form: form) == only
+    }
+
+    /// Whether growth alone takes an individual in `form` at `parentID` into `species`.
+    static func grows(into species: Int, from parentID: Int, form: PokemonForm?) -> Bool {
+        rule(for: species)?.isItemOnly != true && admits(species, parentID: parentID, form: form, via: .growth)
     }
 
     /// At the moment of evolving, a branch chosen by a selector follows the traits as they are now (a mint

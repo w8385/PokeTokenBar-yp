@@ -218,7 +218,8 @@ extension CompanionStore {
                     replanEvolution(from: node, to: next, base: a)
                     AppLog.write("evolve: replanned path for base \(a.baseID)")
                 }
-                spendEvolutionRequirements(of: openPath, into: next.speciesID, instanceID: a.profile?.instanceID)
+                spendEvolutionRequirements(of: openPath, into: next.speciesID, instanceID: a.profile?.instanceID,
+                                           form: a.form)
                 completeEvolution(of: a, to: next, through: openPath, in: line,
                                   usedAtStage: a.usedAtStage - thr)   // 초과분 이월
             }

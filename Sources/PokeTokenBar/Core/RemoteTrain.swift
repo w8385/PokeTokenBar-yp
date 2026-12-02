@@ -125,7 +125,9 @@ enum RemoteTrain {
         let held = store.heldItem(of: id)
         let partners = Set(state.friendEntryIDs.compactMap { store.friendEntry(forKey: $0)?.finalID })
         guard let rule = EvolutionRules.table.first(where: { rule in
-            guard rule.from == entry.finalID, let trade = rule.trade else { return false }
+            guard rule.from == entry.finalID, let trade = rule.trade,
+                  EvolutionRules.admits(rule.species, parentID: entry.finalID, form: entry.form, via: .trade)
+            else { return false }
             switch trade {
             case .plain: return true
             case .holding(let kind): return held == kind
