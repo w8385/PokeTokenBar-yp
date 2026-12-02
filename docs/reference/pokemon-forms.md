@@ -129,6 +129,35 @@ open to every Scyther, Stantler and Ursaring. A Pokémon that already took a ste
 the table now closes stays as it is; a saved plan through a closed step is
 replanned when the line loads.
 
+Some steps open to every forme but each way in only to one
+(`EvolutionRules.wayForms`, keyed by the child; ways are growth, trade and one
+bag item). Growth covers levels and the stones, which also grow by XP. Every
+forme still grows into its own look: an Alolan Vulpix becomes Alolan Ninetales.
+
+| Child | Way | Only from |
+| --- | --- | --- |
+| Slowbro #80 | Galarica Cuff | Galarian Slowpoke (it can't level into Slowbro) |
+| Slowbro #80 | level 37 (growth) | Kantonian Slowpoke |
+| Slowking #199 | Galarica Wreath | Galarian Slowpoke |
+| Slowking #199 | King's Rock trade or Linking Cord | Kantonian Slowpoke |
+| Ninetales #38 | Fire Stone / Ice Stone | Kantonian / Alolan Vulpix |
+| Sandslash #28, Darmanitan #555 | Ice Stone | Alolan Sandshrew, Galarian Darumaka |
+| Electrode #101 | Leaf Stone | Hisuian Voltorb |
+
+A Galarian Slowpoke has no growth step, like Applin. It graduates at its
+threshold unless a Galarica item evolves it first. A wrong forme's item is
+refused as a wrong item and stays in the Bag. A Galarian Slowpoke using the
+Wreath keeps its held King's Rock, because the King's Rock trade is not its way
+in. `RegionalWayGateRuleTests` checks the table against every fixture step whose
+ways differ by forme.
+
+The Box evolution cards of an individual list only the ways its forme takes
+(`EvolutionRule.shown(to:)`): a Kantonian Slowpoke sees the King's Rock trade, a
+Galarian Slowking the Wreath. A step its forme reaches only by an item
+(`EvolutionRules.itemSteps`) gets its own card with a note that the item must be
+used before graduating, so a Galarian Slowpoke shows the Cuff and the Wreath.
+The Pokédex species page still lists every way.
+
 The draw reuses the species selector's collected-weight adjustment: each
 uncollected form has twice its base weight and each collected form its base weight. Ownership
 includes active and recorded Pokémon, regardless of shiny color. In lines where
