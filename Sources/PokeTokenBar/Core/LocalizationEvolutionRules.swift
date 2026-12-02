@@ -206,6 +206,13 @@ extension L {
                          "Monter de niveau la nuit", "Subir de nível à noite", "Nachts aufsteigen",
                          "Повысить уровень ночью")
             }
+        case .dusk:
+            return t("마이페이스 특성으로 저녁에 레벨업", "Level up at dusk with the Own Tempo ability",
+                     "マイペースの特性で夕方にレベルアップ", "Subir de nivel al atardecer con la habilidad Ritmo Propio",
+                     "Monter de niveau au crépuscule avec le talent Tempo Perso",
+                     "Subir de nível ao entardecer com a habilidade Ritmo Próprio",
+                     "Mit der Fähigkeit Tempomacher in der Dämmerung aufsteigen",
+                     "Повысить уровень в сумерках со способностью «Свой темп»")
         case .fullMoon:
             return t("보름달이 뜬 밤에 사용", "Use it on a full-moon night", "満月の夜に使う",
                      "Usar en una noche de luna llena", "À utiliser une nuit de pleine lune",
@@ -525,6 +532,14 @@ extension L {
                      "Tener la forma que encaja con este objeto", "Avoir la forme qui va avec cet objet",
                      "Estar na forma que combina com este item", "Die Form haben, zu der dieses Item passt",
                      "Быть в форме, которая подходит к этому предмету")
+        case .duskFor:
+            return t("마이페이스라면 해 질 녘에 (밤 되기 전 2분)", "If Own Tempo, at dusk (the last 2 minutes before night)",
+                     "マイペースなら夕方に（夜になる前の2分）",
+                     "Si tiene Ritmo Propio, al atardecer (los 2 minutos antes de la noche)",
+                     "Avec Tempo Perso, au crépuscule (les 2 minutes avant la nuit)",
+                     "Se tiver Ritmo Próprio, ao entardecer (os 2 minutos antes da noite)",
+                     "Mit Tempomacher in der Dämmerung (die 2 Minuten vor der Nacht)",
+                     "Со «Своим темпом» — в сумерках (за 2 минуты до ночи)")
         }
     }
 

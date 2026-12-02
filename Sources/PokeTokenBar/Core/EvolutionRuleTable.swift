@@ -19,7 +19,7 @@ extension EvolutionRules {
         230: 117, 233: 137, 237: 236, 242: 113, 266: 265, 268: 265, 292: 290, 315: 406, 350: 349, 358: 433, 367: 366,
         368: 366, 424: 190, 428: 427, 448: 447, 461: 215, 463: 108, 464: 112, 465: 114, 466: 125, 467: 126, 469: 193,
         472: 207, 473: 221, 474: 233, 477: 356, 526: 525, 528: 527, 534: 533, 542: 541, 589: 588, 617: 616, 675: 674,
-        683: 682, 685: 684, 687: 686, 700: 133, 706: 705, 709: 708, 711: 710, 763: 762, 773: 772, 804: 803, 809: 808,
+        683: 682, 685: 684, 687: 686, 700: 133, 706: 705, 709: 708, 711: 710, 745: 744, 763: 762, 773: 772, 804: 803, 809: 808,
         841: 840, 842: 840, 849: 848, 853: 852, 855: 854, 865: 83, 867: 562, 869: 868, 873: 872, 892: 891, 899: 234,
         900: 123, 901: 217, 902: 550, 903: 215, 904: 211, 923: 922, 925: 924, 936: 935, 937: 935, 947: 946, 954: 953,
         964: 963, 979: 57, 981: 203, 982: 206, 983: 625, 1000: 999, 1011: 840, 1013: 1012, 1018: 884, 1019: 1011,
@@ -109,15 +109,22 @@ extension EvolutionRules {
              trade: .holding(.kingsRock)),
         make(855, ["use-item:cracked-pot", "use-item:chipped-pot"], [.useItem("cracked-pot"), .useItem("chipped-pot")],
              [[.bag(.crackedPot), .form(PokemonForm("phony"))], [.bag(.chippedPot), .form(PokemonForm("antique"))]]),
-        make(1013, ["use-item:unremarkable-teacup", "use-item:masterpiece-teacup"],
-             [.useItem("unremarkable-teacup"), .useItem("masterpiece-teacup")],
-             [[.bag(.unremarkableTeacup)], [.bag(.masterpieceTeacup)]]),
+        sinistcha,
         make(901, ["use-item:peat-block+time_of_day"], [.useItem("peat-block"), .fullMoon],
              [[.bag(.peatBlock), .time(.night)]]),
         urshifu,
         make(809, ["meltan-candies"], [.candies(400)], [[.candies(5)]]),
         make(1000, ["gimmighoul-coins"], [.coins(999)], [[.spent(PokemonBalance.Price.gimmighoulSpend)]]),
     ]
+
+    private static let sinistcha: EvolutionRule = {
+        var rule = make(1013, ["use-item:unremarkable-teacup", "use-item:masterpiece-teacup"],
+                        [.useItem("unremarkable-teacup"), .useItem("masterpiece-teacup")],
+                        [[.bag(.unremarkableTeacup), .form(PokemonForm("counterfeit"))],
+                         [.bag(.masterpieceTeacup), .form(PokemonForm("artisan"))]])
+        rule.itemForms = [.unremarkableTeacup: PokemonForm("unremarkable"), .masterpieceTeacup: PokemonForm("masterpiece")]
+        return rule
+    }()
 
     private static let urshifu: EvolutionRule = {
         var rule = make(892, ["tower-of-darkness", "tower-of-waters", "use-item:scroll-of-darkness",
@@ -130,10 +137,16 @@ extension EvolutionRules {
         return rule
     }()
 
+    private static let basculegion: EvolutionRule = {
+        var rule = make(902, ["recoil-damage+min_damage_taken"], [.recoil(294)], [[.battles(.lost, 5)], stretch])
+        rule.fromForms = [PokemonForm("white-striped")]
+        return rule
+    }()
+
     private static let battles: [EvolutionRule] = [
         make(865, ["three-critical-hits"], [.criticalHits(3)], [[.battles(.won, 3)], stretch]),
         make(867, ["take-damage+location+min_damage_taken"], [.damageTaken(49)], [[.battles(.lost, 1)], stretch]),
-        make(902, ["recoil-damage+min_damage_taken"], [.recoil(294)], [[.battles(.lost, 5)], stretch]),
+        basculegion,
         make(983, ["three-defeated-bisharp"], [.defeatedBisharp(3)], [[.battles(.won, 5)], stretch]),
         make(899, ["agile-style-move+min_move_count+used_move"], [.moveUses("psyshield-bash", 20)],
              [[.battles(.played, 20)], stretch]),
@@ -162,7 +175,27 @@ extension EvolutionRules {
         make(266, ["level-up+condition_expression"], [.random], selector: .seedEven),
         make(268, ["level-up+condition_expression"], [.random], selector: .seedOdd),
         make(292, ["shed"], [.shed], selector: .never),
-        make(849, ["level-up+allowed_natures"], [.nature], formNotShown: true),
+        lycanroc,
+        toxtricity,
         make(925, ["in-battle-level-up+condition_expression"], [.random]),
     ]
+
+    private static let lycanroc: EvolutionRule = {
+        let ownTempo = PokemonForm("own-tempo")
+        var rule = make(745, [], [.time(.day), .time(.night), .dusk], [[.duskFor(ownTempo)]])
+        rule.formPick = .time(day: PokemonForm("midday"), night: PokemonForm("midnight"), from: ownTempo,
+                              gives: PokemonForm("dusk"))
+        return rule
+    }()
+
+    private static let toxtricity: EvolutionRule = {
+        let lowKey: Set<PokemonNature> = [
+            .lonely, .bold, .relaxed, .timid, .serious, .modest, .mild, .quiet, .bashful, .calm, .gentle, .careful,
+        ]
+        var rule = make(849, ["level-up+allowed_natures"], [.nature])
+        rule.formPick = .nature(Dictionary(uniqueKeysWithValues: PokemonNature.allCases.map {
+            ($0, PokemonForm(lowKey.contains($0) ? "low-key" : "amped"))
+        }))
+        return rule
+    }()
 }

@@ -15,6 +15,7 @@ private struct BoxLineProvider: PokeProviding {
         10: node(10, [node(11, time: "day"), node(12, time: "night")]),
         446: node(446, [node(143)]),
         447: node(447, [node(448, time: "day")]),
+        744: node(744, [node(745)]),
     ]
 
     func line(baseSpeciesID: Int) async throws -> EvoLine {

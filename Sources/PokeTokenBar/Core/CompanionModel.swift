@@ -864,6 +864,13 @@ enum DayPeriod: String, Sendable {
 
     var other: DayPeriod { self == .day ? .night : .day }
 
+    static let duskLength: TimeInterval = 120
+
+    /// The last two minutes of each day, just before sunset (:08–:10, :28–:30, :48–:50).
+    static func isDusk(_ date: Date, calendar: Calendar = .current) -> Bool {
+        at(date, calendar: calendar) == .day && secondsUntilSwitch(from: date, calendar: calendar) <= duskLength
+    }
+
     /// Degrees through the 20-minute day+night cycle: 0 at :00 (sunrise), 90 at :05, 180 at :10 (sunset), 270 at :15.
     static func cycleDegrees(from date: Date, calendar: Calendar = .current) -> Double {
         let parts = calendar.dateComponents([.minute, .second], from: date)

@@ -92,7 +92,8 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
                 ("grass", 10049), ("electric", 10044), ("psychic", 10053), ("ice", 10051), ("dragon", 10043),
                 ("dark", 10042), ("fairy", 10085),
             ].map { Entry($0, formID: $1, kind: .heldItem) },
-            550: [.init("red-striped", formID: 550), .init("blue-striped", formID: 10066, pokemonID: 10016)],
+            550: [.init("red-striped", formID: 550), .init("blue-striped", formID: 10066, pokemonID: 10016),
+                  .init("white-striped", formID: 10416, pokemonID: 10247)],
             555: [.init("standard", formID: 555), .init("zen", formID: 10067, pokemonID: 10017, kind: .battle)],
             585: [.init("spring", formID: 585), .init("summer", formID: 10068),
                   .init("autumn", formID: 10069), .init("winter", formID: 10070)],
@@ -121,11 +122,15 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             711: [.init("average", formID: 711), .init("small", formID: 10129, pokemonID: 10030),
                   .init("large", formID: 10130, pokemonID: 10031), .init("super", formID: 10131, pokemonID: 10032)],
             720: [.init("confined", formID: 720), .init("unbound", formID: 10188, pokemonID: 10086)],
+            744: [.init("normal", formID: 744, weight: 3), .init("own-tempo", formID: 10310, pokemonID: 10151)],
+            745: [.init("midday", formID: 745), .init("midnight", formID: 10228, pokemonID: 10126),
+                  .init("dusk", formID: 10311, pokemonID: 10152)],
             774: ["red", "orange", "yellow", "green", "blue", "indigo", "violet"].enumerated().map { index, color in
                 Entry(color, formID: 10255 + index, pokemonID: 10136 + index, fightsAsSpecies: true)
             },
             801: [.init("normal", formID: 801), .init("original", formID: 10266, pokemonID: 10147)],
             854: [.init("phony", formID: 854), .init("antique", formID: 10344, animation: .none)],
+            849: [.init("amped", formID: 849), .init("low-key", formID: 10343, pokemonID: 10184)],
             855: [.init("phony", formID: 855), .init("antique", formID: 10345)],
             869: alcremie,
             893: [.init("normal", formID: 893), .init("dada", formID: 10361, pokemonID: 10192, fightsAsSpecies: true)],
@@ -140,6 +145,8 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             982: [.init("two-segment", formID: 982, weight: 99),
                   .init("three-segment", formID: 10424, pokemonID: 10255, fightsAsSpecies: true)],
             999: [.init("chest", formID: 999), .init("roaming", formID: 10432, pokemonID: 10263)],
+            1012: [.init("counterfeit", formID: 1012), .init("artisan", formID: 10447, animation: .none)],
+            1013: [.init("unremarkable", formID: 1013), .init("masterpiece", formID: 10448, animation: .none)],
             892: [.init("single-strike", formID: 892), .init("rapid-strike", formID: 10360, pokemonID: 10191)],
             898: [.init("normal", formID: 898), .init("ice", formID: 10362, pokemonID: 10193),
                   .init("shadow", formID: 10363, pokemonID: 10194)],
@@ -182,15 +189,19 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
     /// Catalogued species whose line starts elsewhere. The individual's form is chosen at hatch,
     /// so Cherubi and Darumaka eggs already know which Cherrim or Darmanitan they will become.
     private static let lineBaseIDs: [Int: Int] = [
-        413: 412, 423: 422, 586: 585, 666: 664, 670: 669, 671: 669, 711: 710, 855: 854, 869: 868, 892: 891, 925: 924, 982: 206,
+        413: 412, 423: 422, 586: 585, 666: 664, 670: 669, 671: 669, 711: 710, 745: 744, 849: 848, 855: 854, 869: 868,
+        892: 891, 925: 924, 982: 206, 1013: 1012,
     ]
 
-    /// Lines whose form the evolution step picks (`EvolutionRule.itemForms`/`towerForms`), so their eggs draw none.
-    private static let pickedAtEvolution: Set<Int> = [891]
+    /// Species whose form the evolution step picks (`EvolutionRule.itemForms`/`towerForms`/`formPick`), so no egg
+    /// draws one of their forms.
+    static let pickedAtEvolution: Set<Int> = [745, 849, 892, 1013]
 
-    /// The forms an egg of this line may hatch in; empty when the line has none or its evolution picks the form.
+    /// The forms an egg of this line may hatch in; empty when the line has none or its evolution picks every form.
     static func hatchForms(baseID: Int) -> [PokemonForm] {
-        pickedAtEvolution.contains(baseID) ? [] : lineForms(baseID: baseID)
+        var seen = Set<PokemonForm>()
+        return formSpecies(baseID: baseID).filter { !pickedAtEvolution.contains($0) }
+            .flatMap(forms(speciesID:)).filter { seen.insert($0).inserted }
     }
 
     /// Every form the species can be drawn in, default first.

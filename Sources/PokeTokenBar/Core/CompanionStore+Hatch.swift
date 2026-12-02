@@ -241,15 +241,15 @@ extension CompanionStore {
            Self.dittoDisguiseHit(rarity: line.rarity, totalForms: line.totalForms, roll: rng.next()) {
             dittoDisguise = line.baseID
         }
-        // Gender is rolled before the plan: it decides which evolutions the individual can take.
+        // Gender and form are rolled before the plan: they decide which evolutions the individual can take.
         var profile = PokemonProfile.generate(seed: rng.next())
         if let rate = line.genderRate { profile.assignGender(genderRate: rate) }
+        let form = pendingForm ?? rollLineForm(baseID: line.baseID)
         let evolutionPlan = makeEvolutionPlan(
-            from: line.tree, baseID: line.baseID, gender: profile.gender,
+            from: line.tree, baseID: line.baseID, gender: profile.gender, form: form,
             traits: EvolutionTraits(seed: profile.seed, ivs: profile.ivs, nature: nature))
         if let details = pokemonDetailsByID[line.baseID] { profile.enrich(with: details) }
         let hasGrowthBoost = state.hasCollectedFinal(forBaseID: line.baseID)
-        let form = pendingForm ?? rollLineForm(baseID: line.baseID)
         // 위장 중엔 이로치를 숨긴다 — 부화 알림·연출도 일반체로(정체는 리빌 때 공개).
         let showShiny = isShiny && dittoDisguise == nil
         activeGeneration += 1
@@ -301,7 +301,7 @@ extension CompanionStore {
         // 메타몽으로 전환 — rarity/forms 는 로드한 라인에서, isShiny/nature/dittoDisguise 는 유지.
         let previousRarity = m.rarity
         m.baseID = dittoLine.baseID
-        let evolutionPlan = makeEvolutionPlan(from: dittoLine.tree, baseID: dittoLine.baseID, gender: nil)
+        let evolutionPlan = makeEvolutionPlan(from: dittoLine.tree, baseID: dittoLine.baseID, gender: nil, form: nil)
         m.pathIDs = [dittoLine.baseID]
         m.plannedPathIDs = evolutionPlan
         m.stageIndex = 0

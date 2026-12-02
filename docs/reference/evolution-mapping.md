@@ -82,7 +82,7 @@ Steps the games list with no condition at all keep growing by XP: Manaphy (#490)
 | Melmetal (#809) | Feed it 400 candies | Use 5 Rare Candy | Mapped |
 | Flapple (#841) | Use Tart Apple | Use Tart Apple | Mapped |
 | Appletun (#842) | Use Sweet Apple | Use Sweet Apple | Mapped |
-| Toxtricity (#849) | The form depends on its nature |  | Mapped (form not drawn in the dex) |
+| Toxtricity (#849) | The form depends on its nature |  | Mapped |
 | Grapploct (#853) | Level up while knowing Taunt | Know Taunt | Mapped |
 | Polteageist (#855) | Use Cracked Pot; Use Chipped Pot | Use Cracked Pot + Be in the form this item fits **or** Use Chipped Pot + Be in the form this item fits | Mapped |
 | Sirfetchd (#865) | Land 3 critical hits in one battle, then level up | Win 3 battles **or** Fill the growth bar to 200% | Mapped |
@@ -109,6 +109,6 @@ Steps the games list with no condition at all keep growing by XP: Manaphy (#490)
 | Kingambit (#983) | Defeat 3 group-leading Bisharp, then level up | Win 5 battles **or** Fill the growth bar to 200% | Mapped |
 | Gholdengo (#1000) | Collect 999 coins, then level up | Spend 20M tokens in the shop | Mapped |
 | Dipplin (#1011) | Use Syrupy Apple | Use Syrupy Apple | Mapped |
-| Sinistcha (#1013) | Use Unremarkable Teacup; Use Masterpiece Teacup | Use Unremarkable Teacup **or** Use Masterpiece Teacup | Mapped |
+| Sinistcha (#1013) | Use Unremarkable Teacup; Use Masterpiece Teacup | Use Unremarkable Teacup + Be in the form this item fits **or** Use Masterpiece Teacup + Be in the form this item fits | Mapped |
 | Archaludon (#1018) | Use Metal Alloy | Use Metal Alloy | Mapped |
 | Hydrapple (#1019) | Level up while knowing Dragon Cheer | Know Dragon Cheer | Mapped |

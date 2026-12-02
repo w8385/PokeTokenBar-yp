@@ -177,6 +177,11 @@ struct FormBattleData: Sendable, Equatable {
         10147: .init(["steel", "fairy"], [80, 95, 115, 130, 115, 65], ability: "soul-heart"),
         10258: .init(["dragon", "water"], [68, 50, 60, 120, 95, 82], ability: "commander", hidden: "storm-drain"),
         10259: .init(["dragon", "water"], [68, 50, 60, 120, 95, 82], ability: "commander", hidden: "storm-drain"),
+        10247: .init(["water"], [70, 92, 65, 80, 55, 98], abilities: ["rattled", "adaptability", "mold-breaker"]),
+        10151: .init(["rock"], [45, 65, 40, 30, 40, 60], ability: "own-tempo"),
+        10126: .init(["rock"], [85, 115, 75, 55, 75, 82], abilities: ["keen-eye", "vital-spirit", "no-guard"]),
+        10152: .init(["rock"], [75, 117, 65, 55, 65, 110], ability: "tough-claws"),
+        10184: .init(["electric", "poison"], [75, 98, 70, 114, 70, 75], abilities: ["punk-rock", "minus", "technician"]),
     ]
 
     static func of(speciesID: Int, form: PokemonForm?, gender: PokemonGender?) -> FormBattleData? {
