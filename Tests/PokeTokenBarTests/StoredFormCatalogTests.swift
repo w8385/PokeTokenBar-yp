@@ -48,9 +48,20 @@ final class StoredFormCatalogTests: XCTestCase {
         741: "oricorio", 744: "rockruff", 745: "lycanroc", 774: "minior", 800: "necrozma", 801: "magearna", 849: "toxtricity", 854: "sinistea", 855: "polteageist",
         869: "alcremie", 1012: "poltchageist", 1013: "sinistcha", 892: "urshifu", 893: "zarude", 898: "calyrex", 905: "enamorus",
         925: "maushold", 931: "squawkabilly", 978: "tatsugiri", 982: "dudunsparce", 999: "gimmighoul",
+        19: "rattata", 20: "raticate", 26: "raichu", 27: "sandshrew", 28: "sandslash", 37: "vulpix", 38: "ninetales",
+        50: "diglett", 51: "dugtrio", 52: "meowth", 53: "persian", 58: "growlithe", 59: "arcanine", 74: "geodude",
+        75: "graveler", 76: "golem", 77: "ponyta", 78: "rapidash", 79: "slowpoke", 80: "slowbro", 83: "farfetchd",
+        88: "grimer", 89: "muk", 100: "voltorb", 101: "electrode", 103: "exeggutor", 105: "marowak", 110: "weezing",
+        122: "mrmime", 128: "tauros", 144: "articuno", 145: "zapdos", 146: "moltres", 157: "typhlosion",
+        194: "wooper", 199: "slowking", 211: "qwilfish", 215: "sneasel", 222: "corsola", 263: "zigzagoon",
+        264: "linoone", 503: "samurott", 549: "lilligant", 554: "darumaka", 562: "yamask", 570: "zorua",
+        571: "zoroark", 618: "stunfisk", 628: "braviary", 705: "sliggoo", 706: "goodra", 713: "avalugg",
+        724: "decidueye",
     ]
 
     private static let zen = PokemonForm("zen")
+    private static let galarZen = PokemonForm("galar-zen")
+    private static let standard = PokemonForm("standard")
 
     func testEveryCatalogFormIsStoredExactlyWhenShowdownFilesItWithoutATrigger() throws {
         XCTAssertEqual(Set(PokemonForm.catalog.keys), Set(Self.showdownSpecies.keys))
@@ -67,12 +78,12 @@ final class StoredFormCatalogTests: XCTestCase {
     }
 
     func testSpeciesLeftWithOneStoredLookHaveNoFormsToHatchOrCollect() {
-        for speciesID in [351, 421, 487, 493, 555, 647, 648, 649] {
+        for speciesID in [351, 421, 487, 493, 647, 648, 649] {
             XCTAssertFalse(PokemonForm.hasForms(speciesID: speciesID), "#\(speciesID)")
             XCTAssertEqual(PokemonForm.forms(speciesID: speciesID), [], "#\(speciesID)")
             XCTAssertGreaterThanOrEqual(PokemonForm.entries(speciesID: speciesID).count, 2, "#\(speciesID) still drawn")
         }
-        for baseID in [351, 420, 487, 493, 554, 647, 648, 649] {
+        for baseID in [351, 420, 487, 493, 647, 648, 649] {
             XCTAssertEqual(PokemonForm.hatchForms(baseID: baseID), [], "#\(baseID)")
             XCTAssertEqual(PokemonForm.formSpecies(baseID: baseID), [], "#\(baseID)")
         }
@@ -82,20 +93,25 @@ final class StoredFormCatalogTests: XCTestCase {
 
     func testADrawnOnlyFormStillDrawsButIsNeverKept() {
         XCTAssertEqual(PokemonForm.resolved(speciesID: 555, form: Self.zen), Self.zen)
-        XCTAssertNil(PokemonForm.resolved(speciesID: 555, form: nil))
-        XCTAssertNil(PokemonForm.storedForm(speciesID: 555, form: Self.zen))
-        XCTAssertNil(PokemonForm.resolved(baseID: 554, form: Self.zen))
+        XCTAssertEqual(PokemonForm.resolved(speciesID: 555, form: nil), Self.standard)
+        XCTAssertEqual(PokemonForm.storedForm(speciesID: 555, form: Self.zen), Self.standard)
+        XCTAssertEqual(PokemonForm.storedForm(speciesID: 555, form: Self.galarZen), Self.standard)
+        XCTAssertEqual(PokemonForm.resolved(baseID: 554, form: Self.zen), Self.standard)
         XCTAssertEqual(PokemonForm.assetName(speciesID: 555, form: Self.zen), "555-zen")
         XCTAssertEqual(PokemonForm.staticAssetName(speciesID: 555, form: Self.zen), "10017")
+        XCTAssertEqual(PokemonForm.staticAssetName(speciesID: 555, form: Self.galarZen), "10178")
         XCTAssertEqual(PokemonForm.assetName(speciesID: 555, form: nil), "555")
         XCTAssertTrue(BattleInfo.spriteTarget(pokemonID: 10017).map { $0.speciesID == 555 && $0.form == Self.zen } == true)
+        XCTAssertTrue(BattleInfo.spriteTarget(pokemonID: 10178)
+            .map { $0.speciesID == 555 && $0.form == Self.galarZen } == true)
         XCTAssertEqual(PokemonForm.varietyID(speciesID: 555, form: nil, gender: nil), nil)
+        XCTAssertEqual(PokemonForm.varietyID(speciesID: 555, form: PokemonForm("galar"), gender: nil), 10177)
         XCTAssertEqual(PokemonForm.storedForm(speciesID: 492, form: PokemonForm("sky")), PokemonForm("sky"))
     }
 
     func testAnOldSaveDropsDrawnOnlyFormsAndKeepsEverythingElse() throws {
         let rows: [(id: String, chain: [Int], form: String, kept: String?)] = [
-            ("zen-1", [554, 555], "zen", nil), ("zen-2", [554, 555], "zen", nil),
+            ("zen-1", [554, 555], "zen", "standard"), ("zen-2", [554, 555], "zen", "standard"),
             ("cherrim", [420, 421], "sunshine", nil), ("castform", [351], "rainy", nil),
             ("giratina", [487], "origin", nil), ("arceus", [493], "fire", nil), ("genesect", [649], "douse", nil),
             ("keldeo", [647], "resolute", nil), ("meloetta", [648], "pirouette", nil),
@@ -138,9 +154,9 @@ final class StoredFormCatalogTests: XCTestCase {
             XCTAssertEqual(entry.isShiny, before.isShiny, row.id)
         }
         XCTAssertEqual(loaded.representativeSpeciesID, 555, "a pinned Zen Darmanitan stays pinned as Darmanitan")
-        XCTAssertNil(loaded.representativeForm)
+        XCTAssertEqual(loaded.representativeForm, Self.standard)
         XCTAssertNil(loaded.pendingForm)
-        XCTAssertNil(loaded.active?.form)
+        XCTAssertEqual(loaded.active?.form, Self.standard)
         XCTAssertEqual(loaded.active?.pathIDs, [554, 555])
 
         try JSONEncoder().encode(loaded).write(to: url)
@@ -163,13 +179,13 @@ final class StoredFormCatalogTests: XCTestCase {
         XCTAssertEqual(ResoluteKeldeo.pokemonID(speciesID: 647, moves: [57, ResoluteKeldeo.secretSword]), 10024)
     }
 
-    func testACollectedZenDarmanitanFillsNoFormSlot() {
+    func testACollectedZenDarmanitanFillsTheStandardSlot() {
         var state = TrainingFixture.state()
         state.dex = [DexEntry(baseID: 554, finalID: 555, chainOrder: [554, 555], rarity: .rare, caughtAt: Date(),
                               form: Self.zen)]
-        XCTAssertNil(state.dex[0].form)
-        XCTAssertEqual(state.collectedForms(speciesID: 555), [])
-        XCTAssertEqual(state.collectedLineForms(baseID: 554), [])
+        XCTAssertEqual(state.dex[0].form, Self.standard)
+        XCTAssertEqual(state.collectedForms(speciesID: 555), [Self.standard])
+        XCTAssertEqual(state.collectedLineForms(baseID: 554), [Self.standard])
         XCTAssertTrue(state.ownsSpecies(555))
     }
 }

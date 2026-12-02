@@ -239,10 +239,12 @@ final class MegaStoneTests: XCTestCase {
         XCTAssertTrue(L(.ko).heldItemEffect(.ultranecroziumZ).hasPrefix("황혼의 갈기·새벽의 날개 네크로즈마만"))
     }
 
-    func testStonesOutsideVarietyHoldersStaySpeciesOnly() {
+    func testStonesOutsideVarietyHoldersFitOnlyTheSpeciesItself() {
         for stone in MegaStone.all where MegaStone.varietyHolders[stone.slug] == nil {
-            XCTAssertEqual(MegaStone.form(speciesID: stone.speciesID, heldKey: stone.inventoryKey, moves: [],
-                                          pokemonID: 99_999), stone, stone.slug)
+            XCTAssertEqual(MegaStone.form(speciesID: stone.speciesID, heldKey: stone.inventoryKey, moves: []), stone,
+                           stone.slug)
+            XCTAssertNil(MegaStone.form(speciesID: stone.speciesID, heldKey: stone.inventoryKey, moves: [],
+                                        pokemonID: 99_999), stone.slug)
         }
         let tatsugirinite = MegaStone.stone(slug: "tatsugirinite")!
         XCTAssertNil(MegaStone.form(speciesID: 978, heldKey: tatsugirinite.inventoryKey, moves: [], pokemonID: 99_999))

@@ -78,6 +78,41 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         }
         return [
             unownSpeciesID: unown,
+            19: regional(19, ("alola", 10193, 10091)), 20: regional(20, ("alola", 10194, 10092)),
+            26: regional(26, ("alola", 10202, 10100)), 27: regional(27, ("alola", 10203, 10101)),
+            28: regional(28, ("alola", 10204, 10102)), 37: regional(37, ("alola", 10205, 10103)),
+            38: regional(38, ("alola", 10206, 10104)), 50: regional(50, ("alola", 10207, 10105)),
+            51: regional(51, ("alola", 10208, 10106)),
+            52: regional(52, ("alola", 10209, 10107), ("galar", 10320, 10161)),
+            53: regional(53, ("alola", 10210, 10108)), 58: regional(58, ("hisui", 10398, 10229)),
+            59: regional(59, ("hisui", 10399, 10230)), 74: regional(74, ("alola", 10211, 10109)),
+            75: regional(75, ("alola", 10212, 10110)), 76: regional(76, ("alola", 10213, 10111)),
+            77: regional(77, ("galar", 10321, 10162)), 78: regional(78, ("galar", 10322, 10163)),
+            79: regional(79, ("galar", 10323, 10164)), 80: regional(80, ("galar", 10324, 10165)),
+            83: regional(83, ("galar", 10325, 10166)), 88: regional(88, ("alola", 10214, 10112)),
+            89: regional(89, ("alola", 10215, 10113)), 100: regional(100, ("hisui", 10400, 10231)),
+            101: regional(101, ("hisui", 10401, 10232)), 103: regional(103, ("alola", 10216, 10114)),
+            105: regional(105, ("alola", 10217, 10115)), 110: regional(110, ("galar", 10326, 10167)),
+            122: regional(122, ("galar", 10327, 10168)),
+            128: regional(128, ("paldea-combat-breed", 10419, 10250), ("paldea-blaze-breed", 10420, 10251),
+                          ("paldea-aqua-breed", 10421, 10252)),
+            144: regional(144, ("galar", 10328, 10169)), 145: regional(145, ("galar", 10329, 10170)),
+            146: regional(146, ("galar", 10330, 10171)), 157: regional(157, ("hisui", 10402, 10233)),
+            194: regional(194, ("paldea", 10422, 10253)), 199: regional(199, ("galar", 10331, 10172)),
+            211: regional(211, ("hisui", 10403, 10234)), 215: regional(215, femaleArt: true, ("hisui", 10404, 10235)),
+            222: regional(222, ("galar", 10332, 10173)), 263: regional(263, ("galar", 10333, 10174)),
+            264: regional(264, ("galar", 10334, 10175)), 503: regional(503, ("hisui", 10405, 10236)),
+            549: regional(549, ("hisui", 10406, 10237)),
+            554: regional(554, default: "standard", ("galar", 10335, 10176)),
+            555: regional(555, default: "standard", ("galar", 10336, 10177)) + [
+                .init("zen", formID: 10067, pokemonID: 10017, kind: .battle),
+                .init("galar-zen", formID: 10337, pokemonID: 10178, kind: .battle, animation: .showdown),
+            ],
+            562: regional(562, ("galar", 10338, 10179)), 570: regional(570, ("hisui", 10407, 10238)),
+            571: regional(571, ("hisui", 10408, 10239)), 618: regional(618, ("galar", 10339, 10180)),
+            628: regional(628, ("hisui", 10409, 10240)), 705: regional(705, ("hisui", 10410, 10241)),
+            706: regional(706, ("hisui", 10411, 10242)), 713: regional(713, ("hisui", 10412, 10243)),
+            724: regional(724, ("hisui", 10413, 10244)),
             351: [.init("normal", formID: 351), .init("sunny", formID: 10028, pokemonID: 10013, kind: .battle),
                   .init("rainy", formID: 10029, pokemonID: 10014, kind: .battle),
                   .init("snowy", formID: 10030, pokemonID: 10015, kind: .battle)],
@@ -102,7 +137,6 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
             ].map { Entry($0, formID: $1, kind: .heldItem) },
             550: [.init("red-striped", formID: 550), .init("blue-striped", formID: 10066, pokemonID: 10016),
                   .init("white-striped", formID: 10416, pokemonID: 10247, animation: .showdown)],
-            555: [.init("standard", formID: 555), .init("zen", formID: 10067, pokemonID: 10017, kind: .battle)],
             585: [.init("spring", formID: 585), .init("summer", formID: 10068),
                   .init("autumn", formID: 10069), .init("winter", formID: 10070)],
             586: [.init("spring", formID: 586), .init("summer", formID: 10071),
@@ -201,10 +235,23 @@ struct PokemonForm: RawRepresentable, Codable, Hashable, Sendable {
         }
     }()
 
+    /// A species' usual look plus its regional formes, weighted so one egg of the line in four hatches regional
+    /// before the collection adjustment. Gen V never drew these formes, so they animate with Showdown GIFs.
+    private static func regional(_ speciesID: Int, default name: String = "normal", femaleArt: Bool = false,
+                                 _ formes: (form: String, formID: Int, pokemonID: Int)...) -> [Entry] {
+        [Entry(name, formID: speciesID, weight: 3 * formes.count)] + formes.map {
+            Entry($0.form, formID: $0.formID, pokemonID: $0.pokemonID,
+                  animation: PokemonAssets.blackWhiteAnimatedIDs.contains(speciesID) ? .showdown : .standard,
+                  femaleArt: femaleArt)
+        }
+    }
+
     /// Catalogued species whose line starts elsewhere. The individual's form is chosen at hatch,
     /// so Cherubi and Darumaka eggs already know which Cherrim or Darmanitan they will become.
     private static let lineBaseIDs: [Int: Int] = [
-        413: 412, 423: 422, 586: 585, 666: 664, 670: 669, 671: 669, 711: 710, 745: 744, 849: 848, 855: 854, 869: 868,
+        20: 19, 26: 172, 28: 27, 38: 37, 51: 50, 53: 52, 59: 58, 75: 74, 76: 74, 78: 77, 80: 79, 89: 88, 101: 100,
+        103: 102, 105: 104, 110: 109, 122: 439, 157: 155, 199: 79, 264: 263, 503: 501, 549: 548, 555: 554, 571: 570,
+        628: 627, 705: 704, 706: 704, 713: 712, 724: 722, 413: 412, 423: 422, 586: 585, 666: 664, 670: 669, 671: 669, 711: 710, 745: 744, 849: 848, 855: 854, 869: 868,
         892: 891, 925: 924, 982: 206, 1013: 1012,
     ]
 
@@ -382,7 +429,27 @@ extension PokemonForm {
 extension PokemonForm {
     /// Rotom, Kyurem and Calyrex have no official name for their usual look:
     /// PokéAPI only says "Forme de Motisma" or nothing at all.
-    private static let unnamedDefaultSpecies: Set<Int> = [479, 646, 800, 801, 893, 898]
+    /// So are the usual looks of species with regional formes, except Darmanitan's Standard Mode.
+    private static let unnamedDefaultSpecies: Set<Int> = [
+        479, 646, 800, 801, 893, 898, 19, 20, 26, 27, 28, 37, 38, 50, 51, 52, 53, 58, 59, 74, 75, 76, 77, 78, 79, 80,
+        83, 88, 89, 100, 101, 103, 105, 110, 122, 128, 144, 145, 146, 157, 194, 199, 211, 215, 222, 263, 264, 503,
+        549, 554, 562, 570, 571, 618, 628, 705, 706, 713, 724,
+    ]
+
+    /// Official names PokéAPI lacks in these languages, or gives the three Paldean Tauros breeds alike.
+    private static let localFormNames: [Int: [AppLanguage: String]] = {
+        let hisui: [AppLanguage: String] = [.ko: "히스이의 모습", .es: "Forma de Hisui"]
+        var names = Dictionary(uniqueKeysWithValues: (10398...10413).map { ($0, hisui) })
+        names[10422] = [.ko: "팔데아의 모습", .es: "Forma de Paldea", .de: "Paldea-Form"]
+        let breeds = [(10419, "컴뱃종", "Combatiente", "Gefechtvariante", "コンバットしゅ"),
+                      (10420, "블레이즈종", "Ardiente", "Flammenvariante", "ブレイズしゅ"),
+                      (10421, "워터종", "Acuática", "Flutenvariante", "ウォーターしゅ")]
+        for (id, ko, es, de, ja) in breeds {
+            names[id] = [.ko: "팔데아의 모습 (\(ko))", .es: "Forma de Paldea (Variedad \(es))",
+                         .de: "Paldea-Form (\(de))", .ja: "パルデアのすがた・\(ja)"]
+        }
+        return names
+    }()
 
     /// PokéAPI names Zygarde's Power Construct forms exactly like its Aura Break ones.
     private static let powerConstructFormIDs: Set<Int> = [10220, 10221]
@@ -414,6 +481,9 @@ extension PokemonForm {
         guard let form = resolved(speciesID: speciesID, form: form) else { return nil }
         if speciesID == unownSpeciesID { return form.symbol }
         if hasUnnamedDefault(speciesID: speciesID, form: form) { return L(language).normalForm }
+        if let local = formID(speciesID: speciesID, form: form).flatMap({ localFormNames[$0]?[language] }) {
+            return local
+        }
         let resource = nameResource(speciesID: speciesID, form: form)
         let identifier = PokemonNameLocalization.identifier(form.rawValue)
         guard let name = resource.flatMap({ names.names[$0] }).flatMap(language.resolveName) else { return identifier }
