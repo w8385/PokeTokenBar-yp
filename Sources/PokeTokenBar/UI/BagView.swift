@@ -332,6 +332,13 @@ struct TrainingTargetPicker: View {
     /// A Mirror Herb is used here, after one confirm; other items open the Box page.
     @State private var pendingHerb: BoxIndividual?
 
+    init(store: CompanionStore, nav: PopoverNavigation, kind: ItemKind, initiallyOpen: Bool = false) {
+        self.store = store
+        self.nav = nav
+        self.kind = kind
+        _open = State(initialValue: initiallyOpen)
+    }
+
     var body: some View {
         let l = store.l
         let targets = store.trainingTargets(for: kind)
@@ -392,8 +399,10 @@ struct TrainingTargetPicker: View {
             if kind == .mirrorHerb { pendingHerb = target } else { Self.use(kind, on: target, nav: nav) }
         } label: {
             HStack(spacing: Spacing.sm) {
-                SpriteView(speciesID: target.speciesID, size: 26, animated: false, shiny: target.entry.isShiny,
-                           form: target.entry.form, female: target.entry.profile?.gender == .female)
+                let sprite = store.drawnSprite(instanceID: target.id, speciesID: target.speciesID,
+                                               form: target.entry.form, female: target.entry.profile?.gender == .female)
+                SpriteView(speciesID: sprite.speciesID, size: 26, animated: false, shiny: target.entry.isShiny,
+                           form: sprite.form, female: sprite.female)
                     .frame(width: 26, height: 26)
                 Text(store.dexEntryName(target.entry)).font(.callout).lineLimit(1)
                 if kind == .mint, let nature = target.entry.nature {

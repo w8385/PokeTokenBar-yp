@@ -56,7 +56,7 @@ struct CoworkerGhostSection: View {
     private func row(_ coworker: BattleInfo.Coworker) -> some View {
         let beaten = coworker.id.map(store.state.coworkerTrophies.contains) ?? false
         return HStack(spacing: Spacing.md) {
-            if let target = BattleInfo.spriteTarget(pokemonID: coworker.pokemonId) {
+            if let target = coworker.sprite {
                 SpriteView(speciesID: target.speciesID, size: 32, shiny: coworker.shiny, form: target.form,
                            female: target.female)
                     .frame(width: 32, height: 32)

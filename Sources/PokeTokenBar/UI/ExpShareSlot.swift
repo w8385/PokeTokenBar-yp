@@ -73,8 +73,11 @@ struct ExpShareMovePicker: View {
                     onDone()
                 } label: {
                     HStack(spacing: 8) {
-                        SpriteView(speciesID: holder.speciesID, size: 32, shiny: holder.entry.isShiny,
-                                   form: holder.entry.form, female: holder.entry.profile?.gender == .female)
+                        let sprite = store.drawnSprite(instanceID: holder.id, speciesID: holder.speciesID,
+                                                       form: holder.entry.form,
+                                                       female: holder.entry.profile?.gender == .female)
+                        SpriteView(speciesID: sprite.speciesID, size: 32, shiny: holder.entry.isShiny,
+                                   form: sprite.form, female: sprite.female)
                             .frame(width: 32, height: 32)
                         Text(store.dexEntryName(holder.entry)).font(.callout).lineLimit(1)
                         Spacer(minLength: 8)
