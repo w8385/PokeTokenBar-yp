@@ -728,6 +728,12 @@ enum PokemonAssets {
             || GenderVariety.species(ofPokemonID: speciesID) != nil
     }
 
+    /// Whether this individual's art animates: its species has GIFs and its form is one upstream animates.
+    static func hasAnimatedSprite(speciesID: Int, form: PokemonForm?, female: Bool) -> Bool {
+        let art = SpriteStore.art(speciesID: speciesID, form: form, female: female)
+        return hasAnimatedSprite(speciesID: art.speciesID) && PokemonForm.hasAnimation(speciesID: art.speciesID, form: art.form)
+    }
+
     /// Species with a `female/` sprite in every still and animated folder (front, back, shiny), minus the gender
     /// varieties, which draw their own variety id.
     static let femaleSpriteIDs: Set<Int> = [

@@ -219,6 +219,26 @@ final class SpriteAnimationRecoveryTests: XCTestCase {
         XCTAssertTrue(AnimationRecoveryURLProtocol.state.requests.isEmpty)
     }
 
+    func testAFormWithoutAGIFUpstreamLoadsItsStillOnceAndNeverRequestsAGIF() async throws {
+        let fixture = try fixture()
+        defer { try? FileManager.default.removeItem(at: fixture.directory) }
+        let icySnow = PokemonForm("icy-snow")
+        let stillKey = SpriteStore.cacheKey(speciesID: 666, animated: false, shiny: false, form: icySnow)
+        try FileManager.default.copyItem(at: fixture.directory.appendingPathComponent("176-s.png"),
+                                        to: fixture.directory.appendingPathComponent("\(stillKey).png"))
+        let store = SpriteStore(directory: fixture.directory)
+        var fallback: NSImage?
+        let frames = await SpriteLoader.recoveringAnimationFrames(
+            speciesID: 666, shiny: false, store: store, form: icySnow,
+            waitBeforeRetry: { _ in XCTFail("a form without a GIF must not retry"); throw CancellationError() },
+            onUnavailable: { fallback = await SpriteLoader.image(speciesID: 666, store: store, form: icySnow) })
+        let gif = await store.data(speciesID: 666, animated: true, shiny: true, form: icySnow)
+        XCTAssertTrue(frames.isEmpty)
+        XCTAssertNotNil(fallback)
+        XCTAssertNil(gif)
+        XCTAssertTrue(AnimationRecoveryURLProtocol.state.requests.isEmpty)
+    }
+
     func testAlreadyCancelledLoadDoesNotRequestOrApplyFallback() async throws {
         let fixture = try fixture()
         defer { try? FileManager.default.removeItem(at: fixture.directory) }

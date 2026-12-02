@@ -82,7 +82,7 @@ extension EvolutionRules {
         make(687, ["level-up+turn_upside_down"], [.upsideDown], [[.flipped]]),
         make(706, ["level-up+needs_overworld_rain"], [.rain], [[.tokenRain], stretch]),
         make(869, ["spin+condition_expression+held_item+time_of_day"], [.heldItem("strawberry-sweet"), .spinWithSweet],
-             [[.holds(.strawberrySweet), .spun]], formNotShown: true),
+             [[.holds(.strawberrySweet), .spun]]),
         make(226, ["level-up+party_species"], [.partySpecies(223)], [[.friendLine(223)]]),
         make(675, ["level-up+party_type"], [.partyType("dark")], [[.friendType("dark")]]),
         make(964, ["level-up+needs_multiplayer"], [.multiplayer], [[.anyFriend]]),
@@ -94,7 +94,7 @@ extension EvolutionRules {
         knows(763, "stomp"), knows(804, "dragon-pulse"), knows(853, "taunt"), knows(981, "twin-beam"),
         knows(1019, "dragon-cheer"),
         make(982, ["level-up+condition_expression+known_move"], [.knownMove("hyper-drill"), .random],
-             [[.knownMove("hyper-drill", fallbackLevel: 32)]], formNotShown: true),
+             [[.knownMove("hyper-drill", fallbackLevel: 32)]]),
     ]
 
     private static let items: [EvolutionRule] = [
@@ -163,6 +163,6 @@ extension EvolutionRules {
         make(268, ["level-up+condition_expression"], [.random], selector: .seedOdd),
         make(292, ["shed"], [.shed], selector: .never),
         make(849, ["level-up+allowed_natures"], [.nature], formNotShown: true),
-        make(925, ["in-battle-level-up+condition_expression"], [.random], formNotShown: true),
+        make(925, ["in-battle-level-up+condition_expression"], [.random]),
     ]
 }

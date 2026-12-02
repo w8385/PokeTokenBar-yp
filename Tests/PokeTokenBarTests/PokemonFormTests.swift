@@ -73,18 +73,20 @@ final class PokemonFormTests: XCTestCase {
     // MARK: Catalog
 
     func testCatalogListsDefaultFirstWithinTheHatchableRange() {
-        XCTAssertEqual(PokemonForm.catalog.count, 27)
+        XCTAssertEqual(PokemonForm.catalog.count, 43)
+        let miniorRedCore = 10255
         for (speciesID, entries) in PokemonForm.catalog {
             XCTAssertTrue(PokemonAssets.supportedSpeciesIDs.contains(speciesID))
             XCTAssertGreaterThanOrEqual(entries.count, 2, "#\(speciesID)")
             XCTAssertEqual(Set(entries.map(\.form)).count, entries.count, "#\(speciesID) repeats a form")
-            XCTAssertEqual(entries.first?.formID, speciesID, "#\(speciesID) default is the species' own form")
+            XCTAssertEqual(entries.first?.formID, speciesID == 774 ? miniorRedCore : speciesID,
+                           "#\(speciesID) default is the species' own form, except Minior's battle-only Meteor")
             XCTAssertTrue(entries.dropFirst().allSatisfy { $0.formID > 10000 }, "#\(speciesID)")
         }
         XCTAssertEqual(PokemonForm.entries(speciesID: 493).count, 18)
         XCTAssertEqual(PokemonForm.forms(speciesID: 492), [land, sky])
         XCTAssertFalse(PokemonForm.hasForms(speciesID: 414), "Mothim's cloaks share one sprite")
-        XCTAssertFalse(PokemonForm.hasForms(speciesID: 172), "Spiky-eared Pichu has no Gen V animation")
+        XCTAssertFalse(PokemonForm.hasForms(speciesID: 172), "Spiky-eared Pichu cannot evolve, which the line's evolution does not model")
         XCTAssertFalse(PokemonForm.hasForms(speciesID: 592), "Gender differences are not forms")
     }
 

@@ -125,7 +125,8 @@ extension CompanionStore {
     func rollLineForm(baseID: Int) -> PokemonForm? {
         let forms = PokemonForm.hatchForms(baseID: baseID)
         guard !forms.isEmpty else { return nil }
-        return PokemonForm.roll(rng.next(), among: forms, collected: state.collectedLineForms(baseID: baseID))
+        return PokemonForm.roll(rng.next(), among: forms, collected: state.collectedLineForms(baseID: baseID),
+                                baseWeight: { PokemonForm.lineWeight(baseID: baseID, form: $0) })
     }
 
     /// Warms the localized names the hatch, evolution and graduation messages of this line show.

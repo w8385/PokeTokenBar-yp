@@ -162,6 +162,21 @@ struct FormBattleData: Sendable, Equatable {
         10246: .init(["water", "dragon"], [90, 100, 100, 150, 120, 120], ability: "pressure", hidden: "telepathy"),
         10188: .init(["fairy", "steel"], [92, 150, 115, 80, 115, 148], ability: "intrepid-sword"),
         10189: .init(["fighting", "steel"], [92, 120, 140, 80, 140, 128], ability: "dauntless-shield"),
+        10027: .init(["ghost", "grass"], [44, 66, 70, 44, 55, 56], abilities: ["pickup", "frisk", "insomnia"]),
+        10028: .init(["ghost", "grass"], [54, 66, 70, 44, 55, 46], abilities: ["pickup", "frisk", "insomnia"]),
+        10029: .init(["ghost", "grass"], [59, 66, 70, 44, 55, 41], abilities: ["pickup", "frisk", "insomnia"]),
+        10030: .init(["ghost", "grass"], [55, 85, 122, 58, 75, 99], abilities: ["pickup", "frisk", "insomnia"]),
+        10031: .init(["ghost", "grass"], [75, 95, 122, 58, 75, 69], abilities: ["pickup", "frisk", "insomnia"]),
+        10032: .init(["ghost", "grass"], [85, 100, 122, 58, 75, 54], abilities: ["pickup", "frisk", "insomnia"]),
+        10260: .init(["normal", "flying"], [82, 96, 51, 45, 51, 92], abilities: ["intimidate", "hustle", "guts"]),
+        10261: .init(["normal", "flying"], [82, 96, 51, 45, 51, 92],
+                     abilities: ["intimidate", "hustle", "sheer-force"]),
+        10262: .init(["normal", "flying"], [82, 96, 51, 45, 51, 92],
+                     abilities: ["intimidate", "hustle", "sheer-force"]),
+        10263: .init(["ghost"], [45, 30, 25, 75, 45, 80], ability: "run-away"),
+        10147: .init(["steel", "fairy"], [80, 95, 115, 130, 115, 65], ability: "soul-heart"),
+        10258: .init(["dragon", "water"], [68, 50, 60, 120, 95, 82], ability: "commander", hidden: "storm-drain"),
+        10259: .init(["dragon", "water"], [68, 50, 60, 120, 95, 82], ability: "commander", hidden: "storm-drain"),
     ]
 
     static func of(speciesID: Int, form: PokemonForm?, gender: PokemonGender?) -> FormBattleData? {

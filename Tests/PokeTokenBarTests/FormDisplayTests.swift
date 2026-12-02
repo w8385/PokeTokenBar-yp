@@ -126,13 +126,16 @@ final class FormDisplayTests: XCTestCase {
     }
 
     func testADefaultFormDrawsThePlainSpeciesArt() {
+        let plainFileShows = ["774.png": "red-meteor", "774.gif": "red-meteor",
+                              "925.png": "family-of-four", "925.gif": "family-of-three"]
         for catalogCase in Self.catalogCases {
             let speciesID = catalogCase.speciesID
+            let form = PokemonForm.resolved(speciesID: speciesID, form: catalogCase.form)?.rawValue
             for animated in [false, true] {
                 let file = SpriteStore.spriteURL(speciesID: speciesID, animated: animated, shiny: false,
                                                  form: catalogCase.form).lastPathComponent
                 let plain = "\(speciesID).\(animated ? "gif" : "png")"
-                if catalogCase.isDefault {
+                if plainFileShows[plain].map({ $0 == form }) ?? catalogCase.isDefault {
                     XCTAssertEqual(file, plain, catalogCase.label)
                 } else {
                     XCTAssertNotEqual(file, plain, catalogCase.label)
@@ -187,7 +190,7 @@ final class FormDisplayTests: XCTestCase {
     }
 
     func testEveryVarietyWithBattleDataIsReachableFromTheFormCatalogAGenderOrAHeldItem() {
-        XCTAssertEqual(Set(PokemonForm.catalog.values.flatMap { $0.compactMap(\.pokemonID) })
+        XCTAssertEqual(Set(PokemonForm.catalog.values.flatMap { $0.compactMap { $0.fightsAsSpecies ? nil : $0.pokemonID } })
                         .union(GenderVariety.femalePokemonIDs.values)
                         .union(HeldItemForm.varietyIDs.values),
                        Set(FormBattleData.byPokemonID.keys))

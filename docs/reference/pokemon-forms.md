@@ -7,9 +7,10 @@ read_when:
 
 # Pokémon forms
 
-Species from generations 1 to 5 with alternate forms are collectible when the
-PokeAPI sprites repository has an animated Black/White GIF for every form. The
-catalog lives in `PokemonForm.catalog`, default form first:
+Species with alternate forms are collectible when PokéAPI has a static sprite
+for every form. A form with no animated GIF upstream is drawn with its static
+sprite (`Entry.animation == .none`). The catalog lives in `PokemonForm.catalog`,
+default form first:
 
 | Species | Forms |
 | --- | --- |
@@ -31,11 +32,35 @@ catalog lives in `PokemonForm.catalog`, default form first:
 | Keldeo #647 | ordinary, resolute |
 | Meloetta #648 | aria, pirouette |
 | Genesect #649 | normal, douse, shock, burn, chill |
+| Vivillon #666 | the 20 wing patterns (Icy Snow has no GIF) |
+| Flabébé #669, Floette #670, Florges #671 | red, yellow, orange, blue, white |
+| Furfrou #676 | natural and the 9 trims |
+| Pumpkaboo #710, Gourgeist #711 | average, small, large, super (own stats) |
+| Hoopa #720 | confined, unbound |
+| Minior #774 | the 7 cores (Meteor is battle-only) |
+| Magearna #801 | normal, original |
+| Alcremie #869 | 9 creams × 7 sweets |
+| Urshifu #892 | single-strike, rapid-strike |
+| Zarude #893 | normal, dada |
+| Calyrex #898 | normal, ice, shadow |
+| Enamorus #905 | incarnate, therian |
+| Maushold #925 | family-of-four, family-of-three (1 in 100) |
+| Squawkabilly #931 | green, blue, yellow, white plumage |
+| Tatsugiri #978 | curly, droopy, stretchy |
+| Dudunsparce #982 | two-segment, three-segment (1 in 100) |
+| Gimmighoul #999 | chest, roaming |
 
-Left out on purpose: spiky-eared Pichu and Arceus `unknown` (no animated GIF),
-gender differences such as female Frillish (not forms), Mothim's cloaks (same
-sprite), and forms that only have static sprites (regional forms, Mega and
-Gigantamax, cap Pikachu, white-striped Basculin, Origin Dialga and Palkia).
+Battle, held-item and move formes (Castform's weather, Arceus plates…) are drawn
+but never hatched or kept (`Entry.Kind`).
+
+Left out on purpose: Arceus `unknown`, spiky-eared Pichu and cap Pikachu (they
+cannot evolve, which the line's evolution does not model), gender differences
+such as female Frillish (not forms), Mothim's cloaks and Scatterbug/Spewpa
+patterns (same sprite), Mega and Gigantamax.
+
+Hatch odds are even across a line's forms except where the games roll otherwise
+(`Entry.weight`): Family of Three Maushold and Three-Segment Dudunsparce are 1 in
+100 (PokéAPI `condition_expression`).
 
 ## Drawing a form
 
@@ -48,7 +73,7 @@ its default otherwise: a sandy Burmy that evolves into Mothim keeps `sandy` on
 record but looks like Mothim. Evolution paths are unchanged.
 
 The draw reuses the species selector's collected-weight adjustment: each
-uncollected form has weight 2 and each collected form has weight 1. Ownership
+uncollected form has twice its base weight and each collected form its base weight. Ownership
 includes active and recorded Pokémon, regardless of shiny color. In lines where
 several species show the form, it counts as collected only once every one of
 them is owned in it. There is no duplicate streak counter or guaranteed new
@@ -100,3 +125,14 @@ Animated GIFs and cache keys use `<id>-<form>` (`492-sky.gif`,
 PNGs use the PokeAPI Pokémon ID for forms that are separate Pokémon
 (`10006.png` for Sky Shaymin) and `<id>-<form>` for cosmetic forms
 (`412-sandy.png`).
+
+Species from #650 animate with Showdown GIFs, named like the static PNG unless
+the entry says otherwise: `.named` for a file under another name
+(`666-highplains`, `925-four`, Alcremie without `-sweet`) and `.none` when there
+is no GIF; that form then never requests one and shows its static sprite. A
+default whose upstream plain file shows something else (Minior's `774` is
+Meteor, Maushold's `925.gif` is Family of Three) uses `<id>-<form>` cache names.
+
+A variety that only changes the sprite (`fightsAsSpecies`: Minior's cores,
+Family of Three, Three-Segment, Dada Zarude) uploads the species id; the others
+upload their variety id with their own `FormBattleData`.
