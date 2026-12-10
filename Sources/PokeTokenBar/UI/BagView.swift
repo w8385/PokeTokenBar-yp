@@ -211,14 +211,9 @@ private struct ItemCard: View {
                 if preview.graduates {
                     Text(l.candyGraduates).font(.caption2).foregroundStyle(.secondary)
                 }
-                if let leftover = store.candyLeftoverLine(for: preview) {
-                    if leftover.wasted {
-                        Text(leftover.text)
-                            .font(.caption2).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-                    } else {
-                        Text(leftover.text)
-                            .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                    }
+                if preview.discardedXP > 0 {
+                    Text(l.candyDiscardedXP(TokenFormatter.compact(preview.discardedXP)))
+                        .font(.caption2).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                 } else if preview.evolves && !preview.graduates {
                     Text(l.candyCarryoverXP(TokenFormatter.compact(preview.carryoverXP)))
                         .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -244,7 +239,7 @@ private struct ItemCard: View {
     private var canUse: Bool {
         switch kind {
         case .rareCandy: return store.canUseRareCandy
-        case .shinyCharm, .expShare: return false
+        case .shinyCharm: return false
         default:         return store.canUseStone(kind)
         }
     }
@@ -253,7 +248,6 @@ private struct ItemCard: View {
         switch kind {
         case .rareCandy: return "+\(TokenFormatter.compact(selectedCandyCount * RareCandy.xp)) XP"
         case .shinyCharm: return l.shinyCharmEffectHint
-        case .expShare: return l.expShareBagHint
         default:         return l.stoneEffectHint
         }
     }
@@ -261,7 +255,7 @@ private struct ItemCard: View {
     private func performUse() -> Bool {
         switch kind {
         case .rareCandy: _ = store.useRareCandy(count: selectedCandyCount)
-        case .shinyCharm, .expShare: break
+        case .shinyCharm: break
         default:
             let result = store.useEvolutionStone(kind)
             stoneNotReady = result == .notReady
@@ -284,8 +278,6 @@ private struct ItemCard: View {
             TrainingTargetPicker(store: store, nav: nav, kind: kind)
         } else if kind.isLinkingCord {
             Text(l.linkingCordBagHint).font(.caption2).foregroundStyle(.tertiary)
-        } else if kind == .expShare {
-            Text(l.expShareBagHint).font(.caption2).foregroundStyle(.tertiary)
         } else if kind.isHeldItem {
             Text(l.heldItemBagHint).font(.caption2).foregroundStyle(.tertiary)
         } else if kind.isEvolutionHeld {

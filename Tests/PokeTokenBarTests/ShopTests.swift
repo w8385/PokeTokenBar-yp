@@ -222,8 +222,7 @@ final class ShopTests: XCTestCase {
         let items = store(used: 0).purchasableItems
         let others = items.filter { $0.category != .heldItem }
         XCTAssertEqual(Array(others.prefix(Self.cheapItems.count)), Self.cheapItems)
-        XCTAssertEqual(Array(others.dropFirst(Self.cheapItems.count)), [.expShare, .shinyCharm],
-                       "the charm and the first Exp. Share tie on price")
+        XCTAssertEqual(Array(others.dropFirst(Self.cheapItems.count)), [.shinyCharm])
         XCTAssertEqual(Set(items.filter { $0.category == .heldItem }), Set(ItemKind.allCases.filter { $0.category == .heldItem }))
         assertPriceOrderKeepsFamilies(items.map { ShopEntry.item($0) })
     }
@@ -281,8 +280,7 @@ final class ShopTests: XCTestCase {
         XCTAssertTrue(s.hasActive)
         XCTAssertEqual(withoutHeldItems(s.shopEntries),
                        Self.cheapEntries
-                       + [.item(.expShare), .item(.shinyCharm)]   // ties keep ItemKind.listOrder
-                       + [.egg(.rare)])
+                       + [.item(.shinyCharm), .egg(.rare)])
         XCTAssertEqual(Set(s.shopEntries).subtracting(withoutHeldItems(s.shopEntries)), Set(heldItemEntries))
         assertPriceOrderKeepsFamilies(s.shopEntries)
     }
@@ -295,8 +293,7 @@ final class ShopTests: XCTestCase {
         XCTAssertFalse(s.hasActive)
         XCTAssertEqual(withoutHeldItems(s.shopEntries),
                        Self.cheapEntries
-                       + [.item(.expShare), .item(.shinyCharm)]   // ties keep ItemKind.listOrder
-                       + [.egg(.rare)])
+                       + [.item(.shinyCharm), .egg(.rare)])
         XCTAssertEqual(Set(s.shopEntries).subtracting(withoutHeldItems(s.shopEntries)), Set(heldItemEntries))
         for tier in FreshEgg.shopTiers {
             XCTAssertTrue(s.shopEntries.contains(.egg(tier)), "알 상태에서도 \(tier?.rawValue ?? "기본") 알은 노출 유지")
@@ -311,7 +308,7 @@ final class ShopTests: XCTestCase {
         let s = store(used: 0)
         XCTAssertEqual(s.shopCategories, [.growth, .egg, .scout, .evolution, .heldItem, .megaStone, .machine])
         XCTAssertEqual(s.shopEntries(in: .egg), [.egg(nil), .egg(.uncommon), .egg(.rare)])
-        XCTAssertEqual(s.shopEntries(in: .growth), (Self.cheapItems + [.expShare, .shinyCharm]).map { .item($0) })
+        XCTAssertEqual(s.shopEntries(in: .growth), (Self.cheapItems + [.shinyCharm]).map { .item($0) })
         XCTAssertEqual(s.shopEntries(in: .megaStone).count, MegaStone.all.count + 1, "the stones plus the Stellar Crystal")
     }
 

@@ -1,219 +1,103 @@
 import Foundation
 
 extension CompanionStore {
-    // MARK: Exp. Share
+    // MARK: Party growth
 
-
-    func holdsExpShare(_ instanceID: String) -> Bool { state.expShareHolders.contains(instanceID) }
-
-    func showsExpShareSlot(for individual: BoxIndividual) -> Bool {
-        holdsExpShare(individual.id) || (Self.canHoldExpShare(individual.role) && itemOwnedTotal(.expShare) > 0)
+    var partyGrowthIDs: [String] {
+        let main = state.mainPartyID
+        let parked = state.active == nil ? nil : state.parkedPartyID
+        return [parked].compactMap { $0 } + state.party.filter { $0 != main && $0 != parked && state.isBoxMember($0) }
     }
 
-    /// Graduated, friend and stored individuals can hold one; the Pokémon being raised or resting cannot.
-    func canAttachExpShare(to instanceID: String) -> Bool {
-        guard itemCount(.expShare) > 0, !holdsExpShare(instanceID),
-              let individual = boxIndividual(id: instanceID) else { return false }
-        return Self.canHoldExpShare(individual.role)
-    }
-
-    private static func canHoldExpShare(_ role: BoxIndividual.Role) -> Bool {
-        role == .graduated || role == .friend || role == .stored
-    }
-
-    @discardableResult
-    func attachExpShare(to instanceID: String) -> Bool {
-        guard placeBagExpShare(on: instanceID) else { return false }
-        state.expShareTakenOff.remove(instanceID)
-        save()
-        Task { await checkExpShareEvolution() }
-        return true
-    }
-
-    /// Moves one bag copy onto `instanceID` without saving or starting a check. The caller saves.
-    func placeBagExpShare(on instanceID: String) -> Bool {
-        guard canAttachExpShare(to: instanceID) else { return false }
-        let left = itemCount(.expShare) - 1
-        state.inventory[ItemKind.expShare.rawValue] = left > 0 ? left : nil
-        state.expShareHolders.append(instanceID)
-        return true
-    }
-
-    func isExpShareTakenOff(_ instanceID: String?) -> Bool {
-        instanceID.map(state.expShareTakenOff.contains) ?? false
-    }
-
-    /// A shop or scout egg puts one copy from the bag on the Pokémon it sends to the Box, unless the player took one
-    /// off it.
-    var eggSwapAttachesExpShare: Bool {
-        itemCount(.expShare) > 0 && !isExpShareTakenOff(state.active?.profile?.instanceID)
-    }
-
-
-    /// The player's detach: automatic moves leave this Pokémon alone until the player attaches a copy to it again.
-    @discardableResult
-    func detachExpShare(from instanceID: String) -> Bool {
-        guard returnExpShareToBag(from: instanceID) else { return false }
-        state.expShareTakenOff.insert(instanceID)
-        save()
-        return true
-    }
-
-    /// The caller saves.
-    func returnExpShareToBag(from instanceID: String) -> Bool {
-        guard let index = state.expShareHolders.firstIndex(of: instanceID) else { return false }
-        state.expShareHolders.remove(at: index)
-        state.inventory[ItemKind.expShare.rawValue, default: 0] += 1
-        return true
-    }
-
-    /// Every holder as the Box lists it, oldest holder first.
-    func expShareHolderIndividuals(in all: [BoxIndividual]? = nil) -> [BoxIndividual] {
-        guard !state.expShareHolders.isEmpty else { return [] }
-        let all = all ?? boxIndividuals
-        return state.expShareHolders.compactMap { id in all.first { $0.id == id } }
-    }
-
-    /// Holders whose copy can move onto `target` in one step. Empty when it can't hold one or already does.
-    func expShareMoveSources(to target: BoxIndividual, holders: [BoxIndividual]) -> [BoxIndividual] {
-        guard Self.canHoldExpShare(target.role), !holdsExpShare(target.id) else { return [] }
-        return holders
-    }
-
-    func expShareMoveSources(to instanceID: String) -> [BoxIndividual] {
-        let all = boxIndividuals
-        guard let target = all.first(where: { $0.id == instanceID }) else { return [] }
-        return expShareMoveSources(to: target, holders: expShareHolderIndividuals(in: all))
-    }
-
-    /// Moves the copy `source` holds onto `target`. What either has banked stays with it.
-    @discardableResult
-    func moveExpShare(from source: String, to target: String) -> Bool {
-        guard expShareMoveSources(to: target).contains(where: { $0.id == source }),
-              let index = state.expShareHolders.firstIndex(of: source) else { return false }
-        state.expShareHolders.remove(at: index)
-        state.expShareHolders.append(target)
-        state.expShareTakenOff.remove(target)
-        save()
-        Task { await checkExpShareEvolution() }
-        return true
-    }
-
-    /// A graduate holder levels and builds `graduateXP` like the raised graduate; a stored line banks the share in
-    /// its stage and takes the steps that open by themselves (`evolveStoredLineIfReady`).
-    func creditExpShareHolders(_ share: Int, skipping raisingIDs: Set<String>) {
-        guard share > 0 else { return }
-        for id in state.expShareHolders where !raisingIDs.contains(id) { creditExpShareHolder(id, share) }
-    }
-
-    /// The holders a share goes to now, in holder order: not the Pokémon being raised, not `excluded`.
-    func expShareRecipients(excluding excluded: Set<String> = []) -> [String] {
-        let skipped = Set([state.raisedEntry?.id, state.active?.profile?.instanceID].compactMap { $0 }).union(excluded)
-        return state.expShareHolders.filter { !skipped.contains($0) }
-    }
-
-    /// Splits `xp` evenly over `recipients`, the remainder to the first. Returns how many took a part.
-    @discardableResult
-    func splitAcrossExpShareHolders(_ xp: Int, recipients: [String]) -> Int {
-        guard xp > 0, !recipients.isEmpty else { return 0 }
-        let part = xp / recipients.count
-        for (index, id) in recipients.enumerated() {
-            creditExpShareHolder(id, part + (index == 0 ? xp % recipients.count : 0))
-        }
-        return recipients.count
-    }
-
-    /// Splits the XP past a graduation over the Exp. Share holders, never back to the graduate. Returns how many took a part.
-    @discardableResult
-    func shareGraduationLeftover(_ xp: Int, excluding graduateID: String?) -> Int {
-        splitAcrossExpShareHolders(xp, recipients: expShareRecipients(excluding: Set([graduateID].compactMap { $0 })))
-    }
-
-    private func creditExpShareHolder(_ id: String, _ share: Int) {
-        guard share > 0 else { return }
-        if let stored = state.storedLines[id] {
-            var mon = stored.mon
-            mon.usedAtStage = min(SaveTransfer.maxTokenValue, mon.usedAtStage + share)
-            state.storedLines[id]?.mon = reconciledProfileGrowth(mon)
-            if let line = expShareLines[mon.baseID] { _ = evolveStoredLineIfReady(id: id, in: line) }
-        } else if let index = state.dex.firstIndex(where: { $0.id == id && !$0.isReleased }) {
-            creditExpShareGraduate(at: index, share)
+    func creditPartyMembers(_ ids: [String], _ delta: Int) {
+        guard delta > 0 else { return }
+        for id in ids {
+            if let resting = restingLine(id) {
+                var mon = resting.mon
+                mon.usedAtStage = min(SaveTransfer.maxTokenValue, mon.usedAtStage + delta)
+                setRestingMon(reconciledProfileGrowth(mon), id: id)
+                if let line = partyLines[mon.baseID] { evolveRestingLineIfReady(id: id, in: line) }
+            } else if let index = state.dex.firstIndex(where: { $0.id == id && !$0.isReleased }) {
+                creditPartyGraduate(at: index, delta)
+            }
         }
     }
 
-    private func creditExpShareGraduate(at index: Int, _ share: Int) {
-        growGraduate(at: index, by: share)
+    private func creditPartyGraduate(at index: Int, _ delta: Int) {
+        growGraduate(at: index, by: delta)
         let entry = state.dex[index]
-        guard let line = expShareLines[entry.baseID] else { return }
+        let line = partyLines[entry.baseID]
         if var progress = state.graduateEvolution[entry.id] {
-            progress.graduateXP += share
+            progress.graduateXP = min(SaveTransfer.maxTokenValue, progress.graduateXP + delta)
             state.graduateEvolution[entry.id] = progress
-        } else if !graduateOptions(entry, in: line).isEmpty {
+        } else if let line, !graduateOptions(entry, in: line).isEmpty {
             var progress = EvolutionProgress(spentBaseline: state.spentTokens)
-            progress.graduateXP = share
+            progress.graduateXP = delta
             state.graduateEvolution[entry.id] = progress
         }
-        _ = evolveGraduateIfReady(id: entry.id, in: line, celebrate: false)
+        if let line { _ = evolveGraduateIfReady(id: entry.id, in: line, raised: false) }
     }
 
-    private var expShareGraduates: [DexEntry] {
-        let raisingIDs = Set([state.raisedEntry?.id, state.active?.profile?.instanceID].compactMap { $0 })
-        return state.expShareHolders.filter { !raisingIDs.contains($0) && state.storedLines[$0] == nil }
-            .compactMap { id in state.dex.first { $0.id == id && !$0.isReleased } }
+    /// A line that grows off the main slot: a stored line, or the line parked under a raised graduate.
+    private func restingLine(_ id: String) -> StoredLine? {
+        if let stored = state.storedLines[id] { return stored }
+        guard isLineParked, let mon = state.active, mon.profile?.instanceID == id else { return nil }
+        return StoredLine(mon: mon, spentAtStore: state.parkedSpentTokens ?? state.spentTokens)
     }
 
-    private var expShareStoredLines: [(id: String, baseID: Int)] {
-        state.expShareHolders.compactMap { id in state.storedLines[id].map { (id, $0.mon.baseID) } }
+    private func setRestingMon(_ mon: MonState, id: String) {
+        if state.storedLines[id] != nil { state.storedLines[id]?.mon = mon } else { state.active = mon }
     }
 
-    /// Stored lines full at their last planned form that hold no copy: a copy passed on before Box graduation
-    /// existed left them waiting.
-    private var fullStoredLinesWithoutCopy: [(id: String, baseID: Int)] {
-        state.storedLines.filter { id, stored in
-            !holdsExpShare(id) && stored.mon.stageIndex + 1 >= stored.mon.plannedPathIDs.count
-                && stored.mon.usedAtStage >= stageThreshold(for: stored.mon)
+    private var partyGraduates: [DexEntry] {
+        partyGrowthIDs.compactMap { id in state.dex.first { $0.id == id && !$0.isReleased } }
+    }
+
+    /// The party's lines, and every stored line full at its last planned form: that one graduates in the Box
+    /// wherever it waits.
+    private var restingLinesToCheck: [(id: String, baseID: Int)] {
+        let party = partyGrowthIDs
+        let parked = state.parkedPartyID.flatMap { id in restingLine(id).map { (id: id, baseID: $0.mon.baseID) } }
+        return [parked].compactMap { $0 } + state.storedLines.filter { id, stored in
+            party.contains(id) || (stored.mon.stageIndex + 1 >= stored.mon.plannedPathIDs.count
+                                   && stored.mon.usedAtStage >= stageThreshold(for: stored.mon))
         }.map { (id: $0.key, baseID: $0.value.mon.baseID) }.sorted { $0.id < $1.id }
     }
 
-    private var graduatingStoredLines: [(id: String, baseID: Int)] { expShareStoredLines + fullStoredLinesWithoutCopy }
+    var hasPartyGrowthWork: Bool { !partyGrowthIDs.isEmpty || !restingLinesToCheck.isEmpty }
 
-    var hasExpShareWork: Bool {
-        !state.expShareHolders.isEmpty || !fullStoredLinesWithoutCopy.isEmpty || (autoMoveOn && itemCount(.expShare) > 0)
-    }
-
-    /// Loads each holder's line once, then takes any step that is open now (a clock gate opens on its own).
-    func checkExpShareEvolution() async {
+    /// Loads each member's line once, then takes any step that is open now (a clock gate opens on its own).
+    func checkPartyEvolution() async {
         let everstoneLastForms = state.storedLines.filter { id, stored in
             holdsEverstone(id) && stored.mon.stageIndex + 1 >= stored.mon.plannedPathIDs.count
         }.map(\.value.mon.baseID)
-        let baseIDs = Set(expShareGraduates.map(\.baseID)).union(graduatingStoredLines.map(\.baseID))
+        let baseIDs = Set(partyGraduates.map(\.baseID)).union(restingLinesToCheck.map(\.baseID))
             .union(everstoneLastForms)
-        for baseID in baseIDs where expShareLines[baseID] == nil {
-            guard loadingExpShareLines.insert(baseID).inserted else { continue }
-            defer { loadingExpShareLines.remove(baseID) }
-            if let line = try? await dexNameLine(baseID: baseID) { expShareLines[baseID] = line }
+        for baseID in baseIDs where partyLines[baseID] == nil {
+            guard loadingPartyLines.insert(baseID).inserted else { continue }
+            defer { loadingPartyLines.remove(baseID) }
+            if let line = try? await dexNameLine(baseID: baseID) { partyLines[baseID] = line }
         }
         var evolved = false
-        for entry in expShareGraduates {
-            guard let line = expShareLines[entry.baseID] else { continue }
-            if evolveGraduateIfReady(id: entry.id, in: line, celebrate: false) { evolved = true }
+        for entry in partyGraduates {
+            guard let line = partyLines[entry.baseID] else { continue }
+            if evolveGraduateIfReady(id: entry.id, in: line, raised: false) { evolved = true }
         }
+        let party = partyGrowthIDs
         var graduated: [String] = []
-        for holder in graduatingStoredLines {
-            guard let line = expShareLines[holder.baseID] else { continue }
-            if holdsExpShare(holder.id), evolveStoredLineIfReady(id: holder.id, in: line) { evolved = true }
-            if isStoredLineGraduating(id: holder.id, in: line),
-               let name = graduateStoredLine(id: holder.id, in: line) { graduated.append(l.boxGraduatedLine(name)) }
+        for resting in restingLinesToCheck {
+            guard let line = partyLines[resting.baseID] else { continue }
+            if party.contains(resting.id), evolveRestingLineIfReady(id: resting.id, in: line) { evolved = true }
+            if isStoredLineGraduating(id: resting.id, in: line),
+               let name = graduateStoredLine(id: resting.id, in: line) { graduated.append(l.boxGraduatedLine(name)) }
         }
-        let moved = moveIdleExpShares() + giveBagExpSharesToCandidates()
-        if evolved || !graduated.isEmpty || !moved.isEmpty { save() }
-        guard !graduated.isEmpty || !moved.isEmpty else { return }
-        notifyCompanionEvent(graduated.isEmpty ? l.expShareMovedTitle : l.notifGraduateTitle,
-                             (graduated + moved).joined(separator: "\n"))
+        if evolved || !graduated.isEmpty { save() }
+        guard !graduated.isEmpty else { return }
+        notifyCompanionEvent(l.notifGraduateTitle, graduated.joined(separator: "\n"))
     }
 
-    /// The step a stored line takes in the Box now: the one the raised line would choose, through a path that asks
-    /// nothing of the player. Nil while it waits.
+    /// The step a resting line takes now: the one the raised line would choose, through a path that asks nothing of
+    /// the player. Nil while it waits.
     private func storedLineStep(_ stored: StoredLine, in line: EvoLine) -> (node: EvoNode, next: EvoNode, replans: Bool)? {
         let mon = stored.mon
         let threshold = stageThreshold(for: mon)
@@ -228,7 +112,7 @@ extension CompanionStore {
         return (node, step.next, step.replans)
     }
 
-    /// A stored holder at its graduation point, as the raised line would graduate: no growth option left and its stage
+    /// A stored line at its graduation point, as the raised line would graduate: no growth option left and its stage
     /// XP full. An Everstone doesn't stop it there.
     private func isStoredLineGraduating(id: String, in line: EvoLine) -> Bool {
         guard let mon = state.storedLines[id]?.mon, line.baseID == mon.baseID, !isTradeLocked(id),
@@ -237,7 +121,7 @@ extension CompanionStore {
         return growthOptions(of: node, gender: mon.profile?.gender, form: mon.form).isEmpty
     }
 
-    /// Moves a stored line to the graduates under the same id: it keeps its party slot, held items and Exp. Share.
+    /// Moves a stored line to the graduates under the same id: it keeps its party slot and held items.
     /// Returns its name for the notice. The caller saves.
     private func graduateStoredLine(id: String, in line: EvoLine) -> String? {
         guard let stored = state.storedLines.removeValue(forKey: id) else { return nil }
@@ -245,17 +129,18 @@ extension CompanionStore {
         var record = graduateRecord(of: stored.mon, in: line)
         record.id = id
         state.dex.append(record)
-        shareGraduationLeftover(stored.mon.usedAtStage - stageThreshold(for: stored.mon), excluding: id)
         return formDisplayName(line.localizedName(record.finalID, state.language), speciesID: record.finalID,
                                form: record.form)
     }
 
-    /// Takes every step a stored holder can take in the Box. The caller graduates it once it can't go further.
-    /// The caller saves.
-    private func evolveStoredLineIfReady(id: String, in line: EvoLine) -> Bool {
+    /// Takes every step a resting line can take by itself. The caller graduates a stored one once it can't go
+    /// further; a parked one graduates when it is raised again. The caller saves.
+    @discardableResult
+    private func evolveRestingLineIfReady(id: String, in line: EvoLine) -> Bool {
         var evolved = false
+        defer { if evolved, let mon = restingLine(id)?.mon { setRestingMon(reconciledProfileGrowth(mon), id: id) } }
         for _ in 0..<5 {
-            guard let stored = state.storedLines[id], let step = storedLineStep(stored, in: line) else { break }
+            guard let stored = restingLine(id), let step = storedLineStep(stored, in: line) else { break }
             var mon = stored.mon
             if step.replans {
                 mon.plannedPathIDs = replannedPath(from: step.node, to: step.next, base: mon)
@@ -281,7 +166,7 @@ extension CompanionStore {
         } else if detailProvider != nil {
             Task { await self.loadPokemonDetails(speciesID: next.speciesID) }
         }
-        state.storedLines[id]?.mon = mon
+        setRestingMon(mon, id: id)
         if let index = state.dex.firstIndex(where: { $0.id == id && $0.isReleased }) {
             state.dex[index].chainOrder = Array(mon.pathIDs.prefix(mon.stageIndex + 1))
             state.dex[index].finalID = next.speciesID
@@ -305,10 +190,10 @@ extension CompanionStore {
     }
 
     /// The step a stored line waits on in the Box and what it still lacks, for its Box page. Without a loaded line
-    /// (it holds no Exp. Share) the step is its planned one.
+    /// (it is not in the party) the step is its planned one.
     func storedLineGate(id: String) -> (rule: EvolutionRule, context: EvolutionContext)? {
         guard let stored = state.storedLines[id] else { return nil }
-        guard holdsExpShare(id), let line = expShareLines[stored.mon.baseID],
+        guard state.isInParty(id), let line = partyLines[stored.mon.baseID],
               let node = growthNode(of: stored.mon, in: line) else {
             guard let rule = plannedStoredStep(stored.mon), !rule.paths.isEmpty else { return nil }
             return (rule, storedLineContext(stored))
@@ -579,7 +464,6 @@ extension CompanionStore {
         let name = formDisplayName(currentLine?.localizedName(finalID, state.language) ?? "",
                                    speciesID: finalID, form: a.form)
         justGraduated = name
-        graduationLeftoverShared = nil
         notifyCompanionEvent(l.notifGraduateTitle, l.notifGraduateBody(name))
         eventUntil = clock().addingTimeInterval(6)
         state.active = nil

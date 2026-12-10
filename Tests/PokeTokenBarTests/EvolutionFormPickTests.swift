@@ -305,7 +305,7 @@ final class EvolutionFormPickBoxTests: StoredLineHarness {
         rockruff.usedAtStage = rockruff.phaseThreshold
         store(rockruff, in: &state)
         let store = try makeStore(state)
-        await store.checkExpShareEvolution()
+        await store.checkPartyEvolution()
         return store
     }
 
@@ -361,7 +361,7 @@ final class EvolutionFormPickBoxTests: StoredLineHarness {
             basculin.usedAtStage = basculin.phaseThreshold
             store(basculin, in: &state)
             let store = try makeStore(state)
-            await store.checkExpShareEvolution()
+            await store.checkPartyEvolution()
             let kept = store.state.dex.first { $0.id == "basculin" && !$0.isReleased }
             XCTAssertEqual(store.state.storedLines["basculin"] == nil, graduates, "\(form)")
             XCTAssertEqual(kept?.finalID, graduates ? 550 : nil, "\(form)")

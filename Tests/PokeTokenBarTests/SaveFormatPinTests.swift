@@ -44,7 +44,7 @@ final class SaveFormatPinTests: XCTestCase {
         let store = CompanionStore(provider: SavePinProvider(), clock: { Self.now }, fileURL: url,
                                    rng: SeededRNG(seed: 3), dittoDisguiseRollingEnabled: false, defaults: defaults)
         XCTAssertEqual(store.state.spentTokens, 30_000_000)
-        XCTAssertEqual(store.availableTokens, 900_000_000 + 5_000_000 - 30_000_000)
+        XCTAssertEqual(store.availableTokens, 900_000_000 + 5_000_000 + 60_000_000 - 30_000_000)
         XCTAssertEqual(store.state.dex.count, 3)
         store.save()
 
@@ -111,12 +111,11 @@ final class SaveFormatPinTests: XCTestCase {
                                                pendingForm: PokemonForm(rawValue: "c"), prayers: PrayerRecord(count: 1),
                                                scouted: true, shiny: true)]
         state.party = ["grad-1", "line-1", "egg-2", "grad-2"]
-        state.partyVersion = 1
+        state.partyVersion = 2
+        state.expShareRefund = 60_000_000
         state.parkedSpentTokens = 20_000_000
         state.graduateEvolution = ["grad-1": EvolutionProgress(spentBaseline: 20_000_000)]
         state.storedLines = ["stored-1": StoredLine(mon: storedMon, spentAtStore: 10_000_000)]
-        state.expShareHolders = ["grad-1"]
-        state.expShareTakenOff = ["stored-1"]
         state.stuckWatch = StuckWatch(id: "grad-1", since: now)
         state.keepWaiting = ["grad-1": 6]
         state.dex = [graduate, stored, unown]

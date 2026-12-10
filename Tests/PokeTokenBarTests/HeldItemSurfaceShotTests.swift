@@ -12,13 +12,13 @@ private struct SurfaceShotProvider: PokeProviding, SpeciesIndexProviding {
     }
 }
 
-/// Opt-in captures for the PR: an Arceus holding a Flame Plate on the Exp. Share picker and the tower team,
+/// Opt-in captures for the PR: an Arceus holding a Flame Plate on the bag's target picker and the tower team,
 /// rentals holding a plate and a memory, and a coworker whose lead holds a Flame Plate.
 ///
 ///     PTB_HELD_SURFACE_SCREENSHOT_DIR=/tmp/shots swift test --filter HeldItemSurfaceShotTests
 @MainActor
 final class HeldItemSurfaceShotTests: XCTestCase {
-    func testCaptureExpShareTowerAndCoworkerSprites() async throws {
+    func testCaptureBagTargetTowerAndCoworkerSprites() async throws {
         guard let output = ProcessInfo.processInfo.environment["PTB_HELD_SURFACE_SCREENSHOT_DIR"] else {
             throw XCTSkip("Set PTB_HELD_SURFACE_SCREENSHOT_DIR to write the PR screenshots")
         }
@@ -34,7 +34,6 @@ final class HeldItemSurfaceShotTests: XCTestCase {
         state.dex = [TowerFixtures.entry(493, id: "arceus"), TowerFixtures.entry(773, id: "silvally"),
                      TowerFixtures.entry(25, id: "pikachu")]
         state.heldItems = ["arceus": ItemKind.flamePlate.rawValue, "silvally": ItemKind.fireMemory.rawValue]
-        state.expShareHolders = ["arceus", "silvally"]
         state.tower.entry = ["arceus", "silvally", "pikachu"]
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
@@ -48,8 +47,6 @@ final class HeldItemSurfaceShotTests: XCTestCase {
             for animated in [false, true] { _ = await SpriteLoader.image(speciesID: id, animated: animated) }
         }
 
-        try await capture(ExpShareMovePicker(store: store, targetID: "pikachu", onDone: {}).padding(12),
-                          height: 140, to: directory.appendingPathComponent("expshare-picker.png"))
         try await capture(TrainingTargetPicker(store: store, nav: PopoverNavigation(), kind: .mint, initiallyOpen: true)
             .padding(12), height: 160, to: directory.appendingPathComponent("bag-target.png"))
 

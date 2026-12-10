@@ -212,12 +212,7 @@ enum SaveFormatFixture {
   },
   "eggTier" : "rare",
   "eggUsage" : 1200,
-  "expShareHolders" : [
-    "grad-1"
-  ],
-  "expShareTakenOff" : [
-    "stored-1"
-  ],
+  "expShareRefund" : 60000000,
   "graduateEvolution" : {
     "grad-1" : {
       "candies" : 0,
@@ -274,7 +269,7 @@ enum SaveFormatFixture {
     "egg-2",
     "grad-2"
   ],
-  "partyVersion" : 1,
+  "partyVersion" : 2,
   "pendingForm" : "b",
   "pendingHatchID" : 201,
   "raisedEntryID" : "grad-1",
@@ -613,12 +608,7 @@ enum SaveFormatFixture {
   "dexCompletionsSeeded" : true,
   "economyVersion" : 3,
   "eggUsage" : 1200,
-  "expShareHolders" : [
-    "grad-1"
-  ],
-  "expShareTakenOff" : [
-    "stored-1"
-  ],
+  "expShareRefund" : 60000000,
   "graduateEvolution" : {
     "grad-1" : {
       "candies" : 0,
@@ -675,7 +665,7 @@ enum SaveFormatFixture {
     "egg-2",
     "grad-2"
   ],
-  "partyVersion" : 1,
+  "partyVersion" : 2,
   "raisedEntryID" : "grad-1",
   "remoteOpResults" : [
     {

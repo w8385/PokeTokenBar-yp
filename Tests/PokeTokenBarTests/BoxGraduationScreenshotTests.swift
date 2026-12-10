@@ -4,13 +4,15 @@ import XCTest
 @testable import PokeTokenBar
 
 /// Opt-in PR captures from the synthetic `BoxDexFixture` save plus two Charmander lines in the Box: a Charizard
-/// holding an Exp. Share with full XP, and a Charmander still short of XP.
+/// in the party with full XP, and a Charmander still short of XP.
 ///
 ///     PTB_BOX_GRADUATION_SHOTS=/tmp/shots swift test --filter BoxGraduationScreenshotTests
 @MainActor
 final class BoxGraduationScreenshotTests: XCTestCase {
     static let zardID = "box-zard"
     static let manderID = "box-mander"
+    /// Ends above the battle lineup strip, which shows the battle team and not the party.
+    static let detailHeaderHeight: CGFloat = 238
     static let names: [Int: [String: String]] = [4: ["ko": "파이리", "en": "Charmander"],
                                                   5: ["ko": "리자드", "en": "Charmeleon"],
                                                   6: ["ko": "리자몽", "en": "Charizard"]]
@@ -57,7 +59,7 @@ final class BoxGraduationScreenshotTests: XCTestCase {
             let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: {
                 Self.addLine(&$0, id: Self.zardID, stage: 2, used: 2_000_000_000, seed: 61, at: 500)
                 Self.addLine(&$0, id: Self.manderID, stage: 0, used: 10, seed: 62, at: 600)
-                $0.expShareHolders = [Self.zardID]
+                $0.party.append(Self.zardID)
             }, defaults: defaults)
             defer { cleanup() }
             for id in species { await store.loadPokemonDetails(speciesID: id) }
@@ -72,13 +74,12 @@ final class BoxGraduationScreenshotTests: XCTestCase {
             let detail = { let nav = PopoverNavigation(); nav.openBoxDetail(id: Self.zardID); return nav }
 
             try await shot(popover(box()), "before-box-\(tag)", dir: dir, height: 520)
-            try await shot(popover(detail()), "before-box-detail-\(tag)", dir: dir, height: 520)
+            try await shot(popover(detail()), "before-box-detail-\(tag)", dir: dir, height: Self.detailHeaderHeight)
 
-            await store.checkExpShareEvolution()
+            await store.checkPartyEvolution()
             XCTAssertNil(store.state.storedLines[Self.zardID])
-            XCTAssertEqual(store.state.expShareHolders, [Self.manderID])
             try await shot(popover(box()), "after-box-\(tag)", dir: dir, height: 520)
-            try await shot(popover(detail()), "after-box-detail-\(tag)", dir: dir, height: 520)
+            try await shot(popover(detail()), "after-box-detail-\(tag)", dir: dir, height: Self.detailHeaderHeight)
 
             let event = try XCTUnwrap(store.latestEvent?.text)
             let l = L(language)

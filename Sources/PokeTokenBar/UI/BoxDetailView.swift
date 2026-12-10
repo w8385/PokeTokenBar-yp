@@ -49,9 +49,6 @@ struct BoxDetailView: View {
                        let profile = entry.profile {
                         activeMoves(profile).boxDetailMark(.activeMoves)
                     }
-                    if store.showsExpShareSlot(for: individual) {
-                        ExpShareSlot(store: store, individual: individual).boxDetailMark(.expShare)
-                    }
                     if let details = store.pokemonDetails(speciesID: individual.speciesID, form: entry.form,
                                                           gender: entry.profile?.gender),
                        let profile = entry.profile {

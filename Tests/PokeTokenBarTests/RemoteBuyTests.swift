@@ -62,7 +62,7 @@ final class RemoteBuyTests: XCTestCase {
         XCTAssertEqual(held.heldItem, "leftovers")
         XCTAssertEqual(held.categoryName, "지닌 도구")
         XCTAssertNil(try XCTUnwrap(line(rig, candy)).equip)
-        XCTAssertEqual(try XCTUnwrap(line(rig, ItemKind.expShare.rawValue)).single, true)
+        XCTAssertEqual(try XCTUnwrap(line(rig, ItemKind.shinyCharm.rawValue)).single, true)
         XCTAssertEqual(try XCTUnwrap(line(rig, MegaStone.all[0].inventoryKey)).heldItem, MegaStone.all[0].slug)
     }
 

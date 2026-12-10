@@ -140,7 +140,6 @@ extension CompanionStore {
     private func moveOn(_ stuck: StuckRaised) {
         state.stuckWatch = nil
         let next: MoveOnNext
-        var raised: (id: String, name: String)?
         if stuck.isGraduate {
             let parkedName = parkedLineName ?? l.parkedEggName
             state.resumeParkedLine(now: clock())
@@ -148,31 +147,23 @@ extension CompanionStore {
             let name = pick.map { candidateName($0.id) }
             if let pick, let name, raise(entryID: pick.id) {
                 next = .raise(name)
-                raised = (pick.id, name)
             } else {
                 settleRaisedChange()
                 next = .resume(parkedName)
             }
         } else if let pick = raiseCandidate(excluding: stuck.id) {
             let name = candidateName(pick.id)
-            if state.storedLines[pick.id] != nil {
-                raise(entryID: pick.id)
-            } else {
-                storeActiveForNewEgg(tier: nil, pendingHatchID: nil, attachesBagCopy: false)
-                raise(entryID: pick.id)
-            }
+            if state.storedLines[pick.id] == nil { storeActiveForNewEgg(tier: nil, pendingHatchID: nil) }
+            raise(entryID: pick.id)
             next = .raise(name)
-            raised = (pick.id, name)
         } else {
-            storeActiveForNewEgg(tier: nil, pendingHatchID: nil, attachesBagCopy: false)
+            storeActiveForNewEgg(tier: nil, pendingHatchID: nil)
             next = .egg
         }
-        let given = passExpShare(offRaised: raised) + giveBagExpSharesToCandidates()
         save()
         AppLog.write("move on: \(stuck.speciesID) stuck, next \(next)")
         notifyCompanionEvent(l.moveOnTitle,
-                             ([l.moveOnBody(stuck.name, requirementsText(stuck.needs), next, toGraduates: stuck.isGraduate)]
-                              + given).joined(separator: "\n"))
+                             l.moveOnBody(stuck.name, requirementsText(stuck.needs), next, toGraduates: stuck.isGraduate))
     }
 
     // MARK: Skipping a blocked evolution
@@ -258,11 +249,10 @@ extension CompanionStore {
     @discardableResult
     func evolveRaisedGraduateIfReady() -> Bool {
         guard let id = raisedGraduate?.id, let line = raisedGraduateLine else { return false }
-        return evolveGraduateIfReady(id: id, in: line, celebrate: true)
+        return evolveGraduateIfReady(id: id, in: line, raised: true)
     }
 
-    /// A Box holder evolving only notifies; the celebration on the home screen belongs to the raised Pokémon.
-    func evolveGraduateIfReady(id: String, in line: EvoLine, celebrate: Bool) -> Bool {
+    func evolveGraduateIfReady(id: String, in line: EvoLine, raised: Bool) -> Bool {
         var evolved = false
         for _ in 0..<5 {
             guard let index = state.dex.firstIndex(where: { $0.id == id && !$0.isReleased }),
@@ -273,15 +263,17 @@ extension CompanionStore {
                 state.graduateEvolution[entry.id] = nil
                 break
             }
-            if holdsEverstone(entry.id) { break }
+            if holdsEverstone(entry.id) || isTradeLocked(entry.id) { break }
             let context = graduateContext(entry)
             let step = options.lazy.compactMap { option in
-                EvolutionRules.openPath(into: option.speciesID, in: context).map { (speciesID: option.speciesID, path: $0) }
+                (raised ? EvolutionRules.openPath(into: option.speciesID, in: context)
+                        : EvolutionRules.pathOpenByItself(into: option.speciesID, in: context))
+                    .map { (speciesID: option.speciesID, path: $0) }
             }.first
             guard let step else { break }
             spendEvolutionRequirements(of: step.path, into: step.speciesID, instanceID: entry.id, form: entry.form)
             evolveGraduate(at: index, to: step.speciesID, through: step.path, in: line, context: context,
-                           celebrate: celebrate)
+                           celebrate: raised)
             evolved = true
         }
         return evolved

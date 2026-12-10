@@ -24,7 +24,7 @@ extension ItemKind {
     private static let shopFamilyIndex: [ItemKind: Int] = Dictionary(
         uniqueKeysWithValues: shopFamilies.enumerated().flatMap { index, family in family.map { ($0, index) } })
 
-    private static let training: [ItemKind] = [.rareCandy, .expShare, .mint, .mirrorHerb] + abilityItems + bottleCaps
+    private static let training: [ItemKind] = [.rareCandy, .mint, .mirrorHerb] + abilityItems + bottleCaps
         + [.shinyCharm] + formTools
 
     /// Stones in the games' order, the other used-up items and the held ones by the Pokédex number they evolve.

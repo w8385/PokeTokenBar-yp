@@ -131,11 +131,11 @@ final class TradeOnlyGrowthTests: XCTestCase {
         }
     }
 
-    func testAPorygon2HoldingAnExpShareInTheBoxGraduatesAsPorygon2() async throws {
+    func testAPorygon2WaitingInTheBoxGraduatesAsPorygon2() async throws {
         try await assertStoredLineGraduates(base: 137, at: [137, 233], planned: [137, 233, 474])
     }
 
-    func testAnOnixPlannedThroughSteelixHoldingAnExpShareInTheBoxGraduatesAsOnix() async throws {
+    func testAnOnixPlannedThroughSteelixWaitingInTheBoxGraduatesAsOnix() async throws {
         try await assertStoredLineGraduates(base: 95, at: [95], planned: [95, 208])
     }
 
@@ -152,9 +152,9 @@ final class TradeOnlyGrowthTests: XCTestCase {
             state.dex = [DexEntry(id: id, baseID: base, finalID: reached.last!, chainOrder: reached, rarity: .common,
                                   caughtAt: Date(timeIntervalSince1970: 50), profile: profile,
                                   releasedAt: Date(timeIntervalSince1970: 50))]
-            state.expShareHolders = [id]
+            state.party = [id]
         }
-        await store.checkExpShareEvolution()
+        await store.checkPartyEvolution()
         XCTAssertNil(store.state.storedLines[id])
         let record = try XCTUnwrap(store.state.dex.first { $0.id == id && !$0.isReleased })
         XCTAssertEqual(record.finalID, reached.last)

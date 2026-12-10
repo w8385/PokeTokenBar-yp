@@ -11,14 +11,14 @@ extension L {
     }
 
     func moveOnSettingHint(_ minutes: Int) -> String {
-        t("키우는 포켓몬이 내 행동을 기다린 채 \(minutes)분 동안 앱을 열지 않으면 박스로 보내고 경험치가 모자란 포켓몬이나 새 알을 키워요. 더 쓸 데가 없는 학습장치는 바로 옮겨요.",
-          "If your raised Pokémon waits on you and the app stays closed for \(minutes) min, it goes to the Box and one still short of XP, or a new egg, takes its place. An Exp. Share that can't be used moves right away.",
-          "育てているポケモンが操作を待ったまま\(minutes)分アプリを開かないと、ボックスへ送り、経験値が足りないポケモンか新しいタマゴを育てます。使い道のないがくしゅうそうちはすぐ移します。",
-          "Si tu Pokémon espera algo de ti y no abres la app en \(minutes) min, va a la Caja y se cría otro al que le falte EXP, o un huevo nuevo. Un Repartir Exp sin uso se mueve al instante.",
-          "Si ton Pokémon attend une action de ta part et que l'app reste fermée \(minutes) min, il va dans la Boîte et un autre à qui il manque de l'EXP, ou un nouvel œuf, prend sa place. Un Multi Exp inutile est déplacé tout de suite.",
-          "Se o seu Pokémon espera algo de você e o app fica fechado por \(minutes) min, ele vai para a Caixa e outro que ainda precisa de EXP, ou um ovo novo, toma o lugar. Um Compart. Exp. sem uso muda na hora.",
-          "Wartet dein Pokémon auf dich und bleibt die App \(minutes) Min. zu, kommt es in die Box und eins, dem noch EP fehlen, oder ein neues Ei rückt nach. Ein EP-Teiler ohne Nutzen wandert sofort weiter.",
-          "Если покемон ждёт вашего действия, а приложение закрыто \(minutes) мин, он уходит в Коробку, а растить начинают того, кому не хватает опыта, или новое яйцо. Бесполезный Общий опыт переходит сразу.")
+        t("키우는 포켓몬이 내 행동을 기다린 채 \(minutes)분 동안 앱을 열지 않으면 박스로 보내고 경험치가 모자란 포켓몬이나 새 알을 키워요.",
+          "If your raised Pokémon waits on you and the app stays closed for \(minutes) min, it goes to the Box and one still short of XP, or a new egg, takes its place.",
+          "育てているポケモンが操作を待ったまま\(minutes)分アプリを開かないと、ボックスへ送り、経験値が足りないポケモンか新しいタマゴを育てます。",
+          "Si tu Pokémon espera algo de ti y no abres la app en \(minutes) min, va a la Caja y se cría otro al que le falte EXP, o un huevo nuevo.",
+          "Si ton Pokémon attend une action de ta part et que l'app reste fermée \(minutes) min, il va dans la Boîte et un autre à qui il manque de l'EXP, ou un nouvel œuf, prend sa place.",
+          "Se o seu Pokémon espera algo de você e o app fica fechado por \(minutes) min, ele vai para a Caixa e outro que ainda precisa de EXP, ou um ovo novo, toma o lugar.",
+          "Wartet dein Pokémon auf dich und bleibt die App \(minutes) Min. zu, kommt es in die Box und eins, dem noch EP fehlen, oder ein neues Ei rückt nach.",
+          "Если покемон ждёт вашего действия, а приложение закрыто \(minutes) мин, он уходит в Коробку, а растить начинают того, кому не хватает опыта, или новое яйцо.")
     }
 
     var moveOnTitle: String {
@@ -80,26 +80,9 @@ extension L {
         return "\(moved) \(after)"
     }
 
-    var expShareMovedTitle: String {
-        t("🎒 학습장치를 옮겼어요", "🎒 Exp. Share moved", "🎒 がくしゅうそうちを移しました", "🎒 Repartir Exp movido",
-          "🎒 Multi Exp déplacé", "🎒 Compart. Exp. movido", "🎒 EP-Teiler verschoben", "🎒 Общий опыт перемещён")
-    }
-
-    func expShareMovedLine(_ from: String, to: String) -> String { "\(from) → \(to)" }
-
     func boxGraduatedLine(_ name: String) -> String {
         t("\(KoreanParticle.subject.attach(to: name)) 박스에서 졸업했어요.", "\(name) graduated in the Box.",
           "\(name)がボックスで卒業しました。", "\(name) se graduó en la Caja.", "\(name) a obtenu son diplôme dans la Boîte.",
           "\(name) se formou na Caixa.", "\(name) hat in der Box seinen Abschluss gemacht.", "\(name) выпустился в Коробке.")
-    }
-
-    func expShareFromBagLine(to: String) -> String {
-        t("가방 → \(to)", "Bag → \(to)", "バッグ → \(to)", "Mochila → \(to)", "Sac → \(to)", "Mochila → \(to)",
-          "Beutel → \(to)", "Сумка → \(to)")
-    }
-
-    func expShareBaggedLine(_ from: String) -> String {
-        t("\(from) → 가방", "\(from) → Bag", "\(from) → バッグ", "\(from) → Mochila", "\(from) → Sac", "\(from) → Mochila",
-          "\(from) → Beutel", "\(from) → Сумка")
     }
 }

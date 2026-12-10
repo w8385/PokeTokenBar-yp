@@ -149,6 +149,7 @@ enum SaveTransfer {
         s.eggUsage = clampToken(s.eggUsage)
         s.clickGrowth = clampToken(s.clickGrowth)
         s.timeCredit = clampToken(s.timeCredit)
+        s.expShareRefund = min(max(0, s.expShareRefund), ExpShareRefund.maxTokens)
         s.claimedTodayTokensByProvider = s.claimedTodayTokensByProvider?.reduce(into: [:]) { result, entry in
             result[entry.key] = clampToken(entry.value)
         }
@@ -208,7 +209,6 @@ enum SaveTransfer {
         s.reconcileRaised()
         s.reconcileParty()
         s.returnOrphanedHeldItems()
-        s.returnOrphanedExpShares()
         return s
     }
 

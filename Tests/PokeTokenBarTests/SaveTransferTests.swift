@@ -574,13 +574,13 @@ final class SaveTransferTests: XCTestCase {
         // gymBadges = 진행 — 배지와 첫 클리어 보상(기술머신)이 inventory 와 함께 가야 옮긴 기기에서 같은 보상을 다시 받지 않는다.
         // graduateEvolution = 진행 — 진화를 건너뛰고 졸업한 개체의 진화 진행이라 그 개체(dex)와 함께 간다.
         // storedLines = 진행 — 박스에 보관한 키우던 포켓몬이라 그 기록(dex)과 함께 간다.
-        // expShareHolders = 진행 — 달아 둔 학습장치는 inventory 밖에 있으니 같이 가야 사라지지 않는다.
-        // stuckWatch·keepWaiting·expShareTakenOff = 진행 — 개체에 대한 플레이어의 선택이라 개체와 함께 간다.
+        // expShareRefund = 진행 — 지갑에 더해진 환불액이라 지갑(usedSinceInstall·spentTokens)과 함께 간다.
+        // stuckWatch·keepWaiting = 진행 — 개체에 대한 플레이어의 선택이라 개체와 함께 간다.
         // tower = 진행 — BP 는 통화라 inventory 처럼 옮겨 가고, 기록은 봇이 다시 알려 준다.
         // coworkerTrophies = 진행 — 동료 고스트를 처음 이겨 받은 트로피라 배지처럼 따라간다.
         let progress: Set<String> = ["economyVersion", "usedSinceInstall", "spentTokens", "eggUsage", "eggTier", "appliedTradeIDs", "gymBadges", "tower",
                                      "coworkerTrophies",
-                                     "graduateEvolution", "storedLines", "expShareHolders", "expShareTakenOff", "stuckWatch", "keepWaiting",
+                                     "graduateEvolution", "storedLines", "expShareRefund", "stuckWatch", "keepWaiting",
                                      "pendingHatchID", "pendingForm", "eggPrayers", "active",
                                      "representativeSpeciesID", "representativeForm", "dex",
                                      "collectedFinals", "inventory", "heldItems",

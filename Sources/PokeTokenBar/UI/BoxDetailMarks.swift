@@ -3,7 +3,7 @@ import SwiftUI
 /// The sections and action buttons of a Box page. Each one reports its frame and whether it is enabled, so tests
 /// read the page's order and controls from SwiftUI's layout.
 enum BoxDetailMark: String, Hashable, CaseIterable, Sendable {
-    case header, quickActions, heldItem, moveTraining, activeMoves, expShare, individual, evolution, exchange
+    case header, quickActions, heldItem, moveTraining, activeMoves, individual, evolution, exchange
     case battleSlots, raise, resumeLine, resumeStored, representative, friendAdd, friendRemove, dexLink, mint
     case trade, miracle, linkingCord
 }

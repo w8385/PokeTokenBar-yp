@@ -44,13 +44,10 @@ final class BoxDetailFixture {
     let battle: BattleEntryStore
     private let cleanups: [() -> Void]
 
-    /// `steelix` adds a graduate that evolved by trade, so its page carries an evolution card; `expShare` puts an
-    /// Exp. Share in the bag.
-    init(language: AppLanguage = .en, raisingGraduate: String? = nil, steelix: Bool = false,
-         expShare: Bool = false) throws {
+    /// `steelix` adds a graduate that evolved by trade, so its page carries an evolution card.
+    init(language: AppLanguage = .en, raisingGraduate: String? = nil, steelix: Bool = false) throws {
         let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: { state in
             state.inventory[ItemKind.linkingCord.rawValue] = 1
-            if expShare { state.inventory[ItemKind.expShare.rawValue] = 1 }
             if let raisingGraduate { state.raisedEntryID = raisingGraduate }
             if steelix {
                 var profile = PokemonProfile.generate(seed: 208, instanceID: Self.steelixID)
@@ -131,7 +128,7 @@ final class BoxDetailFixture {
 @MainActor
 final class BoxDetailLayoutTests: XCTestCase {
     private static let order: [BoxDetailMark] = [.header, .quickActions, .heldItem, .moveTraining, .activeMoves,
-                                                 .expShare, .individual, .evolution, .exchange]
+                                                 .individual, .evolution, .exchange]
 
     func testTheQuickActionsAreOneRowInKoreanAndStayInsideTheColumn() async throws {
         for language in [AppLanguage.ko, .ja, .en, .de] {
@@ -153,7 +150,7 @@ final class BoxDetailLayoutTests: XCTestCase {
     }
 
     func testTheSectionsRunFromQuickActionsToTheExchangeRow() async throws {
-        let fixture = try BoxDetailFixture(steelix: true, expShare: true)
+        let fixture = try BoxDetailFixture(steelix: true)
         defer { fixture.finish() }
         let id = BoxDetailFixture.steelixID
         let recorder = try await fixture.marks(try fixture.page(id), of: id) { recorder in
@@ -171,7 +168,7 @@ final class BoxDetailLayoutTests: XCTestCase {
 @MainActor
 final class BoxDetailControlsTests: XCTestCase {
     private static let sections: Set<BoxDetailMark> = [.header, .quickActions, .heldItem, .moveTraining,
-                                                       .activeMoves, .expShare, .individual, .evolution, .exchange]
+                                                       .activeMoves, .individual, .evolution, .exchange]
 
     private func controls(_ id: String, in fixture: BoxDetailFixture, bot: Bool = true) async throws -> [BoxDetailMark: Bool] {
         try await fixture.marks(try fixture.page(id, bot: bot), of: id).enabledByMark

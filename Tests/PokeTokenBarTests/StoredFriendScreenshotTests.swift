@@ -57,7 +57,6 @@ final class StoredFriendScreenshotTests: XCTestCase {
             let tag = language.rawValue
             let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: {
                 Self.addBulbasaur(&$0)
-                $0.expShareHolders = [BoxDexFixture.pikachuID, BoxDexFixture.onixID]
             }, defaults: defaults)
             defer { cleanup() }
             for id in species { await store.loadPokemonDetails(speciesID: id) }
@@ -77,8 +76,6 @@ final class StoredFriendScreenshotTests: XCTestCase {
             let detail = PopoverNavigation()
             detail.openBoxDetail(id: Self.bulbasaurID)
             try await shot(popover(detail), "box-detail-move-here-\(tag)", dir: dir, height: 520)
-            try await shot(ExpShareMovePicker(store: store, targetID: Self.bulbasaurID) {}.environment(store),
-                           "exp-share-move-picker-\(tag)", dir: dir, width: 260, height: 140)
 
             XCTAssertTrue(store.addToParty(entryID: Self.bulbasaurID))
             try await shot(CompanionHeader(store: store, spriteStore: sprites).padding(12)
