@@ -489,7 +489,7 @@ enum HeldItem {
 
 /// 상점·가방의 분류 탭. 빈 분류는 화면에서 숨긴다 — 아이템을 추가하는 쪽이 `ItemKind.category` 한 줄만 채운다.
 enum ItemCategory: String, CaseIterable, Sendable {
-    case growth, egg, scout, evolution, heldItem, megaStone, machine
+    case growth, egg, scout, ball, evolution, heldItem, megaStone, machine
 }
 
 extension ItemKind {
@@ -663,12 +663,14 @@ enum ShopEntry: Hashable, Sendable {
     case item(ItemKind)
     case egg(Rarity?)
     case megaStone(MegaStone)
+    case ball(BallSkin)
 
     var category: ItemCategory {
         switch self {
         case .item(let kind): return kind.category
         case .egg: return .egg
         case .megaStone: return .megaStone
+        case .ball: return .ball
         }
     }
 
@@ -677,6 +679,7 @@ enum ShopEntry: Hashable, Sendable {
         case .item(let kind): return kind.shopPrice ?? 0
         case .egg(let tier): return FreshEgg.price(guaranteeing: tier)
         case .megaStone: return MegaStone.price
+        case .ball(let ball): return ball.price
         }
     }
 }
@@ -1363,6 +1366,8 @@ struct CompanionState: Codable, Sendable {
     var shinyEgg = false
     // 지닌 도구: 개체 instanceID → 인벤토리 키. 단 도구는 인벤토리에서 빠져 있다(뗄 때 돌아온다).
     var heldItems: [String: String] = [:]
+    /// Party id (instance ID or egg id) → `BallSkin.rawValue`. The ball stays in the bag while worn.
+    var ballSkins: [String: String] = [:]
     // 사탕 지급 엣지 상태(창 key → 지급한 tier). ★영속 — notifiedTier(인메모리)와 달리 재시작 무한지급 방지.
     var candyGrantTier: [String: Int] = [:]
     // 창 key → 마지막으로 본 epoch(`resets_at`). util 이 계속 100%여도 epoch 교체로 재무장(#326).
@@ -1471,6 +1476,7 @@ struct CompanionState: Codable, Sendable {
         scoutedEgg         = c.lenient(Bool.self, forKey: .scoutedEgg, default: false)
         shinyEgg           = c.lenient(Bool.self, forKey: .shinyEgg, default: false)
         heldItems          = c.lenient([String: String].self, forKey: .heldItems, default: [:])
+        ballSkins          = c.lenient([String: String].self, forKey: .ballSkins, default: [:])
         candyGrantTier     = c.lenient([String: Int].self, forKey: .candyGrantTier, default: [:])
         candyWindowEpoch   = c.lenient([String: String].self, forKey: .candyWindowEpoch, default: [:])
         candyFeatureSeeded = c.lenient(Bool.self, forKey: .candyFeatureSeeded, default: false)
@@ -1563,6 +1569,24 @@ struct CompanionState: Codable, Sendable {
         if id == activeID { active?.form = rapid }
         storedLines[id]?.mon.form = rapid
         for index in dex.indices where dex[index].id == id && dex[index].finalID == urshifu { dex[index].form = rapid }
+    }
+
+    /// Everything that can wear a ball: owned Pokémon and every egg, which hands its id to the Pokémon it hatches.
+    var ballSkinHolderIDs: Set<String> {
+        ownedInstanceIDs.union(storedEggs.keys).union([eggID].compactMap { $0 })
+    }
+
+    func ballSkin(of id: String) -> BallSkin? { ballSkins[id].flatMap(BallSkin.init(rawValue:)) }
+
+    func ownsBall(_ ball: BallSkin) -> Bool { inventory[ball.inventoryKey, default: 0] > 0 }
+
+    /// A skin leaves with its Pokémon or egg, and with its ball when the purchase is undone.
+    mutating func dropOrphanedBallSkins() {
+        guard !ballSkins.isEmpty else { return }
+        let holders = ballSkinHolderIDs
+        ballSkins = ballSkins.filter { id, _ in
+            holders.contains(id) && ballSkin(of: id).map(ownsBall) == true
+        }
     }
 
     /// A Keep waiting mark leaves with its Pokémon.

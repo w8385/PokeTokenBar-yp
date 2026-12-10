@@ -377,6 +377,7 @@ final class CompanionStore {
         state.reconcileRaised()
         state.reconcileParty()
         state.returnOrphanedHeldItems()
+        state.dropOrphanedBallSkins()
         state.dropOrphanedKeepWaiting()
         state.dropOrphanedGraduateEvolution()
         refreshRepresentativeSubject()

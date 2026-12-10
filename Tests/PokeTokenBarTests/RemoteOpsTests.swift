@@ -349,7 +349,7 @@ final class RemoteOpsTests: XCTestCase {
             switch entry {
             case .item(let kind): return kind.rawValue
             case .megaStone(let stone): return stone.inventoryKey
-            case .egg: return nil
+            case .egg, .ball: return nil
             }
         })
         onScreen.formUnion(store.machineShopMoves().map { MachineMove.inventoryKey($0.id) })

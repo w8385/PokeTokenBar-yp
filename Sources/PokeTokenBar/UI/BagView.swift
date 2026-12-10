@@ -22,8 +22,7 @@ struct BagView: View {
                             onPicked: { scoutPool = nil; nav.tab = .home },
                             onBack: { scoutPool = nil })
                 .frame(height: 520)
-        } else if store.ownedItems.isEmpty && store.ownedScoutTickets.isEmpty && store.ownedMegaStones().isEmpty
-                    && store.ownedPrizeEggs.isEmpty {
+        } else if store.bagIsEmpty {
             emptyState
         } else {
             // 고정 높이 — 컬렉션과 동일(팝오버 재오픈 시 fitting size 축소 방지).
@@ -52,6 +51,9 @@ struct BagView: View {
                     }
                     ForEach(store.ownedMegaStones(in: category), id: \.stone) { item in
                         MegaStoneCard(l: store.l, stone: item.stone, count: item.count)
+                    }
+                    ForEach(store.ownedBalls(in: category), id: \.self) { ball in
+                        BallBagCard(store: store, ball: ball)
                     }
                 }
                 .reservesScrollerLane()

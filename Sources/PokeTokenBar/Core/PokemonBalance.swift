@@ -53,6 +53,10 @@ enum PokemonBalance {
         static let bottleCap = 5_000_000
         static let goldBottleCap = 30_000_000
         static let mirrorHerb = 5_000_000
+        static let ballBasic = 5_000_000
+        static let ballSpecial = 15_000_000
+        static let ballRare = 60_000_000
+        static let ballMaster = 120_000_000
         static let machineWeak = 4_000_000
         static let machineMid = 8_000_000
         static let machineStrong = 12_000_000

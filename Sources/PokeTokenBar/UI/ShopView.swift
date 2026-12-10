@@ -100,6 +100,10 @@ struct ShopView: View {
             ItemSectionHeader(title: l.categoryName(.megaStone))
             entryCards(results.megaStones[...])
         }
+        if !results.balls.isEmpty {
+            ItemSectionHeader(title: l.categoryName(.ball))
+            entryCards(results.balls[...])
+        }
         if !results.machines.isEmpty {
             ItemSectionHeader(title: l.categoryName(.machine))
             ForEach(results.machines) { MachineShopCard(store: store, move: $0) }
@@ -115,6 +119,8 @@ struct ShopView: View {
                 EggCard(store: store, nav: nav, tier: tier)
             case .megaStone(let stone):
                 MegaStoneShopCard(store: store, stone: stone)
+            case .ball(let ball):
+                BallShopCard(store: store, ball: ball)
             }
         }
     }

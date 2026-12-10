@@ -578,12 +578,13 @@ final class SaveTransferTests: XCTestCase {
         // stuckWatch·keepWaiting = 진행 — 개체에 대한 플레이어의 선택이라 개체와 함께 간다.
         // tower = 진행 — BP 는 통화라 inventory 처럼 옮겨 가고, 기록은 봇이 다시 알려 준다.
         // coworkerTrophies = 진행 — 동료 고스트를 처음 이겨 받은 트로피라 배지처럼 따라간다.
+        // ballSkins = 진행 — 개체·알에 씌운 볼이라 그 개체(dex)·볼(inventory)과 함께 간다.
         let progress: Set<String> = ["economyVersion", "usedSinceInstall", "spentTokens", "eggUsage", "eggTier", "appliedTradeIDs", "gymBadges", "tower",
                                      "coworkerTrophies",
                                      "graduateEvolution", "storedLines", "expShareRefund", "stuckWatch", "keepWaiting",
                                      "pendingHatchID", "pendingForm", "eggPrayers", "active",
                                      "representativeSpeciesID", "representativeForm", "dex",
-                                     "collectedFinals", "inventory", "heldItems",
+                                     "collectedFinals", "inventory", "heldItems", "ballSkins",
                                      "notifiedDexCompletions", "dexCompletionsSeeded", "clickGrowth",
                                      "party", "partyVersion", "eggID", "storedEggs", "rewardedDexRegions", "scoutDraws", "scoutedEgg",
                                      "shinyEgg", "leftoverEvolutionItemsReturned", "urshifuStylesRepaired",
