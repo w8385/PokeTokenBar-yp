@@ -234,6 +234,8 @@ final class ReadmeScreenshotTests: XCTestCase {
             try await shot(try await storedFriends(store: store, language: language, usage: usage, defaults: defaults,
                                                    sprites: scratch),
                            "screenshot-stored-friends\(suffix)", in: dir, height: nil)
+            try await shot(try await partyHome(language: language, usage: usage, defaults: defaults, sprites: scratch),
+                           "screenshot-party\(suffix)", in: dir, height: nil)
             try await shot(popover { $0.tab = .shop }, "screenshot-shop\(suffix)", in: dir, height: 640)
             try await shot(popover { $0.tab = .bag }, "screenshot-bag\(suffix)", in: dir, height: 420)
             try await shot(heldItems(store: store), "screenshot-held-items\(suffix)", in: dir, height: nil)
@@ -482,6 +484,28 @@ final class ReadmeScreenshotTests: XCTestCase {
                 .environment(walking).environment(usage)
         }
         .padding(PopoverMetrics.padding)
+    }
+
+    /// Home's header with a full party of Box Pokémon beside the raised one.
+    private func partyHome(language: AppLanguage, usage: UsageStore, defaults: UserDefaults, sprites: URL) async throws -> some View {
+        let (party, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: Self.sample, defaults: defaults,
+                                                           clock: { Self.pinnedNow })
+        addTeardownBlock { @MainActor in cleanup() }
+        for id in [BoxDexFixture.pikachuID, BoxDexFixture.onixID, BoxDexFixture.eeveeID,
+                   StoredFriendScreenshotTests.bulbasaurID] {
+            XCTAssertTrue(party.addToParty(entryID: id))
+        }
+        for id in Self.species { await party.loadPokemonDetails(speciesID: id) }
+        party.update(todayTokensByProvider: ["claude_code": 0], todayDate: "d1", monthTotal: 0, burnTier: .idle,
+                     limitWarning: false, hasUsageData: true)
+        try await waitUntil("the party store's line to load") { party.currentLine != nil }
+        let spriteStore = SpriteStore(directory: sprites.appendingPathComponent("sprites"))
+        await Self.preloadHeaderSprites(of: party, into: spriteStore)
+        return CompanionHeader(store: party, spriteStore: spriteStore)
+            .padding(12)
+            .ptbCard()
+            .padding(PopoverMetrics.padding)
+            .environment(party).environment(usage)
     }
 
     /// The gym list and the badge case, each on the card the Battle tab draws it on.
