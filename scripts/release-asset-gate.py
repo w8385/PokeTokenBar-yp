@@ -37,6 +37,7 @@ SCREENS = (
     ("MachineShopSection.swift", ("screenshot-shop",)),
     ("ItemCategoryChips.swift", ("screenshot-shop", "screenshot-bag")),
     ("BagView.swift", ("screenshot-bag", "screenshot-held-items")),
+    ("BallSkinViews.swift", ("screenshot-ball-shop", "screenshot-ball-skins")),
     ("HeldItemSections.swift", ("screenshot-held-items",)),
     ("BoxView.swift", ("screenshot-collection-box", "screenshot-party-growth")),
     ("BoxFilterPanel.swift", ("screenshot-collection-box", "screenshot-box-chips")),
