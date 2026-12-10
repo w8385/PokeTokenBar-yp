@@ -128,6 +128,7 @@ struct BoxDetailView: View {
                     }
                 case .graduated: EmptyView()
                 }
+                BallSkinRow(store: store, id: individual.id)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

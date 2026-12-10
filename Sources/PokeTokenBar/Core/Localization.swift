@@ -2401,6 +2401,7 @@ struct L {
         case .growth:   return t("육성", "Growth", "育成", "Crianza", "Élevage", "Criação", "Aufzucht", "Рост")
         case .egg:      return t("알", "Eggs", "タマゴ", "Huevos", "Œufs", "Ovos", "Eier", "Яйца")
         case .scout:    return t("스카우트", "Scouting", "スカウト", "Exploración", "Recrutement", "Recrutamento", "Anwerbung", "Разведка")
+        case .ball:     return ballCategory
         case .evolution: return t("진화", "Evolution", "進化", "Evolución", "Évolution", "Evolução", "Entwicklung", "Эволюция")
         case .heldItem: return t("지닌 도구", "Held items", "もちもの", "Objetos", "Objets tenus", "Itens seguráveis", "Items", "Предметы")
         case .megaStone: return t("메가스톤", "Mega Stones", "メガストーン", "Megapiedras", "Méga-Gemmes", "Mega Pedras", "Mega-Steine", "Мега-камни")

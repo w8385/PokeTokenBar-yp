@@ -7,11 +7,12 @@ struct ShopSearchResults: Equatable {
     var evolutionItems: [ItemKind] = []
     var scoutPools: [ScoutPool] = []
     var megaStones: [ShopEntry] = []
+    var balls: [ShopEntry] = []
     var machines: [MachineEntry] = []
 
     var isEmpty: Bool {
         entriesBeforeHeld.isEmpty && battleSections.isEmpty && entriesAfterHeld.isEmpty && evolutionItems.isEmpty
-            && scoutPools.isEmpty && megaStones.isEmpty && machines.isEmpty
+            && scoutPools.isEmpty && megaStones.isEmpty && balls.isEmpty && machines.isEmpty
     }
 }
 
@@ -97,6 +98,8 @@ extension CompanionStore {
                 return ShopSearch.matches(needle, names: { $0.eggName(tier) }, effects: [l.eggDescription(tier)])
             case .megaStone(let stone):
                 return ShopSearch.matches(needle, names: { $0.megaStoneName(stone) }, effects: [l.megaStoneDescription(stone)])
+            case .ball(let ball):
+                return ShopSearch.matches(needle, names: { $0.ballName(ball) }, effects: [])
             }
         }
 
@@ -118,6 +121,7 @@ extension CompanionStore {
             if case .item(let kind) = entry, kind.battleGroup != nil { return false }
             return hit(entry)
         }
+        results.balls = ballShopEntries.filter(hit)
         results.machines = machineShopMoves(query: query)
         return results
     }

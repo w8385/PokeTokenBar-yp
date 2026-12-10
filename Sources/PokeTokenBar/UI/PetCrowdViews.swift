@@ -157,7 +157,7 @@ struct PartyBallRow: View {
             if !member.isEgg { cryPlayer.play(speciesID: member.speciesID, form: member.form) }
             if index == 0 { crowd.clicked(slot: 0) } else { openMember = member.id }
         } label: {
-            PartyBall(isMain: index == 0) {
+            PartyBall(isMain: index == 0, skin: store.ballSkin(of: member.id)) {
                 FriendSprite(friend: member, size: Self.ballSize - 4, animated: false, spriteStore: spriteStore)
             }
             .frame(width: Self.ballSize, height: Self.ballSize)
@@ -166,6 +166,9 @@ struct PartyBallRow: View {
         .buttonStyle(.plain)
         .help(index == 0 ? l.partyMain : l.friendLabel)
         .accessibilityLabel(index == 0 ? l.partyMain : l.friendLabel)
+        .contextMenu {
+            if !store.ownedBalls.isEmpty { BallSkinChoices(store: store, id: member.id) }
+        }
         .popover(isPresented: Binding(get: { openMember == member.id }, set: { if !$0 { openMember = nil } }),
                  arrowEdge: .bottom) {
             PartyMemberActions(store: store, id: member.id, index: index, count: count) { openMember = nil }
@@ -190,9 +193,11 @@ struct PartyBallRow: View {
 }
 
 /// A party ball in outline, the main's in the accent color, with its member standing in front.
+/// A worn ball skin sits in the corner.
 @MainActor
 struct PartyBall<Content: View>: View {
     let isMain: Bool
+    var skin: BallSkin?
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -203,6 +208,33 @@ struct PartyBall<Content: View>: View {
             Circle().strokeBorder(isMain ? Color.accentColor : Color.secondary.opacity(0.35), lineWidth: isMain ? 1.5 : 1)
             content
         }
+        .overlay {
+            if let skin {
+                GeometryReader { geo in
+                    PartySkinBadge(skin: skin, slot: min(geo.size.width, geo.size.height))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+struct PartySkinBadge: View {
+    static let slotFraction: CGFloat = 0.4
+    /// PokéAPI ball sprites are 30×30 with the ball in the middle 18×18.
+    static let ballFillOfSprite: CGFloat = 18.0 / 30.0
+
+    let skin: BallSkin
+    let slot: CGFloat
+
+    static func side(forSlot slot: CGFloat) -> CGFloat { slot * slotFraction }
+
+    var body: some View {
+        let side = Self.side(forSlot: slot)
+        ItemIconView(ball: skin, size: side / Self.ballFillOfSprite)
+            .frame(width: side, height: side)
+            .clipped()
     }
 }
 
@@ -258,6 +290,14 @@ struct PartyMemberActions: View {
             }
             action(l.friendRemove, systemImage: "tray.and.arrow.down", enabled: store.canSendToBox(id)) {
                 store.sendToBox(id)
+            }
+            if !store.ownedBalls.isEmpty {
+                Menu {
+                    BallSkinChoices(store: store, id: id)
+                } label: {
+                    Label(l.ballLabel, systemImage: "circle.bottomhalf.filled")
+                }
+                .menuStyle(.borderlessButton).fixedSize()
             }
         }
         .padding(Spacing.md)

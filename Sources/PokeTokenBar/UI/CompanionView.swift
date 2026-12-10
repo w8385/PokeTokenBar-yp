@@ -31,6 +31,10 @@ struct ItemIconView: View {
         self.init(spriteName: stone.slug, fallbackEmoji: "💎", size: size)
     }
 
+    init(ball: BallSkin, size: CGFloat = 30) {
+        self.init(spriteName: ball.slug, fallbackEmoji: "⚪️", size: size)
+    }
+
     private init(spriteName: String?, fallbackEmoji: String, size: CGFloat) {
         self.spriteName = spriteName
         self.fallbackEmoji = fallbackEmoji

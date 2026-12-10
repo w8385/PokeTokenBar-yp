@@ -122,11 +122,12 @@ final class SaveFormatPinTests: XCTestCase {
         state.collectedFinals = ["4-6"]
         state.coworkerTrophies = ["coworker-a"]
         state.language = .ko
-        state.inventory = ["rareCandy": 3, "mint": 1]
+        state.inventory = ["rareCandy": 3, "mint": 1, "ball.master": 1, "ball.poke": 1]
         state.scoutDraws = ["kanto": [1, 4, 7]]
         state.scoutedEgg = true
         state.shinyEgg = true
         state.heldItems = ["grad-1": "leftovers"]
+        state.ballSkins = ["grad-1": "master", "egg-2": "poke"]
         state.candyGrantTier = ["five_hour": 2]
         state.candyWindowEpoch = ["five_hour": "2023-11-14T10:00:00Z"]
         state.candyFeatureSeeded = true

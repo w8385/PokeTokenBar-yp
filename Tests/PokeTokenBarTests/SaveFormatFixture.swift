@@ -69,6 +69,10 @@ enum SaveFormatFixture {
   "appliedTradeIDs" : [
     "trade-1"
   ],
+  "ballSkins" : {
+    "egg-2" : "poke",
+    "grad-1" : "master"
+  },
   "candyFeatureSeeded" : true,
   "candyGrantTier" : {
     "five_hour" : 2
@@ -249,6 +253,8 @@ enum SaveFormatFixture {
   "idleHintDismissed" : true,
   "installBaselineSet" : true,
   "inventory" : {
+    "ball.master" : 1,
+    "ball.poke" : 1,
     "mint" : 1,
     "rareCandy" : 3
   },
@@ -470,6 +476,10 @@ enum SaveFormatFixture {
   "appliedTradeIDs" : [
     "trade-1"
   ],
+  "ballSkins" : {
+    "egg-2" : "poke",
+    "grad-1" : "master"
+  },
   "candyFeatureSeeded" : true,
   "candyGrantTier" : {
     "five_hour" : 2
@@ -645,6 +655,8 @@ enum SaveFormatFixture {
   "idleHintDismissed" : true,
   "installBaselineSet" : true,
   "inventory" : {
+    "ball.master" : 1,
+    "ball.poke" : 1,
     "mint" : 1,
     "rareCandy" : 3
   },

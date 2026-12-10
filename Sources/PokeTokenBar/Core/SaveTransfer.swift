@@ -209,6 +209,7 @@ enum SaveTransfer {
         s.reconcileRaised()
         s.reconcileParty()
         s.returnOrphanedHeldItems()
+        s.dropOrphanedBallSkins()
         return s
     }
 

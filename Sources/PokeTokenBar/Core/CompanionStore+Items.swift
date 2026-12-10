@@ -250,12 +250,18 @@ extension CompanionStore {
         return true
     }
 
+    var bagIsEmpty: Bool {
+        ownedItems.isEmpty && ownedScoutTickets.isEmpty && ownedMegaStones().isEmpty && ownedPrizeEggs.isEmpty
+            && ownedBalls.isEmpty
+    }
+
     /// 가방에 아이템이 있는 분류 — 빈 분류는 탭에서 숨긴다.
     var bagCategories: [ItemCategory] {
         var present = Set(ownedItems.map { $0.kind.category })
         if !ownedScoutTickets.isEmpty { present.insert(.scout) }
         if !ownedPrizeEggs.isEmpty { present.insert(.egg) }
         if !ownedMegaStones().isEmpty { present.insert(.megaStone) }
+        if !ownedBalls.isEmpty { present.insert(.ball) }
         if !ownedBattleSections.isEmpty { present.insert(.heldItem) }
         return ItemCategory.allCases.filter(present.contains)
     }
