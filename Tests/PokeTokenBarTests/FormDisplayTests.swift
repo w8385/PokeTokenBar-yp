@@ -300,7 +300,7 @@ final class FormDisplayTests: XCTestCase {
     func testAFriendCountsWithItsFormTypesForEvolution() async throws {
         var state = CompanionState()
         state.dex = [try graduate(892, form: PokemonForm("rapid-strike"), id: "friend")]
-        state.friendEntryIDs = ["friend"]
+        state.party = ["friend"]
         state.active = MonState(baseID: 674, pathIDs: [674], stageIndex: 0, usedAtStage: 0, rarity: .common,
                                 totalForms: 2, profile: PokemonProfile.generate(seed: 674, instanceID: "pancham"))
         let store = try await store(state, loading: [892])

@@ -1530,6 +1530,14 @@ read_when:
   `Fatal error: Duplicate values for key: '1'` 로 프로세스가 죽는 것을 확인.
   **스윕:** `CompanionStore` 의 나머지(`claimedTodayTokensByProvider` 키)는 딕셔너리 키라 유일하다. 세이브
   밖의 사용처(로그 스캔·PokéAPI 스탯)는 이 입력 경로가 아니라 범위 밖.
+- **A one-time save migration keys on a version field, not on an old field being present.** The six-slot
+  party (`CompanionState.party`) replaced `friendEntryIDs`. The decoder builds the party from the old list only
+  while `partyVersion` is below `CompanionState.currentPartyVersion`, then sets the current version. Keying on
+  the old key would re-add friends whenever a stale `friendEntryIDs` rode along in an imported or hand-edited
+  save, undoing Send to Box. Launch, import and snapshot restore all decode through `CompanionState.init(from:)`
+  and then `SaveTransfer.sanitized`, so the decoder is the one place to migrate.
+  Guards: `PartySlotsTests.testASaveAlreadyOnPartiesIgnoresALeftoverFriendList`,
+  `testAnImportedOldSaveMigratesThroughTheEnvelope` and the other `testAnOldSave…` cases.
 
 ## 렌더 기하 (스프라이트·이미지)
 

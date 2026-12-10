@@ -80,14 +80,14 @@ final class StoredFriendScreenshotTests: XCTestCase {
             try await shot(ExpShareMovePicker(store: store, targetID: Self.bulbasaurID) {}.environment(store),
                            "exp-share-move-picker-\(tag)", dir: dir, width: 260, height: 140)
 
-            XCTAssertTrue(store.addFriend(entryID: Self.bulbasaurID))
+            XCTAssertTrue(store.addToParty(entryID: Self.bulbasaurID))
             try await shot(CompanionHeader(store: store, spriteStore: sprites).padding(12)
                 .environment(store).environment(usage), "home-stored-friend-\(tag)", dir: dir,
                 width: PopoverMetrics.contentWidth, height: 150)
             let crowd = PetCrowd(settle: .seconds(120))
             crowd.configure(order: [1, 0, 2], motionAllowed: true, active: false)
-            crowd.friendsOnLeft = true
-            let layout = PetRowLayout(friendCount: 2, friendsOnLeft: true)
+            crowd.friendsLeftCount = 2
+            let layout = PetRowLayout(friendCount: 2)
             let panel = FloatingPetController.panelSize(petSize: CGFloat(usage.floatingPetSize), showingBubble: false,
                                                         layout: layout)
             try await shot(FloatingPetView(animated: false, spriteStore: sprites, crowd: crowd)

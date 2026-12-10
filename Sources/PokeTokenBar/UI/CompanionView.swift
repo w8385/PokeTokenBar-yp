@@ -794,7 +794,7 @@ struct CompanionHeader: View {
     // 민트 사용 시 "반짝" 스파클 (성격 변경 피드백 — 텍스트 없이 짧은 이펙트)
     @State private var seenMintSeq = -1
     @State private var mintSparkle = false
-    /// Friends beside the sprite react to clicks and to hatch / evolution; one timer, only while Home is mounted.
+    /// The main sprite reacts to clicks and to hatch / evolution; one timer, only while Home is mounted.
     @State private var crowd = PetCrowd()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -900,8 +900,9 @@ struct CompanionHeader: View {
         }
         let dexLinks = onOpenDexEntry == nil ? [:] : store.dexLinkTargets(including: lineSpecies)
         VStack(alignment: .leading, spacing: 6) {
+            PartyBallRow(store: store, crowd: crowd, spriteStore: spriteStore, cryPlayer: cryPlayer)
             HStack(alignment: .center, spacing: HomePetRow<EmptyView>.headerGap) {
-                HomePetRow(store: store, crowd: crowd, spriteStore: spriteStore, cryPlayer: cryPlayer) { bigSprite }
+                HomePetRow { bigSprite }
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text(store.displayName).font(.callout.weight(.semibold))
@@ -1048,7 +1049,6 @@ struct CompanionHeader: View {
             configureCrowd()
         }
         .onDisappear { crowd.stop() }
-        .onChange(of: store.friendSubjects) { configureCrowd() }
         .onChange(of: reduceMotion) { configureCrowd() }
         .onChange(of: store.cheerSeq) { crowd.cheer() }
         .onChange(of: store.celebrationSeq) { playCelebrationIfNeeded() }
@@ -1100,13 +1100,7 @@ struct CompanionHeader: View {
     }
 
     private func configureCrowd() {
-        let order: [Int]
-        switch store.friendSubjects.count {
-        case 0: order = [0]
-        case 1: order = [1, 0]
-        default: order = [1, 0, 2]
-        }
-        crowd.configure(order: order, motionAllowed: !reduceMotion, active: true)
+        crowd.configure(order: [0], motionAllowed: !reduceMotion, active: true)
     }
 
     private func pet() {

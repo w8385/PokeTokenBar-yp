@@ -222,8 +222,8 @@ final class EvolutionGateStoreTests: XCTestCase {
         let s = try store(tree: node(458, [node(226)]), state: withDex)
         await s.hatch(baseID: 458)
         s.applyUsage(s.tokensToNext)
-        XCTAssertEqual(s.currentSpeciesID, 458, "owning one is not enough — it has to be a friend")
-        XCTAssertTrue(s.addFriend(entryID: remoraid.id))
+        XCTAssertEqual(s.currentSpeciesID, 458, "owning one is not enough — it has to be in the party")
+        XCTAssertTrue(s.addToParty(entryID: remoraid.id))
         XCTAssertEqual(s.currentSpeciesID, 226)
         XCTAssertEqual(s.state.active?.pathIDs, [458, 226])
     }

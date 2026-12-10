@@ -160,13 +160,16 @@ final class EggKeepsPetTests: XCTestCase {
         XCTAssertEqual(store.state.active?.evolution.battleCursor, now)
     }
 
-    func testRaisingAStoredLineWaitsForTheEggAndKeepsIt() throws {
+    func testRaisingAStoredLineParksTheEggInItsOwnPartySlotAndKeepsIt() throws {
         let store = try makeStore(lineState())
         XCTAssertTrue(store.buyEgg(.rare))
-        XCTAssertFalse(store.canRaise(entryID: Self.lineID))
-        XCTAssertFalse(store.raise(entryID: Self.lineID))
-        XCTAssertEqual(store.state.eggTier, .rare)
-        XCTAssertNotNil(store.state.storedLines[Self.lineID])
+        let eggID = try XCTUnwrap(store.state.eggID)
+        XCTAssertTrue(store.canRaise(entryID: Self.lineID))
+        XCTAssertTrue(store.raise(entryID: Self.lineID))
+        XCTAssertEqual(store.state.storedEggs[eggID]?.tier, .rare)
+        XCTAssertNil(store.state.eggTier)
+        XCTAssertEqual(store.state.party, [Self.lineID, eggID])
+        XCTAssertNil(store.state.storedLines[Self.lineID])
     }
 
     func testRaisingAStoredLineWhileAGraduateIsRaisedResumesTheParkedLineFirst() async throws {
@@ -185,7 +188,7 @@ final class EggKeepsPetTests: XCTestCase {
         XCTAssertEqual(stored.usedAtStage, hatched.usedAtStage)
         XCTAssertEqual(stored.pathIDs, hatched.pathIDs)
         XCTAssertEqual(stored.evolution.spentBaseline, hatched.evolution.spentBaseline)
-        XCTAssertEqual(store.boxIndividual(id: Self.graduateID)?.role, .graduated)
+        XCTAssertEqual(store.boxIndividual(id: Self.graduateID)?.role, .friend, "the graduate keeps its party slot in the Box")
     }
 
     func testStoringTheSameLineTwiceLeavesOnePokedexRecordForIt() async throws {

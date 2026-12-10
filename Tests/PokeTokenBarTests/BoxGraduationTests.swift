@@ -24,7 +24,7 @@ final class BoxGraduationTests: StoredLineHarness {
     func graduatedState(short: Int = 0, near: Bool = true) -> CompanionState {
         var state = baseState()
         store(finalForm(Self.zardID, path: [4, 5, 6], seed: 61, short: short), in: &state)
-        state.friendEntryIDs = [CompanionState.friendKey(storedLine: Self.zardID)]
+        state.party = [Self.zardID]
         if near { addNear(to: &state) }
         return state
     }
@@ -45,7 +45,7 @@ final class BoxGraduationTests: StoredLineHarness {
         XCTAssertEqual(record.profile?.level, 100)
         XCTAssertEqual(store.state.dex.filter { $0.id == Self.zardID }.count, 1, "the released record is replaced")
         XCTAssertTrue(store.state.collectedFinals.contains("4:6"))
-        XCTAssertEqual(store.state.friendEntryIDs, [Self.zardID], "it keeps its friend slot")
+        XCTAssertEqual(Array(store.state.party.dropFirst()), [Self.zardID], "it keeps its party slot")
         XCTAssertEqual(store.boxIndividual(id: Self.zardID)?.role, .friend)
         XCTAssertEqual(store.friendSubjects.map(\.entryID), [Self.zardID])
         XCTAssertEqual(store.state.expShareHolders, [Self.nearID])

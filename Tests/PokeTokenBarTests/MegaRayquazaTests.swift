@@ -43,7 +43,7 @@ final class MegaRayquazaTests: XCTestCase {
                      entry(TeraForm.ogerpon, id: "ogerpon")]
         state.heldItems = held
         state.raisedEntryID = raised
-        state.friendEntryIDs = friends
+        state.party = friends
         let suite = "mega-rayquaza-\(UUID())"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
         try JSONEncoder().encode(state).write(to: url)

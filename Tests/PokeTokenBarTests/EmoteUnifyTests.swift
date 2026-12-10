@@ -95,7 +95,7 @@ final class EmoteUnifyTests: XCTestCase {
         }
         store.floatingPetEnabled = true
         let companion = CompanionStore(fileURL: file, defaults: defaults)
-        if hatched { XCTAssertTrue(companion.addFriend(entryID: "friend-25")) }
+        if hatched { XCTAssertTrue(companion.addToParty(entryID: "friend-25")) }
         let controller = FloatingPetController(store: store, companion: companion, defaults: defaults,
                                                motionOverride: true, crowd: PetCrowd(settle: .seconds(120)))
         controller.setDisplayAwake(false)
@@ -205,7 +205,7 @@ final class EmoteUnifyTests: XCTestCase {
     private func renderRow(_ fixture: Fixture, sprites: URL) async throws -> NSBitmapImageRep {
         let crowd = fixture.controller.crowd
         let size = CGFloat(fixture.store.floatingPetSize)
-        let layout = PetRowLayout(friendCount: 1, friendsOnLeft: crowd.friendsOnLeft, friendsFlank: false)
+        let layout = PetRowLayout(friendCount: 1, leftCount: crowd.friendsLeftCount)
         let panel = FloatingPetController.panelSize(petSize: size, showingBubble: false, layout: layout)
         let view = FloatingPetView(animated: false, spriteStore: SpriteStore(directory: sprites), crowd: crowd)
             .environment(fixture.store).environment(fixture.companion)

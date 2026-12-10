@@ -66,16 +66,16 @@ final class FriendsScreenshotTests: XCTestCase {
             .environment(store), width: 300, height: 150,
                           to: directory.appendingPathComponent("friend-picker.png"))
 
-        XCTAssertTrue(store.addFriend(entryID: "pikachu"))
-        XCTAssertTrue(store.addFriend(entryID: "charizard"))
+        XCTAssertTrue(store.addToParty(entryID: "pikachu"))
+        XCTAssertTrue(store.addToParty(entryID: "charizard"))
         try await capture(CompanionHeader(store: store, spriteStore: sprites).padding(12)
             .environment(store).environment(usage), width: PopoverMetrics.contentWidth, height: 150,
                           to: directory.appendingPathComponent("home-with-friends.png"))
 
         let crowd = PetCrowd(settle: .seconds(120))
         crowd.configure(order: [1, 0, 2], motionAllowed: true, active: false)
-        let layout = PetRowLayout(friendCount: 2, friendsOnLeft: true)
-        crowd.friendsOnLeft = true
+        let layout = PetRowLayout(friendCount: 2)
+        crowd.friendsLeftCount = 2
         let size = CGFloat(usage.floatingPetSize)
         let panel = FloatingPetController.panelSize(petSize: size, showingBubble: false, layout: layout)
         func floating() -> some View {

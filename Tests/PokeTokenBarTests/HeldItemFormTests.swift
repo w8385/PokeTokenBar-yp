@@ -288,7 +288,7 @@ final class HeldItemFormTests: XCTestCase {
         }
         state.heldItems.merge(held) { $1 }
         state.raisedEntryID = raised
-        state.friendEntryIDs = friends
+        state.party = friends
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: HeldFormProvider(), fileURL: file)

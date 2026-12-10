@@ -44,8 +44,8 @@ extension CompanionStore {
         context.knownMoves.formUnion(profile?.moves.map(\.name) ?? [])
         if let id = profile?.instanceID { context.heldItem = heldItem(of: id) }
         for (kind, count) in ownedItems { context.bag[kind] = count }
-        for key in state.friendEntryIDs {
-            guard let entry = friendEntry(forKey: key), entry.id != profile?.instanceID else { continue }
+        for id in state.partnerBoxIDs {
+            guard let entry = boxEntry(id: id), entry.id != profile?.instanceID else { continue }
             context.friendCount += 1
             context.friendLines.formUnion(entry.chainOrder)
             context.friendLines.insert(entry.finalID)
@@ -144,7 +144,6 @@ extension CompanionStore {
         if stuck.isGraduate {
             let parkedName = parkedLineName ?? l.parkedEggName
             state.resumeParkedLine(now: clock())
-            addFriendIfSlotFree(stuck.id)
             let pick = raiseCandidate(excluding: stuck.id)
             let name = pick.map { candidateName($0.id) }
             if let pick, let name, raise(entryID: pick.id) {
@@ -158,7 +157,6 @@ extension CompanionStore {
             let name = candidateName(pick.id)
             if state.storedLines[pick.id] != nil {
                 raise(entryID: pick.id)
-                if state.storedLines[stuck.id] != nil { addFriendIfSlotFree(stuck.id) }
             } else {
                 storeActiveForNewEgg(tier: nil, pendingHatchID: nil, attachesBagCopy: false)
                 raise(entryID: pick.id)

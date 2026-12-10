@@ -82,6 +82,7 @@ struct PrizeEggCard: View {
     let speciesID: Int
     let count: Int
     let onIncubated: () -> Void
+    @State private var sending: String?
 
     var body: some View {
         let l = store.l
@@ -105,13 +106,17 @@ struct PrizeEggCard: View {
                     }
                 }
             }
+            if store.canHatchPrizeEgg, store.eggNeedsSendToBox {
+                EggSendPicker(store: store, selection: $sending)
+            }
             HStack {
                 Spacer()
                 Button(l.prizeEggIncubate) {
-                    if store.hatchPrizeEgg(speciesID: speciesID) { onIncubated() }
+                    if store.hatchPrizeEgg(speciesID: speciesID, sending: sending) { onIncubated() }
+                    sending = nil
                 }
                 .buttonStyle(.bordered).controlSize(.small)
-                .disabled(!store.canHatchPrizeEgg)
+                .disabled(!store.canHatchPrizeEgg || !store.eggHasSlot(sending: sending))
             }
         }
         .padding(10)

@@ -11,7 +11,7 @@ struct BoxIndividual: Identifiable {
     /// The line Pokémon's synthesized entry, or the graduated record.
     let entry: DexEntry
     let role: Role
-    /// Walks beside the raised Pokémon: a `.friend` graduate, or a `.stored` line picked as a friend.
+    /// In a party slot beside the main: a `.friend` graduate, or a `.stored` line.
     var isFriend = false
 
     var speciesID: Int { entry.finalID }
@@ -54,12 +54,12 @@ extension CompanionStore {
         }
         for entry in state.dex where entry.releasedAt == nil {
             let role: BoxIndividual.Role = entry.id == state.raisedEntryID ? .raising
-                : state.isFriend(boxID: entry.id) ? .friend : .graduated
+                : state.isInParty(entry.id) ? .friend : .graduated
             result.append(BoxIndividual(id: entry.id, entry: entry, role: role, isFriend: role == .friend))
         }
         for (id, stored) in state.storedLines.sorted(by: { $0.key < $1.key }) {
             result.append(BoxIndividual(id: id, entry: storedBoxEntry(id: id, stored.mon), role: .stored,
-                                        isFriend: state.isFriend(boxID: id)))
+                                        isFriend: state.isInParty(id)))
         }
         return result
     }

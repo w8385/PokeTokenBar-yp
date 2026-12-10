@@ -156,7 +156,7 @@ enum SaveTransfer {
         // 조합으로 둘 다 들어오면 그 보증이 다음 알로 새어 영구 프리미엄이 되므로 여기서 떨군다.
         // 그 보증으로 미리 뽑아둔 종(pendingHatchID)도 함께 버린다 — 보증만 지우면 졸업 후 받는 **무료**
         // 알이 그 pre-roll 로 부화해, 아무도 사지 않은 프리미엄 결과가 나온다.
-        if s.active != nil { s.eggTier = nil; s.pendingHatchID = nil; s.resetEggPrayers() }
+        if s.active != nil { s.eggID = nil; s.eggTier = nil; s.pendingHatchID = nil; s.resetEggPrayers() }
         if s.active != nil || s.pendingHatchID == nil { s.scoutedEgg = false; s.shinyEgg = false }
         s.scoutDraws = s.scoutDraws.reduce(into: [:]) { result, entry in
             guard let pool = ScoutPool(key: entry.key) else { return }
@@ -206,7 +206,7 @@ enum SaveTransfer {
         }
         s.reconcileRepresentativeSelection()
         s.reconcileRaised()
-        s.reconcileFriends()
+        s.reconcileParty()
         s.returnOrphanedHeldItems()
         s.returnOrphanedExpShares()
         return s
@@ -216,7 +216,7 @@ enum SaveTransfer {
     ///
     /// `CompanionState` 의 필드는 이전 관점에서 세 부류다.
     ///  - **진행**: 어느 기기에서든 참(`usedSinceInstall`·`dex`·`inventory`·`active`·`eggUsage`·`eggTier`·
-    ///    `pendingHatchID`·`pendingForm`·`eggPrayers`·`representativeSpeciesID`·`representativeForm`·`friendEntryIDs`…)
+    ///    `pendingHatchID`·`pendingForm`·`eggPrayers`·`representativeSpeciesID`·`representativeForm`·`party`…)
     ///    → 그대로. 알 보증(`eggTier`)은 산 물건이지 이 기기의 장부가 아니라 기기를 옮겨도 따라간다.
     ///  - **로컬 장부**: *그 기기가* 어디까지 적립했나(`claimedTodayTokensByProvider`·`lastDate`·`installBaselineSet`)
     ///    → 새 기기 기준으로 다시 잡는다. 그대로 들여오면 옛 기기의 오늘 총량이 문턱이 되어

@@ -107,7 +107,7 @@ final class MegaSpriteScreenshotTests: XCTestCase {
 
         // Holder is not the raised Pokémon: Home keeps showing the raised one, until the holder is a friend.
         try await capture(CompanionHeader(store: store), to: file("home-holder-not-raised"), height: 230)
-        XCTAssertTrue(store.addFriend(entryID: "lucario"))
+        XCTAssertTrue(store.addToParty(entryID: "lucario"))
         try await capture(CompanionHeader(store: store), to: file("home-holder-as-friend"), height: 230)
 
         // The holder is the raised Pokémon: Home, floating pet and menu bar all draw `representativeSubject`.

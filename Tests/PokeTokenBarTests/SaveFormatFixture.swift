@@ -206,6 +206,7 @@ enum SaveFormatFixture {
   ],
   "dexCompletionsSeeded" : true,
   "economyVersion" : 3,
+  "eggID" : "egg-1",
   "eggPrayers" : {
     "count" : 4
   },
@@ -216,9 +217,6 @@ enum SaveFormatFixture {
   ],
   "expShareTakenOff" : [
     "stored-1"
-  ],
-  "friendEntryIDs" : [
-    "grad-2"
   ],
   "graduateEvolution" : {
     "grad-1" : {
@@ -270,6 +268,13 @@ enum SaveFormatFixture {
     "kanto"
   ],
   "parkedSpentTokens" : 20000000,
+  "party" : [
+    "grad-1",
+    "line-1",
+    "egg-2",
+    "grad-2"
+  ],
+  "partyVersion" : 1,
   "pendingForm" : "b",
   "pendingHatchID" : 201,
   "raisedEntryID" : "grad-1",
@@ -296,6 +301,19 @@ enum SaveFormatFixture {
   "scoutedEgg" : true,
   "shinyEgg" : true,
   "spentTokens" : 30000000,
+  "storedEggs" : {
+    "egg-2" : {
+      "pendingForm" : "c",
+      "pendingHatchID" : 25,
+      "prayers" : {
+        "count" : 1
+      },
+      "scouted" : true,
+      "shiny" : true,
+      "tier" : "uncommon",
+      "usage" : 300
+    }
+  },
   "storedLines" : {
     "stored-1" : {
       "mon" : {
@@ -601,9 +619,6 @@ enum SaveFormatFixture {
   "expShareTakenOff" : [
     "stored-1"
   ],
-  "friendEntryIDs" : [
-    "grad-2"
-  ],
   "graduateEvolution" : {
     "grad-1" : {
       "candies" : 0,
@@ -654,6 +669,13 @@ enum SaveFormatFixture {
     "kanto"
   ],
   "parkedSpentTokens" : 20000000,
+  "party" : [
+    "grad-1",
+    "line-1",
+    "egg-2",
+    "grad-2"
+  ],
+  "partyVersion" : 1,
   "raisedEntryID" : "grad-1",
   "remoteOpResults" : [
     {
@@ -678,6 +700,19 @@ enum SaveFormatFixture {
   "scoutedEgg" : false,
   "shinyEgg" : false,
   "spentTokens" : 30000000,
+  "storedEggs" : {
+    "egg-2" : {
+      "pendingForm" : "c",
+      "pendingHatchID" : 25,
+      "prayers" : {
+        "count" : 1
+      },
+      "scouted" : true,
+      "shiny" : true,
+      "tier" : "uncommon",
+      "usage" : 300
+    }
+  },
   "storedLines" : {
     "stored-1" : {
       "mon" : {

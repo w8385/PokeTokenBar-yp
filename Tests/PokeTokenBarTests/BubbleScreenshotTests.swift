@@ -51,8 +51,8 @@ final class BubbleScreenshotTests: XCTestCase {
         let store = CompanionStore(provider: BubbleShotProvider(), fileURL: file, rng: SeededRNG(seed: 3), defaults: defaults)
         let usage = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)
         let sprites = SpriteStore(directory: scratch.appendingPathComponent("sprites"))
-        XCTAssertTrue(store.addFriend(entryID: "pikachu"))
-        XCTAssertTrue(store.addFriend(entryID: "charizard"))
+        XCTAssertTrue(store.addToParty(entryID: "pikachu"))
+        XCTAssertTrue(store.addToParty(entryID: "charizard"))
 
         let schemes: [(ColorScheme, NSAppearance.Name, String, NSColor)] = [
             (.light, .aqua, "light", NSColor(calibratedWhite: 0.78, alpha: 1)),
@@ -81,22 +81,24 @@ final class BubbleScreenshotTests: XCTestCase {
             homeCrowd.clicked(slot: 1)
             homeCrowd.cheer()
             homeCrowd.play(.note, between: 1, and: 0, bubbleOn: 0)
-            let home = HomePetRow(store: store, crowd: homeCrowd, spriteStore: sprites) {
-                SpriteView(speciesID: 4, size: HomePetRow<EmptyView>.mainSize, animated: false, spriteStore: sprites)
-                    .crowdMember(homeCrowd, slot: 0, size: HomePetRow<EmptyView>.mainSize)
-                    .frame(width: HomePetRow<EmptyView>.mainSize, height: HomePetRow<EmptyView>.mainSize)
+            let home = VStack(spacing: Spacing.md) {
+                HomePetRow {
+                    SpriteView(speciesID: 4, size: HomePetRow<EmptyView>.mainSize, animated: false, spriteStore: sprites)
+                        .crowdMember(homeCrowd, slot: 0, size: HomePetRow<EmptyView>.mainSize)
+                        .frame(width: HomePetRow<EmptyView>.mainSize, height: HomePetRow<EmptyView>.mainSize)
+                }
+                PartyBallRow(store: store, crowd: homeCrowd, spriteStore: sprites)
             }
             .padding(EdgeInsets(top: 30, leading: 14, bottom: 14, trailing: 14))
-            try await capture(home.environment(store).environment(usage), width: 160,
-                              height: 130, appearance: appearance, scheme: scheme,
+            try await capture(home.environment(store).environment(usage), width: PartyBallRow.rowWidth + 28,
+                              height: 170, appearance: appearance, scheme: scheme,
                               background: .windowBackgroundColor,
                               to: directory.appendingPathComponent("bubble-\(prefix)-home-\(name).png"))
 
             // Floating pet with two friends and reactions on all three.
             let crowd = PetCrowd(settle: .seconds(120))
-            crowd.friendsOnLeft = true
-            crowd.friendsFlank = true
-            let layout = PetRowLayout(friendCount: 2, friendsOnLeft: true, friendsFlank: true)
+            let layout = PetRowLayout(friendCount: 2, leftCount: 1)
+            crowd.friendsLeftCount = layout.leftCount
             crowd.configure(order: layout.slotOrder, motionAllowed: true, active: false)
             crowd.clicked(slot: 1)
             crowd.cheer()

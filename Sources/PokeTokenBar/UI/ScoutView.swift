@@ -110,6 +110,7 @@ struct ScoutPickerView: View {
     @State private var ids: [Int]?
     @State private var failed = false
     @State private var stage: Stage = .idle
+    @State private var sending: String?
     private enum Stage: Equatable { case idle, confirm(Int) }
 
     private static let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 3)
@@ -192,7 +193,9 @@ struct ScoutPickerView: View {
                         Text(l.expShareGoesWithEggSwap).font(.caption2).foregroundStyle(.tertiary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    if store.eggSwapAddsFriend {
+                    if store.eggNeedsSendToBox {
+                        EggSendPicker(store: store, selection: $sending)
+                    } else {
                         Text(l.friendJoinsWithEggSwap).font(.caption2).foregroundStyle(.tertiary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -200,7 +203,8 @@ struct ScoutPickerView: View {
                 Spacer(minLength: 4)
                 Button(l.scoutPick) { commit(id) }
                     .buttonStyle(.borderedProminent).controlSize(.small)
-                Button(l.cancel) { stage = .idle }
+                    .disabled(!store.eggHasSlot(sending: sending))
+                Button(l.cancel) { stage = .idle; sending = nil }
                     .buttonStyle(.borderless).controlSize(.small)
             }
             .padding(8)
@@ -211,7 +215,8 @@ struct ScoutPickerView: View {
 
     private func commit(_ id: Int) {
         stage = .idle
-        if store.pickScout(pool, speciesID: id) { onPicked() }
+        defer { sending = nil }
+        if store.pickScout(pool, speciesID: id, sending: sending) { onPicked() }
     }
 
     private func load() async {

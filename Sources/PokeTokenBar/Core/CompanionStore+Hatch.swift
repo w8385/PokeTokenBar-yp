@@ -242,7 +242,8 @@ extension CompanionStore {
             dittoDisguise = line.baseID
         }
         // Gender and form are rolled before the plan: they decide which evolutions the individual can take.
-        var profile = PokemonProfile.generate(seed: rng.next())
+        var profile = PokemonProfile.generate(seed: rng.next(), instanceID: state.eggID ?? UUID().uuidString)
+        state.eggID = nil
         if let rate = line.genderRate { profile.assignGender(genderRate: rate) }
         let form = pendingForm ?? rollLineForm(baseID: line.baseID)
         let evolutionPlan = makeEvolutionPlan(

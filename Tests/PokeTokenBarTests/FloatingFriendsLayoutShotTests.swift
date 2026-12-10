@@ -19,9 +19,8 @@ final class FloatingFriendsLayoutShotTests: XCTestCase {
     private struct Row {
         let name: String
         let count: Int
-        let left: Bool
-        let flank: Bool
-        var order: [Int] { flank ? [1, 0, 2] : (left ? Array((0...count).reversed()) : Array(0...count)) }
+        let leftCount: Int
+        var order: [Int] { PetRowLayout(friendCount: count, leftCount: leftCount).slotOrder }
     }
 
     private enum Mode { case calm, bubble, friendHearts
@@ -30,11 +29,11 @@ final class FloatingFriendsLayoutShotTests: XCTestCase {
     private static let modes: [Mode] = [.calm, .bubble, .friendHearts]
 
     private static let rows = [
-        Row(name: "one-left", count: 1, left: true, flank: false),
-        Row(name: "one-right", count: 1, left: false, flank: false),
-        Row(name: "two-left", count: 2, left: true, flank: false),
-        Row(name: "two-right", count: 2, left: false, flank: false),
-        Row(name: "two-flank", count: 2, left: true, flank: true),
+        Row(name: "one-left", count: 1, leftCount: 1),
+        Row(name: "one-right", count: 1, leftCount: 0),
+        Row(name: "two-left", count: 2, leftCount: 2),
+        Row(name: "two-right", count: 2, leftCount: 0),
+        Row(name: "two-flank", count: 2, leftCount: 1),
     ]
 
     /// Friend pairs picked for their silhouettes: tall, wide, tiny, long.
@@ -81,15 +80,14 @@ final class FloatingFriendsLayoutShotTests: XCTestCase {
         for pair in Self.pairs {
             for row in Self.rows {
                 for mode in Self.modes where mode == .calm || pair.name == "mixed" {
-                    store.friendSubjects.forEach { store.removeFriend(entryID: $0.entryID) }
-                    for id in pair.ids.prefix(row.count) { XCTAssertTrue(store.addFriend(entryID: "mon-\(id)")) }
+                    store.friendSubjects.forEach { _ = store.sendToBox($0.entryID) }
+                    for id in pair.ids.prefix(row.count) { XCTAssertTrue(store.addToParty(entryID: "mon-\(id)")) }
                     let crowd = PetCrowd(settle: .seconds(120))
                     crowd.configure(order: row.order, motionAllowed: true, active: false)
-                    crowd.friendsOnLeft = row.left
-                    crowd.friendsFlank = row.flank
+                    crowd.friendsLeftCount = row.leftCount
                     if mode == .bubble { crowd.touched(slot: 0) }
                     if mode == .friendHearts { crowd.touched(slot: row.count) }
-                    let layout = PetRowLayout(friendCount: row.count, friendsOnLeft: row.left, friendsFlank: row.flank)
+                    let layout = PetRowLayout(friendCount: row.count, leftCount: row.leftCount)
                     let panel = FloatingPetController.panelSize(petSize: size, showingBubble: false, layout: layout)
                     let view = FloatingPetView(animated: false, spriteStore: sprites, crowd: crowd)
                         .environment(usage).environment(store)

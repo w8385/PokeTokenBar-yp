@@ -585,7 +585,7 @@ final class SaveTransferTests: XCTestCase {
                                      "representativeSpeciesID", "representativeForm", "dex",
                                      "collectedFinals", "inventory", "heldItems",
                                      "notifiedDexCompletions", "dexCompletionsSeeded", "clickGrowth",
-                                     "friendEntryIDs", "rewardedDexRegions", "scoutDraws", "scoutedEgg",
+                                     "party", "partyVersion", "eggID", "storedEggs", "rewardedDexRegions", "scoutDraws", "scoutedEgg",
                                      "shinyEgg", "leftoverEvolutionItemsReturned", "urshifuStylesRepaired",
                                      "unearnedTradeStepsReverted",
                                      "raisedEntryID", "parkedSpentTokens",

@@ -58,7 +58,7 @@ final class StuckMoveOnTests: StoredLineHarness {
         XCTAssertNil(store.state.stuckWatch)
         let stored = try storedMon(store, Self.munchID)
         XCTAssertEqual(stored.usedAtStage, fullXP(stored), "its progress goes along")
-        XCTAssertEqual(store.state.friendEntryIDs, [CompanionState.friendKey(storedLine: Self.munchID)])
+        XCTAssertEqual(Array(store.state.party.dropFirst()), [Self.munchID])
         XCTAssertEqual(store.state.expShareHolders, [], "the bag copy has no one to go to")
         XCTAssertEqual(store.itemCount(.expShare), 1)
     }
@@ -144,7 +144,7 @@ final class StuckMoveOnTests: StoredLineHarness {
         XCTAssertNil(store.state.raisedEntryID)
         XCTAssertEqual(store.state.active?.profile?.instanceID, Self.lineID)
         XCTAssertTrue(store.state.dex.contains { $0.id == "munch-grad" && !$0.isReleased })
-        XCTAssertEqual(store.state.friendEntryIDs, ["munch-grad"])
+        XCTAssertEqual(store.state.party, [Self.lineID, "munch-grad"])
     }
 
     func testTheClosestStoredCandidateIsRaisedAndTheBagCopyGoesStraightToTheNextClosest() async throws {
@@ -156,7 +156,7 @@ final class StuckMoveOnTests: StoredLineHarness {
         waitOutTheDelay(store)
         XCTAssertEqual(store.state.active?.profile?.instanceID, Self.nearID)
         XCTAssertNotNil(store.state.storedLines[Self.munchID])
-        XCTAssertEqual(store.state.friendEntryIDs, [CompanionState.friendKey(storedLine: Self.munchID)])
+        XCTAssertEqual(Array(store.state.party.dropFirst()), [Self.munchID])
         XCTAssertEqual(store.state.expShareHolders, [Self.farID], "never on the stuck one")
         XCTAssertEqual(store.itemCount(.expShare), 0)
     }

@@ -18,14 +18,16 @@ final class CompanionStore {
     var facesBack: Bool { hasRaisedPokemon && (alwaysFacesBack || displayState == .sulk) }
     var currentLine: EvoLine?
     private(set) var representativeSubject = RepresentativeSubject(speciesID: nil, isShiny: false)
-    /// Graduated Pokémon shown beside the active one. Display only: no growth, stats or save effect beyond the pick.
-    var friendSubjects: [FriendSubject] = []
+    /// The party ball slots as drawn, slot 1 (the main) first. Display only.
+    var partySubjects: [FriendSubject] = []
+    /// Party members beside the main, in slot order.
+    var friendSubjects: [FriendSubject] { Array(partySubjects.dropFirst()) }
     /// `BattleEntryStore.moveChoices`, pushed in by `BattleEntryStore.bind(to:)`. Rayquaza's Mega depends on them.
     var battleMoveChoices: [String: MoveChoice] = [:] {
         didSet {
             guard battleMoveChoices != oldValue else { return }
             refreshRepresentativeSubject()
-            refreshFriendSubjects()
+            refreshPartySubjects()
         }
     }
     /// The latest stone put on or taken off a matching Pokémon. Surfaces play the Mega Evolution effect from it.
@@ -162,13 +164,14 @@ final class CompanionStore {
         }
         migrateEconomyIfNeeded()
         migratePokemonProfilesIfNeeded()
+        state.reconcileParty()
         seedDexCompletionsIfNeeded()
         // A region finished before the reward shipped is paid on the first launch that sees it.
         if !DexProgress.unrewardedRegions(earned: earnedDexBadges, rewarded: state.rewardedDexRegions).isEmpty {
             save()
         }
         refreshRepresentativeSubject()
-        refreshFriendSubjects()
+        refreshPartySubjects()
         refreshSnapshots()
         if !isEgg { displayState = .idle }
     }
@@ -376,14 +379,14 @@ final class CompanionStore {
         }
         timeSavePending = false
         state.reconcileRaised()
-        state.reconcileFriends()
+        state.reconcileParty()
         state.returnOrphanedHeldItems()
         state.returnOrphanedExpShares()
         state.dropOrphanedKeepWaiting()
         state.dropOrphanedExpShareTakenOff()
         state.dropOrphanedGraduateEvolution()
         refreshRepresentativeSubject()
-        refreshFriendSubjects()
+        refreshPartySubjects()
         checkDexCompletions()   // 보유 성장분이 영속되는 매 지점에서 세대 완성 알림을 한 번만 띄운다
         guard let data = try? JSONEncoder().encode(state) else { return }
         try? data.write(to: fileURL, options: .atomic)   // 부분 쓰기 손상 방지(펫 상태)

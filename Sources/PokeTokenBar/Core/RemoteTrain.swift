@@ -123,7 +123,7 @@ enum RemoteTrain {
               let entry = state.dex.first(where: { $0.id == id && $0.releasedAt == nil && $0.profile != nil })
         else { return nil }
         let held = store.heldItem(of: id)
-        let partners = Set(state.friendEntryIDs.compactMap { store.friendEntry(forKey: $0)?.finalID })
+        let partners = Set(state.partnerBoxIDs.compactMap { store.boxEntry(id: $0)?.finalID })
         guard let rule = EvolutionRules.table.first(where: { rule in
             guard rule.from == entry.finalID, let trade = rule.trade,
                   EvolutionRules.admits(rule.species, parentID: entry.finalID, form: entry.form, via: .trade)
