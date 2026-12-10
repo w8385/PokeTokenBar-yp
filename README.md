@@ -199,12 +199,12 @@ Each move slot is its own card. The <b>▲/▼</b> buttons on a filled slot swap
 </tr>
 <tr>
 <td width="55%" valign="middle">
-<h3>📚 Exp. Share for the Pokémon in the Box</h3>
-Attach an <b>Exp. Share</b> from the Bag to one Pokémon in the Box, from its detail page. It then gets 50% of the EXP your current Pokémon or egg earns, so a graduate keeps growing while you raise the next one. Detach it there too. When a <b>Pokémon Egg</b> sends your current Pokémon to the Box, one Exp. Share from your Bag goes on it.
+<h3>📚 The whole party grows</h3>
+Every Pokémon in your party gets all of the EXP your usage earns, not only the main. Your tokens are counted once. An egg waiting in a slot gets none until it is the one you incubate. The picture shows one party in the Box before and after some usage.
 <br><br>
-An Exp. Share can also move between Pokémon: <b>Move here</b> on a Box page picks the holder to take it from, even when the Bag is empty. A holder in the Box evolves there through steps that need only EXP, a level, friends or a type. Steps that need an item, a trade, pets or a battle wait, and the Box page shows the next step.
+A party Pokémon that isn't the main evolves through steps that need only EXP, a level, friends or a type. Steps that need an item, a trade, pets or a battle wait, and its Box page shows the next step. The <b>Exp. Share</b> is no longer sold: any you owned were refunded to your wallet at the shop price.
 </td>
-<td width="45%" align="center"><img src="assets/screenshot-exp-share.png" width="300" alt="A stored Bulbasaur's Box page with Move here and Attach for the Exp. Share"></td>
+<td width="45%" align="center"><img src="assets/screenshot-party-growth.png" width="300" alt="The Box twice: the same six party Pokémon before some usage and after it, each at a higher level"></td>
 </tr>
 <tr>
 <td width="45%" align="center"><img src="assets/screenshot-stored-friends.png" width="300" alt="The friend picker offering a stored Bulbasaur, and Home with that Bulbasaur walking beside Charizard"></td>
@@ -225,7 +225,7 @@ Your companion travels with a party of six. Home shows six balls: tap one to mak
 <h3>➡️ A stuck Pokémon moves on by itself</h3>
 Sometimes your Pokémon has all the EXP it needs, but its next step waits on something only you can do, such as pets, a friend or an item. Home then shows what it needs and how long until it moves on. If you don't open the app for 30 minutes, it goes to the Box with its progress. The Box Pokémon closest to its next step takes its place, or a new egg starts if there is none. Press <b>Keep waiting</b> to keep that Pokémon until it evolves.
 <br><br>
-An Exp. Share on a Box Pokémon that can't use more EXP moves to the next closest one, or back to the Bag. A fully grown holder with no step left graduates by itself into your Pokédex, and its Exp. Share moves on the same way. An Exp. Share left in the Bag goes on the Pokémon closest to its next step by itself, but never back on one you took it off yourself. Turn all of this off under <b>Settings › General</b>.
+A fully grown Pokémon waiting in the Box with no step left graduates by itself into your Pokédex and keeps its party slot. Turn the move-on off under <b>Settings › General</b>.
 </td>
 <td width="45%" align="center"><img src="assets/screenshot-move-on.png" width="300" alt="Home with a Munchlax that needs 30 pets, the time left until it moves to the Box, and Keep waiting"></td>
 </tr>
@@ -266,7 +266,7 @@ A Pokémon that holds a <b>Primal Orb</b>, an <b>Origin</b> item, the <b>Rusted 
 <tr>
 <td width="55%" valign="middle">
 <h3>🎀 Cosmetic formes now hatch</h3>
-Vivillon, Alcremie, Furfrou, Flabébé and its line, Squawkabilly, Tatsugiri, Minior, Pumpkaboo and Gourgeist, Antique Sinistea and Polteageist, and more now hatch in a forme of their own, with their own Pokédex slots and shiny sprites. A Pokémon with no animated sprite uses a static one. Held-item formes also show on the Exp. Share picker, the Bag, the Tower and coworker rows.
+Vivillon, Alcremie, Furfrou, Flabébé and its line, Squawkabilly, Tatsugiri, Minior, Pumpkaboo and Gourgeist, Antique Sinistea and Polteageist, and more now hatch in a forme of their own, with their own Pokédex slots and shiny sprites. A Pokémon with no animated sprite uses a static one. Held-item formes also show in the Bag, the Tower and coworker rows.
 </td>
 <td width="45%" align="center"><img src="assets/screenshot-cosmetic-forms.png" width="300" alt="A Box page for a Super Size Gourgeist drawn with its own sprite"></td>
 </tr>
@@ -387,7 +387,7 @@ Reset countdowns include the clock time, and the colored percentage stays aligne
 
 <img src="assets/screenshot-usage-recap.png" width="360" alt="Usage recap for a selected period">
 
-<small>The Home, Settings, form, Shop, Bag, Pokédex, next-evolution, Box, profile, Exp. Share, Battle, Tower, Named, gym, replay, champion, floating-friends, stored-friends, growth-mode, activity, regional Pokédex, pet-interaction, and recap images above are local renders of the production UI with sample data; the gym images use the YPoke bot's Kanto gym list. The regional and pet boards combine separate native UI component renders. Animated GIFs are illustrative demonstrations and may show an earlier layout.</small>
+<small>The Home, Settings, form, Shop, Bag, Pokédex, next-evolution, Box, profile, Battle, Tower, Named, gym, replay, champion, floating-friends, stored-friends, growth-mode, activity, regional Pokédex, pet-interaction, and recap images above are local renders of the production UI with sample data; the gym images use the YPoke bot's Kanto gym list. The regional and pet boards combine separate native UI component renders. Animated GIFs are illustrative demonstrations and may show an earlier layout.</small>
 
 ## Agent activity
 

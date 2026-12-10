@@ -48,7 +48,7 @@ read_when:
   (PIL 재인코딩 단독은 용량 팽창 주의). 언어별 이미지(`settings.png`/`-ko`/`-ja` 등) 각 README 참조.
   테스트로 뜨는 캡처(`PTB_*_DIR` 환경변수, `swift test --filter <Suite>`)는 `OffscreenRender` 로 화면 밖에서 그려서
   앱을 띄우거나 창을 보이지 않는다 — 릴리스 중에도 사용자의 포커스를 건드리지 않는다.
-  README 팝오버 화면(홈·상점·가방·도감·박스·프로필·학습장치·대결·체육관·리플레이·플로팅 친구)은
+  README 팝오버 화면(홈·상점·가방·도감·박스·프로필·대결·체육관·리플레이·플로팅 친구)은
   `PTB_README_SHOT_DIR=assets swift test --filter ReadmeScreenshotTests` 한 번으로 en/ko/ja 다크 720px 를 다시 그린다.
   샘플 세이브(`BoxDexFixture`)와 봇의 관동 체육관 목록을 쓰고, 사용자 세이브는 읽지 않는다.
 - homebrew-tap cask caveat.
