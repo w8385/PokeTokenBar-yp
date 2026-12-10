@@ -236,6 +236,8 @@ final class ReadmeScreenshotTests: XCTestCase {
                            "screenshot-stored-friends\(suffix)", in: dir, height: nil)
             try await shot(try await partyHome(language: language, usage: usage, defaults: defaults, sprites: scratch),
                            "screenshot-party\(suffix)", in: dir, height: nil)
+            try await shot(try await partyGrowth(language: language, defaults: defaults),
+                           "screenshot-party-growth\(suffix)", in: dir, height: nil)
             try await shot(popover { $0.tab = .shop }, "screenshot-shop\(suffix)", in: dir, height: 640)
             try await shot(popover { $0.tab = .bag }, "screenshot-bag\(suffix)", in: dir, height: 420)
             try await shot(heldItems(store: store), "screenshot-held-items\(suffix)", in: dir, height: nil)
@@ -256,8 +258,6 @@ final class ReadmeScreenshotTests: XCTestCase {
                            "screenshot-forget-moves\(suffix)", in: dir, height: nil)
             try await shot(statusMoves(store: store, uploader: eggUploader, entry: entry),
                            "screenshot-egg-moves\(suffix)", in: dir, height: nil)
-            try await shot(popover { $0.openBoxDetail(id: StoredFriendScreenshotTests.bulbasaurID) },
-                           "screenshot-exp-share\(suffix)", in: dir, height: 450)
             try await shot(try miracleTrade(store: store, uploader: uploader, entry: battleEntry),
                            "screenshot-miracle-trade\(suffix)", in: dir, height: nil)
             let (battleStore, battleCleanup) = try BoxDexFixture.makeStore(
@@ -291,6 +291,65 @@ final class ReadmeScreenshotTests: XCTestCase {
                                .environment(usage).environment(store).environment(updater).environment(uploader),
                            "settings\(suffix)", in: dir, height: 460)
         }
+    }
+
+    static let partyGrowthUsage = 2_000_000
+
+    /// The Box of a full party before and after one usage increase.
+    private func partyGrowth(language: AppLanguage, defaults: UserDefaults) async throws -> some View {
+        let before = try await partyStore(language: language, defaults: defaults, usage: 0)
+        let after = try await partyStore(language: language, defaults: defaults, usage: Self.partyGrowthUsage)
+        for id in after.state.party + [BoxDexFixture.raisedID] {
+            XCTAssertGreaterThan(try XCTUnwrap(Self.boxLevel(of: id, in: after)),
+                                 try XCTUnwrap(Self.boxLevel(of: id, in: before)), id)
+        }
+        func box(_ store: CompanionStore) -> some View {
+            BoxView(store: store, navigation: PopoverNavigation())
+                .frame(height: 284, alignment: .top)
+                .padding(12)
+                .ptbCard()
+                .environment(store)
+        }
+        return VStack(alignment: .leading, spacing: 18) {
+            box(before)
+            box(after)
+        }
+        .padding(PopoverMetrics.padding)
+    }
+
+    private func partyStore(language: AppLanguage, defaults: UserDefaults, usage: Int) async throws -> CompanionStore {
+        let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: {
+            Self.sample(&$0)
+            Self.matchGrowthTokensToLevels(&$0)
+        }, defaults: defaults, provider: ReadmeAbilityProvider(), clock: { Self.pinnedNow })
+        addTeardownBlock { @MainActor in cleanup() }
+        for id in [BoxDexFixture.pikachuID, BoxDexFixture.onixID, BoxDexFixture.eeveeID,
+                   StoredFriendScreenshotTests.bulbasaurID] {
+            XCTAssertTrue(store.addToParty(entryID: id))
+        }
+        for id in Self.species { await store.loadPokemonDetails(speciesID: id) }
+        for tokens in [0, usage] {
+            store.update(todayTokensByProvider: ["claude_code": tokens], todayDate: "d1", monthTotal: 0, burnTier: .idle,
+                         limitWarning: false, hasUsageData: true)
+        }
+        try await waitUntil("the party store's line to load") { store.currentLine != nil }
+        return store
+    }
+
+    /// The fixtures set a level and no growth tokens, which no played save has.
+    private static func matchGrowthTokensToLevels(_ state: inout CompanionState) {
+        for index in state.dex.indices {
+            guard let level = state.dex[index].profile?.level else { continue }
+            let total = Double(PokemonBalance.graduationTotal(state.dex[index].rarity))
+            state.dex[index].profile?.growthTokens = Int((Double(level - 5) / 95 * total).rounded(.up))
+        }
+        for id in state.storedLines.keys where state.storedLines[id]?.mon.usedAtStage == 0 {
+            state.storedLines[id]?.mon.profile?.level = 5
+        }
+    }
+
+    private static func boxLevel(of id: String, in store: CompanionStore) -> Int? {
+        store.boxIndividuals.first { $0.id == id }?.level
     }
 
     /// Home under a raised Munchlax whose full XP waits for pets: what it needs, the countdown and Keep waiting.
@@ -362,7 +421,6 @@ final class ReadmeScreenshotTests: XCTestCase {
     private static func sample(_ state: inout CompanionState) {
         state.inventory[ItemKind.rareCandy.rawValue] = 3
         state.inventory[ItemKind.mint.rawValue] = 2
-        state.inventory[ItemKind.expShare.rawValue] = 1
         state.inventory["shiny-egg:150"] = 1
         state.inventory[ItemKind.punchingGlove.rawValue] = 1
         for kind in [ItemKind.abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap] {
@@ -371,10 +429,8 @@ final class ReadmeScreenshotTests: XCTestCase {
         if let onix = state.dex.firstIndex(where: { $0.id == BoxDexFixture.onixID }) {
             state.dex[onix].nature = .lonely
         }
-        state.expShareHolders = [BoxDexFixture.pikachuID]
         state.party = [BoxDexFixture.charizardID]
         StoredFriendScreenshotTests.addBulbasaur(&state)
-        state.expShareTakenOff = [StoredFriendScreenshotTests.bulbasaurID]
         state.gymBadges.update("kanto") { $0.gyms = [1, 2, 3] }
     }
 

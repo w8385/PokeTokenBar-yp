@@ -29,7 +29,7 @@ BATTLE_ITEMS = ROOT / "data/battle/items.json"
 LANGS = {"ko": ["ko"], "en": ["en"], "ja": ["ja-hrkt", "ja"], "es": ["es"], "fr": ["fr"], "de": ["de"]}
 
 ITEMS = [
-    "rare-candy", "shiny-charm", "exp-share",
+    "rare-candy", "shiny-charm",
     "fire-stone", "water-stone", "thunder-stone", "leaf-stone", "moon-stone",
     "sun-stone", "shiny-stone", "dusk-stone", "dawn-stone", "ice-stone",
     "leftovers", "choice-scarf", "choice-band", "focus-sash", "life-orb", "expert-belt", "charcoal",

@@ -77,19 +77,19 @@ class StoredLineHarness: XCTestCase {
     }
 
     /// The Box record `storeActiveInBox` writes: the line itself plus its released Pokédex record.
-    func store(_ mon: MonState, in state: inout CompanionState, holding: Bool = true) {
+    func store(_ mon: MonState, in state: inout CompanionState, inParty: Bool = true) {
         let id = mon.profile!.instanceID
         state.storedLines[id] = StoredLine(mon: mon, spentAtStore: state.spentTokens)
         let chain = Array(mon.pathIDs.prefix(mon.stageIndex + 1))
         state.dex.append(DexEntry(id: id, baseID: mon.baseID, finalID: chain.last!, chainOrder: chain, rarity: .common,
                                   caughtAt: Date(timeIntervalSince1970: 3_000), profile: mon.profile,
                                   releasedAt: Date(timeIntervalSince1970: 3_000)))
-        if holding { state.expShareHolders.append(id) }
+        if inParty { state.party.append(id) }
     }
 
-    func keptState(holding: Bool = false) -> CompanionState {
+    func keptState(inParty: Bool = false) -> CompanionState {
         var state = baseState()
-        store(storedMon(Self.keptID, path: [704, 705, 706]), in: &state, holding: holding)
+        store(storedMon(Self.keptID, path: [704, 705, 706]), in: &state, inParty: inParty)
         return state
     }
 
@@ -167,16 +167,12 @@ final class StoredLineFriendsTests: StoredLineHarness {
 
     // MARK: egg and scout swap
 
-    func testAnEggSwapKeepsTheLinesPartySlotAndAttachesTheBagCopy() throws {
-        var state = baseState()
-        state.inventory[ItemKind.expShare.rawValue] = 1
-        let store = try makeStore(state)
+    func testAnEggSwapKeepsTheLinesPartySlot() throws {
+        let store = try makeStore(baseState())
         XCTAssertTrue(store.buyEgg(nil))
         XCTAssertNotNil(store.state.storedLines[Self.lineID])
         XCTAssertEqual(store.state.party, [try XCTUnwrap(store.state.eggID), Self.lineID])
         XCTAssertEqual(store.friendSubjects.map(\.speciesID), [5])
-        XCTAssertTrue(store.holdsExpShare(Self.lineID))
-        XCTAssertEqual(store.itemCount(.expShare), 0)
     }
 
     func testAnEggSwapWithAFullPartyNeedsAMemberToSendToTheBox() throws {
@@ -192,27 +188,15 @@ final class StoredLineFriendsTests: StoredLineHarness {
         XCTAssertEqual(Set(store.state.party), [try XCTUnwrap(store.state.eggID), Self.lineID, Self.otherGradID, "g3", "g4", "g5"])
     }
 
-    func testNeitherTheSwapNorThePartyPickerTakesACopyFromAnotherHolder() throws {
-        var state = baseState()
-        state.expShareHolders = [Self.gradID]
-        let store = try makeStore(state)
-        XCTAssertTrue(store.buyEgg(nil))
-        XCTAssertTrue(store.state.isInParty(Self.lineID))
-        XCTAssertEqual(store.state.expShareHolders, [Self.gradID])
-        XCTAssertTrue(store.sendToBoxThenAdd(Self.lineID))
-        XCTAssertEqual(store.state.expShareHolders, [Self.gradID])
-    }
-
     // MARK: saves
 
     func testASaveWithAPartyDecodesUnchanged() throws {
-        var state = keptState(holding: true)
+        var state = keptState()
         state.party = [Self.lineID, Self.gradID]
         let data = try JSONEncoder().encode(state)
         let decoded = try JSONDecoder().decode(CompanionState.self, from: data)
         XCTAssertEqual(decoded.party, [Self.lineID, Self.gradID])
         XCTAssertEqual(Set(decoded.storedLines.keys), [Self.keptID])
-        XCTAssertEqual(decoded.expShareHolders, [Self.keptID])
         let store = try makeStore(state)
         XCTAssertEqual(store.friendSubjects.map(\.entryID), [Self.gradID])
     }
@@ -238,81 +222,36 @@ final class StoredLineFriendsTests: StoredLineHarness {
         XCTAssertEqual(decoded.partyVersion, CompanionState.currentPartyVersion)
     }
 
-    // MARK: moving an Exp. Share
+    // MARK: growing
 
-    func testACopyMovesOntoAStoredLineWithAnEmptyBag() throws {
-        var state = keptState()
-        state.expShareHolders = [Self.gradID]
-        let store = try makeStore(state)
-        XCTAssertFalse(store.canAttachExpShare(to: Self.keptID))
-        XCTAssertEqual(store.expShareMoveSources(to: Self.keptID).map(\.id), [Self.gradID])
-        XCTAssertTrue(store.moveExpShare(from: Self.gradID, to: Self.keptID))
-        XCTAssertEqual(store.state.expShareHolders, [Self.keptID])
-        XCTAssertEqual(store.itemCount(.expShare), 0)
-    }
-
-    func testACopyMovesEvenWithAFreeCopyInTheBag() throws {
-        var state = keptState()
-        state.expShareHolders = [Self.gradID]
-        state.inventory[ItemKind.expShare.rawValue] = 1
-        let store = try makeStore(state)
-        XCTAssertTrue(store.canAttachExpShare(to: Self.otherGradID))
-        XCTAssertEqual(store.expShareMoveSources(to: Self.otherGradID).map(\.id), [Self.gradID])
-        XCTAssertTrue(store.moveExpShare(from: Self.gradID, to: Self.otherGradID))
-        XCTAssertEqual(store.state.expShareHolders, [Self.otherGradID])
-        XCTAssertEqual(store.itemCount(.expShare), 1, "the bag copy stays in the bag")
-    }
-
-    func testAMoveIsRefusedOntoTheRaisedPokemonOrAHolder() throws {
-        var state = keptState()
-        state.expShareHolders = [Self.gradID, Self.keptID]
-        let store = try makeStore(state)
-        XCTAssertEqual(store.expShareMoveSources(to: Self.lineID).map(\.id), [], "being raised")
-        XCTAssertFalse(store.moveExpShare(from: Self.gradID, to: Self.lineID))
-        XCTAssertEqual(store.expShareMoveSources(to: Self.keptID).map(\.id), [], "already holds one")
-        XCTAssertFalse(store.moveExpShare(from: Self.gradID, to: Self.keptID))
-        XCTAssertTrue(store.raise(entryID: Self.otherGradID))
-        XCTAssertFalse(store.moveExpShare(from: Self.gradID, to: Self.otherGradID), "the raised graduate")
-        XCTAssertFalse(store.moveExpShare(from: Self.gradID, to: Self.lineID), "the resting line")
-        XCTAssertEqual(store.state.expShareHolders, [Self.gradID, Self.keptID])
-    }
-
-    func testAStoredLineKeepsWhatItBankedWhenItsCopyMovesAway() throws {
-        let store = try makeStore(keptState(holding: true))
+    func testAStoredLineKeepsWhatItBankedWhenItLeavesTheParty() throws {
+        let store = try makeStore(keptState(inParty: true))
         feed(store, 4_000)
         let banked = try storedMon(store, Self.keptID).usedAtStage
-        XCTAssertEqual(banked, 2_000)
-        XCTAssertTrue(store.moveExpShare(from: Self.keptID, to: Self.gradID))
+        XCTAssertEqual(banked, 4_000)
+        XCTAssertTrue(store.sendToBox(Self.keptID))
         XCTAssertEqual(try storedMon(store, Self.keptID).usedAtStage, banked)
         feed(store, 4_000)
-        XCTAssertEqual(try storedMon(store, Self.keptID).usedAtStage, banked, "no share without the item")
+        XCTAssertEqual(try storedMon(store, Self.keptID).usedAtStage, banked, "nothing outside the party")
     }
 }
 
-private extension CompanionStore {
-    func sendToBoxThenAdd(_ id: String) -> Bool {
-        guard sendToBox(id) else { return false }
-        return addToParty(entryID: id)
-    }
-}
-
-/// A stored line holding an Exp. Share takes the steps that open by themselves in the Box; the rest wait.
+/// A stored line in the party takes the steps that open by themselves; the rest wait.
 final class StoredLineEvolutionTests: StoredLineHarness {
     private func threshold(_ mon: MonState) -> Int { mon.phaseThreshold }
 
-    func testAStoredHolderCrossesItsStageThresholdAndEvolvesInTheBox() async throws {
+    func testAStoredMemberCrossesItsStageThresholdAndEvolvesInTheBox() async throws {
         var state = baseState()
         let goomy = storedMon(Self.keptID, path: [704, 705, 706])
         var ready = goomy
         ready.usedAtStage = threshold(goomy) - 2_000
         store(ready, in: &state)
-        state.party = [Self.keptID]
         let store = try makeStore(state)
-        await store.checkExpShareEvolution()
+        await store.checkPartyEvolution()
         XCTAssertEqual(try storedMon(store, Self.keptID).currentID, 704)
         let active = store.state.active
 
-        feed(store, 4_002)
+        feed(store, 2_001)
         let mon = try storedMon(store, Self.keptID)
         XCTAssertEqual(mon.currentID, 705)
         XCTAssertEqual(mon.usedAtStage, 1)
@@ -334,7 +273,7 @@ final class StoredLineEvolutionTests: StoredLineHarness {
         store(ready, in: &state)
         state.inventory[ItemKind.scrollOfDarkness.rawValue] = 1
         let store = try makeStore(state)
-        await store.checkExpShareEvolution()
+        await store.checkPartyEvolution()
         XCTAssertEqual(try storedMon(store, "kubfu").currentID, 891)
         XCTAssertEqual(store.itemCount(.scrollOfDarkness), 1)
         XCTAssertEqual(store.storedLineGate(id: "kubfu")?.rule.species, 892)
@@ -351,10 +290,10 @@ final class StoredLineEvolutionTests: StoredLineHarness {
         state.dex.append(graduate("remoraid", species: 223, seed: 31, caught: 5_000))
         let store = try makeStore(state)
         store.autoMoveOn = false
-        await store.checkExpShareEvolution()
+        await store.checkPartyEvolution()
         XCTAssertEqual(try storedMon(store, "mantyke").currentID, 458, "no Remoraid walks with you")
         XCTAssertTrue(store.addToParty(entryID: "remoraid"))
-        await store.checkExpShareEvolution()
+        await store.checkPartyEvolution()
         XCTAssertEqual(try storedMon(store, "mantyke").currentID, 226)
     }
 
@@ -369,7 +308,7 @@ final class StoredLineEvolutionTests: StoredLineHarness {
             caterpie.usedAtStage = threshold(caterpie)
             store(caterpie, in: &state)
             let store = try makeStore(state)
-            await store.checkExpShareEvolution()
+            await store.checkPartyEvolution()
             XCTAssertEqual(try storedMon(store, "caterpie").currentID, species, "\(DayPeriod.at(clock))")
         }
 
@@ -401,7 +340,7 @@ final class StoredLineEvolutionTests: StoredLineHarness {
             var storedState = baseState()
             store(mon, in: &storedState)
             let stored = try makeStore(storedState)
-            await stored.checkExpShareEvolution()
+            await stored.checkPartyEvolution()
             XCTAssertEqual(try storedMon(stored, "tyrogue").currentID, raisedSpecies, "seed \(seed)")
             XCTAssertNotEqual(raisedSpecies, wrong, "seed \(seed)")
         }

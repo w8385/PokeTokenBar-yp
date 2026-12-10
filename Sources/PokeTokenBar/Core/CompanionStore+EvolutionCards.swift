@@ -26,7 +26,7 @@ extension CompanionStore {
     /// The step into `speciesID`. Without an `individual` (the Pokédex page) also the steps out of it, with the raised
     /// Pokémon's progress on the step it waits for. For the raised Pokémon's Box page it also carries its progress
     /// and its waiting step; for a graduated individual, the trade steps it can take. A raised graduate whose form
-    /// can still evolve gets its step too, and so does a stored Exp. Share holder.
+    /// can still evolve gets its step too, and so does a stored line.
     func evolutionCards(for speciesID: Int, individual: DexEntry? = nil) -> [EvolutionCard] {
         guard let individual else { return speciesEvolutionCards(for: speciesID) }
         let raised = individual.finalID == speciesID

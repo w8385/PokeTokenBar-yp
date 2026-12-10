@@ -25,8 +25,8 @@ final class StuckMoveOnTests: StoredLineHarness {
     func addCandidates(to state: inout CompanionState) {
         var near = storedMon(Self.nearID, path: [4, 5, 6], seed: 31)
         near.usedAtStage = fullXP(near) - 100
-        store(near, in: &state, holding: false)
-        store(storedMon(Self.farID, path: [704, 705, 706], seed: 32), in: &state, holding: false)
+        store(near, in: &state, inParty: false)
+        store(storedMon(Self.farID, path: [704, 705, 706], seed: 32), in: &state, inParty: false)
     }
 
     func loadedStore(_ state: CompanionState) async throws -> CompanionStore {
@@ -43,9 +43,7 @@ final class StuckMoveOnTests: StoredLineHarness {
     }
 
     func testAPetsStuckLineGoesToTheBoxAndAnEggStartsAfterThirtyUnseenMinutesWhenNoOneElseNeedsXP() async throws {
-        var state = stuckState()
-        state.inventory[ItemKind.expShare.rawValue] = 1
-        let store = try await loadedStore(state)
+        let store = try await loadedStore(stuckState())
         store.checkEvolutionGate()
         XCTAssertEqual(store.state.stuckWatch?.id, Self.munchID)
         now += CompanionStore.stuckMoveOnDelay - 1
@@ -59,8 +57,6 @@ final class StuckMoveOnTests: StoredLineHarness {
         let stored = try storedMon(store, Self.munchID)
         XCTAssertEqual(stored.usedAtStage, fullXP(stored), "its progress goes along")
         XCTAssertEqual(Array(store.state.party.dropFirst()), [Self.munchID])
-        XCTAssertEqual(store.state.expShareHolders, [], "the bag copy has no one to go to")
-        XCTAssertEqual(store.itemCount(.expShare), 1)
     }
 
     func testOpeningThePopoverRestartsTheWaitAndNothingMovesWhileItIsOpen() async throws {
@@ -147,18 +143,15 @@ final class StuckMoveOnTests: StoredLineHarness {
         XCTAssertEqual(store.state.party, [Self.lineID, "munch-grad"])
     }
 
-    func testTheClosestStoredCandidateIsRaisedAndTheBagCopyGoesStraightToTheNextClosest() async throws {
+    func testTheClosestStoredCandidateIsRaised() async throws {
         var state = stuckState()
         addCandidates(to: &state)
-        state.inventory[ItemKind.expShare.rawValue] = 1
         let store = try await loadedStore(state)
         XCTAssertEqual(store.moveOnStatus?.next, .raise(store.candidateName(Self.nearID)))
         waitOutTheDelay(store)
         XCTAssertEqual(store.state.active?.profile?.instanceID, Self.nearID)
         XCTAssertNotNil(store.state.storedLines[Self.munchID])
         XCTAssertEqual(Array(store.state.party.dropFirst()), [Self.munchID])
-        XCTAssertEqual(store.state.expShareHolders, [Self.farID], "never on the stuck one")
-        XCTAssertEqual(store.itemCount(.expShare), 0)
     }
 
     func testTheWatchAndKeepWaitingSurviveARoundTripAndOldOrBrokenSavesDecode() throws {
@@ -184,84 +177,6 @@ final class StuckMoveOnTests: StoredLineHarness {
         XCTAssertNil(broken.stuckWatch)
         XCTAssertEqual(broken.keepWaiting, [:])
         XCTAssertEqual(broken.active?.profile?.instanceID, Self.munchID)
-    }
-}
-
-/// An Exp. Share holder that can't use more XP passes its copy on without waiting.
-final class ExpShareMoveOnTests: StoredLineHarness {
-    static let idleID = "box-munch"
-    static let nearID = "near"
-
-    func idleHolderState() -> CompanionState {
-        var state = baseState()
-        var munch = storedMon(Self.idleID, path: [446, 143], seed: 51)
-        munch.usedAtStage = munch.phaseThreshold
-        store(munch, in: &state, holding: true)
-        return state
-    }
-
-    func addNear(to state: inout CompanionState, holding: Bool) {
-        var near = storedMon(Self.nearID, path: [4, 5, 6], seed: 52)
-        near.usedAtStage = 10
-        store(near, in: &state, holding: holding)
-        store(storedMon("far", path: [704, 705, 706], seed: 53), in: &state, holding: false)
-    }
-
-    func testAFullHolderWaitingOnPetsHandsItsCopyToTheClosestCandidate() async throws {
-        var state = idleHolderState()
-        addNear(to: &state, holding: false)
-        let store = try makeStore(state)
-        await store.checkExpShareEvolution()
-        XCTAssertEqual(store.state.expShareHolders, [Self.nearID])
-        XCTAssertEqual(store.itemCount(.expShare), 0)
-    }
-
-    func testWithNoCandidateTheCopyGoesBackToTheBag() async throws {
-        let store = try makeStore(idleHolderState())
-        await store.checkExpShareEvolution()
-        XCTAssertEqual(store.state.expShareHolders, [])
-        XCTAssertEqual(store.itemCount(.expShare), 1)
-    }
-
-    func testTheRaisedPokemonAndOtherHoldersAreNeverTargets() async throws {
-        var state = idleHolderState()
-        addNear(to: &state, holding: true)
-        var profile = PokemonProfile.generate(seed: 54, instanceID: "slig")
-        profile.level = 30
-        state.dex.append(DexEntry(id: "slig", baseID: 704, finalID: 705, chainOrder: [704, 705], rarity: .common,
-                                  caughtAt: Date(timeIntervalSince1970: 5_000), profile: profile))
-        let sliggooThreshold = PokemonBalance.phaseThreshold(rarity: .common, totalForms: 3, stageIndex: 1)
-        var progress = EvolutionProgress()
-        progress.graduateXP = sliggooThreshold - 1
-        state.graduateEvolution["slig"] = progress
-        state.raisedEntryID = "slig"
-        state.parkedSpentTokens = 0
-        let store = try makeStore(state)
-        let closest = CompanionStore.closestCandidate(store.moveOnCandidates(), excluding: [Self.idleID])
-        XCTAssertEqual(closest?.id, "slig", "the raised one would be the closest")
-        await store.checkExpShareEvolution()
-        XCTAssertEqual(store.state.expShareHolders, [Self.nearID, "far"])
-        XCTAssertEqual(store.itemCount(.expShare), 0)
-    }
-
-    func testAFullHolderWaitingForAFriendPassesItsCopyOn() async throws {
-        var state = baseState()
-        var mantyke = storedMon("mantyke", path: [458, 226], seed: 55)
-        mantyke.usedAtStage = mantyke.phaseThreshold
-        store(mantyke, in: &state, holding: true)
-        addNear(to: &state, holding: false)
-        let store = try makeStore(state)
-        await store.checkExpShareEvolution()
-        XCTAssertEqual(store.state.expShareHolders, [Self.nearID])
-    }
-
-    func testAHolderThatStillNeedsXPKeepsItsCopy() async throws {
-        var state = baseState()
-        store(storedMon(Self.idleID, path: [446, 143], seed: 51), in: &state, holding: true)
-        addNear(to: &state, holding: false)
-        let store = try makeStore(state)
-        await store.checkExpShareEvolution()
-        XCTAssertEqual(store.state.expShareHolders, [Self.idleID])
     }
 }
 
@@ -303,7 +218,7 @@ final class MoveOnCountdownLayoutTests: XCTestCase {
     func testTheCountdownLineIsNeverTruncatedInEveryLanguage() {
         for language in AppLanguage.allCases {
             let l = L(language)
-            let needs = [EvolutionRequirement.pets(30), .holds(.expShare)]
+            let needs = [EvolutionRequirement.pets(30), .holds(.kingsRock)]
                 .map { l.evolutionRequirementText($0, speciesName: { _ in "Fletchinder" }) }
                 .joined(separator: " + ")
             let text = l.moveOnCountdown(needs, minutes: 30, next: .raise("Fletchinder"), toGraduates: true)

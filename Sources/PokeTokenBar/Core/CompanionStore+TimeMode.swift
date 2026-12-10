@@ -79,7 +79,7 @@ extension CompanionStore {
         [state.active.map { "\($0.currentID)/\($0.stageIndex)" } ?? "egg", "\(state.dex.count)",
          state.raisedEntryID ?? "", "\(state.raisedEntry?.finalID ?? 0)"]
             + state.storedLines.map { "\($0.key):\($0.value.mon.currentID)" }.sorted()
-            + state.dex.filter { state.expShareHolders.contains($0.id) }.map { "\($0.id):\($0.finalID)" }.sorted()
+            + state.dex.filter { state.isInParty($0.id) }.map { "\($0.id):\($0.finalID)" }.sorted()
     }
 
     @discardableResult
@@ -116,9 +116,9 @@ extension CompanionStore {
     /// from the app's 30-second tick; at most one check per 20 seconds.
     func checkEvolutionGate() {
         checkStuckMoveOn()
-        if hasExpShareWork, clock() >= nextExpShareCheck {
-            nextExpShareCheck = clock().addingTimeInterval(20)
-            Task { await checkExpShareEvolution() }
+        if hasPartyGrowthWork, clock() >= nextPartyCheck {
+            nextPartyCheck = clock().addingTimeInterval(20)
+            Task { await checkPartyEvolution() }
         }
         if raisedGraduate != nil {
             guard clock() >= nextEvolutionGateCheck else { return }
@@ -138,19 +138,18 @@ extension CompanionStore {
         return (DayPeriod.at(now), DayPeriod.secondsUntilSwitch(from: now), DayPeriod.cycleDegrees(from: now))
     }
 
-    /// Usage goes to exactly one place: the raised graduate, else the line in `active`, else the egg.
-    /// A parked line or egg gets nothing.
+    /// The main takes `delta` as the raised graduate, else the line in `active`, else the egg. Every other party
+    /// Pokémon takes the same `delta` (`partyGrowthIDs`); a waiting egg takes none.
     func creditUsage(_ delta: Int) {
-        let raisedID = state.raisedEntry?.id
-        let raisingIDs = Set([raisedID, state.active?.profile?.instanceID].compactMap { $0 })
-        if raisedID != nil {
+        let partners = partyGrowthIDs
+        if state.raisedEntry != nil {
             creditRaisedGraduate(delta)
         } else if state.active != nil {
             applyUsage(delta)
         } else {
             state.eggUsage += delta
         }
-        creditExpShareHolders(delta / ExpShare.shareDivisor, skipping: raisingIDs)
+        creditPartyMembers(partners, delta)
     }
 
     /// A graduate grows by level only, on the same curve as the line.
@@ -175,7 +174,6 @@ extension CompanionStore {
     /// 토큰 증분을 현재 포켓몬에 적용 — 임계 도달 시 진화/졸업.
     /// 라인 미로딩(재시작 직후·오프라인)이어도 사용량은 항상 적립한다 — 여기서 드롭하면
     /// 프로바이더별 ledger 는 이미 전진해 델타가 영구 유실된다. 진화 판정만 라인 로드 후로 미룬다.
-    /// The XP past the last stage at graduation goes to the Exp. Share holders.
     func applyUsage(_ delta: Int) {
         guard state.active != nil, !isLineParked else { return }
         state.active!.usedAtStage += delta
@@ -198,9 +196,6 @@ extension CompanionStore {
             let options = growthOptions(of: node, gender: gender, form: a.form)
             if options.isEmpty {
                 graduate()
-                let leftover = a.usedAtStage - thr
-                let holders = shareGraduationLeftover(leftover, excluding: a.profile?.instanceID)
-                if holders > 0 { graduationLeftoverShared = (leftover, holders) }
                 break
             } else if holdsEverstone(a.profile?.instanceID) {
                 break

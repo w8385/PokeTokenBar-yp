@@ -189,10 +189,6 @@ struct ScoutPickerView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(l.scoutPickConfirm(store.displayName, pick.species.name))
                         .font(.caption2).foregroundStyle(.secondary).lineLimit(2)
-                    if store.eggSwapAttachesExpShare {
-                        Text(l.expShareGoesWithEggSwap).font(.caption2).foregroundStyle(.tertiary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
                     if store.eggNeedsSendToBox {
                         EggSendPicker(store: store, selection: $sending)
                     } else {

@@ -17,7 +17,7 @@ private struct OrderShotProvider: PokeProviding {
 final class ItemOrderShotTests: XCTestCase {
     /// A sample bag with the same kinds as a real player's save.
     private static let sampleBag: [ItemKind: Int] = [
-        .rareCandy: 5, .mint: 4, .shinyCharm: 1, .expShare: 2, .dawnStone: 1, .iceStone: 1, .linkingCord: 2,
+        .rareCandy: 5, .mint: 4, .shinyCharm: 1, .dawnStone: 1, .iceStone: 1, .linkingCord: 2,
         .whippedDream: 1, .prismScale: 1, .abilityCapsule: 5, .abilityPatch: 4, .goldBottleCap: 4, .choiceScarf: 1,
     ]
 

@@ -195,14 +195,12 @@ extension CompanionStore {
 
     /// The bag plus every Pokémon holding it.
     func itemOwnedTotal(_ kind: ItemKind) -> Int {
-        if kind == .expShare { return itemCount(kind) + state.expShareHolders.count }
-        return itemCount(kind) + state.heldItems.values.filter { $0 == kind.rawValue }.count
+        itemCount(kind) + state.heldItems.values.filter { $0 == kind.rawValue }.count
     }
 
     /// An item the shop sells once: a bought passive item, or a single-copy item that is in the bag or on a holder.
     func isSoldOut(_ kind: ItemKind) -> Bool {
         (kind.isBoughtOnce && itemCount(kind) > 0) || (kind.isSingleCopy && itemOwnedTotal(kind) > 0)
-            || (kind == .expShare && itemOwnedTotal(kind) >= ExpShare.maxOwned)
     }
 
     /// 그 종의 개체 중 맞는 메가스톤을 든 개체가 있으면 그 메가 스프라이트 id.
@@ -316,23 +314,6 @@ extension CompanionStore {
 
     /// 사탕 사용 결과 — UI 피드백 분기용.
     enum CandyUseResult: Equatable { case evolved, graduated, progressed, unavailable }
-
-    /// How many Exp. Share holders would split a batch's XP past graduation.
-    var candyLeftoverRecipientCount: Int { expShareRecipients().count }
-
-    /// The Bag's line about a batch's XP past graduation; `wasted` when no holder takes it.
-    func candyLeftoverLine(for plan: RareCandyUsePlan) -> (text: String, wasted: Bool)? {
-        guard plan.discardedXP > 0 else { return nil }
-        let xp = TokenFormatter.compact(plan.discardedXP)
-        let holders = candyLeftoverRecipientCount
-        return holders > 0 ? (l.candyLeftoverToExpShare(xp, holders: holders), false) : (l.candyDiscardedXP(xp), true)
-    }
-
-    /// The home line under the graduation banner when the graduation shared its leftover.
-    var graduationLeftoverLine: String? {
-        guard justGraduated != nil, let shared = graduationLeftoverShared else { return nil }
-        return l.leftoverShared(TokenFormatter.compact(shared.xp), holders: shared.holders)
-    }
 
     /// Spend only the candies needed by the current growth plan, preserving unused inventory.
     /// 사탕 XP 는 usedAtStage(진화 진행)에만 반영 — usedSinceInstall/오늘 토큰(실사용 통계)엔 안 잡힌다.

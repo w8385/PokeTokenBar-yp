@@ -39,8 +39,6 @@ final class CompanionStore {
     var isRevealingDitto = false   // 메타몽 리빌 비동기 중복 방지(isHatching 자매)
     var justEvolvedTo: String?     // 이름(연출/문구)
     var justGraduated: String?
-    /// Shown under `justGraduated`: the XP past graduation and how many Exp. Share holders took it.
-    var graduationLeftoverShared: (xp: Int, holders: Int)?
     var eventUntil: Date?
 
     /// 부화/진화 연출 트리거 — seq 증가로 UI 가 감지, 팝오버가 닫혀 있었어도 다음 오픈에 1회 재생.
@@ -91,7 +89,7 @@ final class CompanionStore {
     var lastTimeSaveUptime: TimeInterval?
     /// Called after each write of the save file.
     var didWriteSave: (() -> Void)?
-    /// Moves a stuck raised Pokémon or an idle Exp. Share holder on by itself (`CompanionStore+MoveOn`).
+    /// Moves a stuck raised Pokémon on by itself (`CompanionStore+MoveOn`).
     var autoMoveOn: Bool {
         didSet { defaults.set(autoMoveOn, forKey: Self.autoMoveOnKey) }
     }
@@ -105,10 +103,10 @@ final class CompanionStore {
     var raisedGraduateLine: EvoLine?
     var isLoadingGraduateLine = false
 
-    /// Lines of graduated Exp. Share holders, by base species. In memory only.
-    var expShareLines: [Int: EvoLine] = [:]
-    var loadingExpShareLines: Set<Int> = []
-    var nextExpShareCheck = Date.distantPast
+    /// Lines of the party's Pokémon beside the main, by base species. In memory only.
+    var partyLines: [Int: EvoLine] = [:]
+    var loadingPartyLines: Set<Int> = []
+    var nextPartyCheck = Date.distantPast
 
     /// Purchases that can still be taken back, by inventory key (one per shop row). A row shows its entry for
     /// `PurchaseReceipt.window` seconds; the view calls `dismissReceipt` when that ends.
@@ -252,9 +250,7 @@ final class CompanionStore {
     func stageThreshold(for mon: MonState) -> Int { mon.phaseThreshold }
 
     /// The shop price, or nil when the item is not sold.
-    func price(of kind: ItemKind) -> Int? {
-        kind == .expShare ? ExpShare.price(owned: itemOwnedTotal(kind)) : kind.shopPrice
-    }
+    func price(of kind: ItemKind) -> Int? { kind.shopPrice }
 
     func price(of entry: ShopEntry) -> Int { entry.price }
     /// 앱 전체 UI 문자열 — language 변경 시 자동 재렌더.
@@ -381,9 +377,7 @@ final class CompanionStore {
         state.reconcileRaised()
         state.reconcileParty()
         state.returnOrphanedHeldItems()
-        state.returnOrphanedExpShares()
         state.dropOrphanedKeepWaiting()
-        state.dropOrphanedExpShareTakenOff()
         state.dropOrphanedGraduateEvolution()
         refreshRepresentativeSubject()
         refreshPartySubjects()

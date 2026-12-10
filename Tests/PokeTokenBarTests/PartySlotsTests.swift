@@ -288,16 +288,6 @@ final class PartySlotsTests: XCTestCase {
         XCTAssertTrue(store.state.dex.contains { $0.id == "g3" && !$0.isReleased })
     }
 
-    func testAFullPartyEggSwapWithAnExpShareInTheBagDropsOnlyThePickedMember() throws {
-        var state = Self.lineState(graduates: ["g1", "g2", "g3", "g4", "g5"])
-        state.party = [Self.lineID, "g1", "g2", "g3", "g4", "g5"]
-        state.inventory[ItemKind.expShare.rawValue] = 1
-        let store = try makeStore(state)
-        XCTAssertTrue(store.buyEgg(nil, sending: "g3"))
-        let egg = try XCTUnwrap(store.state.eggID)
-        XCTAssertEqual(store.state.party, [egg, Self.lineID, "g1", "g2", "g4", "g5"])
-    }
-
     func testANewEggBesideAWaitingEggGetsItsOwnBall() throws {
         var state = Self.lineState()
         state.storedEggs = ["egg-a": StoredEgg(usage: 700)]

@@ -1,7 +1,6 @@
 import Foundation
 
-/// A Pokémon that can take the raised slot or an Exp. Share: its next step still needs stage XP and nothing else
-/// the player has to do.
+/// A Pokémon that can take the raised slot: its next step still needs stage XP and nothing else the player has to do.
 struct MoveOnCandidate: Equatable {
     let id: String
     let xpLeft: Int
@@ -98,32 +97,6 @@ extension CompanionStore {
         Self.closestCandidate(moveOnCandidates().filter { canRaise(entryID: $0.id) }, excluding: [id])
     }
 
-    /// Each bag copy goes to the closest Pokémon that can use it, one per Pokémon; with none left it stays in the bag.
-    /// Returns the notice lines. The caller saves.
-    func giveBagExpSharesToCandidates() -> [String] {
-        guard autoMoveOn, itemCount(.expShare) > 0 else { return [] }
-        let candidates = moveOnCandidates()
-        var excluded = expShareExcluded
-        var lines: [String] = []
-        while itemCount(.expShare) > 0, let pick = Self.closestCandidate(candidates, excluding: excluded) {
-            excluded.insert(pick.id)
-            if placeBagExpShare(on: pick.id) { lines.append(l.expShareFromBagLine(to: candidateName(pick.id))) }
-        }
-        return lines
-    }
-
-    /// A copy on the Pokémon move-on just raised would sit idle there, so it goes to the closest candidate.
-    func passExpShare(offRaised raised: (id: String, name: String)?) -> [String] {
-        guard let raised, holdsExpShare(raised.id),
-              let pick = Self.closestCandidate(moveOnCandidates(), excluding: expShareExcluded),
-              moveExpShare(from: raised.id, to: pick.id) else { return [] }
-        return [l.expShareMovedLine(raised.name, to: candidateName(pick.id))]
-    }
-
-    private var expShareExcluded: Set<String> {
-        Set(state.expShareHolders + [state.raisedEntryID].compactMap { $0 }).union(state.expShareTakenOff)
-    }
-
     func requirementsText(_ requirements: [EvolutionRequirement]) -> String {
         requirements.map {
             l.evolutionRequirementText($0, speciesName: { speciesIndex?.entry($0)?.names[language.rawValue] ?? "#\($0)" })
@@ -175,7 +148,7 @@ extension CompanionStore {
 
     func isKnownFinalForm(_ mon: MonState) -> Bool {
         guard !mon.plannedPathIDs.indices.contains(mon.stageIndex + 1),
-              let node = expShareLines[mon.baseID].flatMap({ growthNode(of: mon, in: $0) }) else { return false }
+              let node = partyLines[mon.baseID].flatMap({ growthNode(of: mon, in: $0) }) else { return false }
         return growthOptions(of: node, gender: mon.profile?.gender, form: mon.form).isEmpty
     }
 
@@ -189,48 +162,5 @@ extension CompanionStore {
         return rules.filter { !$0.waitsOnPlayer(in: context) }
             .map { $0.stageXPLeft(in: context) }
             .min()
-    }
-
-    // MARK: Idle Exp. Share holders
-
-    /// A holder that can't use more XP passes its copy to the closest candidate, or back to the bag. Returns the
-    /// notice lines; the caller posts them.
-    func moveIdleExpShares() -> [String] {
-        guard autoMoveOn else { return [] }
-        var lines: [String] = []
-        for holder in state.expShareHolders where holder != state.raisedEntryID && isIdleExpShareHolder(holder) {
-            let from = candidateName(holder)
-            if let pick = Self.closestCandidate(moveOnCandidates(), excluding: expShareExcluded),
-               moveExpShare(from: holder, to: pick.id) {
-                lines.append(l.expShareMovedLine(from, to: candidateName(pick.id)))
-            } else if returnExpShareToBag(from: holder) {
-                lines.append(l.expShareBaggedLine(from))
-            }
-        }
-        return lines
-    }
-
-    /// Unknown (its line not loaded yet) counts as busy.
-    func isIdleExpShareHolder(_ id: String) -> Bool {
-        if let stored = state.storedLines[id] {
-            let mon = stored.mon
-            guard let line = expShareLines[mon.baseID], let node = growthNode(of: mon, in: line),
-                  mon.dittoDisguise == nil || mon.dittoRevealed, !holdsEverstone(id) else { return false }
-            let options = growthOptions(of: node, gender: mon.profile?.gender, form: mon.form)
-            guard !options.isEmpty, mon.usedAtStage >= stageThreshold(for: mon) else { return false }
-            let next = lineStep(of: mon, at: node, among: options).next
-            guard let rule = EvolutionRules.rule(for: next.speciesID), !rule.paths.isEmpty else { return false }
-            let context = storedLineContext(stored)
-            return !rule.paths.contains { path in
-                path.allSatisfy { ($0.opensByItself && $0.isMet(in: context)) || $0.opensWithoutPlayer(in: context) }
-            }
-        }
-        guard let entry = state.dex.first(where: { $0.id == id && !$0.isReleased }),
-              let line = expShareLines[entry.baseID] else { return false }
-        let options = graduateOptions(entry, in: line)
-        if options.isEmpty { return (entry.profile?.level ?? 5) >= 100 }
-        guard !holdsEverstone(id) else { return false }
-        let context = graduateContext(entry)
-        return options.allSatisfy { EvolutionRules.rule(for: $0.speciesID)?.waitsOnPlayer(in: context) == true }
     }
 }

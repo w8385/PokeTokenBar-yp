@@ -37,7 +37,7 @@ enum PokemonBalance {
         static let rareCandy = 10_000_000
         static let mint = 2_000_000
         static let shinyCharm = 60_000_000
-        /// The first and the second Exp. Share.
+        /// What the first and the second Exp. Share cost; no save could own more.
         static let expShare = [60_000_000, 120_000_000]
         /// An egg with no rarity guarantee. Guaranteed eggs cost this × the rarity's graduation total ÷ common's.
         static let egg = 20_000_000

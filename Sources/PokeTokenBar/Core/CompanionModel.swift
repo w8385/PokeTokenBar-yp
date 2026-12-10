@@ -120,7 +120,6 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
     case rareCandy
     case mint
     case shinyCharm
-    case expShare
     case fireStone, waterStone, thunderStone, leafStone, moonStone
     case sunStone, shinyStone, duskStone, dawnStone, iceStone
     case linkingCord
@@ -339,7 +338,7 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
     /// PokéAPI 아이템 이름(`use-item` 진화의 `item`). nil = 진화의 돌 아님.
     var evolutionItemName: String? {
         switch self {
-        case .rareCandy, .mint, .shinyCharm, .expShare, .linkingCord: return nil
+        case .rareCandy, .mint, .shinyCharm, .linkingCord: return nil
         case .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap, .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle,
              .gracidea, .rotomCatalog, .meteorite, .redNectar, .yellowNectar, .pinkNectar, .purpleNectar, .nSolarizer,
              .nLunarizer, .zygardeCube, .mirrorHerb: return nil
@@ -400,7 +399,6 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
         case .rareCandy: return "rare-candy"
         case .mint: return nil   // PokéAPI 에 민트 스프라이트 없음(8세대 아이템) → 이모지 폴백
         case .shinyCharm: return "shiny-charm"
-        case .expShare: return "exp-share"
         case .linkingCord: return "linking-cord"
         case .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap, .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle,
              .gracidea, .rotomCatalog, .meteorite, .redNectar, .yellowNectar, .pinkNectar, .purpleNectar, .nSolarizer,
@@ -417,7 +415,6 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
         case .rareCandy: return "🍬"
         case .mint: return "🌿"
         case .shinyCharm: return "✨"
-        case .expShare: return "📡"
         case .linkingCord: return "🔗"
         case .abilityCapsule: return "💊"
         case .abilityPatch: return "🩹"
@@ -445,7 +442,6 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
         case .rareCandy: return RareCandy.price
         case .mint: return Mint.price
         case .shinyCharm: return ShinyCharm.price
-        case .expShare: return ExpShare.price(owned: 0)
         case .stellarCrystal: return MegaStone.price
         case .abilityCapsule: return AbilityCapsule.price
         case .abilityPatch: return AbilityPatch.price
@@ -469,8 +465,7 @@ enum ItemKind: String, Codable, Sendable, CaseIterable {
     /// Bought once and never used up, like `isPassive`, but used by hand on one Pokémon.
     var isKeyItem: Bool { FormTool.species(of: self) != nil }
     var isBoughtOnce: Bool { isPassive || isKeyItem }
-    /// The shop sells one per purchase: the price of the next copy can change (Exp. Share) or there is no next one.
-    var isBoughtOneAtATime: Bool { isBoughtOnce || isSingleCopy || self == .expShare }
+    var isBoughtOneAtATime: Bool { isBoughtOnce || isSingleCopy }
 }
 
 /// 진화의 돌 밸런스 상수 — 소모품. 쓰면 그 돌로 진화하는 갈래로 바로 진화한다(현재 단계 XP는 그대로 이어진다).
@@ -500,7 +495,7 @@ enum ItemCategory: String, CaseIterable, Sendable {
 extension ItemKind {
     var category: ItemCategory {
         switch self {
-        case .rareCandy, .mint, .shinyCharm, .expShare: return .growth
+        case .rareCandy, .mint, .shinyCharm: return .growth
         case .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap, .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle,
              .gracidea, .rotomCatalog, .meteorite, .redNectar, .yellowNectar, .pinkNectar, .purpleNectar, .nSolarizer,
              .nLunarizer, .zygardeCube, .mirrorHerb:
@@ -514,7 +509,7 @@ extension ItemKind {
     /// The effect group a battle item is listed under in the shop and the bag; nil for anything without `heldItemSlug`.
     var battleGroup: BattleItemGroup? {
         switch self {
-        case .rareCandy, .mint, .shinyCharm, .expShare, .linkingCord: return nil
+        case .rareCandy, .mint, .shinyCharm, .linkingCord: return nil
         case .abilityCapsule, .abilityPatch, .bottleCap, .goldBottleCap, .revealGlass, .dnaSplicers, .reinsOfUnity, .prisonBottle,
              .gracidea, .rotomCatalog, .meteorite, .redNectar, .yellowNectar, .pinkNectar, .purpleNectar, .nSolarizer,
              .nLunarizer, .zygardeCube, .mirrorHerb: return nil
@@ -594,15 +589,12 @@ enum ShinyCharm {
     static let shinyDenominator: UInt64 = 48
 }
 
-/// Exp. Share: not used up, attached to one Box individual, which gets a share of the main Pokémon's XP.
-enum ExpShare {
-    /// Base price of the next copy, by how many the player already owns.
+enum ExpShareRefund {
+    static let inventoryKey = "expShare"
     static let prices = PokemonBalance.Price.expShare
-    static var maxOwned: Int { prices.count }
-    static let shareDivisor = 2
-    static var sharePercent: Int { 100 / shareDivisor }
+    static var maxTokens: Int { prices.reduce(0, +) }
 
-    static func price(owned: Int) -> Int { prices[min(max(owned, 0), prices.count - 1)] }
+    static func tokens(copies: Int) -> Int { prices.prefix(max(0, copies)).reduce(0, +) }
 }
 
 /// 새 알(리롤) 밸런스 상수 — 상점 구매 시 현재 포켓몬을 폐기하고 새 알로 되돌린다.
@@ -1340,23 +1332,19 @@ struct CompanionState: Codable, Sendable {
     var storedEggs: [String: StoredEgg] = [:]
     /// A save without the field is 0 and builds its party once from the raised Pokémon and its old friends.
     var partyVersion = CompanionState.currentPartyVersion
-    static let currentPartyVersion = 1
+    static let currentPartyVersion = 2
+    var expShareRefund = 0
     /// `DexEntry.id` of the graduate the player raises in place of the line in `active` / the egg fields. While it
-    /// is set that line is parked untouched: it gets no growth and neither hatches nor evolves. Nil is the plain
-    /// behavior, and every save from before this field.
+    /// is set that line is parked: a Pokémon keeps growing in its party slot and graduates once it is the main
+    /// again, an egg waits. Nil is the plain behavior, and every save from before this field.
     var raisedEntryID: String? = nil
     /// `spentTokens` when the line was parked; resuming shifts its spend baseline by what was spent meanwhile.
     var parkedSpentTokens: Int? = nil
     /// `DexEntry.id` → evolution progress of a graduate whose form can still evolve (one graduated by skipping
-    /// a blocked step). It grows while that graduate is raised or holds an Exp. Share. Kept off `DexEntry`, which
-    /// travels in trades.
+    /// a blocked step). It grows while that graduate is in the party. Kept off `DexEntry`, which travels in trades.
     var graduateEvolution: [String: EvolutionProgress] = [:]
     /// Instance ID → a line Pokémon sent to the Box before it graduated. Its released `dex` record keeps the species.
     var storedLines: [String: StoredLine] = [:]
-    /// Instance IDs holding an Exp. Share, oldest first. Attached copies are out of `inventory`.
-    var expShareHolders: [String] = []
-    /// Instance IDs the player took an Exp. Share off; automatic moves skip them until the player attaches one again.
-    var expShareTakenOff: Set<String> = []
     var stuckWatch: StuckWatch? = nil
     /// Instance ID → the species it was when the player chose to keep waiting; void once it evolves.
     var keepWaiting: [String: Int] = [:]
@@ -1461,22 +1449,24 @@ struct CompanionState: Codable, Sendable {
         graduateEvolution  = c.lenient([String: EvolutionProgress].self, forKey: .graduateEvolution, default: [:])
         storedLines        = c.lenient([String: Lossy<StoredLine>].self, forKey: .storedLines, default: [:])
             .compactMapValues(\.value)
-        expShareHolders    = c.lenient([String].self, forKey: .expShareHolders, default: [])
-        expShareTakenOff   = c.lenient(Set<String>.self, forKey: .expShareTakenOff, default: [])
+        expShareRefund     = c.lenient(Int.self, forKey: .expShareRefund, default: 0)
         stuckWatch         = c.lenientOptional(StuckWatch.self, forKey: .stuckWatch)
         keepWaiting        = c.lenient([String: Int].self, forKey: .keepWaiting, default: [:])
         // 도감은 항목별 격리 — 손상 항목 하나가 도감 전체를 날리지 않게.
         dex                = c.lenient([Lossy<DexEntry>].self, forKey: .dex, default: []).compactMap(\.value)
         reconcileRaised()
-        if partyVersion < Self.currentPartyVersion {
-            let legacy = try? decoder.container(keyedBy: LegacyKeys.self)
+        let legacy = try? decoder.container(keyedBy: LegacyKeys.self)
+        if partyVersion < 1 {
             party = (legacy?.lenient([String].self, forKey: .friendEntryIDs, default: []) ?? []).map(Self.boxID(ofFriendKey:))
-            partyVersion = Self.currentPartyVersion
         }
         reconcileParty()
         collectedFinals    = c.lenient(Set<String>.self, forKey: .collectedFinals, default: [])
         language           = c.lenient(AppLanguage.self, forKey: .language, default: .systemDefault)
         inventory          = c.lenient([String: Int].self, forKey: .inventory, default: [:])
+        if partyVersion < 2 {
+            refundExpShares(attached: legacy?.lenient([String].self, forKey: .expShareHolders, default: []).count ?? 0)
+        }
+        partyVersion = Self.currentPartyVersion
         scoutDraws         = c.lenient([String: [Int]].self, forKey: .scoutDraws, default: [:])
         scoutedEgg         = c.lenient(Bool.self, forKey: .scoutedEgg, default: false)
         shinyEgg           = c.lenient(Bool.self, forKey: .shinyEgg, default: false)
@@ -1575,28 +1565,11 @@ struct CompanionState: Codable, Sendable {
         for index in dex.indices where dex[index].id == id && dex[index].finalID == urshifu { dex[index].form = rapid }
     }
 
-    /// A released, traded-away or repeated holder gives its Exp. Share back to the bag.
-    mutating func returnOrphanedExpShares() {
-        guard !expShareHolders.isEmpty else { return }
-        let owned = ownedInstanceIDs
-        var seen = Set<String>()
-        let kept = expShareHolders.filter { owned.contains($0) && seen.insert($0).inserted }
-        let returned = expShareHolders.count - kept.count
-        guard returned > 0 else { return }
-        inventory[ItemKind.expShare.rawValue, default: 0] += returned
-        expShareHolders = kept
-    }
-
     /// A Keep waiting mark leaves with its Pokémon.
     mutating func dropOrphanedKeepWaiting() {
         guard !keepWaiting.isEmpty else { return }
         let owned = ownedInstanceIDs
         keepWaiting = keepWaiting.filter { owned.contains($0.key) }
-    }
-
-    mutating func dropOrphanedExpShareTakenOff() {
-        guard !expShareTakenOff.isEmpty else { return }
-        expShareTakenOff.formIntersection(ownedInstanceIDs)
     }
 
     /// 졸업 기록 또는 현재 개체가 실제로 도달한 단계에 이 종이 포함되는가.
@@ -1672,7 +1645,12 @@ struct CompanionState: Codable, Sendable {
     /// Forget the prayers of the previous egg. Call on every path that starts a new egg (or consumes this one).
     mutating func resetEggPrayers() { eggPrayers = nil }
 
-    private enum LegacyKeys: String, CodingKey { case friendEntryIDs }
+    private enum LegacyKeys: String, CodingKey { case friendEntryIDs, expShareHolders }
+
+    mutating func refundExpShares(attached: Int) {
+        let inBag = min(max(0, inventory.removeValue(forKey: ExpShareRefund.inventoryKey) ?? 0), ExpShareRefund.prices.count)
+        expShareRefund = ExpShareRefund.tokens(copies: inBag + attached)
+    }
 
     /// The Box id a pre-party `friendEntryIDs` key stands for: stored lines carried a prefix.
     static func boxID(ofFriendKey key: String) -> String {

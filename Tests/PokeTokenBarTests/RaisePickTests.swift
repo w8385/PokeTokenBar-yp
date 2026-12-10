@@ -125,9 +125,8 @@ final class RaisePickTests: XCTestCase {
 
     // MARK: crediting
 
-    func testUsageGoesOnlyToTheRaisedGraduate() throws {
+    func testUsageGoesToTheRaisedGraduateAndTheParkedLineButNotOutsideTheParty() throws {
         let store = try makeStore(lineState())
-        let lineBefore = try json(store.state.active)
         let eggBefore = store.state.eggUsage
         let levelBefore = try XCTUnwrap(entry(store, Self.firstID).profile?.level)
         let growthBefore = try XCTUnwrap(entry(store, Self.firstID).profile?.growthTokens)
@@ -138,7 +137,8 @@ final class RaisePickTests: XCTestCase {
         XCTAssertEqual(first.profile?.growthTokens, growthBefore + total)
         XCTAssertGreaterThan(try XCTUnwrap(first.profile?.level), levelBefore)
         XCTAssertEqual(try entry(store, Self.secondID).profile?.level, levelBefore)
-        XCTAssertEqual(try json(store.state.active), lineBefore)
+        XCTAssertEqual(store.state.active?.usedAtStage, 777 + total)
+        XCTAssertEqual(store.state.active?.stageIndex, 1)
         XCTAssertEqual(store.state.eggUsage, eggBefore)
         XCTAssertEqual(store.state.usedSinceInstall, total)
     }
@@ -165,24 +165,29 @@ final class RaisePickTests: XCTestCase {
         XCTAssertTrue(raisedSpecies.isRaising)
     }
 
-    func testUsageGoesToTheLineAgainAfterResumingAndTheGraduateStopsGrowing() throws {
+    func testAfterResumingTheGraduateGrowsOnInThePartyUntilItGoesToTheBox() throws {
         let store = try makeStore(lineState())
+        let before = try XCTUnwrap(entry(store, Self.firstID).profile?.growthTokens)
         store.raise(entryID: Self.firstID)
         use(store, 1_000_000)
-        let grown = try json(entry(store, Self.firstID))
         store.resumeLine()
         use(store, 1_500_000)
-        XCTAssertEqual(try json(entry(store, Self.firstID)), grown)
-        XCTAssertEqual(store.state.active?.usedAtStage, 777 + 500_000)
+        XCTAssertEqual(try entry(store, Self.firstID).profile?.growthTokens, before + 1_500_000)
+        XCTAssertEqual(store.state.active?.usedAtStage, 777 + 1_500_000)
+
+        XCTAssertTrue(store.sendToBox(Self.firstID))
+        use(store, 2_000_000)
+        XCTAssertEqual(try entry(store, Self.firstID).profile?.growthTokens, before + 1_500_000)
+        XCTAssertEqual(store.state.active?.usedAtStage, 777 + 2_000_000)
     }
 
-    func testUsageBeforeRaisingStillGoesToTheLine() throws {
+    func testTheLineKeepsBankingUsageWhileAGraduateIsRaised() throws {
         let store = try makeStore(lineState())
         use(store, 400)
         XCTAssertEqual(store.state.active?.usedAtStage, 777 + 400)
         store.raise(entryID: Self.firstID)
         use(store, 900)
-        XCTAssertEqual(store.state.active?.usedAtStage, 777 + 400)
+        XCTAssertEqual(store.state.active?.usedAtStage, 777 + 900)
     }
 
     // MARK: parked egg
@@ -209,22 +214,26 @@ final class RaisePickTests: XCTestCase {
 
     // MARK: second graduate
 
-    func testASecondGraduateKeepsTheFirstInThePartyWithItsLevel() throws {
+    func testASecondGraduateKeepsTheFirstGrowingInTheParty() throws {
         let store = try makeStore(lineState())
-        let lineBefore = try json(store.state.active)
+        let total = PokemonBalance.graduationTotal(.common) / 5
+        let before = try XCTUnwrap(entry(store, Self.firstID).profile?.growthTokens)
+        let secondBefore = try XCTUnwrap(entry(store, Self.secondID).profile?.growthTokens)
         store.raise(entryID: Self.firstID)
-        use(store, PokemonBalance.graduationTotal(.common) / 10)
+        use(store, total / 2)
         let reached = try XCTUnwrap(entry(store, Self.firstID).profile?.level)
         XCTAssertGreaterThan(reached, 50)
         XCTAssertTrue(store.raise(entryID: Self.secondID))
         XCTAssertEqual(store.state.raisedEntryID, Self.secondID)
         XCTAssertEqual(store.boxIndividual(id: Self.firstID)?.role, .friend)
         XCTAssertEqual(store.boxIndividual(id: Self.firstID)?.level, reached)
-        use(store, PokemonBalance.graduationTotal(.common) / 5)
-        XCTAssertEqual(try entry(store, Self.firstID).profile?.level, reached)
+        use(store, total)
+        XCTAssertEqual(try entry(store, Self.firstID).profile?.growthTokens, before + total)
+        XCTAssertEqual(try entry(store, Self.secondID).profile?.growthTokens, secondBefore + total - total / 2)
         XCTAssertEqual(store.state.parkedSpentTokens, 100)
         store.resumeLine()
-        XCTAssertEqual(try json(store.state.active), lineBefore)
+        XCTAssertEqual(store.state.active?.usedAtStage, 777 + total)
+        XCTAssertEqual(store.state.active?.evolution.spentBaseline, 10)
     }
 
     // MARK: resume

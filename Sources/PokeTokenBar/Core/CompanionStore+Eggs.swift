@@ -48,11 +48,9 @@ extension CompanionStore {
 
     /// 활성 포켓몬을 박스로 보내고 처음부터 인큐베이션하는 새 알로 — 상점 알과 스카우트가 같이 쓴다.
     /// `pendingHatchID` 가 있으면(스카우트) 그 종으로 미리 정해 두고 메타몽 위장도 끈다.
-    func storeActiveForNewEgg(tier: Rarity?, pendingHatchID: Int?, shiny: Bool = false, attachesBagCopy: Bool = true,
-                              sending: String? = nil) {
+    func storeActiveForNewEgg(tier: Rarity?, pendingHatchID: Int?, shiny: Bool = false, sending: String? = nil) {
         if let sending { state.party.removeAll { $0 == sending } }
-        if let storedID = storeActiveInBox(),
-           attachesBagCopy, !isExpShareTakenOff(storedID) { attachExpShare(to: storedID) }
+        storeActiveInBox()
         state.reconcileRepresentativeSelection()
         activeGeneration += 1
         currentLine = nil

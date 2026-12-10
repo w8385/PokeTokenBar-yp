@@ -8,7 +8,7 @@ final class WalletLedgerScanTests: XCTestCase {
         "CompanionModel.swift": ["spentTokens        = c.lenient(Int.self, forKey: .spentTokens, default: 0)"],
         "SaveTransfer.swift": ["s.spentTokens = clampToken(s.spentTokens)"],
         "CompanionStore+Evolution.swift": ["context.spentTokens = state.spentTokens"],
-        "CompanionStore+ExpShare.swift": ["context.spentTokens = stored.spentAtStore"],
+        "CompanionStore+PartyGrowth.swift": ["context.spentTokens = stored.spentAtStore"],
     ]
 
     func testSpentTokensIsWrittenOnlyBySpendAndRefund() throws {

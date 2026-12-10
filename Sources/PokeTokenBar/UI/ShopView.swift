@@ -162,7 +162,7 @@ struct ShopItemCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
                         Text(l.itemName(kind)).font(.callout.weight(.semibold))
-                        let owned = kind == .expShare ? store.itemOwnedTotal(kind) : store.itemCount(kind)
+                        let owned = store.itemCount(kind)
                         if owned > 0 && !kind.isBoughtOnce && !kind.isSingleCopy {
                             Text(l.ownedCount(owned)).font(.caption2.weight(.bold))
                                 .foregroundStyle(.secondary).monospacedDigit()
@@ -324,11 +324,6 @@ private struct EggCard: View {
                         Text(l.eggBoxNote)
                             .font(.caption2).foregroundStyle(.tertiary)
                             .fixedSize(horizontal: false, vertical: true)
-                        if store.eggSwapAttachesExpShare {
-                            Text(l.expShareGoesWithEggSwap)
-                                .font(.caption2).foregroundStyle(.tertiary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
                         if !store.eggNeedsSendToBox {
                             Text(l.friendJoinsWithEggSwap)
                                 .font(.caption2).foregroundStyle(.tertiary)
