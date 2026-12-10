@@ -236,6 +236,10 @@ final class ReadmeScreenshotTests: XCTestCase {
                            "screenshot-stored-friends\(suffix)", in: dir, height: nil)
             try await shot(try await partyHome(language: language, usage: usage, defaults: defaults, sprites: scratch),
                            "screenshot-party\(suffix)", in: dir, height: nil)
+            try await shot(try await ballSkins(language: language, usage: usage, defaults: defaults, sprites: scratch),
+                           "screenshot-ball-skins\(suffix)", in: dir, height: nil, width: Self.partyRowShotWidth)
+            try await shot(try ballShop(language: language, defaults: defaults),
+                           "screenshot-ball-shop\(suffix)", in: dir, height: nil)
             try await shot(try await partyGrowth(language: language, defaults: defaults),
                            "screenshot-party-growth\(suffix)", in: dir, height: nil)
             try await shot(popover { $0.tab = .shop }, "screenshot-shop\(suffix)", in: dir, height: 640)
@@ -431,8 +435,15 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         state.party = [BoxDexFixture.charizardID]
         StoredFriendScreenshotTests.addBulbasaur(&state)
+        for ball in Self.ownedBalls { state.inventory[ball.inventoryKey] = 1 }
+        state.ballSkins = [BoxDexFixture.charizardID: BallSkin.master.rawValue,
+                           BoxDexFixture.pikachuID: BallSkin.quick.rawValue,
+                           BoxDexFixture.eeveeID: BallSkin.love.rawValue,
+                           StoredFriendScreenshotTests.bulbasaurID: BallSkin.dusk.rawValue]
         state.gymBadges.update("kanto") { $0.gyms = [1, 2, 3] }
     }
+
+    private static let ownedBalls: [BallSkin] = [.poke, .great, .master, .dusk, .quick, .love]
 
     private static let kyogreID = "kyogre"
 
@@ -542,8 +553,53 @@ final class ReadmeScreenshotTests: XCTestCase {
         .padding(PopoverMetrics.padding)
     }
 
-    /// Home's header with a full party of Box Pokémon beside the raised one.
+    /// Home's header with a full party of Box Pokémon beside the raised one, most of them in a bought ball.
     private func partyHome(language: AppLanguage, usage: UsageStore, defaults: UserDefaults, sprites: URL) async throws -> some View {
+        try await partyHeader(language: language, usage: usage, defaults: defaults, sprites: sprites)
+            .padding(PopoverMetrics.padding)
+    }
+
+    private static let partyRowCardInset: CGFloat = 12
+    private static let partyRowShotInset: CGFloat = 8
+    private static var partyRowShotWidth: CGFloat {
+        PartyBallRow.rowWidth + 2 * (partyRowCardInset + partyRowShotInset)
+    }
+
+    /// Home's party row alone and only as wide as the row, so the worn balls read at README width.
+    private func ballSkins(language: AppLanguage, usage: UsageStore, defaults: UserDefaults, sprites: URL) async throws -> some View {
+        let (party, spriteStore) = try await homePartyStore(language: language, defaults: defaults, sprites: sprites)
+        return PartyBallRow(store: party, crowd: PetCrowd(), spriteStore: spriteStore)
+            .padding(Self.partyRowCardInset)
+            .ptbCard()
+            .padding(Self.partyRowShotInset)
+            .environment(party).environment(usage)
+    }
+
+    /// The Shop's Balls tab over the balls in the Bag.
+    private func ballShop(language: AppLanguage, defaults: UserDefaults) throws -> some View {
+        let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: Self.sample, defaults: defaults,
+                                                           clock: { Self.pinnedNow })
+        addTeardownBlock { @MainActor in cleanup() }
+        let l = store.l
+        return VStack(alignment: .leading, spacing: 18) {
+            cropped(l.shop, height: 520) { ShopView(store: store, nav: PopoverNavigation(), initialCategory: .ball) }
+            cropped(l.bag, height: 250) { BagView(store: store, nav: PopoverNavigation(), initialCategory: .ball) }
+        }
+        .padding(PopoverMetrics.padding)
+        .environment(store)
+    }
+
+    private func partyHeader(language: AppLanguage, usage: UsageStore, defaults: UserDefaults,
+                             sprites: URL) async throws -> some View {
+        let (party, spriteStore) = try await homePartyStore(language: language, defaults: defaults, sprites: sprites)
+        return CompanionHeader(store: party, spriteStore: spriteStore)
+            .padding(12)
+            .ptbCard()
+            .environment(party).environment(usage)
+    }
+
+    private func homePartyStore(language: AppLanguage, defaults: UserDefaults,
+                            sprites: URL) async throws -> (CompanionStore, SpriteStore) {
         let (party, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: Self.sample, defaults: defaults,
                                                            clock: { Self.pinnedNow })
         addTeardownBlock { @MainActor in cleanup() }
@@ -557,11 +613,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         try await waitUntil("the party store's line to load") { party.currentLine != nil }
         let spriteStore = SpriteStore(directory: sprites.appendingPathComponent("sprites"))
         await Self.preloadHeaderSprites(of: party, into: spriteStore)
-        return CompanionHeader(store: party, spriteStore: spriteStore)
-            .padding(12)
-            .ptbCard()
-            .padding(PopoverMetrics.padding)
-            .environment(party).environment(usage)
+        return (party, spriteStore)
     }
 
     /// The gym list and the badge case, each on the card the Battle tab draws it on.
@@ -696,7 +748,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         _ = await SpriteLoader.image(speciesID: 25, shiny: true)
         _ = await SpriteLoader.image(speciesID: 150, shiny: true)
-        for name in ItemKind.allCases.compactMap(\.spriteName) {
+        for name in ItemKind.allCases.compactMap(\.spriteName) + BallSkin.allCases.map(\.slug) {
             _ = await SpriteLoader.itemImage(name: name)
         }
     }
@@ -1077,13 +1129,14 @@ final class ReadmeScreenshotTests: XCTestCase {
     }
 
     /// `height: nil` draws the view at its own height.
-    private func shot<V: View>(_ view: V, _ name: String, in dir: URL, height: CGFloat?) async throws {
-        let host = try await hosted(view, name, height: height)
+    private func shot<V: View>(_ view: V, _ name: String, in dir: URL, height: CGFloat?,
+                               width: CGFloat = PopoverMetrics.width) async throws {
+        let host = try await hosted(view, name, height: height, width: width)
         try OffscreenRender.writePNG(of: host, to: dir.appendingPathComponent("\(name).png"), scale: 2)
     }
 
-    private func hosted<V: View>(_ view: V, _ name: String, height: CGFloat?) async throws -> NSView {
-        let width = PopoverMetrics.width
+    private func hosted<V: View>(_ view: V, _ name: String, height: CGFloat?,
+                                 width: CGFloat = PopoverMetrics.width) async throws -> NSView {
         let styled = view
             .frame(width: width, height: height, alignment: .top)
             .fixedSize(horizontal: false, vertical: height == nil)
