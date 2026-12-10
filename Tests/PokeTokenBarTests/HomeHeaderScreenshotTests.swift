@@ -47,8 +47,8 @@ final class HomeHeaderScreenshotTests: XCTestCase {
         let now = Calendar.current.date(bySettingHour: 12, minute: minute, second: 0, of: Date())!
         let store = CompanionStore(provider: HeaderShotProvider(), clock: { now }, fileURL: file,
                                    rng: SeededRNG(seed: 3), defaults: defaults)
-        if friends >= 1 { XCTAssertTrue(store.addFriend(entryID: "pikachu")) }
-        if friends >= 2 { XCTAssertTrue(store.addFriend(entryID: "charizard")) }
+        if friends >= 1 { XCTAssertTrue(store.addToParty(entryID: "pikachu")) }
+        if friends >= 2 { XCTAssertTrue(store.addToParty(entryID: "charizard")) }
         store.update(todayTokensByProvider: ["shot": 0], todayDate: "d1", monthTotal: 0, burnTier: .idle,
                      limitWarning: false, hasUsageData: true)
         for _ in 0..<200 where store.currentLine == nil { await Task.yield() }

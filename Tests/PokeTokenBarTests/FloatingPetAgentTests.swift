@@ -262,7 +262,7 @@ final class FloatingPetAgentWiringTests: XCTestCase {
             try JSONEncoder().encode(state).write(to: file)
         }
         let companion = CompanionStore(fileURL: file, defaults: defaults)
-        if withFriend { XCTAssertTrue(companion.addFriend(entryID: "friend-25")) }
+        if withFriend { XCTAssertTrue(companion.addToParty(entryID: "friend-25")) }
         let controller = FloatingPetController(store: store, companion: companion, defaults: defaults,
                                                onOpenPopover: onOpenPopover, motionOverride: true)
         controller.setDisplayAwake(false)

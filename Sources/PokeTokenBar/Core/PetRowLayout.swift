@@ -3,18 +3,23 @@ import CoreGraphics
 /// Where the friends stand around the main pet on the floating panel. Pure geometry, so the saved home
 /// (the main pet's origin) survives friends coming and going.
 struct PetRowLayout: Equatable {
-    static let friendScale: CGFloat = 0.7
+    static let friendScale: CGFloat = 0.55
     /// How far a friend's box reaches into its neighbour's, as a share of the friend's size.
     static let friendOverlapScale: CGFloat = 0.28
 
-    var friendCount = 0
-    /// One friend, or two that do not fit on both sides of the screen, stand to the left of the main pet
-    /// unless that would leave the screen.
-    var friendsOnLeft = true
-    /// Two friends flank the main pet, one on each side. Ignored for any other friend count.
-    var friendsFlank = false
+    let friendCount: Int
+    /// Friends `0..<leftCount` stand left of the main pet, the rest right; on each side the lower index stands nearer.
+    let leftCount: Int
+
+    /// `leftCount` defaults to every friend on the left.
+    init(friendCount: Int = 0, leftCount: Int? = nil) {
+        self.friendCount = max(0, friendCount)
+        self.leftCount = min(self.friendCount, max(0, leftCount ?? friendCount))
+    }
 
     static let single = PetRowLayout()
+
+    var rightCount: Int { friendCount - leftCount }
 
     static func friendSize(petSize: CGFloat) -> CGFloat { (petSize * friendScale).rounded() }
 
@@ -22,7 +27,12 @@ struct PetRowLayout: Equatable {
 
     static func friendSlotWidth(petSize: CGFloat) -> CGFloat { friendSize(petSize: petSize) - friendOverlap(petSize: petSize) }
 
-    var isFlanking: Bool { friendsFlank && friendCount == 2 }
+    /// How many friends stand left: an even split, the extra one on the left, shifted only as far as the room on
+    /// each side (in friend slots) needs.
+    static func leftCount(friendCount: Int, leftRoom: Int, rightRoom: Int) -> Int {
+        let preferred = min((friendCount + 1) / 2, max(0, leftRoom))
+        return min(friendCount, max(preferred, friendCount - max(0, rightRoom)))
+    }
 
     func friendsWidth(petSize: CGFloat) -> CGFloat {
         CGFloat(friendCount) * Self.friendSlotWidth(petSize: petSize)
@@ -31,9 +41,7 @@ struct PetRowLayout: Equatable {
     /// Friend room on the main pet's left and right.
     func friendMargins(petSize: CGFloat) -> (left: CGFloat, right: CGFloat) {
         let slot = Self.friendSlotWidth(petSize: petSize)
-        if isFlanking { return (slot, slot) }
-        let all = friendsWidth(petSize: petSize)
-        return friendsOnLeft ? (all, 0) : (0, all)
+        return (CGFloat(leftCount) * slot, CGFloat(rightCount) * slot)
     }
 
     /// Room the bubble needs on each side of the main pet.
@@ -58,13 +66,15 @@ struct PetRowLayout: Equatable {
         margins(petSize: petSize, bubbleWidth: bubbleWidth).left
     }
 
-    /// Slots left to right: the main pet is slot 0, friend `i` is slot `i + 1`. Two friends flank it as
-    /// [1, 0, 2]; otherwise the nearest friend stands next to it.
+    /// Slots left to right: the main pet is slot 0, friend `i` is slot `i + 1`. Two friends split one each side
+    /// stand as [1, 0, 2].
     var slotOrder: [Int] {
-        let friends = friendCount > 0 ? Array(1...friendCount) : []
-        if isFlanking { return [1, 0, 2] }
-        return friendsOnLeft ? Array(friends.reversed()) + [0] : [0] + friends
+        let left = leftCount > 0 ? Array((1...leftCount).reversed()) : []
+        let right = rightCount > 0 ? Array((leftCount + 1)...friendCount) : []
+        return left + [0] + right
     }
+
+    func isOnRight(slot: Int) -> Bool { slot > leftCount }
 
     enum Hit: Equatable { case main, friend(Int) }
 
@@ -73,20 +83,13 @@ struct PetRowLayout: Equatable {
         guard friendCount > 0 else { return .main }
         let mainX = mainXOffset(petSize: petSize, bubbleWidth: bubbleWidth)
         let slot = Self.friendSlotWidth(petSize: petSize)
-        if isFlanking {
-            if x < mainX { return x >= mainX - slot ? .friend(0) : .main }
-            let distance = x - (mainX + petSize)
-            return distance > 0 && distance < slot ? .friend(1) : .main
-        }
-        if friendsOnLeft {
-            let distance = mainX - x
-            guard distance > 0 else { return .main }
-            let index = Int(distance / slot)
-            return index < friendCount ? .friend(index) : .main
+        if x < mainX {
+            let index = Int((mainX - x) / slot)
+            return index < leftCount ? .friend(index) : .main
         }
         let distance = x - (mainX + petSize)
         guard distance > 0 else { return .main }
         let index = Int(distance / slot)
-        return index < friendCount ? .friend(index) : .main
+        return index < rightCount ? .friend(leftCount + index) : .main
     }
 }

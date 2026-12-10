@@ -59,7 +59,7 @@ final class HomeCenterScreenshotTests: XCTestCase {
         let sprites = SpriteStore(directory: scratch.appendingPathComponent("sprites"))
 
         for friends in 1...2 {
-            XCTAssertTrue(store.addFriend(entryID: friends == 1 ? "pikachu" : "charizard"))
+            XCTAssertTrue(store.addToParty(entryID: friends == 1 ? "pikachu" : "charizard"))
             try await capture(CompanionHeader(store: store, spriteStore: sprites).padding(12)
                 .environment(store).environment(usage), width: PopoverMetrics.contentWidth, height: 150,
                               to: directory.appendingPathComponent("\(prefix)-home-\(friends)friend.png"))
@@ -114,9 +114,9 @@ final class HomeCenterScreenshotTests: XCTestCase {
     }
 
     private static func floatingLayout(friends: Int, crowd: PetCrowd) -> PetRowLayout {
-        crowd.friendsOnLeft = true
-        crowd.friendsFlank = friends == 2
-        return PetRowLayout(friendCount: friends, friendsOnLeft: true, friendsFlank: friends == 2)
+        let layout = PetRowLayout(friendCount: friends, leftCount: friends == 2 ? 1 : friends)
+        crowd.friendsLeftCount = layout.leftCount
+        return layout
     }
 
     private func capture<V: View>(_ view: V, width: CGFloat, height: CGFloat, to file: URL) async throws {

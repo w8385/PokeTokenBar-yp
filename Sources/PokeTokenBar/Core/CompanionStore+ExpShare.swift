@@ -49,14 +49,6 @@ extension CompanionStore {
         itemCount(.expShare) > 0 && !isExpShareTakenOff(state.active?.profile?.instanceID)
     }
 
-    /// A shop or scout egg makes the Pokémon it sends to the Box a friend while a slot is free.
-    var eggSwapAddsFriend: Bool { state.friendEntryIDs.count < CompanionState.maxFriends }
-
-    /// The Pokémon leaving the raised slot walks with you while a friend slot is free.
-    func addFriendIfSlotFree(_ boxID: String) {
-        guard eggSwapAddsFriend, let key = state.friendKey(forBoxID: boxID), !state.friendEntryIDs.contains(key) else { return }
-        state.friendEntryIDs.append(key)
-    }
 
     /// The player's detach: automatic moves leave this Pokémon alone until the player attaches a copy to it again.
     @discardableResult
@@ -245,7 +237,7 @@ extension CompanionStore {
         return growthOptions(of: node, gender: mon.profile?.gender, form: mon.form).isEmpty
     }
 
-    /// Moves a stored line to the graduates under the same id: it keeps its friend slot, held items and Exp. Share.
+    /// Moves a stored line to the graduates under the same id: it keeps its party slot, held items and Exp. Share.
     /// Returns its name for the notice. The caller saves.
     private func graduateStoredLine(id: String, in line: EvoLine) -> String? {
         guard let stored = state.storedLines.removeValue(forKey: id) else { return nil }
@@ -254,8 +246,6 @@ extension CompanionStore {
         record.id = id
         state.dex.append(record)
         shareGraduationLeftover(stored.mon.usedAtStage - stageThreshold(for: stored.mon), excluding: id)
-        let storedKey = CompanionState.friendKey(storedLine: id)
-        state.friendEntryIDs = state.friendEntryIDs.map { $0 == storedKey ? id : $0 }
         return formDisplayName(line.localizedName(record.finalID, state.language), speciesID: record.finalID,
                                form: record.form)
     }

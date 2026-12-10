@@ -344,7 +344,7 @@ final class TradeEvolutionTests: XCTestCase {
         let withFriend = try makeStore { state in
             state.dex = [entry(id: "k", base: 588, final: 588, chain: [588]),
                          entry(id: "s", base: 616, final: 616, chain: [616])]
-            state.friendEntryIDs = ["s"]
+            state.party = ["s"]
             state.inventory[ItemKind.linkingCord.rawValue] = 1
         }
         let evolved = await withFriend.useLinkingCord(on: "k")

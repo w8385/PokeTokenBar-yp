@@ -105,8 +105,13 @@ final class SaveFormatPinTests: XCTestCase {
         state.active = active
         state.representativeSpeciesID = 201
         state.representativeForm = PokemonForm(rawValue: "c")
-        state.friendEntryIDs = ["grad-2"]
         state.raisedEntryID = "grad-1"
+        state.eggID = "egg-1"
+        state.storedEggs = ["egg-2": StoredEgg(usage: 300, tier: .uncommon, pendingHatchID: 25,
+                                               pendingForm: PokemonForm(rawValue: "c"), prayers: PrayerRecord(count: 1),
+                                               scouted: true, shiny: true)]
+        state.party = ["grad-1", "line-1", "egg-2", "grad-2"]
+        state.partyVersion = 1
         state.parkedSpentTokens = 20_000_000
         state.graduateEvolution = ["grad-1": EvolutionProgress(spentBaseline: 20_000_000)]
         state.storedLines = ["stored-1": StoredLine(mon: storedMon, spentAtStore: 10_000_000)]

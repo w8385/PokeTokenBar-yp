@@ -67,7 +67,7 @@ final class RemoteTrainEvolveTests: XCTestCase {
             state.dex = [Self.boldore, Self.entry("onix", base: 95, final: 95), Self.entry("bare", base: 95, final: 95),
                          Self.entry("karra", base: 588, final: 588), Self.entry("shel", base: 616, final: 616)]
             state.heldItems["onix"] = ItemKind.metalCoat.rawValue
-            state.friendEntryIDs = ["shel"]
+            state.party = ["shel"]
         }
         let partners: Set<Int> = [616]
         for (id, tree, held) in [("bold", roggenrola, nil), ("onix", onix, ItemKind.metalCoat), ("bare", onix, nil),

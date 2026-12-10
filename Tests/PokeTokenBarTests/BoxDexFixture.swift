@@ -57,7 +57,7 @@ enum BoxDexFixture {
                            ItemKind.lifeOrb.rawValue: 1, "mega-stone:venusaurite": 1]
         state.heldItems = [raisedID: ItemKind.focusSash.rawValue, pikachuID: ItemKind.choiceScarf.rawValue,
                            charizardID: "mega-stone:charizardite-x"]
-        state.friendEntryIDs = [charizardID]
+        state.party = [charizardID]
         return state
     }
 

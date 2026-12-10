@@ -87,7 +87,8 @@ struct FriendSprite: View {
 
     var body: some View {
         MegaEvolveStage(megaSpriteID: friend.megaSpriteID, size: size, event: megaEvent, animated: animated) { mega in
-            SpriteView(speciesID: mega ?? friend.speciesID, size: size, animated: animated, shiny: friend.isShiny,
+            SpriteView(speciesID: friend.isEgg ? nil : mega ?? friend.speciesID, size: size, animated: animated,
+                       shiny: friend.isShiny,
                        minFrameDelay: minFrameDelay, spriteStore: spriteStore, form: mega == nil ? friend.heldForm ?? friend.form : nil,
                        female: mega == nil && friend.isFemale, reportsVisibleTop: reportsVisibleTop)
         }
@@ -95,142 +96,186 @@ struct FriendSprite: View {
     }
 }
 
-/// Home: one wide tile with the raised Pokémon and its friends standing on a shared floor line,
-/// an add slot while a slot is free, and the picker behind it.
+/// Home: the main Pokémon's tile, standing on a floor line. The rest of the party sits in `PartyBallRow`.
 @MainActor
 struct HomePetRow<Main: View>: View {
-    let store: CompanionStore
-    let crowd: PetCrowd
-    var spriteStore: SpriteStore = .shared
-    var cryPlayer: CryPlayer = .shared
     @ViewBuilder let main: Main
-    @State private var picking = false
-    @State private var hoveredSlot: Int?
-    @State private var hoveringAdd = false
 
     static var mainSize: CGFloat { 58 }
-    static var friendSize: CGFloat { 32 }
-    static var tileWidth: CGFloat { mainSize + 2 * friendSize - 2 * slotOverlap + 2 * tileInset }
+    static var tileWidth: CGFloat { mainSize + 2 * tileInset + 2 * Spacing.md }
     static var tileHeight: CGFloat { 72 }
     static var tileInset: CGFloat { 4 }
-    /// A friend's box tucks this far behind the raised Pokémon's box (30% of the friend's box).
-    static var slotOverlap: CGFloat { (friendSize * 0.3).rounded() }
     static var floorInset: CGFloat { 7 }
     /// Space between the tile and the text column.
     static var headerGap: CGFloat { 10 }
 
-    enum Slot: Equatable { case friend(Int), add }
-
-    /// What stands beside the tile: [friend, active, friend]. The first friend goes on the left, the second
-    /// on the right, and the add slot takes the place the next friend would fill.
-    struct Arrangement: Equatable {
-        var leading: Slot?
-        var trailing: Slot?
+    var body: some View {
+        main
+            .padding(.bottom, Self.floorInset)
+            .frame(width: Self.tileWidth, height: Self.tileHeight, alignment: .bottom)
+            .background(alignment: .bottom) {
+                ZStack(alignment: .bottom) {
+                    RoundedRectangle(cornerRadius: Radius.sheet, style: .continuous).fill(Color.secondary.opacity(0.06))
+                    Capsule().fill(Color.secondary.opacity(0.22)).frame(height: 1)
+                        .padding(.horizontal, 10).padding(.bottom, Self.floorInset + 2)
+                }
+            }
     }
+}
 
-    static func arrangement(friendCount: Int, canAdd: Bool) -> Arrangement {
-        switch friendCount {
-        case 0: Arrangement(leading: canAdd ? .add : nil)
-        case 1: Arrangement(leading: .friend(0), trailing: canAdd ? .add : nil)
-        default: Arrangement(leading: .friend(0), trailing: .friend(1))
-        }
+/// Home: the six party balls, slot 1 the main. A member's ball opens its moves, an empty ball the picker.
+@MainActor
+struct PartyBallRow: View {
+    let store: CompanionStore
+    let crowd: PetCrowd
+    var spriteStore: SpriteStore = .shared
+    var cryPlayer: CryPlayer = .shared
+    @State private var openMember: String?
+    @State private var pickingSlot: Int?
+
+    static var ballSize: CGFloat { 32 }
+    static var spacing: CGFloat { Spacing.sm }
+    static var rowWidth: CGFloat {
+        CGFloat(CompanionState.partySize) * ballSize + CGFloat(CompanionState.partySize - 1) * spacing
     }
 
     var body: some View {
         let l = store.l
-        let friends = store.friendSubjects
-        let canAdd = friends.count < CompanionState.maxFriends && !store.friendCandidates.isEmpty
-        let layout = Self.arrangement(friendCount: friends.count, canAdd: canAdd)
-        HStack(alignment: .bottom, spacing: -Self.slotOverlap) {
-            slotView(layout.leading, friends: friends, outer: .topLeading, l: l)
-            main.zIndex(1)
-            slotView(layout.trailing, friends: friends, outer: .topTrailing, l: l)
-        }
-        .padding(.horizontal, Self.tileInset)
-        .padding(.bottom, Self.floorInset)
-        .frame(width: Self.tileWidth, height: Self.tileHeight, alignment: .bottom)
-        .background(alignment: .bottom) {
-            ZStack(alignment: .bottom) {
-                RoundedRectangle(cornerRadius: Radius.sheet, style: .continuous).fill(Color.secondary.opacity(0.06))
-                Capsule().fill(Color.secondary.opacity(0.22)).frame(height: 1)
-                    .padding(.horizontal, 10).padding(.bottom, Self.floorInset + 2)
+        let members = store.partySubjects
+        HStack(spacing: Self.spacing) {
+            ForEach(Array(members.enumerated()), id: \.element.id) { index, member in
+                memberBall(member, index: index, count: members.count, l: l)
+            }
+            ForEach(members.count..<max(members.count, CompanionState.partySize), id: \.self) { slot in
+                emptyBall(slot, l: l)
             }
         }
     }
 
-    @ViewBuilder
-    private func slotView(_ slot: Slot?, friends: [FriendSubject], outer: Alignment, l: L) -> some View {
-        switch slot {
-        case .friend(let index):
-            if friends.indices.contains(index) { friendSlot(friends[index], slot: index + 1, outer: outer, l: l) }
-        case .add:
-            addSlot(l: l)
-        case nil:
-            Color.clear.frame(width: Self.friendSize, height: Self.friendSize)
+    private func memberBall(_ member: FriendSubject, index: Int, count: Int, l: L) -> some View {
+        Button {
+            if !member.isEgg { cryPlayer.play(speciesID: member.speciesID, form: member.form) }
+            if index == 0 { crowd.clicked(slot: 0) } else { openMember = member.id }
+        } label: {
+            PartyBall(isMain: index == 0) {
+                FriendSprite(friend: member, size: Self.ballSize - 4, animated: false, spriteStore: spriteStore)
+            }
+            .frame(width: Self.ballSize, height: Self.ballSize)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(index == 0 ? l.partyMain : l.friendLabel)
+        .accessibilityLabel(index == 0 ? l.partyMain : l.friendLabel)
+        .popover(isPresented: Binding(get: { openMember == member.id }, set: { if !$0 { openMember = nil } }),
+                 arrowEdge: .bottom) {
+            PartyMemberActions(store: store, id: member.id, index: index, count: count) { openMember = nil }
         }
     }
 
-    private func addSlot(l: L) -> some View {
-        Button { picking = true } label: {
-            FriendAddDisc(hovering: hoveringAdd)
-                .frame(width: Self.friendSize - 6, height: Self.friendSize - 6)
-                .frame(width: Self.friendSize, height: Self.friendSize, alignment: .bottom)
+    private func emptyBall(_ slot: Int, l: L) -> some View {
+        Button { pickingSlot = slot } label: {
+            PartyBall(isMain: false) { EmptyView() }
+                .frame(width: Self.ballSize, height: Self.ballSize)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onHover { hoveringAdd = $0 }
+        .disabled(store.partyCandidates.isEmpty)
         .help(l.friendAdd)
         .accessibilityLabel(l.friendAdd)
-        .popover(isPresented: $picking, arrowEdge: .bottom) {
-            FriendPicker(store: store, spriteStore: spriteStore) { picking = false }
-        }
-    }
-
-    private func friendSlot(_ friend: FriendSubject, slot: Int, outer: Alignment, l: L) -> some View {
-        Button {
-            cryPlayer.play(speciesID: friend.speciesID, form: friend.form)
-            crowd.clicked(slot: slot)
-        } label: {
-            FriendSprite(friend: friend, size: Self.friendSize, spriteStore: spriteStore, megaEvent: store.megaEvolveEvent,
-                         reportsVisibleTop: true)
-                .crowdMember(crowd, slot: slot, size: Self.friendSize)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(l.friendLabel)
-        .onHover { inside in
-            if inside { hoveredSlot = slot } else if hoveredSlot == slot { hoveredSlot = nil }
-        }
-        .overlay(alignment: outer) {
-            // Only while the pointer is over the friend, on its outer top corner away from the raised Pokémon.
-            Button { store.removeFriend(entryID: friend.entryID) } label: {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.ptb(.label))
-                    .foregroundStyle(.secondary, Color(nsColor: .windowBackgroundColor))
-            }
-            .buttonStyle(.plain)
-            .help(l.friendRemove)
-            .accessibilityLabel(l.friendRemove)
-            .opacity(hoveredSlot == slot ? 1 : 0)
-            .allowsHitTesting(hoveredSlot == slot)
-            .offset(x: outer == .topLeading ? 1 : -1, y: -2)
+        .popover(isPresented: Binding(get: { pickingSlot == slot }, set: { if !$0 { pickingSlot = nil } }),
+                 arrowEdge: .bottom) {
+            FriendPicker(store: store, spriteStore: spriteStore) { pickingSlot = nil }
         }
     }
 }
 
-/// The add-friend button face: an accent-tinted disc with a primary plus, a little stronger on hover.
+/// A party ball in outline, the main's in the accent color, with its member standing in front.
 @MainActor
-struct FriendAddDisc: View {
-    var hovering = false
+struct PartyBall<Content: View>: View {
+    let isMain: Bool
+    @ViewBuilder let content: Content
 
     var body: some View {
-        Circle()
-            .fill(Color.accentColor.opacity(hovering ? 0.34 : 0.22))
-            .overlay { Image(systemName: "plus").font(.caption2.weight(.bold)).foregroundStyle(.primary) }
+        ZStack {
+            Circle().fill(Color.secondary.opacity(isMain ? 0.14 : 0.07))
+            Rectangle().fill(Color.secondary.opacity(0.18)).frame(height: 1)
+            Circle().strokeBorder(Color.secondary.opacity(0.3), lineWidth: 1).padding(Spacing.lg)
+            Circle().strokeBorder(isMain ? Color.accentColor : Color.secondary.opacity(0.35), lineWidth: isMain ? 1.5 : 1)
+            content
+        }
     }
 }
 
-/// Graduated and stored Pokémon that can join as a friend. Tapping one adds it and closes the picker.
+/// A new egg needs a slot: with a full party the player taps the member that goes to the Box.
+@MainActor
+struct EggSendPicker: View {
+    let store: CompanionStore
+    @Binding var selection: String?
+    var spriteStore: SpriteStore = .shared
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text(store.l.partyFullPickForEgg).font(.caption2).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: Spacing.xs) {
+                ForEach(store.eggSendCandidates, id: \.self) { id in
+                    if let member = store.partySubject(id: id) {
+                        Button { selection = id } label: {
+                            PartyBall(isMain: selection == id) {
+                                FriendSprite(friend: member, size: PartyBallRow.ballSize - 4, animated: false,
+                                             spriteStore: spriteStore)
+                            }
+                            .frame(width: PartyBallRow.ballSize, height: PartyBallRow.ballSize)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(store.l.friendRemove)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// What a party member other than the main can do: take slot 1, move, or go to the Box.
+@MainActor
+struct PartyMemberActions: View {
+    let store: CompanionStore
+    let id: String
+    let index: Int
+    let count: Int
+    let onDone: () -> Void
+
+    var body: some View {
+        let l = store.l
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            action(l.partyMakeMain, systemImage: "star", enabled: store.canSetMain(id)) { store.setMain(id) }
+            action(l.partyMoveLeft, systemImage: "arrow.left", enabled: index > 1) {
+                store.movePartyMember(id, by: -1)
+            }
+            action(l.partyMoveRight, systemImage: "arrow.right", enabled: index < count - 1) {
+                store.movePartyMember(id, by: 1)
+            }
+            action(l.friendRemove, systemImage: "tray.and.arrow.down", enabled: store.canSendToBox(id)) {
+                store.sendToBox(id)
+            }
+        }
+        .padding(Spacing.md)
+    }
+
+    private func action(_ title: String, systemImage: String, enabled: Bool, run: @escaping () -> Bool) -> some View {
+        Button {
+            _ = run()
+            onDone()
+        } label: {
+            Label(title, systemImage: systemImage).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(.borderless)
+        .disabled(!enabled)
+    }
+}
+
+/// Graduates and stored lines that can join the party. Tapping one adds it and closes the picker.
 @MainActor
 struct FriendPicker: View {
     let store: CompanionStore
@@ -242,13 +287,13 @@ struct FriendPicker: View {
     var body: some View {
         let l = store.l
         VStack(alignment: .leading, spacing: 8) {
-            Text(l.friendPickerTitle(CompanionState.maxFriends)).font(.caption.weight(.semibold))
+            Text(l.friendPickerTitle(CompanionState.partySize)).font(.caption.weight(.semibold))
             ScrollView {
                 LazyVGrid(columns: Self.columns, spacing: 6) {
-                    ForEach(store.friendCandidates) { entry in
+                    ForEach(store.partyCandidates) { entry in
                         let friend = FriendSubject(entry)
                         Button {
-                            store.addFriend(entryID: entry.id)
+                            store.addToParty(entryID: entry.id)
                             onDone()
                         } label: {
                             FriendSprite(friend: friend, size: 40, spriteStore: spriteStore)

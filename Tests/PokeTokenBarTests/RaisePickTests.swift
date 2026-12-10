@@ -209,7 +209,7 @@ final class RaisePickTests: XCTestCase {
 
     // MARK: second graduate
 
-    func testASecondGraduateSendsTheFirstBackWithItsLevel() throws {
+    func testASecondGraduateKeepsTheFirstInThePartyWithItsLevel() throws {
         let store = try makeStore(lineState())
         let lineBefore = try json(store.state.active)
         store.raise(entryID: Self.firstID)
@@ -218,7 +218,7 @@ final class RaisePickTests: XCTestCase {
         XCTAssertGreaterThan(reached, 50)
         XCTAssertTrue(store.raise(entryID: Self.secondID))
         XCTAssertEqual(store.state.raisedEntryID, Self.secondID)
-        XCTAssertEqual(store.boxIndividual(id: Self.firstID)?.role, .graduated)
+        XCTAssertEqual(store.boxIndividual(id: Self.firstID)?.role, .friend)
         XCTAssertEqual(store.boxIndividual(id: Self.firstID)?.level, reached)
         use(store, PokemonBalance.graduationTotal(.common) / 5)
         XCTAssertEqual(try entry(store, Self.firstID).profile?.level, reached)

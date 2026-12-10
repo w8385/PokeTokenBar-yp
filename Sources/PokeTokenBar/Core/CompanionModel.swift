@@ -1137,6 +1137,39 @@ struct StoredLine: Codable, Sendable {
     }
 }
 
+/// An egg waiting in a party slot with the egg fields it had as the line egg (`CompanionState.eggUsage` and the rest).
+struct StoredEgg: Codable, Sendable, Equatable {
+    var usage = 0
+    var tier: Rarity?
+    var pendingHatchID: Int?
+    var pendingForm: PokemonForm?
+    var prayers: PrayerRecord?
+    var scouted = false
+    var shiny = false
+
+    init(usage: Int = 0, tier: Rarity? = nil, pendingHatchID: Int? = nil, pendingForm: PokemonForm? = nil,
+         prayers: PrayerRecord? = nil, scouted: Bool = false, shiny: Bool = false) {
+        self.usage = usage
+        self.tier = tier
+        self.pendingHatchID = pendingHatchID
+        self.pendingForm = pendingForm
+        self.prayers = prayers
+        self.scouted = scouted
+        self.shiny = shiny
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        usage = c.lenient(Int.self, forKey: .usage, default: 0)
+        tier = c.lenientOptional(Rarity.self, forKey: .tier)
+        pendingHatchID = c.lenientOptional(Int.self, forKey: .pendingHatchID)
+        pendingForm = c.lenientOptional(PokemonForm.self, forKey: .pendingForm)
+        prayers = c.lenientOptional(PrayerRecord.self, forKey: .prayers)
+        scouted = c.lenient(Bool.self, forKey: .scouted, default: false)
+        shiny = c.lenient(Bool.self, forKey: .shiny, default: false)
+    }
+}
+
 /// The raised Pokémon (by instance ID) whose next step waits on the player, and when the popover last closed on it.
 struct StuckWatch: Codable, Equatable, Sendable {
     var id: String
@@ -1297,10 +1330,17 @@ struct CompanionState: Codable, Sendable {
     // 졸업분 + 현재 개체의 도달 단계이며, 그 범위에서 빠지면 reconcileRepresentativeSelection 이 nil 로 복구한다.
     var representativeSpeciesID: Int? = nil
     var representativeForm: PokemonForm? = nil
-    /// Pokémon shown beside the active one, at most `maxFriends`: a graduate's `DexEntry.id`, or
-    /// `friendKey(storedLine:)` for a stored line.
-    var friendEntryIDs: [String] = []
-    static let maxFriends = 2
+    /// Party ball slots, slot 1 first, at most `partySize`. Slot 1 is the main (`mainPartyID`). A slot holds an
+    /// instance ID (a graduate, a stored line, the line in `active`) or an egg id (`eggID`, a `storedEggs` key).
+    var party: [String] = []
+    static let partySize = 6
+    /// Stable id of the egg in the egg fields while `active` is nil; the hatched Pokémon takes it as its instance ID.
+    var eggID: String? = nil
+    /// Eggs waiting in a party slot, by egg id. Each keeps its own incubation until it becomes the line egg again.
+    var storedEggs: [String: StoredEgg] = [:]
+    /// A save without the field is 0 and builds its party once from the raised Pokémon and its old friends.
+    var partyVersion = CompanionState.currentPartyVersion
+    static let currentPartyVersion = 1
     /// `DexEntry.id` of the graduate the player raises in place of the line in `active` / the egg fields. While it
     /// is set that line is parked untouched: it gets no growth and neither hatches nor evolves. Nil is the plain
     /// behavior, and every save from before this field.
@@ -1411,7 +1451,11 @@ struct CompanionState: Codable, Sendable {
         representativeSpeciesID = c.lenientOptional(Int.self, forKey: .representativeSpeciesID)
         representativeForm = PokemonForm.storedForm(speciesID: representativeSpeciesID ?? 0,
             form: PokemonForm.decoded(from: decoder, keys: "representativeForm", "representativeUnownForm"))
-        friendEntryIDs     = c.lenient([String].self, forKey: .friendEntryIDs, default: [])
+        party              = c.lenient([String].self, forKey: .party, default: [])
+        eggID              = c.lenientOptional(String.self, forKey: .eggID)
+        storedEggs         = c.lenient([String: Lossy<StoredEgg>].self, forKey: .storedEggs, default: [:])
+            .compactMapValues(\.value)
+        partyVersion       = c.lenient(Int.self, forKey: .partyVersion, default: 0)
         raisedEntryID      = c.lenientOptional(String.self, forKey: .raisedEntryID)
         parkedSpentTokens  = c.lenientOptional(Int.self, forKey: .parkedSpentTokens)
         graduateEvolution  = c.lenient([String: EvolutionProgress].self, forKey: .graduateEvolution, default: [:])
@@ -1424,7 +1468,12 @@ struct CompanionState: Codable, Sendable {
         // 도감은 항목별 격리 — 손상 항목 하나가 도감 전체를 날리지 않게.
         dex                = c.lenient([Lossy<DexEntry>].self, forKey: .dex, default: []).compactMap(\.value)
         reconcileRaised()
-        reconcileFriends()
+        if partyVersion < Self.currentPartyVersion {
+            let legacy = try? decoder.container(keyedBy: LegacyKeys.self)
+            party = (legacy?.lenient([String].self, forKey: .friendEntryIDs, default: []) ?? []).map(Self.boxID(ofFriendKey:))
+            partyVersion = Self.currentPartyVersion
+        }
+        reconcileParty()
         collectedFinals    = c.lenient(Set<String>.self, forKey: .collectedFinals, default: [])
         language           = c.lenient(AppLanguage.self, forKey: .language, default: .systemDefault)
         inventory          = c.lenient([String: Int].self, forKey: .inventory, default: [:])
@@ -1623,26 +1672,58 @@ struct CompanionState: Codable, Sendable {
     /// Forget the prayers of the previous egg. Call on every path that starts a new egg (or consumes this one).
     mutating func resetEggPrayers() { eggPrayers = nil }
 
-    /// A stored line's key in `friendEntryIDs`. Its instance ID is also the id of its released `dex` record.
-    static func friendKey(storedLine instanceID: String) -> String { storedFriendPrefix + instanceID }
-    static let storedFriendPrefix = "stored:"
+    private enum LegacyKeys: String, CodingKey { case friendEntryIDs }
 
-    /// The Box id (instance ID) a `friendEntryIDs` key stands for.
+    /// The Box id a pre-party `friendEntryIDs` key stands for: stored lines carried a prefix.
     static func boxID(ofFriendKey key: String) -> String {
-        key.hasPrefix(storedFriendPrefix) ? String(key.dropFirst(storedFriendPrefix.count)) : key
+        let prefix = "stored:"
+        return key.hasPrefix(prefix) ? String(key.dropFirst(prefix.count)) : key
     }
 
-    /// The key an owned individual takes in `friendEntryIDs`: a graduate that is not raised, or a stored line.
-    /// Nil for anything else, the raised Pokémon and the line in `active` included.
-    func friendKey(forBoxID id: String) -> String? {
-        if storedLines[id] != nil { return Self.friendKey(storedLine: id) }
-        guard id != raisedEntryID, dex.contains(where: { $0.id == id && !$0.isReleased }) else { return nil }
-        return id
+    /// The line in `active` or the egg in the egg fields. It is the main unless a graduate is raised.
+    var linePartyID: String? { active.map { $0.profile?.instanceID } ?? eggID }
+
+    var mainPartyID: String? { raisedEntryID ?? linePartyID }
+
+    /// The line parked under a raised graduate: it waits in a slot until it is raised again.
+    var parkedPartyID: String? { raisedEntryID == nil ? nil : linePartyID }
+
+    /// Members that have nowhere else to be: the main, the parked line and waiting eggs. Never sent to the Box.
+    var pinnedPartyIDs: [String] {
+        [mainPartyID, parkedPartyID].compactMap { $0 } + storedEggs.keys.sorted()
     }
 
-    func isFriend(boxID id: String) -> Bool {
-        friendEntryIDs.contains { Self.boxID(ofFriendKey: $0) == id }
+    /// A graduate or stored line: it lives in the Box, so leaving the party loses nothing.
+    func isBoxMember(_ id: String) -> Bool {
+        storedLines[id] != nil || dex.contains { $0.id == id && !$0.isReleased }
     }
+
+    func isInParty(_ id: String) -> Bool { party.contains(id) }
+
+    var isPartyFull: Bool { party.count >= Self.partySize }
+
+    /// Keeps slot 1 the main, every pinned member in a slot, Box members only while owned, each id once, and the
+    /// party at `partySize` by dropping the last Box members to the Box. Call wherever the dex, the Box, the egg
+    /// or the raised Pokémon can change.
+    mutating func reconcileParty() {
+        if active == nil, eggID == nil { eggID = UUID().uuidString }
+        let pinned = pinnedPartyIDs
+        var seen = Set<String>()
+        party = party.filter { (pinned.contains($0) || isBoxMember($0)) && seen.insert($0).inserted }
+        if let main = mainPartyID {
+            party.removeAll { $0 == main }
+            party.insert(main, at: 0)
+        }
+        for id in pinned.reversed() where !party.contains(id) {
+            party.insert(id, at: min(1, party.count))
+        }
+        while party.count > Self.partySize, let last = party.lastIndex(where: { !pinned.contains($0) }) {
+            party.remove(at: last)
+        }
+    }
+
+    /// Party members other than the main that stand beside it as Pokémon: graduates and stored lines.
+    var partnerBoxIDs: [String] { party.dropFirst().filter(isBoxMember) }
 
     /// The graduate being raised now; nil when the line in `active` (or its egg) is the one raised.
     var raisedEntry: DexEntry? {
@@ -1682,17 +1763,6 @@ struct CompanionState: Codable, Sendable {
         guard !graduateEvolution.isEmpty else { return }
         let owned = Set(dex.lazy.filter { !$0.isReleased }.map(\.id))
         graduateEvolution = graduateEvolution.filter { owned.contains($0.key) }
-    }
-
-    /// Friends are owned graduates that are not raised and stored lines, once each, at most `maxFriends`. Call
-    /// wherever the dex or the Box can change.
-    mutating func reconcileFriends() {
-        let raised = raisedEntryID
-        var valid = Set(dex.lazy.filter { !$0.isReleased && $0.id != raised }.map(\.id))
-        valid.formUnion(storedLines.keys.map(Self.friendKey(storedLine:)))
-        var seen = Set<String>()
-        friendEntryIDs = friendEntryIDs.filter { valid.contains($0) && seen.insert($0).inserted }
-            .prefix(Self.maxFriends).map { $0 }
     }
 
     /// 대표 포켓몬은 사용자가 현재 보유한 종만 가리킨다. Fresh Egg·메타몽 리빌·손편집 세이브가

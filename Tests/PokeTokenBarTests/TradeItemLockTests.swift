@@ -215,13 +215,13 @@ final class TradeItemLockTests: XCTestCase {
         XCTAssertEqual(sender.itemCount(coat), 0)
     }
 
-    func testATradedAwayFriendLeavesTheFriendSlots() throws {
+    func testATradedAwayPartyMemberLeavesTheParty() throws {
         let sender = try makeStore { state in
             state.dex = [entry(id: "mine"), entry(id: "pal")]
-            state.friendEntryIDs = ["mine", "pal"]
+            state.party = ["mine", "pal"]
         }
         sender.applyTrades([try delivery(give: "mine", receiving: entry(id: "back", base: 25))])
-        XCTAssertEqual(sender.state.friendEntryIDs, ["pal"])
+        XCTAssertEqual(Array(sender.state.party.dropFirst()), ["pal"])
     }
 
     // MARK: wire

@@ -226,10 +226,10 @@ final class ReadmeScreenshotTests: XCTestCase {
             }
             if language == .en {
                 try await shot(popover(home) { $0.tab = .home }, "screenshot-home", in: dir, height: nil)
-                XCTAssertTrue(store.addFriend(entryID: StoredFriendScreenshotTests.bulbasaurID))
+                XCTAssertTrue(store.addToParty(entryID: StoredFriendScreenshotTests.bulbasaurID))
                 try await shot(await floatingFriends(usage: usage, store: store, sprites: scratch), "screenshot-floating-friends",
                                in: dir, height: nil)
-                store.removeFriend(entryID: StoredFriendScreenshotTests.bulbasaurID)
+                XCTAssertTrue(store.sendToBox(StoredFriendScreenshotTests.bulbasaurID))
             }
             try await shot(try await storedFriends(store: store, language: language, usage: usage, defaults: defaults,
                                                    sprites: scratch),
@@ -370,7 +370,7 @@ final class ReadmeScreenshotTests: XCTestCase {
             state.dex[onix].nature = .lonely
         }
         state.expShareHolders = [BoxDexFixture.pikachuID]
-        state.friendEntryIDs = [BoxDexFixture.charizardID]
+        state.party = [BoxDexFixture.charizardID]
         StoredFriendScreenshotTests.addBulbasaur(&state)
         state.expShareTakenOff = [StoredFriendScreenshotTests.bulbasaurID]
         state.gymBadges.update("kanto") { $0.gyms = [1, 2, 3] }
@@ -434,10 +434,10 @@ final class ReadmeScreenshotTests: XCTestCase {
                                        shiny: friend.isShiny, form: friend.megaSpriteID == nil ? friend.form : nil,
                                        female: friend.megaSpriteID == nil && friend.isFemale)
         }
-        let layout = PetRowLayout(friendCount: 2, friendsOnLeft: false, friendsFlank: false)
+        let layout = PetRowLayout(friendCount: 2, leftCount: 0)
         let crowd = PetCrowd(settle: .seconds(120))
         crowd.configure(order: layout.slotOrder, motionAllowed: false, active: false)
-        crowd.friendsOnLeft = false
+        crowd.friendsLeftCount = 0
         crowd.touched(slot: 2)
         let panel = FloatingPetController.panelSize(petSize: CGFloat(usage.floatingPetSize), showingBubble: false,
                                                     layout: layout)
@@ -454,7 +454,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         let (walking, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: Self.sample, defaults: defaults,
                                                              clock: { Self.pinnedNow })
         addTeardownBlock { @MainActor in cleanup() }
-        XCTAssertTrue(walking.addFriend(entryID: StoredFriendScreenshotTests.bulbasaurID))
+        XCTAssertTrue(walking.addToParty(entryID: StoredFriendScreenshotTests.bulbasaurID))
         for id in Self.species { await walking.loadPokemonDetails(speciesID: id) }
         walking.update(todayTokensByProvider: ["claude_code": 0], todayDate: "d1", monthTotal: 0, burnTier: .idle,
                        limitWarning: false, hasUsageData: true)

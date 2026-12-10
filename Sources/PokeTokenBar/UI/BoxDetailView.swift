@@ -264,18 +264,18 @@ struct BoxDetailView: View {
     @ViewBuilder
     private var friendButton: some View {
         if individual.isFriend {
-            Button { store.removeFriend(entryID: individual.id) } label: {
-                Label(l.friendRemove, systemImage: "heart.slash")
+            Button { store.sendToBox(individual.id) } label: {
+                Label(l.friendRemove, systemImage: "tray.and.arrow.down")
             }
             .buttonStyle(.bordered).controlSize(.mini).fixedSize()
             .boxDetailMark(.friendRemove)
         } else if individual.role == .graduated || individual.role == .stored {
-            Button { store.addFriend(entryID: individual.id) } label: {
-                Label(l.friendAdd, systemImage: "heart")
+            Button { store.addToParty(entryID: individual.id) } label: {
+                Label(l.friendAdd, systemImage: "circle.circle")
             }
             .buttonStyle(.bordered).controlSize(.mini).fixedSize()
             .boxDetailMark(.friendAdd)
-            .disabled(store.state.friendEntryIDs.count >= CompanionState.maxFriends)
+            .disabled(store.state.isPartyFull)
         }
     }
 

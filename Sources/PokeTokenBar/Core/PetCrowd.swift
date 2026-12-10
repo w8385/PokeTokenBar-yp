@@ -1,9 +1,10 @@
 import Foundation
 import Observation
 
-/// A graduated or stored Pokémon standing beside the active one, as it is now. `entryID` is its Box id.
+/// A party member as it is now: a Pokémon or an egg. `entryID` is its party id (instance ID or egg id).
 struct FriendSubject: Equatable, Identifiable, Sendable {
     let entryID: String
+    /// 0 for an egg.
     let speciesID: Int
     let isShiny: Bool
     let form: PokemonForm?
@@ -12,21 +13,36 @@ struct FriendSubject: Equatable, Identifiable, Sendable {
     let megaSpriteID: Int?
     /// A held plate, drive, memory or Griseous Core's forme, drawn instead of `form`.
     let heldForm: PokemonForm?
+    let isEgg: Bool
     var id: String { entryID }
 
     var spriteSpeciesID: Int { megaSpriteID ?? speciesID }
     var spriteForm: PokemonForm? { megaSpriteID == nil ? heldForm ?? form : nil }
     var spriteIsFemale: Bool { megaSpriteID == nil && isFemale }
 
-    init(_ entry: DexEntry, megaSpriteID: Int? = nil, heldForm: PokemonForm? = nil) {
-        entryID = entry.id
+    init(_ entry: DexEntry, entryID: String? = nil, megaSpriteID: Int? = nil, heldForm: PokemonForm? = nil) {
+        self.entryID = entryID ?? entry.id
         speciesID = entry.finalID
         isShiny = entry.isShiny
         form = PokemonForm.resolved(speciesID: entry.finalID, form: entry.form)
         isFemale = entry.profile?.gender == .female
         self.megaSpriteID = megaSpriteID
         self.heldForm = heldForm
+        isEgg = false
     }
+
+    private init(eggID: String) {
+        entryID = eggID
+        speciesID = 0
+        isShiny = false
+        form = nil
+        isFemale = false
+        megaSpriteID = nil
+        heldForm = nil
+        isEgg = true
+    }
+
+    static func egg(id: String) -> FriendSubject { FriendSubject(eggID: id) }
 }
 
 /// Display-only reactions between the active Pokémon (slot 0) and its friends (slots 1…).
@@ -49,19 +65,17 @@ final class PetCrowd {
 
     /// Slots from left to right on screen; its count is the number of Pokémon standing there.
     private(set) var order: [Int] = [0]
-    private(set) var hopTicks: [Int] = [0, 0, 0]
-    private(set) var facingRight: [Bool] = [false, false, false]
-    private(set) var bubbles: [Bubble?] = [nil, nil, nil]
-    private var ranks: [Rank?] = [nil, nil, nil]
+    private(set) var hopTicks = Array(repeating: 0, count: CompanionState.partySize)
+    private(set) var facingRight = Array(repeating: false, count: CompanionState.partySize)
+    private(set) var bubbles = [Bubble?](repeating: nil, count: CompanionState.partySize)
+    private var ranks = [Rank?](repeating: nil, count: CompanionState.partySize)
     private(set) var motionAllowed = true
     /// A limit alert or agent message is up over slot 0: it clears slot 0's emote and keeps new ones off.
     var speechOnMain = false {
         didSet { if speechOnMain { bubbles[0] = nil; ranks[0] = nil } }
     }
-    /// Floating pet only: which side of the main pet the friends stand on.
-    var friendsOnLeft = true
-    /// Floating pet only: two friends stand on both sides of the main pet instead of on one.
-    var friendsFlank = false
+    /// Floating pet only: how many friends stand left of the main pet (`PetRowLayout.leftCount`).
+    var friendsLeftCount = 0
 
     private var idleTask: Task<Void, Never>?
     private var settleTask: Task<Void, Never>?
@@ -89,7 +103,7 @@ final class PetCrowd {
             clearReactions()
         }
         self.motionAllowed = motionAllowed
-        if !motionAllowed { facingRight = [false, false, false] }
+        if !motionAllowed { facingRight = facingRight.map { _ in false } }
         if active, motionAllowed, friendCount > 0 {
             if idleTask == nil { startIdleLoop() }
         } else if active {
@@ -106,9 +120,9 @@ final class PetCrowd {
     }
 
     private func clearReactions() {
-        facingRight = [false, false, false]
-        bubbles = [nil, nil, nil]
-        ranks = [nil, nil, nil]
+        facingRight = facingRight.map { _ in false }
+        bubbles = bubbles.map { _ in nil }
+        ranks = ranks.map { _ in nil }
     }
 
     private func startIdleLoop() {

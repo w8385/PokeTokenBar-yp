@@ -1,54 +1,133 @@
 import Foundation
 
 extension CompanionStore {
-    // MARK: 동행 포켓몬
+    // MARK: Party
 
-    /// Graduates and stored lines that are not friends yet, newest first. Ids are Box ids.
-    var friendCandidates: [DexEntry] {
+    /// Graduates and stored lines not in the party, newest first. Ids are Box ids.
+    var partyCandidates: [DexEntry] {
         let graduates = state.dex.filter { !$0.isReleased && $0.id != state.raisedEntryID }
         let stored = state.storedLines.map { storedBoxEntry(id: $0.key, $0.value.mon) }
-        return (graduates + stored).filter { !state.isFriend(boxID: $0.id) }
+        return (graduates + stored).filter { !state.isInParty($0.id) }
             .sorted { ($0.caughtAt ?? .distantPast) > ($1.caughtAt ?? .distantPast) }
     }
 
-    /// The friend as it stands now; a stored line shows its current species.
-    func friendEntry(forKey key: String) -> DexEntry? {
-        let id = CompanionState.boxID(ofFriendKey: key)
-        if id != key { return state.storedLines[id].map { storedBoxEntry(id: id, $0.mon) } }
+    /// A graduate or stored line as it stands now; a stored line shows its current species.
+    func boxEntry(id: String) -> DexEntry? {
+        if let stored = state.storedLines[id] { return storedBoxEntry(id: id, stored.mon) }
         return state.dex.first { $0.id == id && !$0.isReleased }
     }
 
-    /// `entryID` is a Box id: a graduate that is not a friend yet, or a stored line, while a slot is free.
-    /// Returns false and keeps the picks otherwise.
+    /// `entryID` is a Box id not in the party yet, while a slot is free. Returns false and changes nothing otherwise.
     @discardableResult
-    func addFriend(entryID: String) -> Bool {
-        guard state.friendEntryIDs.count < CompanionState.maxFriends,
-              let key = state.friendKey(forBoxID: entryID), !state.friendEntryIDs.contains(key) else { return false }
-        state.friendEntryIDs.append(key)
+    func addToParty(entryID: String) -> Bool {
+        guard !state.isPartyFull, state.isBoxMember(entryID), !state.isInParty(entryID) else { return false }
+        state.party.append(entryID)
         reevaluateEvolution()
         return true
     }
 
-    func removeFriend(entryID: String) {
-        guard state.isFriend(boxID: entryID) else { return }
-        state.friendEntryIDs.removeAll { CompanionState.boxID(ofFriendKey: $0) == entryID }
+    /// The main, the parked line and eggs have nowhere else to be, so only Box members leave the party.
+    func canSendToBox(_ id: String) -> Bool {
+        state.isInParty(id) && state.isBoxMember(id) && !state.pinnedPartyIDs.contains(id)
+    }
+
+    @discardableResult
+    func sendToBox(_ id: String) -> Bool {
+        guard canSendToBox(id) else { return false }
+        state.party.removeAll { $0 == id }
         reevaluateEvolution()
+        return true
+    }
+
+    /// Swaps a member with its neighbour among slots 2…6. Slot 1 changes only through `setMain`.
+    @discardableResult
+    func movePartyMember(_ id: String, by offset: Int) -> Bool {
+        guard let from = state.party.firstIndex(of: id), from > 0 else { return false }
+        let to = from + offset
+        guard to > 0, to < state.party.count else { return false }
+        state.party.swapAt(from, to)
+        save()
+        return true
+    }
+
+    func canSetMain(_ id: String) -> Bool {
+        guard state.isInParty(id), id != state.mainPartyID else { return false }
+        if id == state.parkedPartyID { return !isHatching && !isRevealingDitto }
+        if state.storedEggs[id] != nil { return !isHatching && !isRevealingDitto }
+        return canRaise(entryID: id)
+    }
+
+    /// Moves a member to slot 1 and raises it; the old main stays in the party right behind it.
+    @discardableResult
+    func setMain(_ id: String) -> Bool {
+        guard canSetMain(id) else { return false }
+        if id == state.parkedPartyID { return resumeLine() }
+        if state.storedEggs[id] != nil { return takeStoredEgg(id) }
+        return raise(entryID: id)
+    }
+
+    // MARK: Eggs in slots
+
+    /// Puts the line egg in `storedEggs` with its incubation and clears the egg fields. The caller fills `active` or
+    /// the egg fields next.
+    func stashLineEgg() {
+        guard state.active == nil, let id = state.eggID else { return }
+        state.storedEggs[id] = StoredEgg(usage: state.eggUsage, tier: state.eggTier, pendingHatchID: state.pendingHatchID,
+                                         pendingForm: state.pendingForm, prayers: state.eggPrayers,
+                                         scouted: state.scoutedEgg, shiny: state.shinyEgg)
+        state.eggID = nil
+        clearEggFields()
+    }
+
+    func clearEggFields() {
+        state.eggUsage = 0
+        state.eggTier = nil
+        state.pendingHatchID = nil
+        state.pendingForm = nil
+        state.resetEggPrayers()
+        state.scoutedEgg = false
+        state.shinyEgg = false
+        prefetchedLineID = nil
+    }
+
+    /// The waiting egg becomes the line egg and the main. The line there goes to the Box, or waits as an egg.
+    private func takeStoredEgg(_ id: String) -> Bool {
+        guard let egg = state.storedEggs.removeValue(forKey: id) else { return false }
+        if state.raisedEntryID != nil { state.resumeParkedLine(now: clock()) }
+        if state.active != nil { storeActiveInBox() } else { stashLineEgg() }
+        state.eggID = id
+        state.eggUsage = egg.usage
+        state.eggTier = egg.tier
+        state.pendingHatchID = egg.pendingHatchID
+        state.pendingForm = egg.pendingForm
+        state.eggPrayers = egg.prayers
+        state.scoutedEgg = egg.scouted
+        state.shinyEgg = egg.shiny
+        currentLine = nil
+        settleRaisedChange()
+        return true
     }
 
     // MARK: 키우는 포켓몬 지정
 
-    /// A graduate the player may raise: an owned, settled individual that is not already the raised one. A stored
-    /// line needs a line to swap with: the egg fields can't wait beside a line in `active`.
+    /// A graduate the player may raise: an owned, settled individual that is not already the raised one. Parking the
+    /// line beside a graduate, or a line egg beside a stored line, takes one more slot that can't go to the Box.
     func canRaise(entryID: String) -> Bool {
         guard !isHatching, !isRevealingDitto, entryID != state.raisedEntryID, !isTradeLocked(entryID) else { return false }
-        if state.storedLines[entryID] != nil { return state.active != nil }
+        if state.storedLines[entryID] != nil {
+            return state.active != nil || state.raisedEntryID != nil || hasPinnedRoom
+        }
         guard let entry = state.dex.first(where: { $0.id == entryID }) else { return false }
-        return !entry.isReleased && entry.profile != nil && entry.tradeEvolutionPending != true
+        guard !entry.isReleased, entry.profile != nil, entry.tradeEvolutionPending != true else { return false }
+        return state.raisedEntryID != nil || hasPinnedRoom
     }
 
+    /// Room for one more member that can't be sent to the Box.
+    var hasPinnedRoom: Bool { state.pinnedPartyIDs.count < CompanionState.partySize }
+
     /// Raises a graduate or a stored line. For a graduate, the line in `active` (or the egg) is parked as it stands;
-    /// a graduate raised before goes back to the Box with the level it reached. A stored line takes `active` back
-    /// where it stopped and the line there goes to the Box. Returns false and changes nothing when it can't be raised.
+    /// a graduate raised before keeps its party slot with the level it reached. A stored line takes `active` back
+    /// where it stopped and the line there keeps its slot. Returns false and changes nothing when it can't be raised.
     @discardableResult
     func raise(entryID: String) -> Bool {
         guard canRaise(entryID: entryID) else { return false }
@@ -57,7 +136,7 @@ extension CompanionStore {
         } else {
             if state.raisedEntryID == nil { state.parkedSpentTokens = state.spentTokens }
             state.raisedEntryID = entryID
-            state.reconcileFriends()
+            state.reconcileParty()
         }
         settleRaisedChange()
         return true
@@ -66,7 +145,7 @@ extension CompanionStore {
     /// Spending and battles while it waited in the Box don't count toward its evolution gate.
     private func resumeStoredLine(_ entryID: String) {
         if state.raisedEntryID != nil { state.resumeParkedLine(now: clock()) }
-        storeActiveInBox()
+        if state.active != nil { storeActiveInBox() } else { stashLineEgg() }
         guard let stored = state.storedLines.removeValue(forKey: entryID) else { return }
         state.dex.removeAll { $0.id == entryID && $0.isReleased }
         var mon = stored.mon
@@ -74,7 +153,7 @@ extension CompanionStore {
         if mon.evolution.battleCursor != nil { mon.evolution.battleCursor = clock() }
         state.active = mon
         currentLine = nil
-        state.reconcileFriends()
+        state.reconcileParty()
         state.reconcileRepresentativeSelection()
     }
 
@@ -112,14 +191,19 @@ extension CompanionStore {
         if state.active == nil, !isLineParked { Task { await ensureEggPrefetch() } }
     }
 
-    func refreshFriendSubjects() {
-        let next = state.friendEntryIDs.compactMap { key in
-            friendEntry(forKey: key).map {
-                FriendSubject($0, megaSpriteID: megaSpriteID(instanceID: $0.id, speciesID: $0.finalID),
-                              heldForm: heldItemForm(of: $0.id, speciesID: $0.finalID)?.form)
-            }
+    func refreshPartySubjects() {
+        let next = state.party.compactMap(partySubject(id:))
+        if partySubjects != next { partySubjects = next }
+    }
+
+    /// How a party member is drawn: the line in `active` shows its current species, an egg shows the egg.
+    func partySubject(id: String) -> FriendSubject? {
+        if id == state.eggID || state.storedEggs[id] != nil { return .egg(id: id) }
+        let entry = id == state.linePartyID ? activeDexEntry : boxEntry(id: id)
+        return entry.map {
+            FriendSubject($0, entryID: id, megaSpriteID: megaSpriteID(instanceID: id, speciesID: $0.finalID),
+                          heldForm: heldItemForm(of: id, speciesID: $0.finalID)?.form)
         }
-        if friendSubjects != next { friendSubjects = next }
     }
 
     func isRepresentative(_ species: DexSpecies) -> Bool {

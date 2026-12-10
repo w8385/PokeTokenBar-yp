@@ -28,7 +28,7 @@ final class FriendsTests: XCTestCase {
         var state = CompanionState()
         state.installBaselineSet = true
         state.dex = dex
-        state.friendEntryIDs = friends
+        state.party = friends
         state.pendingHatchID = 1
         try JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: StubProvider(value: line), clock: { clock.now }, fileURL: url,
@@ -39,29 +39,38 @@ final class FriendsTests: XCTestCase {
 
     func testPickerOffersOnlyGraduatedEntries() throws {
         let store = try makeStore(dex: [entry("a"), entry("b", released: true), entry("c")])
-        XCTAssertEqual(Set(store.friendCandidates.map(\.id)), ["a", "c"])
-        XCTAssertFalse(store.addFriend(entryID: "b"), "a released entry cannot join")
-        XCTAssertFalse(store.addFriend(entryID: "nope"), "an unknown entry cannot join")
-        XCTAssertTrue(store.state.friendEntryIDs.isEmpty)
+        XCTAssertEqual(Set(store.partyCandidates.map(\.id)), ["a", "c"])
+        XCTAssertFalse(store.addToParty(entryID: "b"), "a released entry cannot join")
+        XCTAssertFalse(store.addToParty(entryID: "nope"), "an unknown entry cannot join")
+        XCTAssertTrue(store.friendSubjects.isEmpty)
     }
 
-    func testAtMostTwoFriendsAndNoDuplicates() throws {
-        let store = try makeStore(dex: [entry("a"), entry("b"), entry("c")])
-        XCTAssertTrue(store.addFriend(entryID: "a"))
-        XCTAssertFalse(store.addFriend(entryID: "a"), "the same entry cannot join twice")
-        XCTAssertTrue(store.addFriend(entryID: "b"))
-        XCTAssertFalse(store.addFriend(entryID: "c"), "a third friend is refused")
-        XCTAssertEqual(store.state.friendEntryIDs, ["a", "b"])
-        XCTAssertEqual(store.friendSubjects.map(\.entryID), ["a", "b"])
-        XCTAssertEqual(store.friendCandidates.map(\.id), ["c"], "picked friends leave the picker")
+    func testAtMostSixInThePartyAndNoDuplicates() throws {
+        let ids = ["a", "b", "c", "d", "e", "f"]
+        let store = try makeStore(dex: ids.map { entry($0) })
+        XCTAssertTrue(store.addToParty(entryID: "a"))
+        XCTAssertFalse(store.addToParty(entryID: "a"), "the same entry cannot join twice")
+        for id in ids.dropFirst().dropLast() { XCTAssertTrue(store.addToParty(entryID: id)) }
+        XCTAssertEqual(store.state.party.count, CompanionState.partySize)
+        XCTAssertFalse(store.addToParty(entryID: "f"), "a seventh member is refused")
+        XCTAssertEqual(Array(store.state.party.dropFirst()), ["a", "b", "c", "d", "e"])
+        XCTAssertEqual(store.friendSubjects.map(\.entryID), ["a", "b", "c", "d", "e"])
+        XCTAssertEqual(store.partyCandidates.map(\.id), ["f"], "picked members leave the picker")
     }
 
-    func testRemovingAFriendFreesTheSlot() throws {
-        let store = try makeStore(dex: [entry("a"), entry("b"), entry("c")], friends: ["a", "b"])
-        store.removeFriend(entryID: "a")
+    func testSendingAMemberToTheBoxFreesTheSlot() throws {
+        let store = try makeStore(dex: ["a", "b", "c"].map { entry($0) }, friends: ["a", "b"])
+        XCTAssertTrue(store.sendToBox("a"))
         XCTAssertEqual(store.friendSubjects.map(\.entryID), ["b"])
-        XCTAssertTrue(store.addFriend(entryID: "c"))
-        XCTAssertEqual(store.state.friendEntryIDs, ["b", "c"])
+        XCTAssertTrue(store.addToParty(entryID: "c"))
+        XCTAssertEqual(Array(store.state.party.dropFirst()), ["b", "c"])
+    }
+
+    func testTheMainCannotGoToTheBox() throws {
+        let store = try makeStore(dex: [entry("a")], friends: ["a"])
+        let main = try XCTUnwrap(store.state.mainPartyID)
+        XCTAssertFalse(store.sendToBox(main))
+        XCTAssertEqual(store.state.party.first, main)
     }
 
     func testFriendSubjectUsesTheFinalSpecies() throws {
@@ -80,7 +89,7 @@ final class FriendsTests: XCTestCase {
         try Data(json.utf8).write(to: url)
         let store = CompanionStore(provider: StubProvider(value: line), clock: { Date() }, fileURL: url,
                                    rng: SeededRNG(seed: 7))
-        XCTAssertTrue(store.state.friendEntryIDs.isEmpty)
+        XCTAssertEqual(store.state.party, [try XCTUnwrap(store.state.eggID)], "only the main's egg stands in the party")
         XCTAssertTrue(store.friendSubjects.isEmpty)
     }
 
@@ -94,29 +103,45 @@ final class FriendsTests: XCTestCase {
 
     func testLoadDropsFriendsThatAreNotGraduatedEntries() throws {
         let store = try makeStore(dex: [entry("a"), entry("r", released: true)], friends: ["a", "r", "gone", "a"])
-        XCTAssertEqual(store.state.friendEntryIDs, ["a"])
+        XCTAssertEqual(Array(store.state.party.dropFirst()), ["a"])
     }
 
-    func testLoadKeepsOnlyTheFirstTwoFriends() throws {
-        let store = try makeStore(dex: [entry("a"), entry("b"), entry("c")], friends: ["a", "b", "c"])
-        XCTAssertEqual(store.state.friendEntryIDs, ["a", "b"])
+    func testLoadKeepsOnlyTheFirstSixMembers() throws {
+        let ids = ["a", "b", "c", "d", "e", "f"]
+        let store = try makeStore(dex: ids.map { entry($0) }, friends: ids)
+        XCTAssertEqual(store.state.party.count, CompanionState.partySize)
+        XCTAssertEqual(Array(store.state.party.dropFirst()), ["a", "b", "c", "d", "e"])
     }
 
-    func testExportAndImportCarryTheFriends() throws {
+    func testExportAndImportCarryTheParty() throws {
         var state = CompanionState()
         state.dex = [entry("a"), entry("b")]
-        state.friendEntryIDs = ["b", "a"]
+        state.party = ["b", "a"]
         let data = try SaveTransfer.encode(state: state, appVersion: "2.5.0", deviceName: "Mac",
                                            now: Date(timeIntervalSince1970: 1_700_000_000))
         let envelope = try SaveTransfer.decode(data)
-        XCTAssertEqual(envelope.state.friendEntryIDs, ["b", "a"])
+        XCTAssertEqual(Array(envelope.state.party.dropFirst()), ["b", "a"])
     }
 
-    func testImportDropsAFriendWhoseEntryIsMissing() {
+    func testImportDropsAMemberWhoseEntryIsMissing() {
         var state = CompanionState()
         state.dex = [entry("a")]
-        state.friendEntryIDs = ["a", "missing"]
-        XCTAssertEqual(SaveTransfer.sanitized(state).friendEntryIDs, ["a"])
+        state.party = ["a", "missing"]
+        XCTAssertEqual(Array(SaveTransfer.sanitized(state).party.dropFirst()), ["a"])
+    }
+
+    func testAnOldSaveMigratesItsFriendsIntoThePartyBehindTheMain() throws {
+        let url = tempURL()
+        let json = "{\"installBaselineSet\":true,\"usedSinceInstall\":0,\"spentTokens\":0,\"lastDate\":\"d\","
+            + "\"active\":null,\"dex\":[{\"id\":\"a\",\"baseID\":1,\"finalID\":2,\"chainOrder\":[1,2],"
+            + "\"rarity\":\"common\"}],\"collectedFinals\":[],\"eggUsage\":0,\"pendingHatchID\":1,"
+            + "\"friendEntryIDs\":[\"a\"]}"
+        try Data(json.utf8).write(to: url)
+        let store = CompanionStore(provider: StubProvider(value: line), clock: { Date() }, fileURL: url,
+                                   rng: SeededRNG(seed: 7))
+        XCTAssertEqual(Array(store.state.party.dropFirst()), ["a"])
+        XCTAssertEqual(store.state.party.first, store.state.eggID)
+        XCTAssertEqual(store.state.partyVersion, CompanionState.currentPartyVersion)
     }
 
     // MARK: Click
@@ -129,7 +154,7 @@ final class FriendsTests: XCTestCase {
         var state = CompanionState()
         state.installBaselineSet = true
         state.dex = [entry("a"), entry("b")]
-        state.friendEntryIDs = ["a", "b"]
+        state.party = ["a", "b"]
         state.pendingHatchID = 1
         try JSONEncoder().encode(state).write(to: url)
         let companion = CompanionStore(provider: StubProvider(value: line), clock: { clock.now }, fileURL: url,
@@ -204,10 +229,10 @@ final class PetRowLayoutTests: XCTestCase {
     }
 
     func testSavedHomeIsTheMainPetWhateverTheFriendsAndBubble() {
-        for count in 0...2 {
-            for left in [true, false] {
+        for count in 0...(CompanionState.partySize - 1) {
+            for left in 0...count {
                 for bubble in [false, true] {
-                    let layout = PetRowLayout(friendCount: count, friendsOnLeft: left)
+                    let layout = PetRowLayout(friendCount: count, leftCount: left)
                     let size = FloatingPetController.panelSize(petSize: petSize, showingBubble: bubble, layout: layout)
                     let home = NSPoint(x: 400, y: 300)
                     let panel = FloatingPetController.panelOrigin(petOrigin: home, petSize: petSize, panelSize: size,
@@ -221,14 +246,14 @@ final class PetRowLayoutTests: XCTestCase {
     }
 
     func testFriendsFillTheMarginSoABubbleDoesNotMoveThem() {
-        let layout = PetRowLayout(friendCount: 2, friendsOnLeft: true)
+        let layout = PetRowLayout(friendCount: 2)
         let friends = layout.friendsWidth(petSize: petSize)
         let calm = layout.margins(petSize: petSize, bubbleWidth: nil)
         let bubble = layout.margins(petSize: petSize, bubbleWidth: FloatingPetController.bubbleMinWidth)
         XCTAssertEqual(calm.left, friends)
         XCTAssertGreaterThanOrEqual(bubble.left, friends)
         XCTAssertEqual(layout.slotOrder, [2, 1, 0])
-        XCTAssertEqual(PetRowLayout(friendCount: 2, friendsOnLeft: false).slotOrder, [0, 1, 2])
+        XCTAssertEqual(PetRowLayout(friendCount: 2, leftCount: 0).slotOrder, [0, 1, 2])
     }
 
     func testFriendBoxesOverlapTheirNeighbours() {
@@ -237,20 +262,20 @@ final class PetRowLayoutTests: XCTestCase {
         XCTAssertLessThan(slot, friend)
         XCTAssertGreaterThanOrEqual(friend - slot, friend * 0.15)
         XCTAssertLessThanOrEqual(friend - slot, friend * 0.35)
-        let layout = PetRowLayout(friendCount: 2, friendsOnLeft: true)
+        let layout = PetRowLayout(friendCount: 2)
         XCTAssertEqual(layout.friendsWidth(petSize: petSize), 2 * slot)
         XCTAssertLessThan(layout.friendsWidth(petSize: petSize), 2 * friend)
     }
 
     func testHitTestFindsTheFriendUnderTheCursor() {
-        let layout = PetRowLayout(friendCount: 2, friendsOnLeft: true)
+        let layout = PetRowLayout(friendCount: 2)
         let mainX = layout.mainXOffset(petSize: petSize, bubbleWidth: nil)
         let slot = PetRowLayout.friendSlotWidth(petSize: petSize)
         XCTAssertEqual(layout.hit(x: mainX + 10, petSize: petSize, bubbleWidth: nil), .main)
         XCTAssertEqual(layout.hit(x: mainX - 2, petSize: petSize, bubbleWidth: nil), .friend(0))
         XCTAssertEqual(layout.hit(x: mainX - slot - 2, petSize: petSize, bubbleWidth: nil), .friend(1))
 
-        let right = PetRowLayout(friendCount: 2, friendsOnLeft: false)
+        let right = PetRowLayout(friendCount: 2, leftCount: 0)
         XCTAssertEqual(right.hit(x: petSize + 2, petSize: petSize, bubbleWidth: nil), .friend(0))
         XCTAssertEqual(right.hit(x: petSize + slot + 2, petSize: petSize, bubbleWidth: nil), .friend(1))
     }
@@ -260,7 +285,7 @@ final class PetRowLayoutTests: XCTestCase {
         let slot = PetRowLayout.friendSlotWidth(petSize: petSize)
         XCTAssertGreaterThan(overlap, 2)
         for left in [true, false] {
-            let layout = PetRowLayout(friendCount: 2, friendsOnLeft: left)
+            let layout = PetRowLayout(friendCount: 2, leftCount: left ? 2 : 0)
             let mainX = layout.mainXOffset(petSize: petSize, bubbleWidth: nil)
             func x(fromMainEdge distance: CGFloat) -> CGFloat { left ? mainX - distance : mainX + petSize + distance }
             let insideMain = left ? mainX + 1 : mainX + petSize - 1
@@ -272,8 +297,8 @@ final class PetRowLayoutTests: XCTestCase {
         }
     }
 
-    func testTwoFriendsFlankTheMainPet() {
-        let layout = PetRowLayout(friendCount: 2, friendsOnLeft: true, friendsFlank: true)
+    func testOneFriendOnEachSideFlanksTheMainPet() {
+        let layout = PetRowLayout(friendCount: 2, leftCount: 1)
         let slot = PetRowLayout.friendSlotWidth(petSize: petSize)
         XCTAssertEqual(layout.slotOrder, [1, 0, 2])
         XCTAssertEqual(layout.margins(petSize: petSize, bubbleWidth: nil).left, slot)
@@ -282,17 +307,8 @@ final class PetRowLayoutTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(layout.margins(petSize: petSize, bubbleWidth: FloatingPetController.bubbleMinWidth).left, slot)
     }
 
-    func testFlankingIsOnlyForTwoFriends() {
-        for count in [0, 1] {
-            let layout = PetRowLayout(friendCount: count, friendsOnLeft: true, friendsFlank: true)
-            XCTAssertFalse(layout.isFlanking)
-            XCTAssertEqual(layout.slotOrder, count == 0 ? [0] : [1, 0])
-        }
-        XCTAssertEqual(PetRowLayout(friendCount: 1, friendsOnLeft: false, friendsFlank: true).slotOrder, [0, 1])
-    }
-
-    func testHitTestInTheFlankingLayoutFindsEachFriend() {
-        let layout = PetRowLayout(friendCount: 2, friendsOnLeft: true, friendsFlank: true)
+    func testHitTestInASplitLayoutFindsEachFriend() {
+        let layout = PetRowLayout(friendCount: 2, leftCount: 1)
         let mainX = layout.mainXOffset(petSize: petSize, bubbleWidth: nil)
         let slot = PetRowLayout.friendSlotWidth(petSize: petSize)
         XCTAssertEqual(layout.hit(x: mainX - 2, petSize: petSize, bubbleWidth: nil), .friend(0))
@@ -302,8 +318,8 @@ final class PetRowLayoutTests: XCTestCase {
         XCTAssertEqual(layout.hit(x: mainX - slot - 2, petSize: petSize, bubbleWidth: nil), .main)
     }
 
-    func testSavedHomeSurvivesTheFlankingLayout() {
-        let layout = PetRowLayout(friendCount: 2, friendsOnLeft: true, friendsFlank: true)
+    func testSavedHomeSurvivesASplitLayout() {
+        let layout = PetRowLayout(friendCount: 2, leftCount: 1)
         for bubble in [false, true] {
             let size = FloatingPetController.panelSize(petSize: petSize, showingBubble: bubble, layout: layout)
             let home = NSPoint(x: 400, y: 300)
@@ -314,36 +330,31 @@ final class PetRowLayoutTests: XCTestCase {
         }
     }
 
-    func testFlankingNeedsRoomOnBothSides() {
+    func testFriendsSplitAroundThePetAsTheScreenAllows() {
         let screen = NSRect(x: 0, y: 0, width: 1000, height: 800)
-        XCTAssertTrue(FloatingPetController.friendsFitBothSides(petOrigin: NSPoint(x: 400, y: 0), petSize: petSize,
-                                                                visibleFrame: screen))
-        XCTAssertFalse(FloatingPetController.friendsFitBothSides(petOrigin: NSPoint(x: 10, y: 0), petSize: petSize,
-                                                                 visibleFrame: screen))
-        XCTAssertFalse(FloatingPetController.friendsFitBothSides(petOrigin: NSPoint(x: 900, y: 0), petSize: petSize,
-                                                                 visibleFrame: screen))
+        func leftCount(x: CGFloat, friends: Int = 2) -> Int {
+            FloatingPetController.friendsLeftCount(petOrigin: NSPoint(x: x, y: 0), petSize: petSize,
+                                                   friendCount: friends, visibleFrame: screen)
+        }
+        XCTAssertEqual(leftCount(x: 400), 1, "room on both sides: an even split")
+        XCTAssertEqual(leftCount(x: 400, friends: 5), 3, "the extra one stands left")
+        XCTAssertEqual(leftCount(x: 10), 0, "no room on the left: all on the right")
+        XCTAssertEqual(leftCount(x: 900), 2, "no room on the right: all on the left")
     }
 
-    func testHomeSlotsStandBesideTheRaisedPokemonAndTheAddSlotTakesTheNextFriendsPlace() {
-        typealias A = HomePetRow<EmptyView>.Arrangement
-        XCTAssertEqual(HomePetRow<EmptyView>.arrangement(friendCount: 0, canAdd: true), A(leading: .add))
-        XCTAssertEqual(HomePetRow<EmptyView>.arrangement(friendCount: 0, canAdd: false), A())
-        XCTAssertEqual(HomePetRow<EmptyView>.arrangement(friendCount: 1, canAdd: true),
-                       A(leading: .friend(0), trailing: .add))
-        XCTAssertEqual(HomePetRow<EmptyView>.arrangement(friendCount: 1, canAdd: false), A(leading: .friend(0)))
-        XCTAssertEqual(HomePetRow<EmptyView>.arrangement(friendCount: 2, canAdd: true),
-                       A(leading: .friend(0), trailing: .friend(1)))
+    func testLeftCountIsClampedToTheFriends() {
+        XCTAssertEqual(PetRowLayout(friendCount: 1, leftCount: 3).leftCount, 1)
+        XCTAssertEqual(PetRowLayout(friendCount: 1, leftCount: -1).leftCount, 0)
+        XCTAssertEqual(PetRowLayout(friendCount: 0, leftCount: 1).slotOrder, [0])
+        XCTAssertEqual(PetRowLayout(friendCount: 1).slotOrder, [1, 0])
+        XCTAssertEqual(PetRowLayout(friendCount: 1, leftCount: 0).slotOrder, [0, 1])
+        XCTAssertEqual(PetRowLayout(friendCount: 5, leftCount: 3).slotOrder, [3, 2, 1, 0, 4, 5])
     }
 
-    func testTheThreeSlotsFitOneTileAndTheTextColumnKeepsItsWidth() {
-        typealias Row = HomePetRow<EmptyView>
-        let ratio = Row.friendSize / Row.mainSize
-        XCTAssertGreaterThanOrEqual(ratio, 0.55)
-        XCTAssertLessThanOrEqual(ratio, 0.6)
-        let slots = 2 * Row.friendSize + Row.mainSize - 2 * Row.slotOverlap
-        XCTAssertEqual(slots + 2 * Row.tileInset, Row.tileWidth, "friends and the raised Pokémon share one tile")
-        XCTAssertEqual(Row.slotOverlap / Row.friendSize, 0.3, accuracy: 0.03, "a friend tucks about 30% behind the raised Pokémon")
-        XCTAssertGreaterThanOrEqual(PopoverMetrics.contentWidth - Row.tileWidth - Row.headerGap, 196)
+    func testThePartyRowFitsTheContentWidthAndTheTextColumnKeepsItsWidth() {
+        XCTAssertLessThanOrEqual(PartyBallRow.rowWidth, PopoverMetrics.contentWidth)
+        XCTAssertGreaterThanOrEqual(PopoverMetrics.contentWidth - HomePetRow<EmptyView>.tileWidth
+            - HomePetRow<EmptyView>.headerGap, 196)
     }
 
     func testCrowdBubbleEmojiStaysSmallInsideTheSpriteBox() {
@@ -354,13 +365,6 @@ final class PetRowLayoutTests: XCTestCase {
         }
     }
 
-    func testFriendsStayOnScreen() {
-        let screen = NSRect(x: 0, y: 0, width: 1000, height: 800)
-        XCTAssertTrue(FloatingPetController.friendsFitLeft(petOrigin: NSPoint(x: 400, y: 0), petSize: petSize,
-                                                           friendCount: 2, visibleFrame: screen))
-        XCTAssertFalse(FloatingPetController.friendsFitLeft(petOrigin: NSPoint(x: 10, y: 0), petSize: petSize,
-                                                            friendCount: 2, visibleFrame: screen))
-    }
 }
 
 @MainActor

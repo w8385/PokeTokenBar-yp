@@ -263,7 +263,7 @@ extension CompanionStore {
         let node = line.tree.node(withID: entry.finalID)
         let held = withCord ? heldItem(of: entryID) : entry.tradeHeldItem.flatMap(ItemKind.init(rawValue:))
         let partners: Set<Int> = withCord
-            ? Set(state.friendEntryIDs.compactMap { friendEntry(forKey: $0)?.finalID })
+            ? Set(state.partnerBoxIDs.compactMap { boxEntry(id: $0)?.finalID })
             : Set(entry.tradePartnerID.map { [$0] } ?? [])
         let next = node?.tradeEvolution(form: entry.form, heldItem: held, partners: partners)
         if withCord, next == nil, node?.evolvesByTrade(form: entry.form) == true { return .notReady }

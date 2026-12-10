@@ -24,10 +24,6 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
     private var agentTimer: Timer?
     /// Reactions between the main pet and its friends; display only.
     let crowd: PetCrowd
-    private var friendsOnLeft: Bool {
-        get { crowd.friendsOnLeft }
-        set { crowd.friendsOnLeft = newValue }
-    }
     private var lastSeenCheerSeq = 0
     private let agentModel = FloatingPetAgentModel()
     private(set) var runPhase: RunPhase = .home
@@ -536,16 +532,12 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
         return NSPoint(x: panelOrigin.x + xInset, y: panelOrigin.y)
     }
 
-    /// Two friends flank the main pet when both sides stay on screen.
-    static func friendsFitBothSides(petOrigin: NSPoint, petSize: CGFloat, visibleFrame: NSRect) -> Bool {
+    /// Friends split around the main pet as evenly as the screen's room on each side allows.
+    static func friendsLeftCount(petOrigin: NSPoint, petSize: CGFloat, friendCount: Int, visibleFrame: NSRect) -> Int {
         let slot = PetRowLayout.friendSlotWidth(petSize: petSize)
-        return petOrigin.x - slot >= visibleFrame.minX && petOrigin.x + petSize + slot <= visibleFrame.maxX
-    }
-
-    /// Friends stand left of the main pet unless that would leave the screen.
-    static func friendsFitLeft(petOrigin: NSPoint, petSize: CGFloat, friendCount: Int, visibleFrame: NSRect) -> Bool {
-        let width = PetRowLayout(friendCount: friendCount).friendsWidth(petSize: petSize)
-        return petOrigin.x - width >= visibleFrame.minX
+        let leftRoom = Int(max(0, petOrigin.x - visibleFrame.minX) / slot)
+        let rightRoom = Int(max(0, visibleFrame.maxX - petOrigin.x - petSize) / slot)
+        return PetRowLayout.leftCount(friendCount: friendCount, leftRoom: leftRoom, rightRoom: rightRoom)
     }
 
     /// Measure speech-bubble chrome for a title/body at the fixed content width (wrapping).
@@ -629,7 +621,7 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
     func friendClicked(_ index: Int) {
         guard companion.friendSubjects.indices.contains(index) else { return }
         let friend = companion.friendSubjects[index]
-        CryPlayer.shared.play(speciesID: friend.speciesID, form: friend.form)
+        if !friend.isEgg { CryPlayer.shared.play(speciesID: friend.speciesID, form: friend.form) }
         crowd.clicked(slot: index + 1)
     }
 
@@ -640,8 +632,7 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
 
     /// Friends beside the main pet, with the side picked at the saved home (never while the pet is running).
     private var rowLayout: PetRowLayout {
-        PetRowLayout(friendCount: companion.friendSubjects.count, friendsOnLeft: friendsOnLeft,
-                     friendsFlank: crowd.friendsFlank)
+        PetRowLayout(friendCount: companion.friendSubjects.count, leftCount: crowd.friendsLeftCount)
     }
 
     private func updateFriendSide() {
@@ -657,8 +648,8 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
         }
         let screen = NSScreen.screens.first { $0.frame.contains(origin) } ?? NSScreen.main
         guard let visible = screen?.visibleFrame else { return }
-        crowd.friendsFlank = count == 2 && Self.friendsFitBothSides(petOrigin: origin, petSize: petSize, visibleFrame: visible)
-        friendsOnLeft = Self.friendsFitLeft(petOrigin: origin, petSize: petSize, friendCount: count, visibleFrame: visible)
+        crowd.friendsLeftCount = Self.friendsLeftCount(petOrigin: origin, petSize: petSize, friendCount: count,
+                                                       visibleFrame: visible)
     }
 
     private var showingBubble: Bool {
@@ -1148,19 +1139,17 @@ struct FloatingPetView: View {
         store.animationQuality.effectiveFrameFloor(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled)
     }
 
-    /// The main pet's row: friends on one side at `friendScale`, bottom-aligned. The bubble floats above the main
+    /// The main pet's row: friends on either side at `friendScale`, bottom-aligned. The bubble floats above the main
     /// pet without taking row space, so friends stay put when it comes and goes.
     private func friendsRow(size: CGFloat, subject: CompanionStore.RepresentativeSubject,
                             bubble: FloatingPetController.Bubble?, friends: [FriendSubject]) -> some View {
-        let layout = PetRowLayout(friendCount: friends.count, friendsOnLeft: crowd.friendsOnLeft,
-                                  friendsFlank: crowd.friendsFlank)
+        let layout = PetRowLayout(friendCount: friends.count, leftCount: crowd.friendsLeftCount)
         let showing = FloatingPetController.isShowingBubble(
             alertActive: store.currentBubbleAlert != nil, agent: agent.summary)
         let margins = layout.margins(petSize: size, bubbleWidth: showing ? FloatingPetController.bubbleMinWidth : nil)
-        let friendsWidth = layout.friendMargins(petSize: size).left
+        let leftFriendsWidth = layout.friendMargins(petSize: size).left
         let friendSize = PetRowLayout.friendSize(petSize: size)
         let slots = layout.slotOrder
-        func friendOnRight(_ slot: Int) -> Bool { layout.isFlanking ? slot == 2 : !layout.friendsOnLeft }
         return HStack(alignment: .bottom, spacing: 0) {
             ForEach(slots, id: \.self) { slot in
                 if slot == 0 {
@@ -1179,12 +1168,12 @@ struct FloatingPetView: View {
                                  megaEvent: companion.megaEvolveEvent, reportsVisibleTop: true)
                         .crowdMember(crowd, slot: slot, size: friendSize)
                         .frame(width: PetRowLayout.friendSlotWidth(petSize: size),
-                               alignment: friendOnRight(slot) ? .trailing : .leading)
+                               alignment: layout.isOnRight(slot: slot) ? .trailing : .leading)
                         .zIndex(1 - 0.1 * Double(slot))
                 }
             }
         }
-        .padding(.leading, layout.friendsOnLeft || layout.isFlanking ? max(0, margins.left - friendsWidth) : margins.left)
+        .padding(.leading, max(0, margins.left - leftFriendsWidth))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
     }
 

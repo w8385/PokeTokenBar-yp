@@ -118,112 +118,124 @@ class StoredLineHarness: XCTestCase {
     }
 }
 
-/// A Pokémon waiting in the Box walks with you as a friend, and a shop or scout egg makes the one it sends there a
-/// friend while a slot is free.
+/// A Pokémon waiting in the Box walks with you in the party, and a shop or scout egg sends the one it replaces to the
+/// Box with its party slot.
 final class StoredLineFriendsTests: StoredLineHarness {
-    func testAStoredLineIsPickedShownAsItIsNowAndRemoved() throws {
+    func testAStoredLineIsPickedShownAsItIsNowAndSentBack() throws {
         let store = try makeStore(keptState())
-        XCTAssertTrue(store.friendCandidates.contains { $0.id == Self.keptID })
-        XCTAssertTrue(store.addFriend(entryID: Self.keptID))
-        XCTAssertEqual(store.state.friendEntryIDs, [CompanionState.friendKey(storedLine: Self.keptID)])
+        XCTAssertTrue(store.partyCandidates.contains { $0.id == Self.keptID })
+        XCTAssertTrue(store.addToParty(entryID: Self.keptID))
+        XCTAssertEqual(store.state.party, [Self.lineID, Self.keptID])
         XCTAssertEqual(store.friendSubjects.map(\.entryID), [Self.keptID])
         XCTAssertEqual(store.friendSubjects.first?.speciesID, 704)
-        XCTAssertFalse(store.friendCandidates.contains { $0.id == Self.keptID })
-        XCTAssertFalse(store.addFriend(entryID: Self.keptID), "once")
+        XCTAssertFalse(store.partyCandidates.contains { $0.id == Self.keptID })
+        XCTAssertFalse(store.addToParty(entryID: Self.keptID), "once")
         let individual = try XCTUnwrap(store.boxIndividual(id: Self.keptID))
         XCTAssertEqual(individual.role, .stored)
         XCTAssertTrue(individual.isFriend)
 
-        store.removeFriend(entryID: Self.keptID)
-        XCTAssertEqual(store.state.friendEntryIDs, [])
+        XCTAssertTrue(store.sendToBox(Self.keptID))
+        XCTAssertEqual(store.state.party, [Self.lineID])
         XCTAssertEqual(store.friendSubjects, [])
     }
 
-    func testTheRaisedPokemonAndTheActiveLineCannotBeFriends() throws {
+    func testTheRaisedPokemonAndTheActiveLineCannotBeAddedAgain() throws {
         let store = try makeStore(keptState())
-        XCTAssertFalse(store.addFriend(entryID: Self.lineID), "the line being raised")
-        XCTAssertFalse(store.friendCandidates.contains { $0.id == Self.lineID })
+        XCTAssertFalse(store.addToParty(entryID: Self.lineID), "the line being raised")
+        XCTAssertFalse(store.partyCandidates.contains { $0.id == Self.lineID })
         XCTAssertTrue(store.raise(entryID: Self.gradID))
-        XCTAssertFalse(store.addFriend(entryID: Self.gradID), "the raised graduate")
-        XCTAssertFalse(store.addFriend(entryID: Self.lineID), "the resting line")
-        XCTAssertTrue(store.addFriend(entryID: Self.keptID))
+        XCTAssertFalse(store.addToParty(entryID: Self.gradID), "the raised graduate")
+        XCTAssertFalse(store.addToParty(entryID: Self.lineID), "the resting line")
+        XCTAssertTrue(store.addToParty(entryID: Self.keptID))
     }
 
-    func testRaisingAStoredFriendDropsItAndKeepsTheGraduateFriend() throws {
+    func testRaisingAStoredMemberMakesItTheMainAndTheOldLineKeepsItsSlot() throws {
         let store = try makeStore(keptState())
-        XCTAssertTrue(store.addFriend(entryID: Self.keptID))
-        XCTAssertTrue(store.addFriend(entryID: Self.gradID))
+        XCTAssertTrue(store.addToParty(entryID: Self.keptID))
+        XCTAssertTrue(store.addToParty(entryID: Self.gradID))
         XCTAssertTrue(store.raise(entryID: Self.keptID))
-        XCTAssertEqual(store.state.friendEntryIDs, [Self.gradID])
-        XCTAssertEqual(store.friendSubjects.map(\.entryID), [Self.gradID])
+        XCTAssertEqual(store.state.party, [Self.keptID, Self.lineID, Self.gradID])
+        XCTAssertEqual(store.friendSubjects.map(\.entryID), [Self.lineID, Self.gradID])
     }
 
-    func testAStoredFriendWhoseLineLeftTheBoxIsDroppedOnLoad() throws {
+    func testAStoredMemberWhoseLineLeftTheBoxIsDroppedOnLoad() throws {
         var state = keptState()
-        state.friendEntryIDs = [CompanionState.friendKey(storedLine: "gone"), Self.gradID,
-                                CompanionState.friendKey(storedLine: Self.keptID)]
+        state.party = ["gone", Self.gradID, Self.keptID]
         let store = try makeStore(state)
-        XCTAssertEqual(store.state.friendEntryIDs, [Self.gradID, CompanionState.friendKey(storedLine: Self.keptID)])
+        XCTAssertEqual(store.state.party, [Self.lineID, Self.gradID, Self.keptID])
     }
 
     // MARK: egg and scout swap
 
-    func testAnEggSwapWithAFreeSlotAddsAFriendAndAttachesTheBagCopy() throws {
+    func testAnEggSwapKeepsTheLinesPartySlotAndAttachesTheBagCopy() throws {
         var state = baseState()
         state.inventory[ItemKind.expShare.rawValue] = 1
         let store = try makeStore(state)
-        XCTAssertTrue(store.eggSwapAddsFriend)
         XCTAssertTrue(store.buyEgg(nil))
         XCTAssertNotNil(store.state.storedLines[Self.lineID])
-        XCTAssertEqual(store.state.friendEntryIDs, [CompanionState.friendKey(storedLine: Self.lineID)])
+        XCTAssertEqual(store.state.party, [try XCTUnwrap(store.state.eggID), Self.lineID])
         XCTAssertEqual(store.friendSubjects.map(\.speciesID), [5])
         XCTAssertTrue(store.holdsExpShare(Self.lineID))
         XCTAssertEqual(store.itemCount(.expShare), 0)
     }
 
-    func testAnEggSwapWithFullSlotsAddsNoFriend() throws {
+    func testAnEggSwapWithAFullPartyNeedsAMemberToSendToTheBox() throws {
         var state = baseState()
-        state.inventory[ItemKind.expShare.rawValue] = 1
-        state.friendEntryIDs = [Self.gradID, Self.otherGradID]
+        state.dex += ["g3", "g4", "g5"].map { graduate($0, species: 133, seed: 13, caught: 3_000) }
+        state.party = [Self.lineID, Self.gradID, Self.otherGradID, "g3", "g4", "g5"]
         let store = try makeStore(state)
-        XCTAssertFalse(store.eggSwapAddsFriend)
-        XCTAssertTrue(store.buyEgg(nil))
-        XCTAssertEqual(store.state.friendEntryIDs, [Self.gradID, Self.otherGradID])
-        XCTAssertTrue(store.holdsExpShare(Self.lineID), "the Exp. Share still goes with it")
+        XCTAssertTrue(store.eggNeedsSendToBox)
+        XCTAssertFalse(store.buyEgg(nil), "no slot for the egg yet")
+        XCTAssertTrue(store.buyEgg(nil, sending: Self.gradID))
+        XCTAssertFalse(store.state.isInParty(Self.gradID))
+        XCTAssertTrue(store.state.isInParty(Self.lineID))
+        XCTAssertEqual(Set(store.state.party), [try XCTUnwrap(store.state.eggID), Self.lineID, Self.otherGradID, "g3", "g4", "g5"])
     }
 
-    func testNeitherTheSwapNorTheFriendPickerTakesACopyFromAnotherHolder() throws {
+    func testNeitherTheSwapNorThePartyPickerTakesACopyFromAnotherHolder() throws {
         var state = baseState()
         state.expShareHolders = [Self.gradID]
         let store = try makeStore(state)
         XCTAssertTrue(store.buyEgg(nil))
-        XCTAssertTrue(store.state.isFriend(boxID: Self.lineID))
+        XCTAssertTrue(store.state.isInParty(Self.lineID))
         XCTAssertEqual(store.state.expShareHolders, [Self.gradID])
-        XCTAssertTrue(store.removeFriendThenAdd(Self.lineID))
+        XCTAssertTrue(store.sendToBoxThenAdd(Self.lineID))
         XCTAssertEqual(store.state.expShareHolders, [Self.gradID])
     }
 
     // MARK: saves
 
-    func testAnOldSaveDecodesUnchanged() throws {
+    func testASaveWithAPartyDecodesUnchanged() throws {
         var state = keptState(holding: true)
-        state.friendEntryIDs = [Self.gradID]
+        state.party = [Self.lineID, Self.gradID]
         let data = try JSONEncoder().encode(state)
         let decoded = try JSONDecoder().decode(CompanionState.self, from: data)
-        XCTAssertEqual(decoded.friendEntryIDs, [Self.gradID])
+        XCTAssertEqual(decoded.party, [Self.lineID, Self.gradID])
         XCTAssertEqual(Set(decoded.storedLines.keys), [Self.keptID])
         XCTAssertEqual(decoded.expShareHolders, [Self.keptID])
         let store = try makeStore(state)
         XCTAssertEqual(store.friendSubjects.map(\.entryID), [Self.gradID])
     }
 
-    func testASaveWithAStoredFriendDecodesWithItsFriends() throws {
+    func testASaveWithAStoredMemberDecodesWithItsParty() throws {
         var state = keptState()
-        state.friendEntryIDs = [CompanionState.friendKey(storedLine: Self.keptID), Self.gradID]
+        state.party = [Self.lineID, Self.keptID, Self.gradID]
         let decoded = try JSONDecoder().decode(CompanionState.self, from: JSONEncoder().encode(state))
-        XCTAssertEqual(decoded.friendEntryIDs, state.friendEntryIDs)
+        XCTAssertEqual(decoded.party, state.party)
         let store = try makeStore(state)
         XCTAssertEqual(store.friendSubjects.map(\.entryID), [Self.keptID, Self.gradID])
+    }
+
+    func testAnOldSaveWithAStoredFriendKeyMigratesToThePlainBoxID() throws {
+        var state = keptState()
+        state.partyVersion = 0
+        state.party = []
+        var object = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(state)) as? [String: Any])
+        object["friendEntryIDs"] = ["stored:\(Self.keptID)", Self.gradID]
+        object.removeValue(forKey: "partyVersion")
+        let decoded = try JSONDecoder().decode(CompanionState.self, from: JSONSerialization.data(withJSONObject: object))
+        XCTAssertEqual(decoded.party, [Self.lineID, Self.keptID, Self.gradID])
+        XCTAssertEqual(decoded.partyVersion, CompanionState.currentPartyVersion)
     }
 
     // MARK: moving an Exp. Share
@@ -278,9 +290,9 @@ final class StoredLineFriendsTests: StoredLineHarness {
 }
 
 private extension CompanionStore {
-    func removeFriendThenAdd(_ id: String) -> Bool {
-        removeFriend(entryID: id)
-        return addFriend(entryID: id)
+    func sendToBoxThenAdd(_ id: String) -> Bool {
+        guard sendToBox(id) else { return false }
+        return addToParty(entryID: id)
     }
 }
 
@@ -294,7 +306,7 @@ final class StoredLineEvolutionTests: StoredLineHarness {
         var ready = goomy
         ready.usedAtStage = threshold(goomy) - 2_000
         store(ready, in: &state)
-        state.friendEntryIDs = [CompanionState.friendKey(storedLine: Self.keptID)]
+        state.party = [Self.keptID]
         let store = try makeStore(state)
         await store.checkExpShareEvolution()
         XCTAssertEqual(try storedMon(store, Self.keptID).currentID, 704)
@@ -341,7 +353,7 @@ final class StoredLineEvolutionTests: StoredLineHarness {
         store.autoMoveOn = false
         await store.checkExpShareEvolution()
         XCTAssertEqual(try storedMon(store, "mantyke").currentID, 458, "no Remoraid walks with you")
-        XCTAssertTrue(store.addFriend(entryID: "remoraid"))
+        XCTAssertTrue(store.addToParty(entryID: "remoraid"))
         await store.checkExpShareEvolution()
         XCTAssertEqual(try storedMon(store, "mantyke").currentID, 226)
     }

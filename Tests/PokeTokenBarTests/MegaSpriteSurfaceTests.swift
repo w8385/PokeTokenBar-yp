@@ -89,7 +89,7 @@ final class MegaSpriteSurfaceTests: XCTestCase {
         XCTAssertNil(store.representativeSubject.megaSpriteID)
         XCTAssertTrue(store.friendSubjects.isEmpty)
 
-        XCTAssertTrue(store.addFriend(entryID: "lucario"))
+        XCTAssertTrue(store.addToParty(entryID: "lucario"))
         XCTAssertEqual(store.friendSubjects.map(\.megaSpriteID), [lucarioZ.megaID])
         XCTAssertEqual(store.friendSubjects.first?.spriteSpeciesID, lucarioZ.megaID)
         XCTAssertEqual(store.friendSubjects.first?.speciesID, 448)
