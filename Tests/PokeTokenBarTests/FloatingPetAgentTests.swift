@@ -441,8 +441,8 @@ final class FloatingPetAgentWiringTests: XCTestCase {
             hosting.mouseUp(with: up)
         }
         let xs = stride(from: CGFloat(-300), through: 400, by: 1)
-        let friendX = try XCTUnwrap(xs.first { hosting.hitAtX($0) == .friend(0) })
-        let mainEdge = try XCTUnwrap(xs.first { hosting.hitAtX($0) == .main && $0 > friendX })
+        let friendX = try XCTUnwrap(xs.first { hosting.hitAt(NSPoint(x: $0, y: 0)) == .friend(0) })
+        let mainEdge = try XCTUnwrap(xs.first { hosting.hitAt(NSPoint(x: $0, y: 0)) == .main && $0 > friendX })
         let overlapX = mainEdge + 1
         try click(atX: friendX)
         XCTAssertEqual(fixture.controller.crowd.bubble(1), .heart)

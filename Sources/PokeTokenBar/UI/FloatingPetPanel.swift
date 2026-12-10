@@ -20,6 +20,17 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
     private var builtAnimated: Bool?
     private var powerObserver: NSObjectProtocol?
     private var reduceMotionObserver: NSObjectProtocol?
+    private var screenObserver: NSObjectProtocol?
+    /// The preset and each party member's floating settings; shared with Settings.
+    let layoutStore: FloatingPetLayoutStore
+    /// The arrangement last placed on screen, read by the view, hit tests and moves.
+    let arrangementModel = FloatingPetArrangementModel()
+    /// Where the main pet stands now: the home (or run spot) after keeping every pet on screen.
+    private var placedHome: NSPoint?
+    /// A friend drag in progress: its party id and its box origin when the drag began.
+    private var friendDragStart: (id: String, origin: CGPoint)?
+    /// The dragged friend's live position (pet sizes from the main pet), written to the prefs when the drag ends.
+    private var friendDragPosition: (id: String, position: CGPoint)?
     private(set) var tracker = AgentActivityTracker()
     private var agentTimer: Timer?
     /// Reactions between the main pet and its friends; display only.
@@ -40,9 +51,9 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
 
     /// Vertical space above the sprite for the bubble + VStack spacing (pt).
     /// Sized for two wrapped body lines + title + padding + tail (ja strings).
-    static let bubbleHeadroom: CGFloat = 72
+    nonisolated static let bubbleHeadroom: CGFloat = 72
     /// Minimum panel width while a bubble is showing.
-    static let bubbleMinWidth: CGFloat = 180
+    nonisolated static let bubbleMinWidth: CGFloat = 180
     /// Horizontal padding inside the bubble chrome (each side). Content + 2× this = `bubbleMinWidth`.
     static let bubbleHorizontalPadding: CGFloat = 8
     /// Fixed text column — wraps instead of growing past the panel (`bubbleMinWidth` − 16).
@@ -290,9 +301,11 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
     init(store: UsageStore, companion: CompanionStore, defaults: UserDefaults = .standard,
          clock: @escaping () -> Date = Date.init,
          onOpenPopover: (() -> Void)? = nil, onHide: (() -> Void)? = nil,
-         motionOverride: Bool? = nil, crowd: PetCrowd = PetCrowd()) {
+         motionOverride: Bool? = nil, crowd: PetCrowd = PetCrowd(), layoutStore: FloatingPetLayoutStore? = nil) {
         self.clock = clock
         self.crowd = crowd
+        self.layoutStore = layoutStore
+            ?? (defaults === UserDefaults.standard ? .shared : FloatingPetLayoutStore(defaults: defaults))
         self.store = store
         self.companion = companion
         self.defaults = defaults
@@ -305,6 +318,7 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
         observeSettings()
         observePowerState()
         observeReduceMotion()
+        observeScreens()
         sync()
     }
 
@@ -333,8 +347,9 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
             _ = companion.state.eggPrayers   // hover text shows the prayer count
             _ = companion.latestEvent        // hover text shows the latest hatch / evolution line
             _ = companion.representativeSubject
-            _ = companion.friendSubjects
+            _ = companion.partySubjects
             _ = companion.cheerSeq
+            _ = layoutStore.prefs
         } onChange: { [weak self] in
             Task { @MainActor in
                 guard let self else { return }
@@ -357,6 +372,15 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
     private func observeReduceMotion() {
         reduceMotionObserver = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.sync() }
+        }
+    }
+
+    /// A display added, removed or resized: place the pets again so every one stays on screen.
+    private func observeScreens() {
+        screenObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { [weak self] _ in
             Task { @MainActor in self?.sync() }
         }
@@ -447,12 +471,12 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
 
     /// Leaves home for a spot next to the cursor and returns the panel frame to animate to.
     func beginRun(cursor: NSPoint, visibleFrame: NSRect) -> NSRect {
-        let petSize = CGFloat(store.floatingPetSize)
-        let size = Self.panelSize(petSize: petSize, showingBubble: true, layout: rowLayout)
+        let arrangement = self.arrangement
+        let size = arrangement.bounds(showingBubble: true).size
         let origin = Self.runPanelOrigin(cursor: cursor, panelSize: size, visibleFrame: visibleFrame)
         runPhase = .away
-        awayPetOrigin = Self.petOrigin(panelOrigin: origin, petSize: petSize, panelSize: size,
-                                       layout: rowLayout, showingBubble: true)
+        let inset = arrangement.mainInset(showingBubble: true)
+        awayPetOrigin = NSPoint(x: origin.x + inset.x, y: origin.y + inset.y)
         return NSRect(origin: origin, size: size)
     }
 
@@ -468,7 +492,7 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
             return
         }
         runPhase = .returning
-        let frame = targetFrame(petSize: CGFloat(store.floatingPetSize), showingBubble: showingBubble)
+        let frame = targetFrame(showingBubble: showingBubble)
         animate(p, to: frame) { [weak self] in
             guard let self, self.runPhase == .returning else { return }
             self.runPhase = .home
@@ -601,6 +625,7 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
     private func sync() {
         if !agentEnabled, !tracker.agents.isEmpty || runPhase != .home { resetAgent() }
         crowd.speechOnMain = showingBubble
+        if !layoutStore.prefs.members.isEmpty { layoutStore.forget(keeping: Self.layoutIDs(companion.state)) }
         guard store.floatingPetEnabled, displayAwake else { hide(); return }
         updateFriendSide()
         show()
@@ -614,7 +639,7 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
     }
 
     private func configureCrowd(active: Bool) {
-        crowd.configure(order: rowLayout.slotOrder, motionAllowed: motionAllowed, active: active)
+        crowd.configure(order: arrangement.order, motionAllowed: motionAllowed, active: active)
     }
 
     /// A click on friend `index`: it reacts, cries and wears a heart. No growth, and the main pet's click interval is untouched.
@@ -625,31 +650,98 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
         crowd.clicked(slot: index + 1)
     }
 
-    func hit(atX x: CGFloat) -> PetRowLayout.Hit {
-        rowLayout.hit(x: x, petSize: CGFloat(store.floatingPetSize),
-                      bubbleWidth: showingBubble ? Self.bubbleMinWidth : nil)
+    /// The pet at `point`, in panel coordinates with y up.
+    func hit(at point: NSPoint) -> PetRowLayout.Hit {
+        let arrangement = self.arrangement
+        let inset = arrangement.mainInset(showingBubble: showingBubble)
+        return arrangement.hit(CGPoint(x: point.x - inset.x, y: point.y - inset.y))
     }
 
-    /// Friends beside the main pet, with the side picked at the saved home (never while the pet is running).
-    private var rowLayout: PetRowLayout {
-        PetRowLayout(friendCount: companion.friendSubjects.count, leftCount: crowd.friendsLeftCount)
-    }
+    /// The pets as last placed; before the first placement, as they would be placed now.
+    var arrangement: FloatingPetArrangement { arrangementModel.arrangement ?? place().arrangement }
 
-    private func updateFriendSide() {
-        let count = companion.friendSubjects.count
-        guard count > 0, runPhase == .home else { return }
-        let petSize = CGFloat(store.floatingPetSize)
-        let origin: NSPoint
+    private var partyIDs: [String] { companion.partySubjects.map(\.id) }
+
+    private var savedHome: NSPoint {
         if let x = defaults.object(forKey: Self.originXKey) as? Double,
            let y = defaults.object(forKey: Self.originYKey) as? Double {
-            origin = NSPoint(x: x, y: y)
-        } else {
-            origin = Self.defaultPetOrigin(petSize: petSize)
+            return NSPoint(x: x, y: y)
         }
-        let screen = NSScreen.screens.first { $0.frame.contains(origin) } ?? NSScreen.main
-        guard let visible = screen?.visibleFrame else { return }
-        crowd.friendsLeftCount = Self.friendsLeftCount(petOrigin: origin, petSize: petSize, friendCount: count,
-                                                       visibleFrame: visible)
+        return Self.defaultPetOrigin(petSize: CGFloat(store.floatingPetSize))
+    }
+
+    private static func visibleFrame(containing point: NSPoint) -> NSRect? {
+        (NSScreen.screens.first { $0.frame.contains(point) } ?? NSScreen.main)?.visibleFrame
+    }
+
+    /// The arrangement at the saved home (or the run's spot), with a live friend drag, fitted to that screen.
+    private func place() -> (arrangement: FloatingPetArrangement, home: CGPoint) {
+        var prefs = layoutStore.prefs
+        if let drag = friendDragPosition { prefs.members[drag.id, default: .init()].position = drag.position }
+        let home = runPhase == .away ? awayPetOrigin ?? savedHome : savedHome
+        let ids = partyIDs
+        return FloatingPetArrangement.placed(
+            prefs: prefs, mainID: ids.first, friendIDs: ids.dropFirst().map { $0 },
+            petSize: CGFloat(store.floatingPetSize), leftCount: crowd.friendsLeftCount, home: home,
+            visibleFrame: Self.visibleFrame(containing: home))
+    }
+
+    /// Picks the side of the flowing friends at the saved home (never while the pet is running).
+    private func updateFriendSide() {
+        guard runPhase == .home else { return }
+        let home = savedHome
+        guard let visible = Self.visibleFrame(containing: home) else { return }
+        let prefs = layoutStore.prefs
+        let flowing = partyIDs.dropFirst().filter { !prefs.member($0).hidden && prefs.member($0).position == nil }
+        crowd.friendsLeftCount = FloatingPetArrangement.leftCount(
+            prefs: prefs, flowingCount: flowing.count, home: home, petSize: CGFloat(store.floatingPetSize),
+            visibleFrame: visible)
+    }
+
+    /// A drag that started on friend `index` moves only that friend, kept on screen. Returns false when the whole pet
+    /// should move instead: while it runs, or when the friend is not shown.
+    @discardableResult
+    func friendDragged(_ index: Int, by translation: CGSize, ended: Bool) -> Bool {
+        guard runPhase == .home, companion.friendSubjects.indices.contains(index) else { return false }
+        let id = companion.friendSubjects[index].id
+        let arrangement = self.arrangement
+        if friendDragStart?.id != id {
+            guard let frame = arrangement.frame(slot: index + 1) else { return false }
+            friendDragStart = (id, frame.origin)
+        }
+        guard let start = friendDragStart, let frame = arrangement.frame(slot: index + 1) else { return false }
+        var origin = CGPoint(x: start.origin.x + translation.width, y: start.origin.y + translation.height)
+        if let home = placedHome, let visible = Self.visibleFrame(containing: home) {
+            origin = Self.clampedFriendOrigin(origin, size: frame.size, home: home, visibleFrame: visible)
+        }
+        let position = CGPoint(x: origin.x / arrangement.petSize, y: origin.y / arrangement.petSize)
+        if ended {
+            friendDragStart = nil
+            friendDragPosition = nil
+            layoutStore.setPosition(id, position)
+        } else {
+            friendDragPosition = (id, position)
+        }
+        sync()
+        return true
+    }
+
+    /// Every Pokémon or egg that can still come back to the party; layout settings of any other id are dropped.
+    static func layoutIDs(_ state: CompanionState) -> (String) -> Bool {
+        var ids = state.ownedInstanceIDs.union(state.party).union(state.storedEggs.keys)
+        if let egg = state.eggID { ids.insert(egg) }
+        return { ids.contains($0) }
+    }
+
+    /// A friend's box origin (from the main pet's origin) moved so the whole box stays inside `visibleFrame`.
+    static func clampedFriendOrigin(_ origin: CGPoint, size: CGSize, home: CGPoint, visibleFrame: CGRect) -> CGPoint {
+        CGPoint(x: min(max(origin.x, visibleFrame.minX - home.x), visibleFrame.maxX - home.x - size.width),
+                y: min(max(origin.y, visibleFrame.minY - home.y), visibleFrame.maxY - home.y - size.height))
+    }
+
+    /// The layout items of the right-click menu for the pet under the click.
+    func layoutMenuItems(for target: PetRowLayout.Hit) -> [NSMenuItem] {
+        FloatingPetLayoutMenu.items(l: L(companion.language), store: layoutStore, partyIDs: partyIDs, target: target)
     }
 
     private var showingBubble: Bool {
@@ -659,12 +751,17 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
     /// Build once per animation mode; callbacks share the controller's click and bubble routing.
     func makeHostingView(animated: Bool) -> PetHostingView {
         let hosting = PetHostingView(rootView: AnyView(
-            FloatingPetView(animated: animated, agent: agentModel, wobble: wobble, crowd: crowd)
+            FloatingPetView(animated: animated, agent: agentModel, wobble: wobble, crowd: crowd,
+                            arrangement: arrangementModel)
                 .environment(store).environment(companion)))
         hosting.onOpenPopover = { [weak self] in self?.openPopover() }
         hosting.onClick = { [weak self] in self?.petClicked() }
         hosting.onFriendClick = { [weak self] index in self?.friendClicked(index) }
-        hosting.hitAtX = { [weak self] x in self?.hit(atX: x) ?? .main }
+        hosting.hitAt = { [weak self] point in self?.hit(at: point) ?? .main }
+        hosting.onFriendDrag = { [weak self] index, translation, ended in
+            self?.friendDragged(index, by: translation, ended: ended) ?? false
+        }
+        hosting.layoutMenuItems = { [weak self] target in self?.layoutMenuItems(for: target) ?? [] }
         hosting.onDragEnd = { [weak self] in self?.sync() }
         hosting.onStroke = { [weak self] hit in
             switch hit {
@@ -696,10 +793,9 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
             hosting.strokeDistance = max(10, CGFloat(store.floatingPetSize) * 0.15)
         }
         agentModel.bobs = Self.shouldBob(working: tracker.summary.working, motionAllowed: motionAllowed)
+        let frame = targetFrame(showingBubble: showingBubble)
         configureCrowd(active: true)
-        let petSize = CGFloat(store.floatingPetSize)
-        p.setFrame(targetFrame(petSize: petSize, showingBubble: showingBubble),
-                   display: true)
+        p.setFrame(frame, display: true)
         p.orderFrontRegardless()
         if hoverPanel?.isVisible == true { showHoverCallout() }
     }
@@ -744,6 +840,8 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
         runPhase = .home
         runGeneration += 1
         guard let p = panel else { return }
+        friendDragStart = nil
+        friendDragPosition = nil
         p.orderOut(nil)
         p.contentView = nil
         builtAnimated = nil
@@ -835,27 +933,19 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
         return p
     }
 
-    private func targetFrame(petSize: CGFloat, showingBubble: Bool) -> NSRect {
-        let layout = rowLayout
-        let size = Self.panelSize(petSize: petSize, showingBubble: showingBubble, layout: layout)
-        let petOrigin: NSPoint
-        if runPhase == .away, let awayPetOrigin {
-            petOrigin = awayPetOrigin
-        } else if let x = defaults.object(forKey: Self.originXKey) as? Double,
-           let y = defaults.object(forKey: Self.originYKey) as? Double {
-            petOrigin = NSPoint(x: x, y: y)
-        } else {
-            petOrigin = Self.defaultPetOrigin(petSize: petSize)
-        }
-        var frame = NSRect(origin: Self.panelOrigin(petOrigin: petOrigin, petSize: petSize, panelSize: size,
-                                                    layout: layout, showingBubble: showingBubble),
-                           size: size)
-        if !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(frame) }) {
-            let fallbackPet = Self.defaultPetOrigin(petSize: petSize)
-            frame.origin = Self.panelOrigin(petOrigin: fallbackPet, petSize: petSize, panelSize: size,
-                                            layout: layout, showingBubble: showingBubble)
-        }
-        return frame
+    /// Places the pets and returns the panel frame. Every pet lands on the screen holding the home; a home on no
+    /// screen falls back to the main screen.
+    private func targetFrame(showingBubble: Bool) -> NSRect {
+        let placed = place()
+        if arrangementModel.arrangement != placed.arrangement { arrangementModel.arrangement = placed.arrangement }
+        placedHome = placed.home
+        return Self.panelFrame(arrangement: placed.arrangement, home: placed.home, showingBubble: showingBubble)
+    }
+
+    static func panelFrame(arrangement: FloatingPetArrangement, home: CGPoint, showingBubble: Bool) -> NSRect {
+        let inset = arrangement.mainInset(showingBubble: showingBubble)
+        return NSRect(origin: NSPoint(x: home.x - inset.x, y: home.y - inset.y),
+                      size: arrangement.bounds(showingBubble: showingBubble).size)
     }
 
     private static func defaultPetOrigin(petSize: CGFloat) -> NSPoint {
@@ -903,10 +993,8 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
             }
         }
         guard move.persist else { return }
-        let petSize = CGFloat(store.floatingPetSize)
-        let size = Self.panelSize(petSize: petSize, showingBubble: showingBubble, layout: rowLayout)
-        let pet = Self.petOrigin(panelOrigin: panelOrigin, petSize: petSize, panelSize: size,
-                                 layout: rowLayout, showingBubble: showingBubble)
+        let inset = arrangement.mainInset(showingBubble: showingBubble)
+        let pet = NSPoint(x: panelOrigin.x + inset.x, y: panelOrigin.y + inset.y)
         defaults.set(Double(pet.x), forKey: Self.originXKey)
         defaults.set(Double(pet.y), forKey: Self.originYKey)
     }
@@ -968,8 +1056,13 @@ final class PetHostingView: NSHostingView<AnyView> {
     var onStroke: ((PetRowLayout.Hit) -> Void)?
     /// A click that lands on friend `index` (0-based) instead of the main pet.
     var onFriendClick: ((Int) -> Void)?
-    /// Which pet sits at a panel x; the main pet when unset.
-    var hitAtX: (CGFloat) -> PetRowLayout.Hit = { _ in .main }
+    /// Which pet sits at a panel point (y up); the main pet when unset.
+    var hitAt: (NSPoint) -> PetRowLayout.Hit = { _ in .main }
+    /// A drag that began on friend `index`, by the pointer's travel; `true` on the last call. Returns false to move
+    /// the whole pet instead.
+    var onFriendDrag: ((Int, CGSize, Bool) -> Bool)?
+    /// Layout items appended to the right-click menu for the pet under the click.
+    var layoutMenuItems: (PetRowLayout.Hit) -> [NSMenuItem] = { _ in [] }
     var onDragEnd: (() -> Void)?
     /// Minimum horizontal travel (pt) for one stroke; scales with the pet size.
     var strokeDistance: CGFloat = 14
@@ -984,9 +1077,22 @@ final class PetHostingView: NSHostingView<AnyView> {
     private var mouseDownScreen: NSPoint?
     private var originAtDown: NSPoint?
     private var didDrag = false
+    private var downTarget: PetRowLayout.Hit = .main
+    private enum DragMode { case group, friend(Int) }
+    /// Picked once, when the pointer first passes the click threshold.
+    private var dragMode: DragMode?
 
-    /// True once the pointer moved past the click threshold with the button held.
-    var isDragging: Bool { didDrag }
+    /// True once the pointer moved the whole pet past the click threshold with the button held.
+    var isDragging: Bool {
+        if case .group = dragMode { return true }
+        return false
+    }
+
+    /// An event's location in this view with y up, whichever way the view is flipped.
+    func panelPoint(_ event: NSEvent) -> NSPoint {
+        let local = convert(event.locationInWindow, from: nil)
+        return NSPoint(x: local.x, y: isFlipped ? bounds.height - local.y : local.y)
+    }
 
     override var mouseDownCanMoveWindow: Bool { false }
 
@@ -1015,7 +1121,7 @@ final class PetHostingView: NSHostingView<AnyView> {
     override func mouseMoved(with event: NSEvent) {
         // Screen coordinates: the panel widens and re-centres when the bubble appears, which would
         // shift view-local x mid-gesture and fake or break a stroke.
-        let target = hitAtX(convert(event.locationInWindow, from: nil).x)
+        let target = hitAt(panelPoint(event))
         if target != strokeTarget { petting.reset(); strokeTarget = target }
         if petting.feed(x: NSEvent.mouseLocation.x, at: event.timestamp, minStroke: strokeDistance) {
             onStroke?(target)
@@ -1031,28 +1137,52 @@ final class PetHostingView: NSHostingView<AnyView> {
         mouseDownScreen = NSEvent.mouseLocation
         originAtDown = window?.frame.origin
         didDrag = false
+        dragMode = nil
+        downTarget = hitAt(panelPoint(event))
     }
 
     override func mouseDragged(with event: NSEvent) {
         petting.reset()
-        guard let window, let start = mouseDownScreen, let origin = originAtDown else { return }
+        guard let start = mouseDownScreen else { return }
         let now = NSEvent.mouseLocation
         if !Self.isClick(from: start, to: now) { didDrag = true }
-        window.setFrameOrigin(NSPoint(x: origin.x + (now.x - start.x),
-                                      y: origin.y + (now.y - start.y)))
+        guard didDrag else { return }
+        let travel = CGSize(width: now.x - start.x, height: now.y - start.y)
+        if dragMode == nil {
+            if case .friend(let index) = downTarget, onFriendDrag?(index, travel, false) == true {
+                dragMode = .friend(index)
+                return
+            }
+            dragMode = .group
+        }
+        switch dragMode {
+        case .friend(let index):
+            _ = onFriendDrag?(index, travel, false)
+        case .group, nil:
+            guard let window, let origin = originAtDown else { return }
+            window.setFrameOrigin(NSPoint(x: origin.x + travel.width, y: origin.y + travel.height))
+        }
     }
 
     override func mouseUp(with event: NSEvent) {
         let dragged = didDrag
+        let mode = dragMode
         defer {
             mouseDownScreen = nil
             originAtDown = nil
             didDrag = false
+            dragMode = nil
             if dragged { onDragEnd?() }
         }
-        guard !didDrag, let start = mouseDownScreen else { return }
+        guard let start = mouseDownScreen else { return }
+        if case .friend(let index) = mode {
+            let now = NSEvent.mouseLocation
+            _ = onFriendDrag?(index, CGSize(width: now.x - start.x, height: now.y - start.y), true)
+            return
+        }
+        guard !didDrag else { return }
         if Self.isClick(from: start, to: NSEvent.mouseLocation) {
-            switch hitAtX(convert(event.locationInWindow, from: nil).x) {
+            switch hitAt(panelPoint(event)) {
             case .main: onClick?()
             case .friend(let index): onFriendClick?(index)
             }
@@ -1082,6 +1212,9 @@ final class PetHostingView: NSHostingView<AnyView> {
         backView.target = self
         backView.isEnabled = true
         backView.state = isBackViewOn() ? .on : .off
+        let layoutItems = layoutMenuItems(hitAt(panelPoint(event)))
+        if !layoutItems.isEmpty { menu.addItem(.separator()) }
+        layoutItems.forEach(menu.addItem)
         NSMenu.popUpContextMenu(menu, with: event, for: self)
     }
 
@@ -1107,27 +1240,19 @@ struct FloatingPetView: View {
     var wobble = ClickWobble()
     /// Every emote over the pet and its friends; limit and agent speech take precedence over slot 0.
     var crowd = PetCrowd()
+    /// Where the controller placed each pet. Nil lays out the default row from `crowd.friendsLeftCount`.
+    var arrangement: FloatingPetArrangementModel?
     @Environment(UsageStore.self) private var store
     @Environment(CompanionStore.self) private var companion
 
     var body: some View {
-        let size = CGFloat(store.floatingPetSize)
-        let subject = companion.representativeSubject
         let bubble = FloatingPetController.bubble(limitAlert: store.currentBubbleAlert, agent: agent.summary)
         let friends = companion.friendSubjects
-        Group {
-            if friends.isEmpty {
-                VStack(spacing: 8) {
-                    if let bubble { speechBubble(bubble).zIndex(1) }
-                    mainSprite(size: size, subject: subject)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-            } else {
-                friendsRow(size: size, subject: subject, bubble: bubble, friends: friends)
-            }
-        }
-        .animation(animated ? .spring(response: 0.3, dampingFraction: 0.7) : nil,
-                   value: bubble)
+        let placed = arrangement?.arrangement ?? .row(petSize: CGFloat(store.floatingPetSize), friendCount: friends.count,
+                                                     leftCount: crowd.friendsLeftCount)
+        petStage(placed, bubble: bubble, friends: friends)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+            .animation(animated ? .spring(response: 0.3, dampingFraction: 0.7) : nil, value: bubble)
     }
 
     private func speechBubble(_ bubble: FloatingPetController.Bubble) -> some View {
@@ -1139,42 +1264,42 @@ struct FloatingPetView: View {
         store.animationQuality.effectiveFrameFloor(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled)
     }
 
-    /// The main pet's row: friends on either side at `friendScale`, bottom-aligned. The bubble floats above the main
-    /// pet without taking row space, so friends stay put when it comes and goes.
-    private func friendsRow(size: CGFloat, subject: CompanionStore.RepresentativeSubject,
-                            bubble: FloatingPetController.Bubble?, friends: [FriendSubject]) -> some View {
-        let layout = PetRowLayout(friendCount: friends.count, leftCount: crowd.friendsLeftCount)
+    /// Every shown pet at its box in the arrangement, back to front. The bubble floats above the main pet without
+    /// moving anyone, so friends stay put when it comes and goes.
+    private func petStage(_ placed: FloatingPetArrangement, bubble: FloatingPetController.Bubble?,
+                          friends: [FriendSubject]) -> some View {
         let showing = FloatingPetController.isShowingBubble(
             alertActive: store.currentBubbleAlert != nil, agent: agent.summary)
-        let margins = layout.margins(petSize: size, bubbleWidth: showing ? FloatingPetController.bubbleMinWidth : nil)
-        let leftFriendsWidth = layout.friendMargins(petSize: size).left
-        let friendSize = PetRowLayout.friendSize(petSize: size)
-        let slots = layout.slotOrder
-        return HStack(alignment: .bottom, spacing: 0) {
-            ForEach(slots, id: \.self) { slot in
-                if slot == 0 {
-                    mainSprite(size: size, subject: subject)
-                        .overlay(alignment: .top) {
-                            if let bubble {
-                                speechBubble(bubble)
-                                    .fixedSize()
-                                    .alignmentGuide(.top) { $0[.bottom] + 8 }
-                            }
-                        }
-                        .zIndex(1)
-                } else if friends.indices.contains(slot - 1) {
-                    FriendSprite(friend: friends[slot - 1], size: friendSize, animated: animated,
-                                 minFrameDelay: minFrameDelay, spriteStore: spriteStore,
-                                 megaEvent: companion.megaEvolveEvent, reportsVisibleTop: true)
-                        .crowdMember(crowd, slot: slot, size: friendSize)
-                        .frame(width: PetRowLayout.friendSlotWidth(petSize: size),
-                               alignment: layout.isOnRight(slot: slot) ? .trailing : .leading)
-                        .zIndex(1 - 0.1 * Double(slot))
-                }
+        let bounds = placed.bounds(showingBubble: showing)
+        return ZStack(alignment: .topLeading) {
+            ForEach(Array(placed.pets.enumerated()), id: \.element.slot) { depth, pet in
+                petView(pet, friends: friends, bubble: bubble)
+                    .offset(x: pet.frame.minX - bounds.minX, y: bounds.maxY - pet.frame.maxY)
+                    .zIndex(pet.slot == 0 && bubble != nil ? Double(placed.pets.count) : Double(depth))
             }
         }
-        .padding(.leading, max(0, margins.left - leftFriendsWidth))
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+        .frame(width: bounds.width, height: bounds.height, alignment: .topLeading)
+    }
+
+    @ViewBuilder
+    private func petView(_ pet: FloatingPetArrangement.Pet, friends: [FriendSubject],
+                         bubble: FloatingPetController.Bubble?) -> some View {
+        let size = pet.frame.width
+        if pet.slot == 0 {
+            mainSprite(size: size, subject: companion.representativeSubject)
+                .overlay(alignment: .top) {
+                    if let bubble {
+                        speechBubble(bubble)
+                            .fixedSize()
+                            .alignmentGuide(.top) { $0[.bottom] + 8 }
+                    }
+                }
+        } else if friends.indices.contains(pet.slot - 1) {
+            FriendSprite(friend: friends[pet.slot - 1], size: size, animated: animated,
+                         minFrameDelay: minFrameDelay, spriteStore: spriteStore,
+                         megaEvent: companion.megaEvolveEvent, reportsVisibleTop: true)
+                .crowdMember(crowd, slot: pet.slot, size: size)
+        }
     }
 
     private func mainSprite(size: CGFloat, subject: CompanionStore.RepresentativeSubject) -> some View {

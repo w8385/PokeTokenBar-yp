@@ -16,6 +16,8 @@ struct SettingsView: View {
     /// The selected settings tab; `PopoverNavigation.settingsTab` owns and persists it.
     var tab: Binding<SettingsTab> = .constant(.general)
     @Environment(PartyUploader.self) private var uploader: PartyUploader?
+    /// The floating pet's layout; the app-wide copy unless a test injects its own.
+    @Environment(FloatingPetLayoutStore.self) private var petLayout: FloatingPetLayoutStore?
     @State private var tokenInput = ""
     @State private var tokenInvalid = false
     @State private var launchAtLoginEnabled = false
@@ -396,6 +398,8 @@ struct SettingsView: View {
                     Text("\(Int(store.floatingPetSize))px")
                         .font(.caption).monospacedDigit().frame(width: 44, alignment: .trailing)
                 }
+                Divider()
+                FloatingPetLayoutSection(layout: petLayout ?? .shared, companion: companion)
                 Divider()
                 toggleRow(l.floatingPetBubbleAlertsLabel, $store.floatingPetBubbleAlerts)
                 Divider()
