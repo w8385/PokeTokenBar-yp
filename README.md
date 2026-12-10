@@ -215,6 +215,13 @@ A Pokémon waiting in the Box can be a friend, not only a graduate. The picker m
 </tr>
 <tr>
 <td width="55%" valign="middle">
+<h3>🎒 A party of six</h3>
+Your companion travels with a party of six. Home shows six balls: tap one to make that Pokémon your main, move it, or send it to the Box, and tap an empty ball to add a Pokémon from the Box. Eggs keep their own slots. When an egg arrives and the party is full, you choose who goes to the Box. The floating pet shows the whole party in one row, with the main in front and larger.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-party.png" width="300" alt="Home with a party of six: Charizard first, then four Box friends in their balls"></td>
+</tr>
+<tr>
+<td width="55%" valign="middle">
 <h3>➡️ A stuck Pokémon moves on by itself</h3>
 Sometimes your Pokémon has all the EXP it needs, but its next step waits on something only you can do, such as pets, a friend or an item. Home then shows what it needs and how long until it moves on. If you don't open the app for 30 minutes, it goes to the Box with its progress. The Box Pokémon closest to its next step takes its place, or a new egg starts if there is none. Press <b>Keep waiting</b> to keep that Pokémon until it evolves.
 <br><br>
