@@ -237,6 +237,13 @@ A fully grown Pokémon waiting in the Box with no step left graduates by itself 
 <td width="45%" align="center"><img src="assets/screenshot-move-on.png" width="300" alt="Home with a Munchlax that needs 30 pets, the time left until it moves to the Box, and Keep waiting"></td>
 </tr>
 <tr>
+<td width="55%" valign="middle">
+<h3>✋ Evolve when you choose</h3>
+Turn off <b>Evolve automatically</b> under <b>Settings › General</b> and a Pokémon ready to evolve waits on Home and its Box page with an <b>Evolve</b> button while its EXP keeps adding up; stones, trades, Rare Candy and Mega still evolve at once.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-ready-to-evolve.png" width="300" alt="Home and the Box card of a Charmander ready to evolve, with the Evolve button and Skip and graduate"></td>
+</tr>
+<tr>
 <td width="45%" align="center"><img src="assets/screenshot-miracle-trade.png" width="300" alt="An Eevee's Box page up for Miracle Trade, with the Take down button"></td>
 <td width="55%" valign="middle">
 <h3>✨ Miracle Trade</h3>

@@ -238,6 +238,13 @@ Pi는 모델 여러 개를 세션 로그 하나로 흘려보낼 수 있습니다
 <td width="45%" align="center"><img src="assets/screenshot-move-on-ko.png" width="300" alt="쓰다듬기 30번이 필요한 먹고자와 박스로 가기까지 남은 시간, 계속 기다리기 버튼이 보이는 홈"></td>
 </tr>
 <tr>
+<td width="55%" valign="middle">
+<h3>✋ 진화는 내가 고를 때</h3>
+<b>설정 › 일반</b>에서 <b>자동으로 진화</b>를 끄면 진화할 준비가 된 포켓몬이 홈과 박스 상세에서 <b>진화</b> 버튼을 띄우고 기다려요. 경험치는 계속 쌓이고, 진화의 돌·교환·이상한사탕·메가진화는 그대로 바로 진화해요.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-ready-to-evolve-ko.png" width="300" alt="진화 버튼과 진화 건너뛰고 졸업 버튼이 보이는, 진화할 준비가 된 파이리의 홈과 박스 카드"></td>
+</tr>
+<tr>
 <td width="45%" align="center"><img src="assets/screenshot-miracle-trade-ko.png" width="300" alt="미라클 교환에 올라간 이브이의 박스 상세와 내리기 버튼"></td>
 <td width="55%" valign="middle">
 <h3>✨ 미라클 교환</h3>

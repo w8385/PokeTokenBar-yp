@@ -291,6 +291,8 @@ final class ReadmeScreenshotTests: XCTestCase {
                            "screenshot-dex-next-evolution\(suffix)", in: dir, height: 510)
             try await shot(try await moveOn(language: language, scratch: scratch, usage: usage),
                            "screenshot-move-on\(suffix)", in: dir, height: nil)
+            try await shot(try await readyToEvolve(language: language, scratch: scratch, usage: usage),
+                           "screenshot-ready-to-evolve\(suffix)", in: dir, height: nil)
             try await shot(SettingsView(onClose: {}, onChooseRepresentative: {}, tab: .constant(.general))
                                .environment(usage).environment(store).environment(updater).environment(uploader),
                            "settings\(suffix)", in: dir, height: 460)
@@ -392,6 +394,50 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         return card(store.l.home) {
             CompanionHeader(store: store, spriteStore: sprites).padding(12)
+        }
+        .environment(store).environment(usage)
+        .padding(PopoverMetrics.padding)
+        .environment(\.locale, language.displayLocale)
+    }
+
+    /// Home and the Box card while automatic evolution is off and Charmander's step is open.
+    private func readyToEvolve(language: AppLanguage, scratch: URL, usage: UsageStore) async throws -> some View {
+        let id = "readme-charmander"
+        var state = CompanionState()
+        state.language = language
+        state.installBaselineSet = true
+        state.autoEvolve = false
+        var mon = MonState(baseID: 4, pathIDs: [4], plannedPathIDs: [4, 5, 6], stageIndex: 0, usedAtStage: 0,
+                           rarity: .common, totalForms: 3, profile: PokemonProfile.generate(seed: 8, instanceID: id))
+        mon.usedAtStage = mon.phaseThreshold + 400_000
+        state.active = mon
+        let file = scratch.appendingPathComponent("ready-to-evolve-\(language.rawValue).json")
+        try JSONEncoder().encode(state).write(to: file)
+        let suite = "readme-ready-to-evolve-\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
+        let store = CompanionStore(provider: ReadyLineProvider(), clock: { Self.pinnedNow }, fileURL: file,
+                                   rng: SeededRNG(seed: 1), dittoDisguiseRollingEnabled: false, defaults: defaults)
+        store.update(todayTokensByProvider: ["claude_code": 0], todayDate: "d1", monthTotal: 0, burnTier: .idle,
+                     limitWarning: false, hasUsageData: true)
+        try await waitUntil("the raised Charmander's line to load") { store.currentLine != nil }
+        store.checkEvolutionGate()
+        XCTAssertEqual(store.raisedWaitingToEvolveID, id)
+        let sprites = SpriteStore(directory: scratch.appendingPathComponent("ready-to-evolve-sprites"))
+        for species in [4, 5, 6] {
+            for shiny in [false, true] {
+                for female in [false, true] {
+                    _ = await SpriteLoader.image(speciesID: species, shiny: shiny, store: sprites, female: female)
+                    _ = await SpriteLoader.animationFrames(speciesID: species, shiny: shiny, store: sprites,
+                                                           female: female)
+                }
+            }
+        }
+        return VStack(spacing: 12) {
+            card(store.l.home) {
+                CompanionHeader(store: store, spriteStore: sprites).padding(12)
+            }
+            ReadyToEvolveCard(store: store, id: id)
         }
         .environment(store).environment(usage)
         .padding(PopoverMetrics.padding)
@@ -1252,6 +1298,17 @@ private struct MoveOnLineProvider: PokeProviding {
         EvoLine(baseID: 446, tree: EvoNode(speciesID: 446, children: [EvoNode(speciesID: 143, children: [])]),
                 rarity: .rare, names: [446: try SpeciesFacts.names(446).merging(["ja": "ゴンベ"]) { a, _ in a },
                                        143: try SpeciesFacts.names(143).merging(["ja": "カビゴン"]) { a, _ in a }])
+    }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [] }
+    func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
+}
+
+private struct ReadyLineProvider: PokeProviding {
+    func line(baseSpeciesID: Int) async throws -> EvoLine {
+        EvoLine(baseID: 4, tree: EvoNode(speciesID: 4, children: [EvoNode(speciesID: 5, children: [EvoNode(speciesID: 6, children: [])])]),
+                rarity: .common, names: [4: try SpeciesFacts.names(4).merging(["ja": "ヒトカゲ"]) { a, _ in a },
+                                         5: try SpeciesFacts.names(5).merging(["ja": "リザード"]) { a, _ in a },
+                                         6: try SpeciesFacts.names(6).merging(["ja": "リザードン"]) { a, _ in a }])
     }
     func baseSpeciesIndex() async throws -> [BaseSpecies] { [] }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }

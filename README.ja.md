@@ -238,6 +238,13 @@ Pi は複数のモデルを一つのセッションログに流すことがあ�
 <td width="45%" align="center"><img src="assets/screenshot-move-on-ja.png" width="300" alt="30回なでる必要があるゴンベと、ボックスへ移るまでの残り時間、待ち続けるボタンが見えるホーム"></td>
 </tr>
 <tr>
+<td width="55%" valign="middle">
+<h3>✋ 進化は自分で決める</h3>
+<b>設定 › 一般</b>で<b>自動で進化</b>をオフにすると、進化できるポケモンはホームとボックス詳細に<b>進化</b>ボタンを出して待ち、経験値はたまり続けます。進化の石・交換・ふしぎなアメ・メガシンカはそのまますぐ進化します。
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-ready-to-evolve-ja.png" width="300" alt="進化ボタンと進化せずに卒業ボタンが見える、進化できるヒトカゲのホームとボックスのカード"></td>
+</tr>
+<tr>
 <td width="45%" align="center"><img src="assets/screenshot-miracle-trade-ja.png" width="300" alt="ミラクル交換に出しているイーブイのボックス詳細と取り下げるボタン"></td>
 <td width="55%" valign="middle">
 <h3>✨ ミラクル交換</h3>
