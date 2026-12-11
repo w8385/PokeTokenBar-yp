@@ -69,6 +69,7 @@ enum SaveFormatFixture {
   "appliedTradeIDs" : [
     "trade-1"
   ],
+  "autoEvolve" : false,
   "ballSkins" : {
     "egg-2" : "poke",
     "grad-1" : "master"
@@ -476,6 +477,7 @@ enum SaveFormatFixture {
   "appliedTradeIDs" : [
     "trade-1"
   ],
+  "autoEvolve" : false,
   "ballSkins" : {
     "egg-2" : "poke",
     "grad-1" : "master"

@@ -1392,6 +1392,8 @@ struct CompanionState: Codable, Sendable {
     /// Which token tables the stored egg/stage credits and profile growth are in. A save without the field is v1.
     var economyVersion = PokemonBalance.economyVersion
     var growthMode = GrowthMode.token
+    /// Off: a step that opens by itself waits for the Evolve button. A save without the field evolves on its own.
+    var autoEvolve = true
     /// Virtual tokens earned by active time. Part of the wallet, kept out of `usedSinceInstall` and usage stats.
     var timeCredit = 0
     /// When token mode last began, and when real usage last grew. Drive the "no usage" hint.
@@ -1489,6 +1491,7 @@ struct CompanionState: Codable, Sendable {
         remoteOpsEpoch     = c.lenientOptional(String.self, forKey: .remoteOpsEpoch)
         economyVersion     = c.lenient(Int.self, forKey: .economyVersion, default: 1)
         growthMode         = c.lenient(GrowthMode.self, forKey: .growthMode, default: .token)
+        autoEvolve         = c.lenient(Bool.self, forKey: .autoEvolve, default: true)
         timeCredit         = c.lenient(Int.self, forKey: .timeCredit, default: 0)
         tokenModeSince     = c.lenientOptional(Date.self, forKey: .tokenModeSince)
         lastUsageAt        = c.lenientOptional(Date.self, forKey: .lastUsageAt)

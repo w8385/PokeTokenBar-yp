@@ -174,8 +174,9 @@ extension CompanionStore {
     /// 토큰 증분을 현재 포켓몬에 적용 — 임계 도달 시 진화/졸업.
     /// 라인 미로딩(재시작 직후·오프라인)이어도 사용량은 항상 적립한다 — 여기서 드롭하면
     /// 프로바이더별 ledger 는 이미 전진해 델타가 영구 유실된다. 진화 판정만 라인 로드 후로 미룬다.
-    func applyUsage(_ delta: Int) {
+    func applyUsage(_ delta: Int, requestedSteps: Int = 0) {
         guard state.active != nil, !isLineParked else { return }
+        var requestedSteps = requestedSteps
         state.active!.usedAtStage += delta
         reconcileActiveProfileGrowth()
         guard let line = currentLine else { save(); return }
@@ -209,6 +210,7 @@ extension CompanionStore {
                     notifyEvolutionStuckIfNeeded(of: a, into: next, in: line, context: context)
                     break
                 }
+                guard takesStep(&requestedSteps) else { break }
                 if step.replans {
                     replanEvolution(from: node, to: next, base: a)
                     AppLog.write("evolve: replanned path for base \(a.baseID)")

@@ -115,6 +115,19 @@ final class RemoteTrainEvolveTests: XCTestCase {
         XCTAssertEqual(store.state.remoteOpResults, [RemoteOpResult(id: 1)])
     }
 
+    func testAnEvolveOpEvolvesWithAutomaticEvolutionOff() async throws {
+        let store = try makeStore(LineProvider(trees: [524: roggenrola])) { state in
+            state.dex = [Self.boldore]
+            state.inventory[ItemKind.linkingCord.rawValue] = 1
+            state.autoEvolve = false
+        }
+
+        await try sync(store).apply([evolveOp(1)])
+
+        XCTAssertEqual(store.state.dex.first?.finalID, 526)
+        XCTAssertEqual(store.itemCount(.linkingCord), 0)
+    }
+
     func testTwoSyncsAtOnceEvolveOnceAndRecordTheEvolution() async throws {
         let provider = LineProvider(trees: [524: roggenrola], holding: true)
         let store = try makeStore(provider) { state in

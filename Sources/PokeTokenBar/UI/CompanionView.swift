@@ -1013,6 +1013,9 @@ struct CompanionHeader: View {
                                 .buttonStyle(.bordered).controlSize(.mini).fixedSize()
                         }
                     }
+                    if let id = store.raisedWaitingToEvolveID {
+                        ReadyToEvolveRow(store: store, id: id)
+                    }
                     if let status = store.moveOnStatus {
                         MoveOnCountdownRow(text: store.l.moveOnCountdown(status.needs, minutes: status.minutes,
                                                                          next: status.next,

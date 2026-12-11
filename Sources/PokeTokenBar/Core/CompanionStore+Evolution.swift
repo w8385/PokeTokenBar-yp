@@ -168,11 +168,13 @@ extension CompanionStore {
 
     // MARK: Skipping a blocked evolution
 
-    /// The active Pokémon is ready but held back by something other than the clock, so it may graduate as it is.
+    /// The active Pokémon is ready but held back by something other than the clock (a condition, or the switch
+    /// waiting for the Evolve button), so it may graduate as it is.
     var canSkipEvolution: Bool {
         guard let a = state.active, hasActive, currentLine != nil, a.dittoDisguise == nil || a.dittoRevealed,
-              !holdsEverstone(a.profile?.instanceID), a.usedAtStage >= stageThreshold(for: a),
-              let pending = pendingEvolutionGate(), case .conditions = pending.rule.block(in: pending.context)
+              !holdsEverstone(a.profile?.instanceID), a.usedAtStage >= stageThreshold(for: a) else { return false }
+        if let id = a.profile?.instanceID, isWaitingToEvolve(id) { return true }
+        guard let pending = pendingEvolutionGate(), case .conditions = pending.rule.block(in: pending.context)
         else { return false }
         return true
     }
@@ -252,7 +254,8 @@ extension CompanionStore {
         return evolveGraduateIfReady(id: id, in: line, raised: true)
     }
 
-    func evolveGraduateIfReady(id: String, in line: EvoLine, raised: Bool) -> Bool {
+    func evolveGraduateIfReady(id: String, in line: EvoLine, raised: Bool, requestedSteps: Int = 0) -> Bool {
+        var requestedSteps = requestedSteps
         var evolved = false
         for _ in 0..<5 {
             guard let index = state.dex.firstIndex(where: { $0.id == id && !$0.isReleased }),
@@ -270,7 +273,7 @@ extension CompanionStore {
                         : EvolutionRules.pathOpenByItself(into: option.speciesID, in: context))
                     .map { (speciesID: option.speciesID, path: $0) }
             }.first
-            guard let step else { break }
+            guard let step, takesStep(&requestedSteps) else { break }
             spendEvolutionRequirements(of: step.path, into: step.speciesID, instanceID: entry.id, form: entry.form)
             evolveGraduate(at: index, to: step.speciesID, through: step.path, in: line, context: context,
                            celebrate: raised)

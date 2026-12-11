@@ -139,6 +139,7 @@ final class SaveFormatPinTests: XCTestCase {
         state.remoteOpResults = [RemoteOpResult(id: 41, reason: "no_tokens")]
         state.remoteOpsEpoch = "epoch-1"
         state.growthMode = .time
+        state.autoEvolve = false
         state.timeCredit = 5_000_000
         state.tokenModeSince = now
         state.lastUsageAt = now
