@@ -39,7 +39,7 @@ extension CompanionStore {
     }
 
     /// A line that grows off the main slot: a stored line, or the line parked under a raised graduate.
-    private func restingLine(_ id: String) -> StoredLine? {
+    func restingLine(_ id: String) -> StoredLine? {
         if let stored = state.storedLines[id] { return stored }
         guard isLineParked, let mon = state.active, mon.profile?.instanceID == id else { return nil }
         return StoredLine(mon: mon, spentAtStore: state.parkedSpentTokens ?? state.spentTokens)
@@ -136,11 +136,13 @@ extension CompanionStore {
     /// Takes every step a resting line can take by itself. The caller graduates a stored one once it can't go
     /// further; a parked one graduates when it is raised again. The caller saves.
     @discardableResult
-    private func evolveRestingLineIfReady(id: String, in line: EvoLine) -> Bool {
+    func evolveRestingLineIfReady(id: String, in line: EvoLine, requestedSteps: Int = 0) -> Bool {
+        var requestedSteps = requestedSteps
         var evolved = false
         defer { if evolved, let mon = restingLine(id)?.mon { setRestingMon(reconciledProfileGrowth(mon), id: id) } }
         for _ in 0..<5 {
-            guard let stored = restingLine(id), let step = storedLineStep(stored, in: line) else { break }
+            guard let stored = restingLine(id), let step = storedLineStep(stored, in: line),
+                  takesStep(&requestedSteps) else { break }
             var mon = stored.mon
             if step.replans {
                 mon.plannedPathIDs = replannedPath(from: step.node, to: step.next, base: mon)

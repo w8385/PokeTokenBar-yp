@@ -57,6 +57,9 @@ struct BoxDetailView: View {
                         PokemonDetailsPlaceholder(store: store, speciesID: individual.speciesID)
                             .boxDetailMark(.individual)
                     }
+                    if store.isWaitingToEvolve(individual.id) {
+                        ReadyToEvolveCard(store: store, id: individual.id)
+                    }
                     ForEach(store.evolutionCards(for: individual.speciesID, individual: entry)) {
                         EvolutionCardView(store: store, card: $0).boxDetailMark(.evolution)
                     }

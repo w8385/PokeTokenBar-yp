@@ -137,6 +137,55 @@ struct EvolutionCardView: View {
     }
 }
 
+/// Home's line under a Pokémon the switch holds at an open step.
+@MainActor
+struct ReadyToEvolveRow: View {
+    let store: CompanionStore
+    let id: String
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Text(store.l.readyToEvolve)
+                .font(.caption2.weight(.semibold)).foregroundStyle(.orange)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 4)
+            Button(store.l.evolveAction) { store.evolveOnRequest(id) }
+                .buttonStyle(.borderedProminent).controlSize(.mini).fixedSize()
+        }
+    }
+}
+
+/// The Box page's card for an individual the switch holds at an open step: Evolve, and for the raised Pokémon
+/// Skip and graduate.
+@MainActor
+struct ReadyToEvolveCard: View {
+    let store: CompanionStore
+    let id: String
+
+    private var l: L { store.l }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(l.readyToEvolve).font(.callout.weight(.semibold))
+            Text(l.readyToEvolveHint).font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Button { store.evolveOnRequest(id) } label: {
+                Label(l.evolveAction, systemImage: "sparkles")
+            }
+            .buttonStyle(.borderedProminent).controlSize(.small)
+            .boxDetailMark(.evolve)
+            if store.raisedWaitingToEvolveID == id, store.canSkipEvolution {
+                Divider()
+                SkipEvolutionControl(store: store)
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .ptbPanel()
+        .accessibilityElement(children: .contain)
+    }
+}
+
 /// Graduates the raised Pokémon in its current form, after one inline confirmation.
 @MainActor
 struct SkipEvolutionControl: View {

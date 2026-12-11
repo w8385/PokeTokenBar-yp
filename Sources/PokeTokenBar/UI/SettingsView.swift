@@ -240,6 +240,9 @@ struct SettingsView: View {
             toggleRow(l.moveOnSetting, Binding(get: { companion.autoMoveOn }, set: { companion.autoMoveOn = $0 }),
                       hint: l.moveOnSettingHint(Int(CompanionStore.stuckMoveOnDelay / 60)))
             Divider()
+            toggleRow(l.autoEvolveSetting, Binding(get: { companion.autoEvolve }, set: { companion.autoEvolve = $0 }),
+                      hint: l.autoEvolveSettingHint)
+            Divider()
             groupRow {
                 Text(l.refreshInterval)
                 Spacer()

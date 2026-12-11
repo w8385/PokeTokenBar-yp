@@ -32,7 +32,7 @@ extension CompanionStore {
         let raised = individual.finalID == speciesID
             && (isLineParked ? individual.id == state.raisedEntryID : isActiveDexEntry(individual))
         let pending = raised ? pendingEvolutionGate() : nil
-        let skippable = raised && !isLineParked && canSkipEvolution
+        let skippable = raised && !isLineParked && canSkipEvolution && !isWaitingToEvolve(individual.id)
         let form = individual.form
         var cards: [EvolutionCard] = []
         if let rule = EvolutionRules.rule(for: speciesID) ?? EvolutionRules.itemStep(into: speciesID, form: form),
