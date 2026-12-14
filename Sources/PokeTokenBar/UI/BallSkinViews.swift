@@ -74,7 +74,7 @@ struct BallBagCard: View {
     }
 }
 
-/// The choices for one Pokémon or egg: the default ball and every owned ball, the worn one checked.
+/// The choices for one Pokémon or egg: the Poké Ball and every owned ball, the worn one checked.
 @MainActor
 struct BallSkinChoices: View {
     let store: CompanionStore
@@ -84,12 +84,34 @@ struct BallSkinChoices: View {
         let l = store.l
         Picker(l.ballLabel, selection: Binding(get: { store.ballSkin(of: id) },
                                                set: { store.setBallSkin($0, for: id) })) {
-            Text(l.ballDefault).tag(BallSkin?.none)
-            ForEach(store.ownedBalls, id: \.self) { ball in
-                Text(l.ballName(ball)).tag(BallSkin?.some(ball))
+            ForEach(store.ballChoices, id: \.self) { ball in
+                Label {
+                    Text(l.ballName(ball))
+                } icon: {
+                    if let art = BallMenuArt.image(ball) { Image(nsImage: art) }
+                }
+                .tag(ball)
             }
         }
         .pickerStyle(.inline)
+    }
+}
+
+/// A ball's sprite cropped to the ball and sized for a menu row. Menus draw only `Image`, not `ItemIconView`.
+@MainActor
+enum BallMenuArt {
+    static let side: CGFloat = 16
+
+    static func image(_ ball: BallSkin, directory: URL = SpriteLoader.cacheDir) -> NSImage? {
+        guard let sprite = SpriteLoader.cachedItemImage(name: ball.slug, directory: directory) else { return nil }
+        let ballSide = sprite.size.width * PartySkinBadge.ballFillOfSprite
+        let source = NSRect(x: (sprite.size.width - ballSide) / 2, y: (sprite.size.height - ballSide) / 2,
+                            width: ballSide, height: ballSide)
+        return NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
+            NSGraphicsContext.current?.imageInterpolation = .none
+            sprite.draw(in: rect, from: source, operation: .sourceOver, fraction: 1)
+            return true
+        }
     }
 }
 
@@ -102,10 +124,10 @@ struct BallSkinRow: View {
     var body: some View {
         let l = store.l
         let ball = store.ballSkin(of: id)
-        if ball != nil || !store.ownedBalls.isEmpty {
-            HStack(spacing: Spacing.sm) {
-                if let ball { ItemIconView(ball: ball, size: 18) }
-                Text(ball.map(l.ballName) ?? l.ballDefault).font(.caption).foregroundStyle(.secondary)
+        HStack(spacing: Spacing.sm) {
+            ItemIconView(ball: ball, size: 18)
+            Text(l.ballName(ball)).font(.caption).foregroundStyle(.secondary)
+            if !store.ownedBalls.isEmpty {
                 Menu(l.ballLabel) { BallSkinChoices(store: store, id: id) }
                     .menuStyle(.borderlessButton).controlSize(.small).fixedSize()
             }

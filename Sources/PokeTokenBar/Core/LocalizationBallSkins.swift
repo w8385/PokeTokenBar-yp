@@ -5,11 +5,6 @@ extension L {
 
     var ballLabel: String { t("볼", "Ball", "ボール", "Ball", "Ball", "Bola", "Ball", "Болл") }
 
-    var ballDefault: String {
-        t("기본 볼", "Default ball", "いつものボール", "Ball normal", "Ball par défaut", "Bola padrão", "Standardball",
-          "Обычный болл")
-    }
-
     var ballDescription: String {
         t("홈 파티 칸의 볼이에요. 한 번 사면 계속 써요.",
           "A ball for Home's party slots. Buy once, use forever.",
