@@ -1,9 +1,13 @@
 import SwiftUI
 
-/// Where a Box cell or a Battle tab row shows lineup and party membership, by instance ID, so tests read which
-/// Pokémon carry a mark from SwiftUI's layout.
+/// Where a Box cell, a Battle tab row or a party member's actions show lineup and party membership, by instance ID,
+/// so tests read which Pokémon carry a mark from SwiftUI's layout.
 struct LineupMarkKey: Hashable, Sendable {
-    enum Kind: Hashable, Sendable { case growing, notGrowing, growthHint, boxLineup, boxParty }
+    enum Kind: Hashable, Sendable {
+        case growing, notGrowing, growthHint, boxLineup, boxParty
+        case lineupJoin, lineupJoinBlocked, lineupLeave, lineupLeaveBlocked, lineupReason
+        case partyJoin, partyJoinBlocked, partyFullReason
+    }
 
     let kind: Kind
     var id = ""
