@@ -60,8 +60,8 @@ extension L {
     var boxFilterType: String { t("타입", "Type", "タイプ", "Tipo", "Type", "Tipo", "Typ", "Тип") }
     var boxFilterRarity: String { t("등급", "Rarity", "レア度", "Rareza", "Rareté", "Raridade", "Seltenheit", "Редкость") }
     var boxFilterInLineup: String {
-        t("대결 엔트리", "In battle lineup", "対戦メンバー", "En la alineación", "Dans l'équipe de combat",
-          "Na escalação", "In der Kampfaufstellung", "В боевом составе")
+        t("대결 엔트리", "In battle lineup", "対戦エントリー", "En la alineación", "Dans la sélection de combat",
+          "Na escalação", "Im Kampfkader", "В боевом составе")
     }
     var boxFilterTradable: String {
         t("교환 가능", "Tradable now", "交換できる", "Intercambiable", "Échangeable", "Pode trocar", "Tauschbar", "Можно обменять")
@@ -286,13 +286,13 @@ extension L {
     }
 
     var moveTrainingHint: String {
-        t("기술을 눌러 바꿔요. 기술머신 기술은 레벨과 상관없이 쓸 수 있어요. 대결에 나가는 포켓몬에게만 쓰여요.",
+        t("기술을 눌러 바꿔요. 기술머신 기술은 레벨과 상관없이 쓸 수 있어요. 대결 엔트리에 있는 포켓몬에게만 쓰여요.",
           "Tap a move to swap it. TM moves work at any level. Only Pokémon in the lineup use them.",
-          "わざをタップして入れ替えます。わざマシンのわざはレベルに関係なく使えます。対戦に出るポケモンだけに使われます。",
+          "わざをタップして入れ替えます。わざマシンのわざはレベルに関係なく使えます。対戦エントリーのポケモンだけに使われます。",
           "Toca un movimiento para cambiarlo. Los de MT valen a cualquier nivel. Solo los usan los Pokémon de la alineación.",
-          "Touche une capacité pour la changer. Celles des CT marchent à tout niveau. Seuls les Pokémon de l'équipe s'en servent.",
-          "Toque num golpe para trocá-lo. Os de TM valem em qualquer nível. Só os Pokémon da formação os usam.",
-          "Tippe eine Attacke an, um sie zu tauschen. TM-Attacken gehen auf jedem Level. Nur Pokémon in der Aufstellung nutzen sie.",
+          "Touche une capacité pour la changer. Celles des CT marchent à tout niveau. Seuls les Pokémon de la sélection s'en servent.",
+          "Toque num golpe para trocá-lo. Os de TM valem em qualquer nível. Só os Pokémon da escalação os usam.",
+          "Tippe eine Attacke an, um sie zu tauschen. TM-Attacken gehen auf jedem Level. Nur Pokémon im Kader nutzen sie.",
           "Нажмите на приём, чтобы заменить. Приёмы ТМ доступны на любом уровне. Их используют только покемоны из состава.")
     }
 

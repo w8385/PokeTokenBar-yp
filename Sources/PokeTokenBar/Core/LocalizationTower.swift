@@ -38,7 +38,8 @@ extension L {
 
     func towerModeName(_ mode: TowerMode) -> String {
         switch mode {
-        case .entry: t("내 엔트리", "My team", "マイチーム", "Mi equipo", "Mon équipe", "Minha equipe", "Mein Team", "Моя команда")
+        case .entry: t("내 엔트리", "My lineup", "マイエントリー", "Mi alineación", "Ma sélection", "Minha escalação",
+                       "Mein Kader", "Мой состав")
         case .rental: t("대여", "Rental", "レンタル", "Alquiler", "Location", "Aluguel", "Leihgabe", "Аренда")
         }
     }
@@ -100,10 +101,11 @@ extension L {
     }
 
     var towerEntryLocked: String {
-        t("도전 중에는 엔트리를 바꿀 수 없어요.", "The team is locked until the run ends.", "挑戦中はチームを変えられません。",
-          "El equipo queda fijo hasta que acabe la racha.", "L'équipe est figée jusqu'à la fin de la série.",
-          "A equipe fica fixa até a sequência acabar.", "Das Team bleibt bis zum Ende der Serie fest.",
-          "Команду нельзя менять, пока идёт серия.")
+        t("도전 중에는 대결 엔트리를 바꿀 수 없어요.", "The lineup is locked until the run ends.",
+          "挑戦中は対戦エントリーを変えられません。",
+          "La alineación queda fija hasta que acabe la racha.", "La sélection est figée jusqu'à la fin de la série.",
+          "A escalação fica fixa até a sequência acabar.", "Der Kader bleibt bis zum Ende der Serie fest.",
+          "Состав нельзя менять, пока идёт серия.")
     }
 
     var towerNeedsThree: String {
@@ -200,14 +202,14 @@ extension L {
         guard case .refused(let code) = failure else { return gymFailure(failure) }
         switch code {
         case "team_locked":
-            return t("다른 엔트리로 도전 중이에요. 그만두거나 그 엔트리로 이어 가세요.",
-                     "A run with another team is live. End it or carry on with that team.",
-                     "別のチームで挑戦中です。やめるか、そのチームで続けてください。",
-                     "Hay una racha en curso con otro equipo. Termínala o sigue con ese equipo.",
-                     "Une série avec une autre équipe est en cours. Arrête-la ou continue avec cette équipe.",
-                     "Há uma sequência em andamento com outra equipe. Encerre ou continue com ela.",
-                     "Eine Serie mit einem anderen Team läuft. Beende sie oder mach mit diesem Team weiter.",
-                     "Идёт серия с другой командой. Закончите её или продолжайте той командой.")
+            return t("다른 대결 엔트리로 도전 중이에요. 그만두거나 그 엔트리로 이어 가세요.",
+                     "A run with another lineup is live. End it or carry on with that lineup.",
+                     "別の対戦エントリーで挑戦中です。やめるか、そのエントリーで続けてください。",
+                     "Hay una racha en curso con otra alineación. Termínala o sigue con esa alineación.",
+                     "Une série avec une autre sélection est en cours. Arrête-la ou continue avec cette sélection.",
+                     "Há uma sequência em andamento com outra escalação. Encerre ou continue com ela.",
+                     "Eine Serie mit einem anderen Kader läuft. Beende sie oder mach mit diesem Kader weiter.",
+                     "Идёт серия с другим составом. Закончите её или продолжайте с тем составом.")
         default:
             return gymFailure(failure)
         }
