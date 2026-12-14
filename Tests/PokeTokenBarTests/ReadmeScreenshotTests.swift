@@ -6,18 +6,18 @@ import XCTest
 /// The README and landing images: the production popover drawn dark at 720px from the synthetic `BoxDexFixture`
 /// save, in English, Korean and Japanese. Nothing reads the player's save; the bot is a stub.
 ///
-///     PTB_README_SHOT_DIR=assets swift test --filter ReadmeScreenshotTests
+///     PTB_README_SHOT_DIR=assets swift test --filter 'ReadmeScreenshotTests|PetInteractionsBoardTests'
 @MainActor
 final class ReadmeScreenshotTests: XCTestCase {
     private static let server = "http://bot-host:8790"
     private static let species = [1, 4, 5, 6, 25, 95, 133]
-    private let languages: [(AppLanguage, String)] = [(.en, ""), (.ko, "-ko"), (.ja, "-ja")]
+    let languages: [(AppLanguage, String)] = [(.en, ""), (.ko, "-ko"), (.ja, "-ja")]
     /// The app's move names by id, loaded from `StubMoveNames` the way PokéAPI answers them.
     private var moveNames: PokemonNameDisplayStore?
     /// Wednesday 11/18 at 12:14 local time, six minutes into the night. The shots read this, never the wall clock.
     nonisolated static let pinnedNow = Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 18, hour: 12,
                                                                       minute: 14))!
-    private static let lastRefresh = pinnedNow.addingTimeInterval(-60)
+    static let lastRefresh = pinnedNow.addingTimeInterval(-60)
 
     func testHomeShotIgnoresTheWallClock() async throws {
         let suite = "readme-home-clock-\(UUID())"
@@ -107,7 +107,7 @@ final class ReadmeScreenshotTests: XCTestCase {
     }
 
     /// The en/ko/ja store every popover shot draws, with the raised Pokémon's line loaded.
-    private func homeStore(language: AppLanguage, defaults: UserDefaults,
+    func homeStore(language: AppLanguage, defaults: UserDefaults,
                            clock: @escaping () -> Date) async throws -> (CompanionStore, cleanup: () -> Void) {
         let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: Self.sample, defaults: defaults,
                                                            provider: ReadmeAbilityProvider(), clock: clock)
@@ -552,7 +552,7 @@ final class ReadmeScreenshotTests: XCTestCase {
     }
 
     /// Two weeks of Claude Code and Codex use, ending with a busy today.
-    private func sampleUsage(defaults: UserDefaults) async throws -> UsageStore {
+    func sampleUsage(defaults: UserDefaults) async throws -> UsageStore {
         let formatter = LocalUsageReader.localDayFormatter()
         let now = Self.pinnedNow
         let calendar = Calendar.current
@@ -869,7 +869,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
     }
 
-    private func preloadSprites() async throws {
+    func preloadSprites() async throws {
         for id in Self.species + [382, 143, 446] + ReplayCast.all.map(\.id) {
             _ = await SpriteLoader.image(speciesID: id)
             _ = await SpriteLoader.image(speciesID: id, back: true)
@@ -1257,13 +1257,13 @@ final class ReadmeScreenshotTests: XCTestCase {
     }
 
     /// `height: nil` draws the view at its own height.
-    private func shot<V: View>(_ view: V, _ name: String, in dir: URL, height: CGFloat?,
+    func shot<V: View>(_ view: V, _ name: String, in dir: URL, height: CGFloat?,
                                width: CGFloat = PopoverMetrics.width) async throws {
         let host = try await hosted(view, name, height: height, width: width)
         try OffscreenRender.writePNG(of: host, to: dir.appendingPathComponent("\(name).png"), scale: 2)
     }
 
-    private func hosted<V: View>(_ view: V, _ name: String, height: CGFloat?,
+    func hosted<V: View>(_ view: V, _ name: String, height: CGFloat?,
                                  width: CGFloat = PopoverMetrics.width) async throws -> NSView {
         let styled = view
             .frame(width: width, height: height, alignment: .top)
@@ -1342,7 +1342,7 @@ private final class RefreshRequests: URLProtocol, @unchecked Sendable {
 }
 
 /// The Box fixture with Onix's abilities, so the Ability Capsule and Patch have something to switch.
-private struct ReadmeAbilityProvider: PokeProviding, PokemonDetailProviding {
+struct ReadmeAbilityProvider: PokeProviding, PokemonDetailProviding {
     func line(baseSpeciesID: Int) async throws -> EvoLine { try await BoxDexProvider().line(baseSpeciesID: baseSpeciesID) }
     func baseSpeciesIndex() async throws -> [BaseSpecies] { [] }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
@@ -1396,7 +1396,7 @@ private struct ReadyLineProvider: PokeProviding {
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
 }
 
-private struct NoReadmeFlavor: SpeciesFlavorProviding {
+struct NoReadmeFlavor: SpeciesFlavorProviding {
     func flavor(speciesID: Int) async -> SpeciesFlavor? { nil }
 }
 
@@ -1407,7 +1407,7 @@ private final class ReadmeClock: @unchecked Sendable {
     }
 }
 
-private struct SampleUsageProvider: UsageProvider {
+struct SampleUsageProvider: UsageProvider {
     let id: String
     let displayName: String
     var reportsCost = true
