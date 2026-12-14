@@ -111,6 +111,31 @@ class ReleaseAssetGateTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("screenshot-shop-ja.png missing from the fresh render", result.stdout)
 
+    def test_one_matching_family_does_not_clear_a_sibling_family_that_differs(self):
+        self.draw_pet_panel()
+        result = self.gate(PTB_README_FRESH_DIR=self.render(
+            "fresh", {"screenshot-floating-friends": "v1", "screenshot-pet-interactions": "bubble"}))
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("redraw assets/screenshot-pet-interactions{,-ko,-ja}", result.stdout)
+        self.assertIn("differs from the fresh render", result.stdout)
+        self.assertNotIn("assets/screenshot-floating-friends{", result.stdout)
+
+    def test_a_screen_clears_when_every_png_family_matches_and_gif_only_families_are_skipped(self):
+        self.draw_pet_panel()
+        result = self.gate(PTB_README_FRESH_DIR=self.render(
+            "fresh", {"screenshot-floating-friends": "v1", "screenshot-pet-interactions": "v1"}))
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("screenshot-floating-friends matches a fresh render", result.stdout)
+        self.assertIn("screenshot-pet-interactions matches a fresh render", result.stdout)
+
+    def test_a_redrawn_family_and_a_matching_sibling_clear_the_screen_together(self):
+        self.draw_pet_panel()
+        self.draw("screenshot-pet-interactions", "v2")
+        self.commit("docs: redraw the pet interactions")
+        result = self.gate(PTB_README_FRESH_DIR=self.render("fresh", {"screenshot-floating-friends": "v1"}))
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("assets/screenshot-pet-interactions redrawn", result.stdout)
+
     def test_redrawing_another_screen_does_not_cover_a_mapped_one(self):
         self.write(f"{UI}/ShopView.swift", "struct ShopView { let price = 2 }\n")
         self.draw("screenshot-bag", "v1")
@@ -173,12 +198,23 @@ class ReleaseAssetGateTests(unittest.TestCase):
         return subprocess.run(["python3", "scripts/release-asset-gate.py", "v1.0.0"], cwd=self.repo,
                               env=self.env | env, capture_output=True, text=True)
 
+    def draw_pet_panel(self):
+        self.draw("screenshot-floating-friends", "v1")
+        self.draw("screenshot-pet-interactions", "v1")
+        self.write("assets/floating-pet.gif", "gif")
+        self.commit("docs: draw the floating pet")
+        self.git("tag", "-f", "v1.0.0")
+        self.write(f"{UI}/FloatingPetPanel.swift", "struct FloatingPetPanel { let bubble = true }\n")
+        self.commit("fix(pet): speech bubble")
+
     def render(self, name, content, clock=None):
         renders = tempfile.TemporaryDirectory()
         self.addCleanup(renders.cleanup)
         out = Path(renders.name) / name
-        for suffix in ("", "-ko", "-ja"):
-            png(out / f"screenshot-shop{suffix}.png", content, clock)
+        families = content if isinstance(content, dict) else {"screenshot-shop": content}
+        for family, drawn in families.items():
+            for suffix in ("", "-ko", "-ja"):
+                png(out / f"{family}{suffix}.png", drawn, clock)
         return str(out)
 
     def stub(self, path, body):
@@ -235,6 +271,12 @@ class ScreenMapTests(unittest.TestCase):
         for pattern, families in self.gate.SCREENS:
             for family in families:
                 self.assertIn(family, images, pattern)
+
+    def test_every_drawn_screen_maps_a_png_family(self):
+        images = [p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").iterdir()]
+        for pattern, families in self.gate.SCREENS:
+            if families:
+                self.assertTrue(any(self.gate.has_png(f, images) for f in families), pattern)
 
 
 if __name__ == "__main__":

@@ -7,9 +7,9 @@ Exit 0: assets are current. Exit 1: warnings, such as a changed screen whose scr
 redrawn. Exit 2: a UI feat since <base-ref> without a new README image. The callers decide what a
 warning does; fork-release.sh stops on both.
 
-A screen whose images did not all change still passes when PTB_README_FRESH_DIR holds a
-`ReadmeScreenshotTests` render of <head-ref> that matches every committed variant (png-diff, with
-PTB_README_NOISE_DIR as a second render that marks clock and animation noise).
+A changed screen passes only when every PNG image family mapped to it is redrawn in range or matches
+PTB_README_FRESH_DIR, a `ReadmeScreenshotTests|PetInteractionsBoardTests` render of <head-ref>, in every
+committed variant (png-diff, with PTB_README_NOISE_DIR as a second render that marks clock and animation noise).
 """
 import fnmatch
 import importlib.util
@@ -28,8 +28,8 @@ FEAT_RE = re.compile(r"^feat(ure)?(\([^)]*\))?!?:", re.I)
 REMOVED_TOOLS = ("ccusage",)
 
 # UI file glob (relative to UI_ROOT) -> README image families that draw that screen. A screen is fresh when
-# at least one of its families had every language variant changed in range. Unlisted files fall back to
-# "some README image changed". An empty tuple marks a screen no README image draws.
+# every family with PNG variants had every language variant changed in range or matches the fresh render.
+# Unlisted files fall back to "some README image changed". An empty tuple marks a screen no README image draws.
 SCREENS = (
     ("ShopView.swift", ("screenshot-shop", "screenshot-held-items", "screenshot-shop-search")),
     ("BattleGroupChips.swift", ("screenshot-held-items",)),
@@ -112,7 +112,7 @@ def readme_warnings():
 
 
 def stale_screens(base, head):
-    """Changed UI files whose screen has no fully redrawn image family in range."""
+    """Changed UI files with a mapped PNG image family that was neither redrawn in range nor matches the fresh render."""
     changed_ui = git_lines("diff", "--name-only", f"{base}..{head}", "--", UI_ROOT)
     changed_images = {p for p in git_lines("diff", "--name-only", f"{base}..{head}", "--", "assets/")
                       if README_IMAGE_RE.match(p)}
@@ -128,16 +128,21 @@ def stale_screens(base, head):
             continue
         if not families:
             continue
-        redrawn = [f for f in families if family_redrawn(f, images_at_head, changed_images)]
-        if redrawn:
-            print(f"  ✓ {path}: assets/{redrawn[0]} redrawn (every variant changed)")
+        cleared, stale = [], []
+        for family in families:
+            if not has_png(family, images_at_head):
+                continue
+            if family_redrawn(family, images_at_head, changed_images):
+                cleared.append(f"assets/{family} redrawn")
+            elif fresh.matches(family):
+                cleared.append(f"assets/{family} matches a fresh render of {head}")
+            else:
+                stale.append(family)
+        if not stale:
+            print(f"  ✓ {path}: " + "; ".join(cleared))
             continue
-        current = [f for f in families if fresh.matches(f)]
-        if current:
-            print(f"  ✓ {path}: assets/{current[0]} matches a fresh render of {head}")
-            continue
-        names = ", ".join(f"assets/{f}{{,-ko,-ja}}" for f in families)
-        found.append(f"{path} changed since {base}; redraw {names} (every language variant). {fresh.reason(families)}")
+        names = ", ".join(f"assets/{f}{{,-ko,-ja}}" for f in stale)
+        found.append(f"{path} changed since {base}; redraw {names} (every language variant). {fresh.reason(stale)}")
     return found
 
 
@@ -154,9 +159,6 @@ class FreshRender:
         if not self.dir:
             return False
         variants = [p for p in self.images if family_of(p) == family and p.endswith(".png")]
-        if not variants:
-            self.failures[family] = "no PNG variant"
-            return False
         diff = png_diff()
         for path in variants:
             name = Path(path).name
@@ -194,6 +196,10 @@ def families_for(ui_relative_path):
         if fnmatch.fnmatchcase(ui_relative_path, pattern):
             return families
     return None
+
+
+def has_png(family, images):
+    return any(family_of(p) == family and p.endswith(".png") for p in images)
 
 
 def family_redrawn(family, images_at_head, changed_images):

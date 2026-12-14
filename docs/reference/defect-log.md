@@ -2415,6 +2415,19 @@ read_when:
   its guard removed. Class sweep: `release.sh` calls the same gate, so it gets the same path. No other
   check compares bytes to decide whether an image is current.
 
+- **One current image family cleared a screen that maps several, so v3.50.0 shipped a pet
+  speech-bubble regression past the gate.** `FloatingPetPanel.swift` maps `screenshot-pet-interactions`,
+  `floating-pet` and `screenshot-floating-friends`. `stale_screens` stopped at the first family that was
+  redrawn or matched the fresh render; `screenshot-floating-friends` has no bubble and matched, so
+  `screenshot-pet-interactions` was never compared. The fresh render also came from
+  `ReadmeScreenshotTests` alone, while `PetInteractionsBoardTests` draws the pet-interactions image. Why no
+  test caught it: every gate test mapped one image family per screen. Fix: a changed screen clears only
+  when every mapped family with PNG variants is redrawn or matches the fresh render, and the documented
+  render command is `--filter 'ReadmeScreenshotTests|PetInteractionsBoardTests'` (fork-release.sh hint,
+  release-workflow.md, ui-shots.sh). Guards: `test_one_matching_family_does_not_clear_a_sibling_family_that_differs`
+  failed once with the any-family rule restored; `ScreenMapTests.test_every_drawn_screen_maps_a_png_family`
+  keeps a screen from mapping only GIF families, which the gate skips.
+
 ## README renders that read the wall clock
 
 - **The Home README image changed on every redraw, so the asset gate's fresh-render path could never
