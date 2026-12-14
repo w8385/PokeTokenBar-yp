@@ -122,6 +122,11 @@ class ReleaseAssetGateTests(unittest.TestCase):
         self.commit("refactor: palette")
         self.assertEqual(self.gate().returncode, 1)
 
+    def test_a_screen_no_readme_image_draws_needs_no_redraw(self):
+        self.write(f"{UI}/TradeOfferView.swift", "struct TradeOfferView {}\n")
+        self.commit("fix(trade): offer view")
+        self.assertEqual(self.gate().returncode, 0)
+
     def test_fork_release_stops_before_building_when_the_gate_fails(self):
         self.write(f"{UI}/ShopView.swift", "struct ShopView { let eggs = 3 }\n")
         self.commit("feat(shop): sell eggs")
