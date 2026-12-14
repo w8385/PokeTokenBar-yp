@@ -135,7 +135,7 @@ extension CompanionStore {
                                     timeSinceLastUsage: idle)
         sulkIdle = displayState == .sulk ? idle ?? 0 : 0
         rebaseUsageOnNextUpdate = false
-        save()
+        saveIfChanged()
         autoSnapshotIfNeeded()
     }
 
