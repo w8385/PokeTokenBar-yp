@@ -44,6 +44,7 @@ SCREENS = (
     ("BoxScopeChips.swift", ("screenshot-collection-box", "screenshot-box-chips")),
     ("MoveNameLabel.swift", ("screenshot-move-order", "screenshot-status-moves", "screenshot-gym-replay")),
     ("BoxDetailView.swift", ("screenshot-pokemon-profile", "screenshot-nature-picker", "screenshot-miracle-trade")),
+    ("BattleSlotControl.swift", ("screenshot-pokemon-profile",)),
     ("MiracleTradeControls.swift", ("screenshot-miracle-trade",)),
     ("PokemonDetailParts.swift", ("screenshot-pokemon-profile", "screenshot-nature-picker")),
     ("NaturePicker.swift", ("screenshot-nature-picker",)),

@@ -794,6 +794,16 @@ struct L {
         t("대결 엔트리", "Battle lineup", "対戦エントリー", "Alineación de combate", "Sélection de combat",
           "Escalação de batalha", "Kampfkader", "Боевой состав")
     }
+    func friendAddPartyFull(_ max: Int) -> String {
+        t("파티가 꽉 찼어요 (\(max)/\(max)). 먼저 파티에서 한 마리를 박스로 보내요.",
+          "Party is full (\(max)/\(max)). Send one from the party to the Box first.",
+          "パーティがいっぱいです(\(max)/\(max))。先にパーティから1匹をボックスに送ってください。",
+          "El equipo está lleno (\(max)/\(max)). Envía primero uno del equipo a la Caja.",
+          "L'équipe est pleine (\(max)/\(max)). Envoie d'abord un Pokémon de l'équipe dans la Boîte.",
+          "A equipe está cheia (\(max)/\(max)). Envie primeiro um da equipe para a Caixa.",
+          "Das Team ist voll (\(max)/\(max)). Schick zuerst eins aus dem Team in die Box.",
+          "Команда заполнена (\(max)/\(max)). Сначала отправь одного из команды в Коробку.")
+    }
     var battleEntryHint: String {
         t("포켓몬이 순서대로 나가요. 쓰러지면 다음 포켓몬이 나오고, 중간에 바꿀 수는 없어요. 자동이면 지금 키우는 포켓몬이 나가요.",
           "Your Pokémon fight in this order. When one faints the next comes in, and you can't switch mid-battle. Auto sends the Pokémon you're raising.",
