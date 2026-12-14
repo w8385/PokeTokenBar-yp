@@ -89,6 +89,8 @@ final class CompanionStore {
     var lastTimeSaveUptime: TimeInterval?
     /// Called after each write of the save file.
     var didWriteSave: (() -> Void)?
+    /// The state as last written to disk; nil until a write succeeds in this run.
+    @ObservationIgnored var lastWrittenState: CompanionState?
     @ObservationIgnored var lastDexProgressInput: DexProgressInput?
     /// Moves a stuck raised Pokémon on by itself (`CompanionStore+MoveOn`).
     var autoMoveOn: Bool {
@@ -369,7 +371,12 @@ final class CompanionStore {
         state.repairUrshifuStyles()
         state.revertUnearnedTradeSteps()
     }
-    func save() {
+    func save() { persist(onlyIfChanged: false) }
+
+    /// `update()`'s save: a refresh that left the state as last written writes nothing.
+    func saveIfChanged() { persist(onlyIfChanged: true) }
+
+    private func persist(onlyIfChanged: Bool) {
         if deferTimeSaves {
             timeSavePending = true
             return
@@ -381,11 +388,14 @@ final class CompanionStore {
         state.dropOrphanedBallSkins()
         state.dropOrphanedKeepWaiting()
         state.dropOrphanedGraduateEvolution()
+        // The subjects and the dex check read only `state`; move choices redraw from their own didSet.
+        if onlyIfChanged, state == lastWrittenState { return }
         refreshRepresentativeSubject()
         refreshPartySubjects()
         checkDexCompletions()   // 보유 성장분이 영속되는 매 지점에서 세대 완성 알림을 한 번만 띄운다
         guard let data = try? JSONEncoder().encode(state) else { return }
-        try? data.write(to: fileURL, options: .atomic)   // 부분 쓰기 손상 방지(펫 상태)
+        let written = (try? data.write(to: fileURL, options: .atomic)) != nil   // 부분 쓰기 손상 방지(펫 상태)
+        lastWrittenState = written ? state : nil
         didWriteSave?()
     }
 
