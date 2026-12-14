@@ -5,7 +5,7 @@
    "blocks": [
     {
      "text": {
-      "text": "*파티가 가득 찼어요.* 고라파덕 Lv.30 대담을(를) 누구 대신 넣을까요?",
+      "text": "*엔트리가 가득 찼어요.* 고라파덕 Lv.30 대담을(를) 누구 대신 넣을까요?",
       "type": "mrkdwn"
      },
      "type": "section"
@@ -67,7 +67,7 @@
       {
        "action_id": "lineup_back",
        "text": {
-        "text": "파티 보기",
+        "text": "엔트리 보기",
         "type": "plain_text"
        },
        "type": "button",
@@ -88,7 +88,7 @@
    ],
    "replace_original": true,
    "response_type": "ephemeral",
-   "text": "*파티가 가득 찼어요.* 고라파덕 Lv.30 대담을(를) 누구 대신 넣을까요?"
+   "text": "*엔트리가 가득 찼어요.* 고라파덕 Lv.30 대담을(를) 누구 대신 넣을까요?"
   }
  ]
 ]

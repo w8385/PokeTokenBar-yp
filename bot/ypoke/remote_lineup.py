@@ -30,13 +30,13 @@ REASONS = {
     SPECIES_CLAUSE: "같은 포켓몬이 둘 나가게 돼요",
     ITEM_CLAUSE: "같은 도구를 두 마리가 들게 돼요",
     TRADE_LOCKED: "교환에 올린 포켓몬이에요",
-    INVALID: "라인업을 읽지 못했어요",
+    INVALID: "엔트리를 읽지 못했어요",
 }
 
 
 def describe(payload: dict) -> str:
     names = [member.get("name") or f"#{member.get('pokemon_id')}" for member in payload.get("members", [])]
-    return f"대결 라인업 바꾸기: {' · '.join(names)}"
+    return f"대결 엔트리 바꾸기: {' · '.join(names)}"
 
 
 def _replay(view: View, payload: dict) -> View:

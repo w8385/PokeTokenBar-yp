@@ -39,7 +39,7 @@ MOVES_ACTION = "train_moves"
 SET_MOVES_ACTION = "train_set_moves"
 DEFAULT_MOVES_ACTION = "train_default_moves"
 TITLE = "*트레이닝*"
-PICK_PROMPT = "트레이닝할 포켓몬을 고르세요. 파티와 박스(교환에 올린 포켓몬 빼고)에서 골라요."
+PICK_PROMPT = "트레이닝할 포켓몬을 고르세요. 엔트리와 박스(교환에 올린 포켓몬 빼고)에서 골라요."
 NONE_OWNED = "트레이닝할 포켓몬이 없어요. 회사에서 앱을 한 번 켜 주세요."
 NO_MATCH = "'{query}'에 맞는 포켓몬이 없어요."
 SYNC_NOTE = "트레이닝은 동료의 `/대결`에 바로 쓰이고, 앱은 다음에 회사에서 동기화할 때 같은 값으로 적용해요."
@@ -147,7 +147,7 @@ class TrainingEditor:
     def _labelled(self, view: View, members: list[dict]) -> list[tuple[dict, str]]:
         labels = dict(zip([entry["id"] for entry in view.pool], option_labels(view.pool)))
         party = {member.get("id") for member in view.party}
-        return [(member, ("[파티] " if member["id"] in party else "")
+        return [(member, ("[엔트리] " if member["id"] in party else "")
                  + labels.get(member["id"], f"{self._name(member)} Lv.{member['level']}")) for member in members]
 
     def _name(self, member: dict) -> str:

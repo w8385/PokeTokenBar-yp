@@ -23,8 +23,8 @@ from ypoke.upload_server import PartyError
 
 WORKERS = 6
 GHOST_ID = "ghost"
-GHOST_LINE = {"ko": "동료가 마지막으로 올린 파티예요.", "en": "A coworker's last uploaded party.",
-              "ja": "同僚が最後にアップロードしたパーティです。"}
+GHOST_LINE = {"ko": "동료가 마지막으로 올린 대결 엔트리예요.", "en": "A coworker's last uploaded battle lineup.",
+              "ja": "同僚が最後にアップロードした対戦エントリーです。"}
 
 
 class GymBattles:

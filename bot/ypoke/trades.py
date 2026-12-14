@@ -93,7 +93,7 @@ Holds = Callable[[str], Mapping[str, str]]
 IN_LINEUP = "in_lineup"
 PENDING_CHANGE = "pending_change"
 HOLD_ERRORS = {
-    IN_LINEUP: "대결 라인업에 넣은 포켓몬은 교환할 수 없어요. `/파티`에서 빼고 다시 해 주세요.",
+    IN_LINEUP: "대결 엔트리에 넣은 포켓몬은 교환할 수 없어요. `/파티`에서 빼고 다시 해 주세요.",
     PENDING_CHANGE: "슬랙에서 바꾼 내용이 아직 앱에 들어가지 않은 포켓몬이에요. 회사에서 앱이 한 번 동기화한 뒤 다시 해 주세요.",
 }
 
