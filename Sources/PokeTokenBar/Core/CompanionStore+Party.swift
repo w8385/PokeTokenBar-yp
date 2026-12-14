@@ -57,7 +57,7 @@ extension CompanionStore {
         return canRaise(entryID: id)
     }
 
-    /// Moves a member to slot 1 and raises it; the old main stays in the party right behind it.
+    /// Raises a member and swaps it into slot 1 with the old main; no one else moves.
     @discardableResult
     func setMain(_ id: String) -> Bool {
         guard canSetMain(id) else { return false }
@@ -126,8 +126,8 @@ extension CompanionStore {
     var hasPinnedRoom: Bool { state.pinnedPartyIDs.count < CompanionState.partySize }
 
     /// Raises a graduate or a stored line. For a graduate, the line in `active` (or the egg) is parked as it stands;
-    /// a graduate raised before keeps its party slot with the level it reached. A stored line takes `active` back
-    /// where it stopped and the line there keeps its slot. Returns false and changes nothing when it can't be raised.
+    /// a graduate raised before keeps the level it reached. A stored line takes `active` back where it stopped. The
+    /// old main keeps a slot as `seatMain` places it. Returns false and changes nothing when it can't be raised.
     @discardableResult
     func raise(entryID: String) -> Bool {
         guard canRaise(entryID: entryID) else { return false }
@@ -136,7 +136,6 @@ extension CompanionStore {
         } else {
             if state.raisedEntryID == nil { state.parkedSpentTokens = state.spentTokens }
             state.raisedEntryID = entryID
-            state.reconcileParty()
         }
         settleRaisedChange()
         return true
@@ -153,7 +152,6 @@ extension CompanionStore {
         if mon.evolution.battleCursor != nil { mon.evolution.battleCursor = clock() }
         state.active = mon
         currentLine = nil
-        state.reconcileParty()
         state.reconcileRepresentativeSelection()
     }
 
@@ -179,6 +177,7 @@ extension CompanionStore {
     }
 
     func settleRaisedChange() {
+        state.seatMain()
         activeGeneration += 1
         isHatchRetryDelayed = false
         prefetchedLineID = nil

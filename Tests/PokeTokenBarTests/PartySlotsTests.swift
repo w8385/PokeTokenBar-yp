@@ -216,12 +216,12 @@ final class PartySlotsTests: XCTestCase {
         XCTAssertEqual(store.state.party.first, Self.lineID)
     }
 
-    func testRaisingIntoAFullPartyDropsTheLastBoxMember() throws {
+    func testRaisingIntoAFullPartyGivesTheLineTheLastBoxMembersSlot() throws {
         var state = Self.lineState(graduates: ["g1", "g2", "g3", "g4", "g5", "g6"])
         state.party = [Self.lineID, "g1", "g2", "g3", "g4", "g5"]
         let store = try makeStore(state)
         XCTAssertTrue(store.raise(entryID: "g6"))
-        XCTAssertEqual(store.state.party, ["g6", Self.lineID, "g1", "g2", "g3", "g4"])
+        XCTAssertEqual(store.state.party, ["g6", "g1", "g2", "g3", "g4", Self.lineID])
     }
 
     func testAStoredLineOverTheEggKeepsTheEggWaitingInItsSlot() throws {
@@ -259,14 +259,14 @@ final class PartySlotsTests: XCTestCase {
 
     // MARK: Eggs
 
-    func testAnEggWithAFreeSlotBecomesMainAndTheLineKeepsItsBall() throws {
+    func testAnEggWithAFreeSlotBecomesMainAndTheLineMovesToTheFreeBall() throws {
         var state = Self.lineState(graduates: ["g1"])
         state.party = [Self.lineID, "g1"]
         let store = try makeStore(state)
         XCTAssertFalse(store.eggNeedsSendToBox)
         XCTAssertTrue(store.buyEgg(nil))
         let egg = try XCTUnwrap(store.state.eggID)
-        XCTAssertEqual(store.state.party, [egg, Self.lineID, "g1"])
+        XCTAssertEqual(store.state.party, [egg, "g1", Self.lineID])
         XCTAssertNotNil(store.state.storedLines[Self.lineID])
     }
 
@@ -284,7 +284,7 @@ final class PartySlotsTests: XCTestCase {
 
         XCTAssertTrue(store.buyEgg(nil, sending: "g3"))
         let egg = try XCTUnwrap(store.state.eggID)
-        XCTAssertEqual(store.state.party, [egg, Self.lineID, "g1", "g2", "g4", "g5"])
+        XCTAssertEqual(store.state.party, [egg, "g1", "g2", Self.lineID, "g4", "g5"])
         XCTAssertTrue(store.state.dex.contains { $0.id == "g3" && !$0.isReleased })
     }
 
@@ -296,7 +296,7 @@ final class PartySlotsTests: XCTestCase {
         XCTAssertTrue(store.buyEgg(nil))
         let egg = try XCTUnwrap(store.state.eggID)
         XCTAssertNotEqual(egg, "egg-a")
-        XCTAssertEqual(store.state.party, [egg, Self.lineID, "egg-a"])
+        XCTAssertEqual(store.state.party, [egg, "egg-a", Self.lineID])
         XCTAssertEqual(store.state.storedEggs, ["egg-a": StoredEgg(usage: 700)])
     }
 
@@ -344,7 +344,7 @@ final class PartySlotsTests: XCTestCase {
         await store.hatch(baseID: 4)
         XCTAssertEqual(store.state.active?.profile?.instanceID, egg)
         XCTAssertNil(store.state.eggID)
-        XCTAssertEqual(store.state.party, [egg, Self.lineID, "g1"])
+        XCTAssertEqual(store.state.party, [egg, "g1", Self.lineID])
     }
 
     // MARK: Floating row

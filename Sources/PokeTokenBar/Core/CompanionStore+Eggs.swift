@@ -34,8 +34,8 @@ extension CompanionStore {
         return true
     }
 
-    /// A new egg takes a slot of its own. With a full party the player names a member to send to the Box: a graduate,
-    /// a stored line, or the Pokémon the egg replaces.
+    /// A new egg takes slot 1 and the Pokémon it replaces moves to a free slot. With a full party the player names a
+    /// member to send to the Box: a graduate or a stored line, whose slot it takes, or the replaced Pokémon itself.
     var eggNeedsSendToBox: Bool { state.isPartyFull }
 
     var eggSendCandidates: [String] {
@@ -49,8 +49,8 @@ extension CompanionStore {
     /// 활성 포켓몬을 박스로 보내고 처음부터 인큐베이션하는 새 알로 — 상점 알과 스카우트가 같이 쓴다.
     /// `pendingHatchID` 가 있으면(스카우트) 그 종으로 미리 정해 두고 메타몽 위장도 끈다.
     func storeActiveForNewEgg(tier: Rarity?, pendingHatchID: Int?, shiny: Bool = false, sending: String? = nil) {
-        if let sending { state.party.removeAll { $0 == sending } }
         storeActiveInBox()
+        state.seatMain(sending: sending)
         state.reconcileRepresentativeSelection()
         activeGeneration += 1
         currentLine = nil
