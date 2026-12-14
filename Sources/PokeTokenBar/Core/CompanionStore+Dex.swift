@@ -137,7 +137,7 @@ extension CompanionStore {
             for id in entry.chainOrder {
                 let key = DexKey(id, form: entry.form, groupForms: groupForms)
                 var a = acc[key] ?? DexAccumulator(rarity: entry.rarity)
-                if let n = entry.names?[id] { a.names = n }   // 이름 없는 구버전 항목이 덮어쓰지 않게
+                if a.names == nil { a.names = speciesNames(id, of: entry) }
                 if entry.isShiny { a.isShiny = true } else { a.hasNormal = true }
                 acc[key] = a
             }
@@ -148,7 +148,7 @@ extension CompanionStore {
             for id in active.pathIDs.prefix(active.stageIndex + 1) {
                 let key = DexKey(id, form: active.form, groupForms: groupForms)
                 var a = acc[key] ?? DexAccumulator(rarity: active.rarity)
-                if let n = currentLine?.names[id] { a.names = n }
+                if let n = currentLine?.names[id] ?? speciesNames(id) { a.names = n }
                 if active.displaysShiny { a.isShiny = true } else { a.hasNormal = true }   // 위장 중 숨김 규칙 재사용
                 acc[key] = a
             }
@@ -172,16 +172,17 @@ extension CompanionStore {
 
     /// Resolves the primary localized name of an individual final species for sorting and display.
     func dexEntryName(_ entry: DexEntry) -> String {
-        let targetID = entry.finalID
-        if let stored = entry.names?[targetID], let localized = state.language.resolveName(stored) {
-            return localized
-        }
-        for id in entry.chainOrder.reversed() {
-            if let stored = entry.names?[id], let localized = state.language.resolveName(stored) {
+        for id in [entry.finalID] + entry.chainOrder.reversed() {
+            if let stored = speciesNames(id, of: entry), let localized = state.language.resolveName(stored) {
                 return localized
             }
         }
-        return "#\(targetID)"
+        return "#\(entry.finalID)"
+    }
+
+    /// Every name of every species in the entry's chain, for `DexSearchMatcher`.
+    func dexSearchNames(_ entry: DexEntry) -> [String] {
+        entry.chainOrder.flatMap { speciesNames($0, of: entry)?.values.map { $0 } ?? [] }
     }
 
     /// The one search rule shared by the Pokédex grid and the Box, so the two screens cannot
@@ -204,9 +205,8 @@ extension CompanionStore {
         }
 
         /// An individual matches through any species of its chain, like its evolution line in the log row.
-        func matches(_ entry: DexEntry) -> Bool {
-            matches(ids: [entry.baseID, entry.finalID] + entry.chainOrder,
-                    names: entry.names?.values.flatMap(\.values) ?? [])
+        func matches(_ entry: DexEntry, names: [String]) -> Bool {
+            matches(ids: [entry.baseID, entry.finalID] + entry.chainOrder, names: names)
         }
 
         private func matches(ids: [Int], names: [String]) -> Bool {
@@ -301,28 +301,37 @@ extension CompanionStore {
         }
     }
 
-    /// Refresh legacy names once, including saves that retained only app-supported languages.
+    /// Looks up each evolution line that has a species without a known name, once per line.
     ///
-    /// 격자는 저장된 이름만 읽으므로 백필이 없으면 칸이 종 번호(`#41`)로 남는다. 포획 로그는 행이
-    /// 뜰 때 행 단위로 같은 일을 해 왔지만, 로그를 한 번도 안 열면 격자는 계속 번호다.
-    /// 라인 조회는 `PokeAPIClient` 가 base 단위로 캐시하므로 같은 라인이 여러 항목이어도 네트워크는 1회.
-    /// 오프라인이면 `dexResolveChainNames` 가 저장 없이 폴백만 돌려주므로 다음 진입에서 다시 시도한다.
+    /// 격자는 이름 책만 읽으므로 이게 없으면 칸이 종 번호(`#41`)로 남는다. 성공한 라인만 책에 쓰고,
+    /// 오프라인이면 아무것도 안 바뀌어 다음 진입에서 다시 시도한다. 세이브는 쓰지 않는다.
     func backfillMissingDexNames() async {
-        for entry in state.dex where entry.needsNamesRefresh {
-            _ = await dexResolveChainNames(entry)   // 성공분만 내부에서 state.dex 에 저장
+        var seenBases: Set<Int> = []
+        let pending = state.dex.filter { $0.chainOrder.contains(where: needsSpeciesNames) && seenBases.insert($0.baseID).inserted }
+        for entry in pending { _ = await dexResolveChainNames(entry) }
+    }
+
+    /// The entry's chain names in the current language, looking its line up first when a species has no known name.
+    /// Offline, known names stay and the rest show as species numbers.
+    func dexResolveChainNames(_ entry: DexEntry) async -> [Int: String] {
+        let entry = state.dex.first { $0.id == entry.id } ?? entry
+        if entry.chainOrder.contains(where: needsSpeciesNames), let line = try? await dexNameLine(baseID: entry.baseID) {
+            learnSpeciesNames(from: line)
         }
+        return Dictionary(entry.chainOrder.map { id in
+            (id, speciesNames(id, of: entry).flatMap { state.language.resolveName($0) } ?? "#\(id)")
+        }) { first, _ in first }
     }
 
-    /// 도감 항목 진화 체인 각 종의 이름(speciesID → 현재 언어 이름). 저장돼 있으면 즉시(네트워크 0),
-    /// 없으면 nil(뷰가 async 조회로 폴백).
+    /// 도감 항목 진화 체인 각 종의 이름(speciesID → 현재 언어 이름). 아는 이름이 없으면 nil.
     func dexStoredChainNames(_ entry: DexEntry) -> [Int: String]? {
-        guard let names = entry.names, !names.isEmpty else { return nil }
-        return names.compactMapValues { state.language.resolveName($0) }
+        let names = entry.chainOrder.compactMap { id in
+            speciesNames(id, of: entry).flatMap { state.language.resolveName($0) }.map { (id, $0) }
+        }
+        return names.isEmpty ? nil : Dictionary(names) { first, _ in first }
     }
 
-    /// Refresh missing/legacy multilingual names; current versions require no lookup.
-    /// Offline, keep saved names and use species numbers only where no name is available.
-    /// 반환은 chainOrder 전 종을 채운 [speciesID: 현재 언어 이름].
+    /// One request per evolution line at a time, shared by every caller.
     func dexNameLine(baseID: Int) async throws -> EvoLine {
         if let request = dexNameRequests[baseID] { return try await request.value }
         let provider = self.provider
@@ -330,41 +339,5 @@ extension CompanionStore {
         dexNameRequests[baseID] = request
         defer { dexNameRequests[baseID] = nil }
         return try await request.value
-    }
-
-    func dexResolveChainNames(_ entry: DexEntry) async -> [Int: String] {
-        // Another row of this evolution line may already have refreshed the stored entry.
-        let entry = state.dex.first { $0.id == entry.id } ?? entry
-        if !entry.needsNamesRefresh, let stored = dexStoredChainNames(entry) { return stored }
-        let oldNames = dexStoredChainNames(entry) ?? [:]
-        guard let line = try? await dexNameLine(baseID: entry.baseID) else {
-            return Dictionary(uniqueKeysWithValues: entry.chainOrder.map { ($0, oldNames[$0] ?? "#\($0)") })
-        }
-        // Preserve usable older names if a response is partial. Only a complete chain gets
-        // the new version, so partial/offline responses remain eligible for retry.
-        func refreshed(_ original: DexEntry) -> DexEntry {
-            var result = original
-            var merged = original.names ?? [:]
-            for id in original.chainOrder {
-                if let incoming = line.names[id], !incoming.isEmpty {
-                    merged[id] = (merged[id] ?? [:]).merging(incoming) { _, new in new }
-                }
-            }
-            result.names = merged.isEmpty ? nil : merged
-            if original.chainOrder.allSatisfy({ line.names[$0]?.isEmpty == false }) {
-                result.namesVersion = DexEntry.currentNamesVersion
-            }
-            return result
-        }
-        // One successful lookup also refreshes duplicate catches of the same evolution line.
-        for index in state.dex.indices where state.dex[index].baseID == entry.baseID
-            && state.dex[index].needsNamesRefresh {
-            state.dex[index] = refreshed(state.dex[index])
-        }
-        save()
-        let chainNames = refreshed(entry).names ?? [:]
-        return Dictionary(uniqueKeysWithValues: entry.chainOrder.map { id in
-            (id, chainNames[id].flatMap { state.language.resolveName($0) } ?? "#\(id)")
-        })
     }
 }

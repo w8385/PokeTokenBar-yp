@@ -511,18 +511,6 @@ enum SaveFormatFixture {
       "finalID" : 6,
       "id" : "grad-1",
       "isShiny" : false,
-      "names" : {
-        "4" : {
-          "en" : "Charmander"
-        },
-        "5" : {
-          "en" : "Charmeleon"
-        },
-        "6" : {
-          "en" : "Charizard"
-        }
-      },
-      "namesVersion" : 1,
       "nature" : "bold",
       "originalTrainer" : "Trainer",
       "prayers" : {
@@ -590,12 +578,6 @@ enum SaveFormatFixture {
       "form" : "c",
       "id" : "grad-2",
       "isShiny" : false,
-      "names" : {
-        "201" : {
-          "en" : "Unown"
-        }
-      },
-      "namesVersion" : 1,
       "profile" : {
         "abilityIsHidden" : false,
         "growthTokens" : 0,

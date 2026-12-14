@@ -91,6 +91,8 @@ final class CompanionStore {
     var didWriteSave: (() -> Void)?
     /// The state as last written to disk; nil until a write succeeds in this run.
     @ObservationIgnored var lastWrittenState: CompanionState?
+    var speciesNameBook = SpeciesNameBook()
+    @ObservationIgnored var speciesNameBookUnwritten = false
     @ObservationIgnored var lastDexProgressInput: DexProgressInput?
     /// Moves a stuck raised Pokémon on by itself (`CompanionStore+MoveOn`).
     var autoMoveOn: Bool {
@@ -158,7 +160,9 @@ final class CompanionStore {
         self.dittoDisguiseRollingEnabled = dittoDisguiseRollingEnabled
         self.defaults = defaults
         autoMoveOn = defaults.object(forKey: Self.autoMoveOnKey) as? Bool ?? true
+        speciesNameBook = Self.loadSpeciesNameBook(for: self.fileURL)
         load()
+        absorbDexNames()
         if state.tokenModeSince == nil {
             state.tokenModeSince = clock()
             tokenModeSinceUnsaved = true
@@ -388,6 +392,7 @@ final class CompanionStore {
         state.dropOrphanedBallSkins()
         state.dropOrphanedKeepWaiting()
         state.dropOrphanedGraduateEvolution()
+        absorbDexNames()
         // The subjects and the dex check read only `state`; move choices redraw from their own didSet.
         if onlyIfChanged, state == lastWrittenState { return }
         refreshRepresentativeSubject()

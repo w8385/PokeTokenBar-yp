@@ -20,7 +20,7 @@ extension CompanionStore {
             guard let entry = dexEntry(for: candidate) else { return nil }
             if let rarity, entry.rarity != rarity { return nil }
             if shinyOnly, !entry.isShiny { return nil }
-            if let matcher, !matcher.matches(entry) { return nil }
+            if let matcher, !matcher.matches(entry, names: dexSearchNames(entry)) { return nil }
             return (candidate, entry)
         }
         .sorted {
@@ -37,7 +37,7 @@ extension CompanionStore {
         return DexSpecies(id: entry.finalID, name: dexEntryName(entry), rarity: entry.rarity,
                           isShiny: entry.isShiny, isRaising: candidate.isRaised,
                           form: PokemonForm.resolved(speciesID: entry.finalID, form: entry.form),
-                          names: entry.names?[entry.finalID], hasNormal: !entry.isShiny,
+                          names: speciesNames(entry.finalID, of: entry), hasNormal: !entry.isShiny,
                           isFemale: entry.profile?.gender == .female)
     }
 }

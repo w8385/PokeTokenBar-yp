@@ -76,13 +76,13 @@ extension CompanionStore {
         BoxIndividual(id: id, entry: storedBoxEntry(id: id, stored.mon), role: .stored, isFriend: state.isInParty(id))
     }
 
-    /// The stored line as it stands now; names and the time it was stored come from its Pokédex record.
+    /// The stored line as it stands now; the time it was stored comes from its Pokédex record.
     func storedBoxEntry(id: String, _ mon: MonState) -> DexEntry {
         let record = state.dex.first { $0.id == id }
         return DexEntry(id: id, baseID: mon.baseID, finalID: mon.currentID,
                         chainOrder: Array(mon.pathIDs.prefix(mon.stageIndex + 1)), rarity: mon.rarity,
                         caughtAt: record?.caughtAt, isShiny: mon.displaysShiny, nature: mon.nature,
-                        profile: mon.profile, names: record?.names, form: mon.form, prayers: mon.prayers)
+                        profile: mon.profile, form: mon.form, prayers: mon.prayers)
     }
 
     /// The Box id of a Pokédex entry; the synthesized raised entry maps to its profile's instance ID.
@@ -157,7 +157,7 @@ extension CompanionStore {
             if let speciesID, individual.speciesID != speciesID { return false }
             if shinyOnly, !individual.entry.isShiny { return false }
             if hasItemOnly, state.heldItems[individual.id] == nil { return false }
-            if let matcher, !matcher.matches(individual.entry) { return false }
+            if let matcher, !matcher.matches(individual.entry, names: dexSearchNames(individual.entry)) { return false }
             if let rarity, individual.entry.rarity != rarity { return false }
             if let region, !region.dexRange.contains(individual.speciesID) { return false }
             if !level.admits(individual.level) { return false }
