@@ -30,6 +30,9 @@ extension CompanionStore {
     /// Guarded on seeding so pre-feature completions are announced by `seedDexCompletionsIfNeeded`, not here.
     func checkDexCompletions() {
         guard state.dexCompletionsSeeded else { return }
+        let input = dexProgressInput
+        guard input != lastDexProgressInput else { return }
+        defer { lastDexProgressInput = dexProgressInput }
         let earned = earnedDexBadges
         let rewarded = grantRegionRewards(earned: earned)
         let newly = DexProgress.newlyEarnedBadges(earned: earned,
@@ -43,6 +46,34 @@ extension CompanionStore {
             notifyCompanionEvent(title, body)
             state.notifiedDexCompletions.insert(badge.notificationKey)
         }
+    }
+
+    /// Everything `checkDexCompletions` reads: what `dexSpecies` and `collectedForms` count as owned, and what
+    /// was already announced and paid. A check leaves every earned badge announced and paid, so the next check
+    /// on an equal input finds nothing.
+    struct DexProgressInput: Equatable {
+        struct Owned: Equatable {
+            let chainOrder: [Int]
+            let form: PokemonForm?
+            let isShiny: Bool
+        }
+        let dex: [Owned]
+        let activeReached: ArraySlice<Int>
+        let activeForm: PokemonForm?
+        let activeShiny: Bool
+        let notified: Set<String>
+        let rewarded: Set<String>
+    }
+
+    var dexProgressInput: DexProgressInput {
+        let active = state.active
+        return DexProgressInput(
+            dex: state.dex.map { DexProgressInput.Owned(chainOrder: $0.chainOrder, form: $0.form, isShiny: $0.isShiny) },
+            activeReached: active.map { $0.pathIDs.prefix($0.stageIndex + 1) } ?? [],
+            activeForm: active?.form,
+            activeShiny: active?.displaysShiny ?? false,
+            notified: state.notifiedDexCompletions,
+            rewarded: state.rewardedDexRegions)
     }
 
     func isDexRegionRewarded(_ region: PokedexRegion) -> Bool {

@@ -89,6 +89,7 @@ final class CompanionStore {
     var lastTimeSaveUptime: TimeInterval?
     /// Called after each write of the save file.
     var didWriteSave: (() -> Void)?
+    @ObservationIgnored var lastDexProgressInput: DexProgressInput?
     /// Moves a stuck raised Pokémon on by itself (`CompanionStore+MoveOn`).
     var autoMoveOn: Bool {
         didSet { defaults.set(autoMoveOn, forKey: Self.autoMoveOnKey) }
