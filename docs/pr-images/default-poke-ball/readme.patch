@@ -1,0 +1,39 @@
+diff --git a/README.ja.md b/README.ja.md
+index 83ead31a..41eb2be3 100644
+--- a/README.ja.md
++++ b/README.ja.md
+@@ -155,7 +155,7 @@ PokeTokenBar は、あなたがすでに使っている AI コーディングト
+ <tr>
+ <td width="55%" valign="middle">
+ <h3>⚪ パーティのポケモンごとに選べるボール</h3>
+-ショップの <b>ボール</b> タブで、モンスターボールからマスターボールまで27種類のボールを売っています。一度買えばずっと使えて、同じボールを何匹でも使えます。ホームのパーティのボールを右クリックするか、パーティのメニュー、バッグの <b>使う</b>、ボックスの個体詳細でボールを選びます。ボールはそのポケモンやタマゴについていき、並べ替え・ボックス・孵化・卒業のあとも変わりません。バトル画面はそのままです。
++パーティのポケモンとタマゴは、みんなモンスターボールから始まります。ショップの <b>ボール</b> タブで、スーパーボールからマスターボールまでさらに26種類のボールを売っています。一度買えばずっと使えて、同じボールを何匹でも使えます。ホームのパーティのボールを右クリックするか、パーティのメニュー、バッグの <b>使う</b>、ボックスの個体詳細でボールを選びます。ボールはそのポケモンやタマゴについていき、並べ替え・ボックス・孵化・卒業のあとも変わりません。バトル画面はそのままです。
+ </td>
+ <td width="45%" align="center"><img src="assets/screenshot-ball-skins-ja.png" width="300" alt="マスターボール・クイックボール・ラブラブボール・ダークボールを使うホームのパーティ"><br><img src="assets/screenshot-ball-shop-ja.png" width="300" alt="ショップのボールタブとバッグのボール"></td>
+ </tr>
+diff --git a/README.ko.md b/README.ko.md
+index d7bd87f8..09788405 100644
+--- a/README.ko.md
++++ b/README.ko.md
+@@ -155,7 +155,7 @@ PokeTokenBar는 당신이 이미 태우고 있는 AI 코딩 토큰(Claude Code 
+ <tr>
+ <td width="55%" valign="middle">
+ <h3>⚪ 파티 포켓몬마다 고르는 볼</h3>
+-상점의 <b>볼</b> 탭에서 몬스터볼부터 마스터볼까지 볼 27종을 팔아요. 한 번 사면 계속 쓰고, 여러 포켓몬이 같은 볼을 같이 쓸 수 있어요. 홈의 파티 볼을 우클릭하거나 파티 포켓몬 메뉴에서, 가방의 <b>씌우기</b>에서, 또는 박스의 개체 상세에서 볼을 골라요. 볼은 그 포켓몬이나 알을 따라가서, 자리를 옮기거나 박스에 가거나 부화·졸업해도 그대로예요. 배틀 화면은 그대로예요.
++파티 포켓몬과 알은 모두 몬스터볼에서 시작해요. 상점의 <b>볼</b> 탭에서 슈퍼볼부터 마스터볼까지 볼 26종을 더 팔아요. 한 번 사면 계속 쓰고, 여러 포켓몬이 같은 볼을 같이 쓸 수 있어요. 홈의 파티 볼을 우클릭하거나 파티 포켓몬 메뉴에서, 가방의 <b>씌우기</b>에서, 또는 박스의 개체 상세에서 볼을 골라요. 볼은 그 포켓몬이나 알을 따라가서, 자리를 옮기거나 박스에 가거나 부화·졸업해도 그대로예요. 배틀 화면은 그대로예요.
+ </td>
+ <td width="45%" align="center"><img src="assets/screenshot-ball-skins-ko.png" width="300" alt="마스터볼·퀵볼·러브러브볼·다크볼을 쓴 홈 파티"><br><img src="assets/screenshot-ball-shop-ko.png" width="300" alt="상점의 볼 탭과 가방의 볼"></td>
+ </tr>
+diff --git a/README.md b/README.md
+index e3ab78d7..f2b3439f 100644
+--- a/README.md
++++ b/README.md
+@@ -154,7 +154,7 @@ One search field above the chips covers every item, Mega Stone, egg, scouting ti
+ <tr>
+ <td width="55%" valign="middle">
+ <h3>⚪ A ball for each party Pokémon</h3>
+-The Shop's <b>Balls</b> tab sells 27 balls, from the Poké Ball to the Master Ball. Each is bought once and never used up, and any number of Pokémon can wear the same one. Pick a ball by right-clicking a party ball on Home or from a party member's menu, with <b>Put on</b> in the Bag, or in a Pokémon's Box detail. The ball stays with that Pokémon or egg when it moves, goes to the Box, hatches or graduates. Battles look the same.
++Every party Pokémon and egg starts in a Poké Ball. The Shop's <b>Balls</b> tab sells 26 more, from the Great Ball to the Master Ball. Each is bought once and never used up, and any number of Pokémon can wear the same one. Pick a ball by right-clicking a party ball on Home or from a party member's menu, with <b>Put on</b> in the Bag, or in a Pokémon's Box detail. The ball stays with that Pokémon or egg when it moves, goes to the Box, hatches or graduates. Battles look the same.
+ </td>
+ <td width="45%" align="center"><img src="assets/screenshot-ball-skins.png" width="300" alt="Home's party wearing Master, Quick, Love and Dusk Balls"><br><img src="assets/screenshot-ball-shop.png" width="300" alt="The Shop's Balls tab over the balls in the Bag"></td>
+ </tr>
