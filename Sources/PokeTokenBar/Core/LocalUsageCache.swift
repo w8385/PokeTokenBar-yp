@@ -5,10 +5,14 @@ import Foundation
 /// 사용자가 매일 코딩하면 사실상 모든 세션 파일이 "이번 달 수정"(수백 MB)이라 mtime 필터만으론
 /// 매 새로고침마다 전수 파싱을 피할 수 없다. 변경된 파일만 다시 읽도록 캐시하고(정상 상태 ~0.1s),
 /// 캐시를 디스크에 저장해 **콜드 스타트(전체 파싱 ~수십초)를 최초 1회로** 제한한다(배터리).
+///
+/// On disk: `usage-cache.json` is the whole snapshot (zlib JSON) and `usage-cache.json.journal`
+/// appends only the blobs that changed since. The snapshot is rewritten when the journal grows past
+/// half its size.
 actor LocalUsageCache {
     static let shared = LocalUsageCache()
 
-    private struct Blob: Codable {
+    fileprivate struct Blob: Codable {
         let mtime: Date
         let size: Int
         let entries: [LocalUsageReader.Entry]
@@ -37,7 +41,7 @@ actor LocalUsageCache {
             return LocalUsageReader.applyReportedCost(entries, claudeCostState)
         }
     }
-    private struct CodexBlob: Codable {
+    fileprivate struct CodexBlob: Codable {
         let mtime: Date
         let size: Int
         let rollout: LocalUsageReader.CodexParsedRollout
@@ -46,81 +50,43 @@ actor LocalUsageCache {
     /// rollout 파일의 세션 id 만 담는 경량 항목 — blob 없이도 부모 후보를 가려내기 위한 인덱스.
     /// `sessionID == nil`(= 이 파일엔 세션 id 가 없다)도 저장한다. 그 부정 결과를 안 남기면
     /// 부모가 사라진 fork 하나 때문에 매 새로고침마다 전 rollout 을 다시 열게 된다.
-    private struct CodexSessionProbe: Codable {
+    fileprivate struct CodexSessionProbe: Codable {
         let mtime: Date
         let size: Int
         let sessionID: String?
     }
 
-    private struct Snapshot: Codable {
-        var claude: [String: Blob]
-        var codex: [String: CodexBlob]
-        var codexSessionIDs: [String: CodexSessionProbe]
-        var gemini: [String: Blob]
-        var grok: [String: Blob]
-        var pi: [String: Blob]
-        var omp: [String: Blob]
-        var omo: [String: Blob]
-        var kimi: [String: Blob]
-        var claudeParserVersion: Int
-        var codexParserVersion: Int
-        var codexSessionIndexVersion: Int
-        var grokParserVersion: Int
-        var piParserVersion: Int
-        var ompParserVersion: Int
-        var omoParserVersion: Int
-        var kimiParserVersion: Int
+    fileprivate enum Table: String, CaseIterable, Codable, CodingKeyRepresentable {
+        case claude, gemini, grok, pi, omp, omo, kimi, codex, codexSessionIDs
 
-        init(claude: [String: Blob], codex: [String: CodexBlob],
-             codexSessionIDs: [String: CodexSessionProbe], gemini: [String: Blob],
-             grok: [String: Blob], pi: [String: Blob], omp: [String: Blob], omo: [String: Blob],
-             kimi: [String: Blob],
-             claudeParserVersion: Int,
-             codexParserVersion: Int,
-             codexSessionIndexVersion: Int, grokParserVersion: Int, piParserVersion: Int,
-             ompParserVersion: Int, omoParserVersion: Int, kimiParserVersion: Int) {
-            self.claude = claude
-            self.codex = codex
-            self.codexSessionIDs = codexSessionIDs
-            self.gemini = gemini
-            self.grok = grok
-            self.pi = pi
-            self.omp = omp
-            self.omo = omo
-            self.kimi = kimi
-            self.claudeParserVersion = claudeParserVersion
-            self.codexParserVersion = codexParserVersion
-            self.codexSessionIndexVersion = codexSessionIndexVersion
-            self.grokParserVersion = grokParserVersion
-            self.piParserVersion = piParserVersion
-            self.ompParserVersion = ompParserVersion
-            self.omoParserVersion = omoParserVersion
-            self.kimiParserVersion = kimiParserVersion
-        }
+        static let blobTables: [Table] = [.claude, .gemini, .grok, .pi, .omp, .omo, .kimi]
+    }
 
-        // Backward compat: older snapshots without the gemini/grok/omp/codexSessionIDs keys still load (no cold-start recurrence).
-        init(from decoder: Decoder) throws {
-            let c = try decoder.container(keyedBy: CodingKeys.self)
-            claude = try c.decodeIfPresent([String: Blob].self, forKey: .claude) ?? [:]
-            // parser v3 이하는 Codex blob에 최종 Entry 배열을 저장. 새 parsed-rollout 형태와
-            // 호환되지 않으므로 해당 필드만 비우고 다른 provider 캐시는 그대로 살림.
-            codex = (try? c.decode([String: CodexBlob].self, forKey: .codex)) ?? [:]
-            codexSessionIDs = (try? c.decode([String: CodexSessionProbe].self, forKey: .codexSessionIDs)) ?? [:]
-            gemini = try c.decodeIfPresent([String: Blob].self, forKey: .gemini) ?? [:]
-            grok = try c.decodeIfPresent([String: Blob].self, forKey: .grok) ?? [:]
-            pi = try c.decodeIfPresent([String: Blob].self, forKey: .pi) ?? [:]
-            omp = try c.decodeIfPresent([String: Blob].self, forKey: .omp) ?? [:]
-            omo = try c.decodeIfPresent([String: Blob].self, forKey: .omo) ?? [:]
-            kimi = try c.decodeIfPresent([String: Blob].self, forKey: .kimi) ?? [:]
-            claudeParserVersion = try c.decodeIfPresent(Int.self, forKey: .claudeParserVersion) ?? 0
-            codexParserVersion = try c.decodeIfPresent(Int.self, forKey: .codexParserVersion) ?? 0
-            codexSessionIndexVersion = try c.decodeIfPresent(Int.self, forKey: .codexSessionIndexVersion) ?? 0
-            grokParserVersion = try c.decodeIfPresent(Int.self, forKey: .grokParserVersion) ?? 0
-            piParserVersion = try c.decodeIfPresent(Int.self, forKey: .piParserVersion) ?? 0
-            ompParserVersion = try c.decodeIfPresent(Int.self, forKey: .ompParserVersion) ?? 0
-            omoParserVersion = try c.decodeIfPresent(Int.self, forKey: .omoParserVersion) ?? 0
-            kimiParserVersion = try c.decodeIfPresent(Int.self, forKey: .kimiParserVersion) ?? 0
-        }
+    /// What identifies a cached value: a blob is only replaced when its file's mtime or size changed.
+    private struct Stamp: Equatable {
+        let mtime: Date
+        let size: Int
+        var sessionID: String?
+    }
+
+    fileprivate struct Snapshot {
+        var blobs: [Table: [String: Blob]] = [:]
+        var codex: [String: CodexBlob] = [:]
+        var codexSessionIDs: [String: CodexSessionProbe] = [:]
+        var versions: [Table: Int] = [:]
+        /// Journal records apply only to the snapshot with their generation. Nil on files written
+        /// before the journal existed.
+        var generation: String?
+    }
+
+    private struct JournalRecord: Codable {
+        let generation: String
+        var blobs: [Table: [String: Blob]] = [:]
+        var codex: [String: CodexBlob] = [:]
+        var codexSessionIDs: [String: CodexSessionProbe] = [:]
+        var removed: [Table: [String]] = [:]
+
+        var isEmpty: Bool { blobs.isEmpty && codex.isEmpty && codexSessionIDs.isEmpty && removed.isEmpty }
     }
 
     /// Claude entry→cost mapping. Bump when the assistant-line buckets or the `cost-state`
@@ -146,18 +112,25 @@ actor LocalUsageCache {
     /// Kimi Code `usage.record` mapping/scope rules. Bump when the bucket mapping or scope filter changes.
     private static let kimiParserVersion = 1
 
-    private var claudeCache: [String: Blob] = [:]
+    /// Gemini blobs carry no parser version.
+    fileprivate static let parserVersions: [Table: Int] = [
+        .claude: claudeParserVersion, .codex: codexParserVersion,
+        .codexSessionIDs: codexSessionIndexVersion, .grok: grokParserVersion, .pi: piParserVersion,
+        .omp: ompParserVersion, .omo: omoParserVersion, .kimi: kimiParserVersion,
+    ]
+
+    private var blobs: [Table: [String: Blob]] = [:]
     private var codexCache: [String: CodexBlob] = [:]
     private var codexSessionIDs: [String: CodexSessionProbe] = [:]
-    private var geminiCache: [String: Blob] = [:]
-    private var grokCache: [String: Blob] = [:]
-    private var piCache: [String: Blob] = [:]
-    private var ompCache: [String: Blob] = [:]
-    private var omoCache: [String: Blob] = [:]
-    private var kimiCache: [String: Blob] = [:]
     private var loaded = false
     private var dirty = false
     private var lastSave: Date?
+    private var generation: String?
+    private var persisted: [Table: [String: Stamp]] = [:]
+    private var snapshotBytes = 0
+    /// Length of the journal's valid prefix. An append first cuts the file back to it, so a torn
+    /// record never hides the records written after it.
+    private var journalBytes = 0
 
     // 테스트 시임 — 기본값은 실환경(실 로그 루트·Application Support·실시간).
     private let claudeRoot: URL?
@@ -172,6 +145,8 @@ actor LocalUsageCache {
     private let omoRoots: [URL]?
     private let kimiRoots: [URL]?
     private let fileURL: URL
+    private let journalURL: URL
+    private let journalLimit: Int?
     /// Whether this cache reads and writes `fileURL` (`AppEnv.persistsToUserLocation`). Not private so
     /// tests can check the gate without doing any IO.
     nonisolated let persistsToDisk: Bool
@@ -189,7 +164,8 @@ actor LocalUsageCache {
          geminiRoots: [URL]? = nil, grokRoots: [URL]? = nil,
          piRoots: [URL]? = nil, ompRoots: [URL]? = nil, omoRoots: [URL]? = nil,
          kimiRoots: [URL]? = nil,
-         fileURL: URL? = nil, now: @escaping @Sendable () -> Date = Date.init,
+         fileURL: URL? = nil, journalLimit: Int? = nil,
+         now: @escaping @Sendable () -> Date = Date.init,
          codexProbe: @escaping @Sendable (URL) throws -> String? = {
              try LocalUsageReader.probeCodexRolloutSessionID(at: $0)
          }) {
@@ -209,6 +185,8 @@ actor LocalUsageCache {
         self.omoRoots = omoRoots
         self.kimiRoots = kimiRoots
         self.fileURL = fileURL ?? Self.defaultFileURL
+        self.journalURL = self.fileURL.appendingPathExtension("journal")
+        self.journalLimit = journalLimit
         // `LocalUsageProvider` uses `.shared`, so without this a single `refresh()` during `swift test`
         // reads and rewrites the user's real usage-cache.json.
         self.persistsToDisk = AppEnv.persistsToUserLocation(injectedFileURL: fileURL)
@@ -233,7 +211,7 @@ actor LocalUsageCache {
         var all: [LocalUsageReader.Entry] = []
         for root in roots {
             // Blobs cached before `Entry.sessionID` existed get it from their path, without a re-parse.
-            all += collect(root: root, since: modifiedSince, cache: &claudeCache,
+            all += collect(root: root, since: modifiedSince, cache: &blobs[.claude, default: [:]],
                            incremental: { url, offset in
                 LocalUsageReader.parseClaudeFile(url, fromOffset: offset, fmt: fmt)
             }, annotate: { url, entries in
@@ -281,7 +259,7 @@ actor LocalUsageCache {
         var all: [LocalUsageReader.Entry] = []
         for root in roots {
             all += collect(root: root, since: modifiedSince,
-                           cache: &geminiCache, allowJSON: true) {
+                           cache: &blobs[.gemini, default: [:]], allowJSON: true) {
                 LocalUsageReader.parseGeminiFile($0, fmt: fmt)
             }
         }
@@ -301,7 +279,7 @@ actor LocalUsageCache {
         var all: [LocalUsageReader.Entry] = []
         for root in roots {
             all += collect(root: root, since: modifiedSince,
-                           cache: &grokCache, include: LocalUsageReader.isGrokUsageFile) {
+                           cache: &blobs[.grok, default: [:]], include: LocalUsageReader.isGrokUsageFile) {
                 LocalUsageReader.parseGrokFile($0, fmt: fmt)
             }
         }
@@ -318,7 +296,7 @@ actor LocalUsageCache {
             extraRaw: CustomScanRoots.storedValue(for: "pi"))
         var all: [LocalUsageReader.Entry] = []
         for root in roots {
-            all += collect(root: root, since: modifiedSince, cache: &piCache) {
+            all += collect(root: root, since: modifiedSince, cache: &blobs[.pi, default: [:]]) {
                 LocalUsageReader.parsePiFile($0, fmt: fmt)
             }
         }
@@ -334,7 +312,7 @@ actor LocalUsageCache {
             extraRaw: CustomScanRoots.storedValue(for: "omp"))
         var all: [LocalUsageReader.Entry] = []
         for root in roots {
-            all += collect(root: root, since: modifiedSince, cache: &ompCache,
+            all += collect(root: root, since: modifiedSince, cache: &blobs[.omp, default: [:]],
                            include: LocalUsageReader.isOmpUsageFile) {
                 LocalUsageReader.parseOmpFile($0, fmt: fmt)
             }
@@ -351,7 +329,7 @@ actor LocalUsageCache {
             extraRaw: CustomScanRoots.storedValue(for: "omo"))
         var all: [LocalUsageReader.Entry] = []
         for root in roots {
-            all += collect(root: root, since: modifiedSince, cache: &omoCache) {
+            all += collect(root: root, since: modifiedSince, cache: &blobs[.omo, default: [:]]) {
                 LocalUsageReader.parseOmoFile($0, fmt: fmt)
             }
         }
@@ -367,7 +345,7 @@ actor LocalUsageCache {
             extraRaw: CustomScanRoots.storedValue(for: "kimi_code"))
         var all: [LocalUsageReader.Entry] = []
         for root in roots {
-            all += collect(root: root, since: modifiedSince, cache: &kimiCache,
+            all += collect(root: root, since: modifiedSince, cache: &blobs[.kimi, default: [:]],
                            include: LocalUsageReader.isKimiUsageFile) {
                 LocalUsageReader.parseKimiWireFile($0, fmt: fmt)
             }
@@ -539,8 +517,7 @@ actor LocalUsageCache {
     /// real file, hundreds of their blobs would show up next to a single fixture.
     var cachedBlobCount: Int {
         ensureLoaded()
-        return claudeCache.count + codexCache.count + geminiCache.count
-            + grokCache.count + piCache.count + ompCache.count + omoCache.count + kimiCache.count
+        return blobs.values.reduce(codexCache.count) { $0 + $1.count }
     }
 
     private func ensureLoaded() {
@@ -552,48 +529,64 @@ actor LocalUsageCache {
         // zlib 압축 스냅샷(현행) → 실패 시 평문 JSON(구버전 캐시) 폴백
         let data = (try? (raw as NSData).decompressed(using: .zlib) as Data) ?? raw
         guard let snap = try? JSONDecoder().decode(Snapshot.self, from: data) else { return }
-        claudeCache = snap.claude
+        blobs = snap.blobs
         codexCache = snap.codex
         codexSessionIDs = snap.codexSessionIDs
-        geminiCache = snap.gemini
-        grokCache = snap.grok
-        piCache = snap.pi
-        ompCache = snap.omp
-        omoCache = snap.omo
-        kimiCache = snap.kimi
+        snapshotBytes = raw.count
+        if let saved = snap.generation {
+            generation = saved
+            replayJournal()
+        }
+        for (table, version) in Self.parserVersions where snap.versions[table] != version {
+            clear(table)
+            generation = nil
+            dirty = true
+        }
+        persisted = stamps()
+    }
 
-        if snap.claudeParserVersion != Self.claudeParserVersion {
-            claudeCache = [:]
-            dirty = true
+    private func replayJournal() {
+        guard let data = try? Data(contentsOf: journalURL) else { return }
+        var offset = 0
+        while let (record, end) = Self.journalRecord(in: data, at: offset), record.generation == generation {
+            apply(record)
+            offset = end
         }
-        if snap.codexParserVersion != Self.codexParserVersion {
-            codexCache = [:]
-            dirty = true
+        journalBytes = offset
+    }
+
+    private func apply(_ record: JournalRecord) {
+        for (table, upserts) in record.blobs {
+            blobs[table, default: [:]].merge(upserts) { $1 }
         }
-        if snap.codexSessionIndexVersion != Self.codexSessionIndexVersion {
-            codexSessionIDs = [:]
-            dirty = true
+        codexCache.merge(record.codex) { $1 }
+        codexSessionIDs.merge(record.codexSessionIDs) { $1 }
+        for (table, keys) in record.removed {
+            for key in keys {
+                switch table {
+                case .codex: codexCache[key] = nil
+                case .codexSessionIDs: codexSessionIDs[key] = nil
+                default: blobs[table]?[key] = nil
+                }
+            }
         }
-        if snap.grokParserVersion != Self.grokParserVersion {
-            grokCache = [:]
-            dirty = true
+    }
+
+    private func clear(_ table: Table) {
+        switch table {
+        case .codex: codexCache = [:]
+        case .codexSessionIDs: codexSessionIDs = [:]
+        default: blobs[table] = [:]
         }
-        if snap.piParserVersion != Self.piParserVersion {
-            piCache = [:]
-            dirty = true
+    }
+
+    private func stamps() -> [Table: [String: Stamp]] {
+        var result = blobs.mapValues { $0.mapValues { Stamp(mtime: $0.mtime, size: $0.size) } }
+        result[.codex] = codexCache.mapValues { Stamp(mtime: $0.mtime, size: $0.size) }
+        result[.codexSessionIDs] = codexSessionIDs.mapValues {
+            Stamp(mtime: $0.mtime, size: $0.size, sessionID: $0.sessionID)
         }
-        if snap.ompParserVersion != Self.ompParserVersion {
-            ompCache = [:]
-            dirty = true
-        }
-        if snap.omoParserVersion != Self.omoParserVersion {
-            omoCache = [:]
-            dirty = true
-        }
-        if snap.kimiParserVersion != Self.kimiParserVersion {
-            kimiCache = [:]
-            dirty = true
-        }
+        return result
     }
 
     /// 어떤 조회 윈도우(오늘/주/월)에도 들지 않는 오래된 파일 blob 을 제거해 캐시 무한 증가를 막는다.
@@ -601,14 +594,8 @@ actor LocalUsageCache {
     /// `codexSessionIDs` 는 여기서 건드리지 않는다 — 40일보다 오래된 부모를 찾는 게 그 인덱스의 목적이다.
     private func prune() {
         let cutoff = now().addingTimeInterval(-40 * 86400)
-        claudeCache = claudeCache.filter { $0.value.mtime >= cutoff }
+        blobs = blobs.mapValues { $0.filter { $0.value.mtime >= cutoff } }
         codexCache = codexCache.filter { $0.value.mtime >= cutoff }
-        geminiCache = geminiCache.filter { $0.value.mtime >= cutoff }
-        grokCache = grokCache.filter { $0.value.mtime >= cutoff }
-        piCache = piCache.filter { $0.value.mtime >= cutoff }
-        ompCache = ompCache.filter { $0.value.mtime >= cutoff }
-        omoCache = omoCache.filter { $0.value.mtime >= cutoff }
-        kimiCache = kimiCache.filter { $0.value.mtime >= cutoff }
     }
 
     /// 변경이 있으면 디스크에 저장(최소 60초 간격으로 throttle — 잦은 쓰기 방지).
@@ -617,30 +604,143 @@ actor LocalUsageCache {
         guard persistsToDisk else { dirty = false; return }
         if let last = lastSave, now().timeIntervalSince(last) < 60 { return }
         prune()
-        let snap = Snapshot(
-            claude: claudeCache,
-            codex: codexCache,
-            codexSessionIDs: codexSessionIDs,
-            gemini: geminiCache,
-            grok: grokCache,
-            pi: piCache,
-            omp: ompCache,
-            omo: omoCache,
-            kimi: kimiCache,
-            claudeParserVersion: Self.claudeParserVersion,
-            codexParserVersion: Self.codexParserVersion,
-            codexSessionIndexVersion: Self.codexSessionIndexVersion,
-            grokParserVersion: Self.grokParserVersion,
-            piParserVersion: Self.piParserVersion,
-            ompParserVersion: Self.ompParserVersion,
-            omoParserVersion: Self.omoParserVersion,
-            kimiParserVersion: Self.kimiParserVersion)
-        if let data = try? JSONEncoder().encode(snap) {
-            // JSON 은 zlib 로 크게 압축됨(수 MB → 수백 KB). 실패 시 평문 저장(로드가 양쪽 다 처리).
-            let out = (try? (data as NSData).compressed(using: .zlib) as Data) ?? data
-            try? out.write(to: fileURL, options: .atomic)
-            dirty = false
-            lastSave = now()
+        let current = stamps()
+        let limit = journalLimit ?? max(snapshotBytes / 2, 1 << 20)
+        let saved: Bool
+        if let generation, journalBytes <= limit {
+            saved = appendJournal(current, generation: generation)
+        } else {
+            saved = writeSnapshot()
         }
+        lastSave = now()
+        guard saved else { return }
+        persisted = current
+        dirty = false
+    }
+
+    private func writeSnapshot() -> Bool {
+        let next = UUID().uuidString
+        let snap = Snapshot(blobs: blobs, codex: codexCache, codexSessionIDs: codexSessionIDs,
+                            versions: Self.parserVersions, generation: next)
+        guard let data = try? JSONEncoder().encode(snap) else { return false }
+        // JSON 은 zlib 로 크게 압축됨(수 MB → 수백 KB). 실패 시 평문 저장(로드가 양쪽 다 처리).
+        let out = (try? (data as NSData).compressed(using: .zlib) as Data) ?? data
+        guard (try? out.write(to: fileURL, options: .atomic)) != nil else { return false }
+        try? FileManager.default.removeItem(at: journalURL)
+        generation = next
+        snapshotBytes = out.count
+        journalBytes = 0
+        return true
+    }
+
+    private func appendJournal(_ current: [Table: [String: Stamp]], generation: String) -> Bool {
+        var record = JournalRecord(generation: generation)
+        for table in Table.allCases {
+            let old = persisted[table] ?? [:]
+            let new = current[table] ?? [:]
+            let removed = old.keys.filter { new[$0] == nil }
+            if !removed.isEmpty { record.removed[table] = removed }
+            for key in new.keys where old[key] != new[key] {
+                switch table {
+                case .codex: record.codex[key] = codexCache[key]
+                case .codexSessionIDs: record.codexSessionIDs[key] = codexSessionIDs[key]
+                default: record.blobs[table, default: [:]][key] = blobs[table]?[key]
+                }
+            }
+        }
+        if record.isEmpty { return true }
+        guard let plain = try? JSONEncoder().encode(record),
+              let payload = try? (plain as NSData).compressed(using: .zlib) as Data else { return false }
+        let frame = Self.frame(payload)
+        do {
+            if !FileManager.default.fileExists(atPath: journalURL.path) {
+                FileManager.default.createFile(atPath: journalURL.path, contents: nil)
+            }
+            let handle = try FileHandle(forWritingTo: journalURL)
+            defer { try? handle.close() }
+            try handle.truncate(atOffset: UInt64(journalBytes))
+            try handle.seekToEnd()
+            try handle.write(contentsOf: frame)
+        } catch {
+            return false
+        }
+        journalBytes += frame.count
+        return true
+    }
+
+    // MARK: Journal framing — [UInt32 length][UInt64 FNV-1a of payload][zlib JSON payload], little-endian.
+
+    private static let frameHeaderBytes = 12
+
+    private static func frame(_ payload: Data) -> Data {
+        var out = withUnsafeBytes(of: UInt32(payload.count).littleEndian) { Data($0) }
+        out.append(withUnsafeBytes(of: checksum(payload).littleEndian) { Data($0) })
+        out.append(payload)
+        return out
+    }
+
+    private static func journalRecord(in data: Data, at offset: Int) -> (JournalRecord, Int)? {
+        guard data.count - offset >= frameHeaderBytes else { return nil }
+        let header = data.subdata(in: offset..<offset + frameHeaderBytes)
+        let length = Int(UInt32(littleEndian: header.withUnsafeBytes { $0.loadUnaligned(as: UInt32.self) }))
+        let sum = UInt64(littleEndian: header.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: 4, as: UInt64.self) })
+        let start = offset + frameHeaderBytes
+        guard length > 0, length <= data.count - start else { return nil }
+        let payload = data.subdata(in: start..<start + length)
+        guard checksum(payload) == sum,
+              let plain = try? (payload as NSData).decompressed(using: .zlib) as Data,
+              let record = try? JSONDecoder().decode(JournalRecord.self, from: plain) else { return nil }
+        return (record, start + length)
+    }
+
+    private static func checksum(_ data: Data) -> UInt64 {
+        data.withUnsafeBytes { bytes in
+            bytes.reduce(14_695_981_039_346_656_037 as UInt64) { ($0 ^ UInt64($1)) &* 1_099_511_628_211 }
+        }
+    }
+}
+
+/// Keeps the pre-journal file layout: one flat key per table and per parser version.
+extension LocalUsageCache.Snapshot: Codable {
+    private struct Key: CodingKey {
+        let stringValue: String
+        var intValue: Int? { nil }
+        init(_ stringValue: String) { self.stringValue = stringValue }
+        init?(stringValue: String) { self.init(stringValue) }
+        init?(intValue: Int) { nil }
+    }
+
+    private static func versionKey(_ table: LocalUsageCache.Table) -> Key {
+        Key(table == .codexSessionIDs ? "codexSessionIndexVersion" : "\(table.rawValue)ParserVersion")
+    }
+
+    // Backward compat: older snapshots without the gemini/grok/omp/codexSessionIDs keys still load (no cold-start recurrence).
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: Key.self)
+        for table in LocalUsageCache.Table.blobTables {
+            blobs[table] = try c.decodeIfPresent([String: LocalUsageCache.Blob].self, forKey: Key(table.rawValue)) ?? [:]
+        }
+        // parser v3 이하는 Codex blob에 최종 Entry 배열을 저장. 새 parsed-rollout 형태와
+        // 호환되지 않으므로 해당 필드만 비우고 다른 provider 캐시는 그대로 살림.
+        codex = (try? c.decode([String: LocalUsageCache.CodexBlob].self, forKey: Key("codex"))) ?? [:]
+        codexSessionIDs = (try? c.decode([String: LocalUsageCache.CodexSessionProbe].self,
+                                         forKey: Key("codexSessionIDs"))) ?? [:]
+        for table in LocalUsageCache.parserVersions.keys {
+            versions[table] = try c.decodeIfPresent(Int.self, forKey: Self.versionKey(table)) ?? 0
+        }
+        generation = try c.decodeIfPresent(String.self, forKey: Key("generation"))
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: Key.self)
+        for table in LocalUsageCache.Table.blobTables {
+            try c.encode(blobs[table] ?? [:], forKey: Key(table.rawValue))
+        }
+        try c.encode(codex, forKey: Key("codex"))
+        try c.encode(codexSessionIDs, forKey: Key("codexSessionIDs"))
+        for (table, version) in versions {
+            try c.encode(version, forKey: Self.versionKey(table))
+        }
+        try c.encodeIfPresent(generation, forKey: Key("generation"))
     }
 }
