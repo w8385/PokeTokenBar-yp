@@ -238,6 +238,8 @@ final class ReadmeScreenshotTests: XCTestCase {
                            "screenshot-party\(suffix)", in: dir, height: nil)
             try await shot(try await ballSkins(language: language, usage: usage, defaults: defaults, sprites: scratch),
                            "screenshot-ball-skins\(suffix)", in: dir, height: nil, width: Self.partyRowShotWidth)
+            try await shot(try await defaultBalls(language: language, usage: usage, defaults: defaults, sprites: scratch),
+                           "screenshot-default-ball\(suffix)", in: dir, height: nil, width: Self.partyRowShotWidth)
             try await shot(try ballShop(language: language, defaults: defaults),
                            "screenshot-ball-shop\(suffix)", in: dir, height: nil)
             try await shot(try await partyGrowth(language: language, defaults: defaults),
@@ -621,6 +623,18 @@ final class ReadmeScreenshotTests: XCTestCase {
             .environment(party).environment(usage)
     }
 
+    /// Home's party row with no ball picked: every member sits in a Poké Ball.
+    private func defaultBalls(language: AppLanguage, usage: UsageStore, defaults: UserDefaults,
+                              sprites: URL) async throws -> some View {
+        let (party, spriteStore) = try await homePartyStore(language: language, defaults: defaults, sprites: sprites,
+                                                            plainBalls: true)
+        return PartyBallRow(store: party, crowd: PetCrowd(), spriteStore: spriteStore)
+            .padding(Self.partyRowCardInset)
+            .ptbCard()
+            .padding(Self.partyRowShotInset)
+            .environment(party).environment(usage)
+    }
+
     /// The Shop's Balls tab over the balls in the Bag.
     private func ballShop(language: AppLanguage, defaults: UserDefaults) throws -> some View {
         let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: Self.sample, defaults: defaults,
@@ -644,9 +658,13 @@ final class ReadmeScreenshotTests: XCTestCase {
             .environment(party).environment(usage)
     }
 
-    private func homePartyStore(language: AppLanguage, defaults: UserDefaults,
-                            sprites: URL) async throws -> (CompanionStore, SpriteStore) {
-        let (party, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: Self.sample, defaults: defaults,
+    private func homePartyStore(language: AppLanguage, defaults: UserDefaults, sprites: URL,
+                                plainBalls: Bool = false) async throws -> (CompanionStore, SpriteStore) {
+        let mutate: (inout CompanionState) -> Void = { state in
+            Self.sample(&state)
+            if plainBalls { state.ballSkins = [:] }
+        }
+        let (party, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: mutate, defaults: defaults,
                                                            clock: { Self.pinnedNow })
         addTeardownBlock { @MainActor in cleanup() }
         for id in [BoxDexFixture.pikachuID, BoxDexFixture.onixID, BoxDexFixture.eeveeID,
