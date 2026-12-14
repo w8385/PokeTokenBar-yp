@@ -24,7 +24,7 @@ REMOTE_WORDS = {command.removeprefix("/"): command for command in REMOTE_COMMAND
 NOT_LINKED = "아직 YPoke에 연결하지 않았어요. `/포켓몬연결`로 연결해 주세요."
 NO_UPLOAD = "아직 YPoke에 올라온 포켓몬이 없어요. 회사 네트워크에서 앱을 한 번 켜 주세요."
 OLD_APP_BAG = "앱을 업데이트하고 회사에서 한 번 켜 주면 잔액과 가방이 보여요."
-BOX_BUTTON_NOTE = "버튼이 없는 포켓몬은 교환에 올렸거나, 파티에 같은 종·같은 도구가 있어요."
+BOX_BUTTON_NOTE = "버튼이 없는 포켓몬은 교환에 올렸거나, 엔트리에 같은 종·같은 도구가 있어요."
 BOX_PAGE_SIZE = 25
 SECTION_LIMIT = 2900
 MAX_SECTIONS = 40
@@ -63,7 +63,7 @@ class RemoteViews:
 
 
 def party_title(view: View) -> str:
-    return f"*내 대결 파티* ({len(view.party)}마리)"
+    return f"*내 대결 엔트리* ({len(view.party)}마리)"
 
 
 def member_lines(index: int, member: dict, name: str) -> list[str]:

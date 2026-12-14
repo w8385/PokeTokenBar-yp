@@ -5,7 +5,7 @@
    "blocks": [
     {
      "text": {
-      "text": "*트레이닝*\n트레이닝할 포켓몬을 고르세요. 파티와 박스(교환에 올린 포켓몬 빼고)에서 골라요.",
+      "text": "*트레이닝*\n트레이닝할 포켓몬을 고르세요. 엔트리와 박스(교환에 올린 포켓몬 빼고)에서 골라요.",
       "type": "mrkdwn"
      },
      "type": "section"
@@ -17,14 +17,14 @@
        "options": [
         {
          "text": {
-          "text": "[파티] 야생몬 Lv.50",
+          "text": "[엔트리] 야생몬 Lv.50",
           "type": "plain_text"
          },
          "value": "p1"
         },
         {
          "text": {
-          "text": "[파티] 피카츄 Lv.42",
+          "text": "[엔트리] 피카츄 Lv.42",
           "type": "plain_text"
          },
          "value": "p2"

@@ -151,7 +151,7 @@ def test_the_picker_lists_the_party_then_the_box_and_a_name_opens_one(server):
     blocks = bot(store).handle("UA", "", TRAINING_COMMAND).blocks
     picker = controls(blocks)[PICK_ACTION]
     assert [option["value"] for option in picker["options"]] == ["p1", "p2", "b1"]
-    assert picker["options"][0]["text"]["text"].startswith("[파티] ")
+    assert picker["options"][0]["text"]["text"].startswith("[엔트리] ")
     opened = bot(store).handle("UA", "고라파덕", TRAINING_COMMAND)
     assert "고라파덕" in opened.text and NATURE_ACTION in controls(opened.blocks)
 

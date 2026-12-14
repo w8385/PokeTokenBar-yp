@@ -436,7 +436,7 @@ def test_the_result_dm_words_a_cancelled_lineup_op_with_its_reason(server):
     bot(store).editor.act("UA", SWAP_ACTION, "p1|b1", [])
     (op,) = RemoteOps(store, fixed_now).pending("UA")
     message = RemoteOps(store, fixed_now).ack("UA", [], [(op.id, "gone")])
-    assert "대결 라인업 바꾸기: 고라파덕 · 꼬부기" in message.text and REASONS["gone"] in message.text
+    assert "대결 엔트리 바꾸기: 고라파덕 · 꼬부기" in message.text and REASONS["gone"] in message.text
 
 
 def test_every_lineup_screen_follows_slacks_block_rules(server):

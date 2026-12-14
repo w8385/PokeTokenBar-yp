@@ -28,12 +28,12 @@ TRAINING_OPEN_ACTION = "train_open"
 ADD_SLOT = "+"
 MAX_MOVES = 4
 RULE_NOTE = "한 종에 한 마리, 같은 도구는 한 마리만 들 수 있어요. 규칙에 걸리는 포켓몬·도구는 목록에 없어요."
-SYNC_NOTE = "바꾼 라인업은 동료의 `/대결`에 바로 쓰이고, 앱은 다음에 회사에서 동기화할 때 받아요."
+SYNC_NOTE = "바꾼 엔트리는 동료의 `/대결`에 바로 쓰이고, 앱은 다음에 회사에서 동기화할 때 받아요."
 MOVES_NOTE = "기술머신 기술은 가방에 있는 기술머신만, 알 기술은 미러허브를 쓴 포켓몬만 나와요."
-STALE = "그새 파티가 바뀌었어요. `/파티`를 다시 열어 주세요."
-NOT_EDITABLE = "지금 파티는 슬랙에서 바꿀 수 없어요. 앱에서 대결 포켓몬을 먼저 골라 주세요."
+STALE = "그새 엔트리가 바뀌었어요. `/파티`를 다시 열어 주세요."
+NOT_EDITABLE = "지금 엔트리는 슬랙에서 바꿀 수 없어요. 앱에서 대결 포켓몬을 먼저 골라 주세요."
 MOVES_UNAVAILABLE = "기술 목록을 불러오지 못했어요. 잠시 뒤 다시 해 주세요."
-FULL_NO_SWAP = "파티의 누구와 바꿔도 같은 종·같은 도구 규칙에 걸려요."
+FULL_NO_SWAP = "엔트리의 누구와 바꿔도 같은 종·같은 도구 규칙에 걸려요."
 MOVE_GROUPS = (("level", "레벨업"), ("egg", "알 기술"), ("machine", "기술머신"), ("status", "변화 기술"))
 ORDER_WORDS = (("up", "위로"), ("down", "아래로"), ("drop", "빼기"))
 
@@ -209,8 +209,8 @@ class LineupEditor:
         names = {slot["id"]: f"{index}. {self._name(slot)} Lv.{slot['level']}" for index, slot in enumerate(view.party, 1)}
         select = kit.static_select(SWAP_ACTION, "뺄 포켓몬 고르기",
                                    [kit.option(names[slot["id"]], join_value(slot["id"], new_id)) for slot in slots])
-        title = f"*파티가 가득 찼어요.* {self._labels(view)[new_id]}을(를) 누구 대신 넣을까요?"
-        blocks = [kit.section(title), kit.actions([select, kit.button("파티 보기", BACK_ACTION, new_id)]),
+        title = f"*엔트리가 가득 찼어요.* {self._labels(view)[new_id]}을(를) 누구 대신 넣을까요?"
+        blocks = [kit.section(title), kit.actions([select, kit.button("엔트리 보기", BACK_ACTION, new_id)]),
                   kit.context(RULE_NOTE)]
         return EditorReply(Screen(title, blocks))
 
@@ -328,7 +328,7 @@ def _moves_screen(view: View, member: dict, name: str, learnable: list[dict]) ->
     title = f"*{name} Lv.{member['level']}의 기술* (최대 {MAX_MOVES}개)"
     now = " / ".join(names[move_id] for move_id in chosen) or "레벨에 맞는 기본 기술"
     select = moves_select(SET_MOVES_ACTION, learnable, chosen)
-    buttons = [kit.button("파티로 돌아가기", BACK_ACTION, member["id"])]
+    buttons = [kit.button("엔트리로 돌아가기", BACK_ACTION, member["id"])]
     if member.get("moves"):
         buttons.insert(0, kit.button("기본 기술로", DEFAULT_MOVES_ACTION, member["id"]))
     return Screen(title, [kit.section(f"{title}\n지금: {now}", block_id=member["id"], accessory=select),

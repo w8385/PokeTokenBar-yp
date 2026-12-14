@@ -5,7 +5,7 @@
    "blocks": [
     {
      "text": {
-      "text": "그새 파티가 바뀌었어요. `/파티`를 다시 열어 주세요.",
+      "text": "그새 엔트리가 바뀌었어요. `/파티`를 다시 열어 주세요.",
       "type": "mrkdwn"
      },
      "type": "section"
@@ -13,7 +13,7 @@
    ],
    "replace_original": false,
    "response_type": "ephemeral",
-   "text": "그새 파티가 바뀌었어요. `/파티`를 다시 열어 주세요."
+   "text": "그새 엔트리가 바뀌었어요. `/파티`를 다시 열어 주세요."
   }
  ]
 ]

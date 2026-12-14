@@ -83,7 +83,7 @@ Slack Socket Mode, plus a small LAN HTTP server the app uploads its battle Poké
   wallet less the pending buys and training; a buy past it is refused on the spot. Each buy queues one `buy` op
   ([API.md](API.md#the-buy-op)); the items are in `/가방` and the `/파티` item menu at once. An older app gets the
   list without buttons.
-- `/트레이닝 [이름]` does the app's training tab when the app lists `train` in `remote_ops_kinds`: pick a party or Box
+- `/트레이닝 [이름]` does the app's training tab when the app lists `train` in `remote_ops_kinds`: pick a battle lineup or Box
   Pokémon (or open it from the 트레이닝 button on a `/파티` slot), then Mint (nature), Ability Capsule and Patch,
   Bottle Cap (one IV), Gold Bottle Cap, Mirror Herb, form change (with the form key item) and moves. Each control
   says whether it uses a bag item or tokens; Mint and Mirror Herb are bought at the shop price when the bag has none.
