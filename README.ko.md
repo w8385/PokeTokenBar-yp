@@ -155,9 +155,9 @@ PokeTokenBar는 당신이 이미 태우고 있는 AI 코딩 토큰(Claude Code �
 <tr>
 <td width="55%" valign="middle">
 <h3>⚪ 파티 포켓몬마다 고르는 볼</h3>
-파티 포켓몬과 알은 모두 몬스터볼에서 시작해요. 상점의 <b>볼</b> 탭에서 슈퍼볼부터 마스터볼까지 볼 26종을 더 팔아요. 한 번 사면 계속 쓰고, 여러 포켓몬이 같은 볼을 같이 쓸 수 있어요. 홈의 파티 볼을 우클릭하거나 파티 포켓몬 메뉴에서, 가방의 <b>씌우기</b>에서, 또는 박스의 개체 상세에서 볼을 골라요. 볼은 그 포켓몬이나 알을 따라가서, 자리를 옮기거나 박스에 가거나 부화·졸업해도 그대로예요. 배틀 화면은 그대로예요.
+파티 포켓몬과 알은 모두 몬스터볼에서 시작해요. 상점의 <b>볼</b> 탭에서 슈퍼볼부터 마스터볼까지 볼 26종을 더 팔아요. 산 볼은 가방에 들어가고, 같은 볼을 여러 개 살 수 있어요. 포켓몬이나 알에 볼을 씌우면 가방에서 1개를 쓰고, 그 볼은 계속 그 포켓몬 거예요. 다른 볼로 바꾸면 새 볼 1개를 쓰고 쓰던 볼은 돌아오지 않아요. 몬스터볼로 되돌려도 돌려받는 건 없어요. 홈의 파티 볼을 우클릭하거나 파티 포켓몬 메뉴에서, 가방의 <b>씌우기</b>에서, 또는 박스의 개체 상세에서 볼을 골라요. 볼은 그 포켓몬이나 알을 따라가서, 자리를 옮기거나 박스에 가거나 부화·졸업해도 그대로예요. 배틀 화면은 그대로예요.
 </td>
-<td width="45%" align="center"><img src="assets/screenshot-default-ball-ko.png" width="300" alt="모두 몬스터볼에 들어 있는 홈 파티"><br><img src="assets/screenshot-ball-skins-ko.png" width="300" alt="마스터볼·퀵볼·러브러브볼·다크볼을 쓴 홈 파티"><br><img src="assets/screenshot-ball-shop-ko.png" width="300" alt="상점의 볼 탭과 가방의 볼"></td>
+<td width="45%" align="center"><img src="assets/screenshot-default-ball-ko.png" width="300" alt="모두 몬스터볼에 들어 있는 홈 파티"><br><img src="assets/screenshot-ball-skins-ko.png" width="300" alt="마스터볼·퀵볼·러브러브볼·다크볼을 쓴 홈 파티"><br><img src="assets/screenshot-ball-shop-ko.png" width="300" alt="상점의 볼 탭과 가방의 볼"><br><img src="assets/screenshot-ball-consumable-ko.png" width="300" alt="보유 수가 보이는 상점 볼 카드와 볼 1개를 쓰는 볼 고르기"></td>
 </tr>
 <tr>
 <td width="55%" valign="middle">
