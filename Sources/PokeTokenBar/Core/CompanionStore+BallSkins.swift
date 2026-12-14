@@ -3,16 +3,22 @@ import Foundation
 extension CompanionStore {
     // MARK: Ball skins (bought once, never used up, worn by any number of Pokémon)
 
-    var ownedBalls: [BallSkin] { BallSkin.allCases.filter(state.ownsBall) }
+    /// Bought balls. The standard ball is everyone's already, so an old save that bought it does not list it twice.
+    var ownedBalls: [BallSkin] { BallSkin.forSale.filter(state.ownsBall) }
 
     func ownedBalls(in category: ItemCategory?) -> [BallSkin] {
         category == nil || category == .ball ? ownedBalls : []
     }
 
-    /// Every ball, owned ones included: their card shows they are owned instead of a buy button.
-    var ballShopEntries: [ShopEntry] { BallSkin.allCases.map(ShopEntry.ball) }
+    /// What a Pokémon or egg can sit in: the standard ball first, then every bought one.
+    var ballChoices: [BallSkin] { [BallSkin.standard] + ownedBalls }
 
-    func canBuy(_ ball: BallSkin) -> Bool { !state.ownsBall(ball) && availableTokens >= ball.price }
+    /// Every ball on sale, owned ones included: their card shows they are owned instead of a buy button.
+    var ballShopEntries: [ShopEntry] { BallSkin.forSale.map(ShopEntry.ball) }
+
+    func canBuy(_ ball: BallSkin) -> Bool {
+        ball != .standard && !state.ownsBall(ball) && availableTokens >= ball.price
+    }
 
     @discardableResult
     func buy(_ ball: BallSkin) -> Bool {
@@ -20,12 +26,14 @@ extension CompanionStore {
         return completePurchase(key: ball.inventoryKey, count: 1, cost: ball.price)
     }
 
-    func ballSkin(of id: String) -> BallSkin? { state.ballSkin(of: id) }
+    func ballSkin(of id: String) -> BallSkin { state.ballSkin(of: id) ?? .standard }
 
-    /// Puts an owned ball on a Pokémon or egg, or takes the skin off with nil. False when nothing changed.
+    /// Puts an owned ball on a Pokémon or egg, or puts it back in the standard ball with nil or the standard ball.
+    /// False when nothing changed.
     @discardableResult
     func setBallSkin(_ ball: BallSkin?, for id: String) -> Bool {
-        guard state.ballSkinHolderIDs.contains(id), state.ballSkin(of: id) != ball else { return false }
+        let ball = ball == .standard ? nil : ball
+        guard state.ballSkinHolderIDs.contains(id), ballSkin(of: id) != ball ?? .standard else { return false }
         if let ball, !state.ownsBall(ball) { return false }
         state.ballSkins[id] = ball?.rawValue
         save()
