@@ -217,13 +217,13 @@ A party Pokémon that isn't the main evolves through steps that need only EXP, a
 <td width="45%" align="center"><img src="assets/screenshot-stored-friends.png" width="300" alt="The friend picker offering a stored Bulbasaur, and Home with that Bulbasaur walking beside Charizard"></td>
 <td width="55%" valign="middle">
 <h3>🤝 Box Pokémon walk with you too</h3>
-A Pokémon waiting in the Box can join your party, not only a graduate. The picker marks it <b>Stored</b>. In the party it walks beside your main on Home and with the floating pet in its current form. Raise it again and it becomes your main, while the line you were raising keeps a ball beside it. When a Pokémon Egg arrives and one of the six balls is free, your Pokémon keeps its ball.
+A Pokémon waiting in the Box can join your party, not only a graduate. The picker marks it <b>Stored</b>. In the party it walks beside your main on Home and with the floating pet in its current form. Raise it again and it becomes your main, while the line you were raising takes the ball it left, or a free one. When a Pokémon Egg arrives and one of the six balls is free, your Pokémon moves into it.
 </td>
 </tr>
 <tr>
 <td width="55%" valign="middle">
 <h3>🎒 A party of six</h3>
-Your companion travels with a party of six. Home shows six balls: tap one to make that Pokémon your main, move it, or send it to the Box, and tap an empty ball to add a Pokémon from the Box. Eggs keep their own slots, and each member can wear a ball bought in the Shop. When an egg arrives and the party is full, you choose who goes to the Box. The floating pet shows the whole party in one row, with the main in front and larger. Pick another layout in Settings or from the pet's right-click menu: one row at one size, two rows, or the main alone. Drag a party Pokémon to move it, and hide or resize each one; these settings follow that Pokémon when the party changes.
+Your companion travels with a party of six. Home shows six balls: tap one to make that Pokémon your main, move it, or send it to the Box, and tap an empty ball to add a Pokémon from the Box. Eggs keep their own slots, and each member can wear a ball bought in the Shop. A new main always takes the first ball and the others keep theirs, unless a full party has to send its last Box Pokémon away. When your main graduates, it goes to the Box and the new egg takes its ball. When an egg arrives and the party is full, you choose who goes to the Box, and your Pokémon takes that ball. The floating pet shows the whole party in one row, with the main in front and larger. Pick another layout in Settings or from the pet's right-click menu: one row at one size, two rows, or the main alone. Drag a party Pokémon to move it, and hide or resize each one; these settings follow that Pokémon when the party changes.
 </td>
 <td width="45%" align="center"><img src="assets/screenshot-party.png" width="300" alt="Home with a party of six: Charizard first, then four Box friends in their balls"></td>
 </tr>
