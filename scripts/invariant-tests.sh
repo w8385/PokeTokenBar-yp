@@ -40,6 +40,7 @@ CLASSES=(
   DesignTokenScanTests             # no raw Color(red:, numeric font size or corner radius outside UI/Design
   SpeciesFactsGuardTests           # no test hand-builds species facts; the table matches the games
   GymTermGuardTests                # no Korean UI string says 도장
+  EntryLabelTermTests              # the battle lineup has one name per language, never the party's
   RarityNameTests                  # tier names in every language and the READMEs
   RemoteOpsContractTests           # remote op kinds, actions, reasons match bot/contract/remote_ops.json
   WalletLedgerScanTests            # spentTokens is written only by CompanionStore.spend and refund
@@ -62,6 +63,7 @@ METHODS=(
   BoxTests/testNoCatchLogStringRemainsInAnyLanguage
   TradeBoxPickerTests/testTheBoxDetailKeepsTheRefusalGateAndNeverLeavesForTheFriendsTab
   MiracleTradeTests/testTheBoxDetailWiresBothControlsToItsRefusalGate
+  BoxDetailEntryLabelTests/testTheCaptionNamesTheLineupAndCountsItsMembers
   SettingsTabsTests/testBattleViewNoLongerOwnsTheTokenField
   KiroUsageTests/testSkipStateIsPassedByTheCallerNotHeldByTheReader
   AntigravityUsageTests/testEntriesWithoutRootsGoesThroughResolvedRoots
