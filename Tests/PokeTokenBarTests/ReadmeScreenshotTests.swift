@@ -242,6 +242,8 @@ final class ReadmeScreenshotTests: XCTestCase {
                            "screenshot-default-ball\(suffix)", in: dir, height: nil, width: Self.partyRowShotWidth)
             try await shot(try ballShop(language: language, defaults: defaults),
                            "screenshot-ball-shop\(suffix)", in: dir, height: nil)
+            try await shot(try ballConsumable(language: language, defaults: defaults),
+                           "screenshot-ball-consumable\(suffix)", in: dir, height: nil)
             try await shot(try await partyGrowth(language: language, defaults: defaults),
                            "screenshot-party-growth\(suffix)", in: dir, height: nil)
             try await shot(popover { $0.tab = .shop }, "screenshot-shop\(suffix)", in: dir, height: 640)
@@ -646,6 +648,24 @@ final class ReadmeScreenshotTests: XCTestCase {
             cropped(l.bag, height: 250) { BagView(store: store, nav: PopoverNavigation(), initialCategory: .ball) }
         }
         .padding(PopoverMetrics.padding)
+        .environment(store)
+    }
+
+    /// A Shop ball card with a stack in the Bag over the picker's spend line.
+    private func ballConsumable(language: AppLanguage, defaults: UserDefaults) throws -> some View {
+        let (store, cleanup) = try BoxDexFixture.makeStore(
+            language: language, mutate: { state in
+                Self.sample(&state)
+                state.inventory[BallSkin.great.inventoryKey] = 3
+            }, defaults: defaults, clock: { Self.pinnedNow })
+        addTeardownBlock { @MainActor in cleanup() }
+        return VStack(alignment: .leading, spacing: 18) {
+            BallShopCard(store: store, ball: .great)
+            Divider()
+            BallSkinChoices(store: store, id: BoxDexFixture.pikachuID)
+        }
+        .padding(PopoverMetrics.padding)
+        .frame(width: PopoverMetrics.contentWidth, alignment: .leading)
         .environment(store)
     }
 
