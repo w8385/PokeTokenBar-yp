@@ -48,20 +48,32 @@ extension CompanionStore {
     /// Every individual that can hold an item: the raised Pokémon first, then the graduated ones that were not
     /// released. Same membership as `CompanionState.ownedInstanceIDs`.
     var boxIndividuals: [BoxIndividual] {
-        var result: [BoxIndividual] = []
-        if let entry = raisedDexEntry, let id = entry.profile?.instanceID {
-            result.append(BoxIndividual(id: id, entry: entry, role: isLineParked ? .parked : .raising))
+        [raisedBoxIndividual].compactMap { $0 }
+            + state.dex.filter { $0.releasedAt == nil }.map(graduatedBoxIndividual)
+            + state.storedLines.sorted { $0.key < $1.key }.map { storedBoxIndividual(id: $0.key, $0.value) }
+    }
+
+    func boxIndividual(id: String) -> BoxIndividual? {
+        if let raised = raisedBoxIndividual, raised.id == id { return raised }
+        if let entry = state.dex.first(where: { $0.id == id && $0.releasedAt == nil }) {
+            return graduatedBoxIndividual(entry)
         }
-        for entry in state.dex where entry.releasedAt == nil {
-            let role: BoxIndividual.Role = entry.id == state.raisedEntryID ? .raising
-                : state.isInParty(entry.id) ? .friend : .graduated
-            result.append(BoxIndividual(id: entry.id, entry: entry, role: role, isFriend: role == .friend))
-        }
-        for (id, stored) in state.storedLines.sorted(by: { $0.key < $1.key }) {
-            result.append(BoxIndividual(id: id, entry: storedBoxEntry(id: id, stored.mon), role: .stored,
-                                        isFriend: state.isInParty(id)))
-        }
-        return result
+        return state.storedLines[id].map { storedBoxIndividual(id: id, $0) }
+    }
+
+    private var raisedBoxIndividual: BoxIndividual? {
+        guard let entry = raisedDexEntry, let id = entry.profile?.instanceID else { return nil }
+        return BoxIndividual(id: id, entry: entry, role: isLineParked ? .parked : .raising)
+    }
+
+    private func graduatedBoxIndividual(_ entry: DexEntry) -> BoxIndividual {
+        let role: BoxIndividual.Role = entry.id == state.raisedEntryID ? .raising
+            : state.isInParty(entry.id) ? .friend : .graduated
+        return BoxIndividual(id: entry.id, entry: entry, role: role, isFriend: role == .friend)
+    }
+
+    private func storedBoxIndividual(id: String, _ stored: StoredLine) -> BoxIndividual {
+        BoxIndividual(id: id, entry: storedBoxEntry(id: id, stored.mon), role: .stored, isFriend: state.isInParty(id))
     }
 
     /// The stored line as it stands now; names and the time it was stored come from its Pokédex record.
@@ -71,10 +83,6 @@ extension CompanionStore {
                         chainOrder: Array(mon.pathIDs.prefix(mon.stageIndex + 1)), rarity: mon.rarity,
                         caughtAt: record?.caughtAt, isShiny: mon.displaysShiny, nature: mon.nature,
                         profile: mon.profile, names: record?.names, form: mon.form, prayers: mon.prayers)
-    }
-
-    func boxIndividual(id: String) -> BoxIndividual? {
-        boxIndividuals.first { $0.id == id }
     }
 
     /// The Box id of a Pokédex entry; the synthesized raised entry maps to its profile's instance ID.
