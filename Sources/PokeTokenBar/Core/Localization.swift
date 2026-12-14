@@ -781,16 +781,19 @@ struct L {
     var partyUploadSectionTitle: String { t("YPoke 대결", "YPoke battles", "YPoke対戦", "Combates YPoke", "Combats YPoke", "Batalhas YPoke", "YPoke-Kämpfe", "Бои YPoke") }
     var partyUploadTokenLabel: String { t("업로드 토큰", "Upload token", "アップロードトークン", "Token de subida", "Jeton d'envoi", "Token de envio", "Upload-Token", "Токен загрузки") }
     var partyUploadHint: String {
-        t("대결에 나갈 포켓몬을 몇 분마다, 바꾸면 바로 YPoke 대결 봇에 보내요.",
-          "Sends your battle Pokémon to the YPoke battle bot every few minutes, and right away when you change it.",
-          "対戦に出すポケモンを数分ごと、変更したらすぐにYPoke対戦ボットへ送ります。",
-          "Envía tu Pokémon de combate al bot YPoke cada pocos minutos y al instante cuando lo cambias.",
-          "Envoie ton Pokémon de combat au bot YPoke toutes les quelques minutes, et tout de suite quand tu le changes.",
-          "Envia seu Pokémon de batalha ao bot YPoke a cada poucos minutos e na hora quando você o muda.",
-          "Sendet dein Kampf-Pokémon alle paar Minuten an den YPoke-Kampfbot und sofort, wenn du es änderst.",
-          "Каждые несколько минут и сразу после изменения отправляет вашего боевого покемона боту YPoke.")
+        t("대결 엔트리를 몇 분마다, 바꾸면 바로 YPoke 대결 봇에 보내요.",
+          "Sends your battle lineup to the YPoke battle bot every few minutes, and right away when you change it.",
+          "対戦エントリーを数分ごと、変更したらすぐにYPoke対戦ボットへ送ります。",
+          "Envía tu alineación de combate al bot YPoke cada pocos minutos y al instante cuando la cambias.",
+          "Envoie ta sélection de combat au bot YPoke toutes les quelques minutes, et tout de suite quand tu la changes.",
+          "Envia sua escalação de batalha ao bot YPoke a cada poucos minutos e na hora quando você a muda.",
+          "Sendet deinen Kampfkader alle paar Minuten an den YPoke-Kampfbot und sofort, wenn du ihn änderst.",
+          "Каждые несколько минут и сразу после изменения отправляет ваш боевой состав боту YPoke.")
     }
-    var battleEntryLabel: String { t("대결에 나갈 포켓몬", "Battle Pokémon", "対戦に出すポケモン", "Pokémon de combate", "Pokémon de combat", "Pokémon de batalha", "Kampf-Pokémon", "Покемон для боя") }
+    var battleEntryLabel: String {
+        t("대결 엔트리", "Battle lineup", "対戦エントリー", "Alineación de combate", "Sélection de combat",
+          "Escalação de batalha", "Kampfkader", "Боевой состав")
+    }
     var battleEntryHint: String {
         t("포켓몬이 순서대로 나가요. 쓰러지면 다음 포켓몬이 나오고, 중간에 바꿀 수는 없어요. 자동이면 지금 키우는 포켓몬이 나가요.",
           "Your Pokémon fight in this order. When one faints the next comes in, and you can't switch mid-battle. Auto sends the Pokémon you're raising.",
@@ -915,51 +918,53 @@ struct L {
     }
     var battleChange: String { t("바꾸기", "Change", "変更", "Cambiar", "Changer", "Trocar", "Ändern", "Сменить") }
     func battleSlotPlace(_ n: Int) -> String {
-        t("대결 \(n)번 자리에 넣기", "Put in battle slot \(n)", "対戦の\(n)番に入れる", "Poner en el puesto \(n)",
-          "Mettre en position \(n)", "Colocar na vaga \(n)", "Auf Platz \(n) setzen", "Поставить на место \(n)")
+        t("대결 엔트리 \(n)번 자리에 넣기", "Put in lineup slot \(n)", "対戦エントリーの\(n)番に入れる",
+          "Poner en el puesto \(n) de la alineación", "Mettre en position \(n) de la sélection",
+          "Colocar na vaga \(n) da escalação", "Auf Platz \(n) im Kader setzen", "Поставить на место \(n) в составе")
     }
     func battleSlotRemove(_ n: Int) -> String {
-        t("대결 \(n)번 자리에서 빼기", "Remove from battle slot \(n)", "対戦の\(n)番から外す", "Quitar del puesto \(n)",
-          "Retirer de la position \(n)", "Tirar da vaga \(n)", "Von Platz \(n) entfernen", "Убрать с места \(n)")
+        t("대결 엔트리 \(n)번 자리에서 빼기", "Remove from lineup slot \(n)", "対戦エントリーの\(n)番から外す",
+          "Quitar del puesto \(n) de la alineación", "Retirer de la position \(n) de la sélection",
+          "Tirar da vaga \(n) da escalação", "Von Platz \(n) im Kader entfernen", "Убрать с места \(n) в составе")
     }
     var battleSlotLast: String {
-        t("대결에는 한 마리가 있어야 해요. 다른 포켓몬을 넣으면 빠져요.",
+        t("대결 엔트리에는 한 마리가 있어야 해요. 다른 포켓몬을 넣으면 빠져요.",
           "One Pokémon has to stay in the lineup. Put another one in to swap it out.",
-          "対戦には1匹必要です。別のポケモンを入れると入れ替わります。",
-          "Debe quedar un Pokémon en el equipo. Pon otro para sustituirlo.",
-          "Un Pokémon doit rester dans l'équipe. Mets-en un autre pour le remplacer.",
-          "Um Pokémon precisa ficar na equipe. Coloque outro para trocá-lo.",
-          "Ein Pokémon muss in der Aufstellung bleiben. Setze ein anderes ein, um es zu tauschen.",
+          "対戦エントリーには1匹必要です。別のポケモンを入れると入れ替わります。",
+          "Debe quedar un Pokémon en la alineación. Pon otro para sustituirlo.",
+          "Un Pokémon doit rester dans la sélection. Mets-en un autre pour le remplacer.",
+          "Um Pokémon precisa ficar na escalação. Coloque outro para trocá-lo.",
+          "Ein Pokémon muss im Kader bleiben. Setze ein anderes ein, um es zu tauschen.",
           "В составе должен остаться один покемон. Поставьте другого, чтобы заменить его.")
     }
     var battleSlotLocked: String {
-        t("교환 중이라 대결 자리를 바꿀 수 없어요. 교환이 끝나거나 취소되면 풀려요.",
-          "In a trade, so its battle slot is locked until the trade ends or is cancelled.",
-          "交換中のため対戦の枠は変更できません。交換が終わるか取り消されると解除されます。",
-          "Está en un intercambio: su puesto de combate queda bloqueado hasta que termine o se cancele.",
-          "En cours d'échange : sa position de combat est verrouillée jusqu'à la fin ou l'annulation de l'échange.",
-          "Está em uma troca: a vaga de batalha fica bloqueada até a troca terminar ou ser cancelada.",
-          "Im Tausch: Der Kampfplatz ist gesperrt, bis der Tausch endet oder abgebrochen wird.",
-          "Участвует в обмене: место в бою заблокировано, пока обмен не завершится или не будет отменён.")
+        t("교환 중이라 대결 엔트리 자리를 바꿀 수 없어요. 교환이 끝나거나 취소되면 풀려요.",
+          "In a trade, so its lineup slot is locked until the trade ends or is cancelled.",
+          "交換中のため対戦エントリーの枠は変更できません。交換が終わるか取り消されると解除されます。",
+          "Está en un intercambio: su puesto en la alineación queda bloqueado hasta que termine o se cancele.",
+          "En cours d'échange : sa position dans la sélection est verrouillée jusqu'à la fin ou l'annulation de l'échange.",
+          "Está em uma troca: a vaga na escalação fica bloqueada até a troca terminar ou ser cancelada.",
+          "Im Tausch: Der Platz im Kader ist gesperrt, bis der Tausch endet oder abgebrochen wird.",
+          "Участвует в обмене: место в составе заблокировано, пока обмен не завершится или не будет отменён.")
     }
     var battleItemClause: String {
-        t("같은 도구를 든 포켓몬이 이미 엔트리에 있어요",
+        t("같은 도구를 든 포켓몬이 이미 대결 엔트리에 있어요",
           "A Pokémon holding the same item is already in the lineup",
-          "同じ道具を持つポケモンがすでにエントリーにいます",
-          "Ya hay un Pokémon con el mismo objeto en el equipo",
-          "Un Pokémon avec le même objet est déjà dans l'équipe",
-          "Já há um Pokémon com o mesmo item na equipe",
-          "Ein Pokémon mit demselben Item ist schon in der Aufstellung",
+          "同じ道具を持つポケモンがすでに対戦エントリーにいます",
+          "Ya hay un Pokémon con el mismo objeto en la alineación",
+          "Un Pokémon avec le même objet est déjà dans la sélection",
+          "Já há um Pokémon com o mesmo item na escalação",
+          "Ein Pokémon mit demselben Item ist schon im Kader",
           "Покемон с таким же предметом уже в составе")
     }
     var battleItemDuplicateWarning: String {
-        t("엔트리에 같은 도구를 든 포켓몬이 있어요. 대결에는 앞 순서만 도구를 들고 나가요.",
+        t("대결 엔트리에 같은 도구를 든 포켓몬이 있어요. 대결에는 앞 순서만 도구를 들고 나가요.",
           "Two lineup members hold the same item. In battle only the earlier one keeps it.",
-          "エントリーに同じ道具を持つポケモンがいます。対戦では先の順番だけが道具を持ちます。",
-          "Dos miembros del equipo tienen el mismo objeto. En combate solo el primero lo conserva.",
-          "Deux membres de l'équipe ont le même objet. En combat, seul le premier le garde.",
-          "Dois membros da equipe têm o mesmo item. Na batalha, só o primeiro fica com ele.",
-          "Zwei Aufstellungsmitglieder halten dasselbe Item. Im Kampf behält nur das frühere es.",
+          "対戦エントリーに同じ道具を持つポケモンがいます。対戦では先の順番だけが道具を持ちます。",
+          "Dos miembros de la alineación tienen el mismo objeto. En combate solo el primero lo conserva.",
+          "Deux membres de la sélection ont le même objet. En combat, seul le premier le garde.",
+          "Dois membros da escalação têm o mesmo item. Na batalha, só o primeiro fica com ele.",
+          "Zwei Kadermitglieder halten dasselbe Item. Im Kampf behält nur das frühere es.",
           "Два покемона в составе держат один предмет. В бою предмет останется только у первого.")
     }
     var battleFighting: String { t("대결 중", "In battle", "対戦中", "En combate", "En combat", "Em batalha", "Im Kampf", "В бою") }

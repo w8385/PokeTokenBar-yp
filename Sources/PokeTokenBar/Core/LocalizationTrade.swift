@@ -99,7 +99,14 @@ extension L {
         case .parked:
             return t("쉬는 중인 포켓몬은 교환할 수 없어요. 먼저 다시 키워 주세요.", "A resting Pokémon can't be traded. Raise it again first.", "休んでいるポケモンは交換できません。先に育成を再開してください。", "Un Pokémon en descanso no se puede intercambiar. Vuelve a criarlo primero.", "Un Pokémon au repos ne peut pas être échangé. Reprends son élevage d'abord.", "Um Pokémon descansando não pode ser trocado. Volte a criá-lo primeiro.", "Ein ruhendes Pokémon kann nicht getauscht werden. Zieh es zuerst wieder auf.", "Отдыхающего покемона нельзя обменять. Сначала снова начните его выращивать.")
         case .fighting:
-            return t("전투 포켓몬은 교환할 수 없어요. 먼저 다른 포켓몬을 전투에 내보내세요.", "The battle Pokémon can't be traded. Pick another for battle first.", "対戦ポケモンは交換できません。先に別のポケモンを対戦に出してください。", "El Pokémon de combate no se puede intercambiar. Elige otro para combatir primero.", "Le Pokémon de combat ne peut pas être échangé. Choisis-en un autre pour le combat d'abord.", "O Pokémon de batalha não pode ser trocado. Escolha outro para a batalha primeiro.", "Das Kampf-Pokémon kann nicht getauscht werden. Wähle zuerst ein anderes für den Kampf.", "Боевого покемона нельзя обменять. Сначала выберите для боя другого.")
+            return t("대결 엔트리에 있는 포켓몬은 교환할 수 없어요. 먼저 대결 엔트리에서 빼거나 다른 포켓몬으로 바꿔 주세요.",
+                     "A Pokémon in the battle lineup can't be traded. Take it out of the lineup or swap another in first.",
+                     "対戦エントリーのポケモンは交換できません。先に対戦エントリーから外すか、別のポケモンと入れ替えてください。",
+                     "Un Pokémon de la alineación de combate no se puede intercambiar. Sácalo de la alineación o cámbialo por otro primero.",
+                     "Un Pokémon de la sélection de combat ne peut pas être échangé. Retire-le de la sélection ou remplace-le d'abord.",
+                     "Um Pokémon da escalação de batalha não pode ser trocado. Tire-o da escalação ou troque por outro primeiro.",
+                     "Ein Pokémon im Kampfkader kann nicht getauscht werden. Nimm es zuerst aus dem Kader oder tausche ein anderes ein.",
+                     "Покемона из боевого состава нельзя обменять. Сначала уберите его из состава или замените другим.")
         case .arriving:
             return t("방금 도착해 진화를 확인하는 중이에요.", "It just arrived and is still being checked for evolution.", "届いたばかりで、進化を確認中です。", "Acaba de llegar y se está comprobando su evolución.", "Il vient d'arriver, son évolution est en cours de vérification.", "Acabou de chegar e a evolução está sendo verificada.", "Es ist gerade angekommen, die Entwicklung wird noch geprüft.", "Только что прибыл, эволюция ещё проверяется.")
         case .unavailable:

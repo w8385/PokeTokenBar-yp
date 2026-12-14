@@ -38,43 +38,43 @@ extension L {
     var gymBadgeEarned: String { t("획득", "Earned", "獲得", "Obtenida", "Obtenu", "Obtida", "Erhalten", "Получен") }
     var gymBadgeLocked: String { t("미획득", "Not yet", "未獲得", "Pendiente", "Pas encore", "Pendente", "Noch nicht", "Нет") }
     var gymTeamNote: String {
-        t("엔트리 전원(최대 6마리)이 Lv50 이하로 출전해요. 슬랙에는 아무것도 올라가지 않아요.",
-          "Your whole entry (up to six) fights at Lv50 or below. Nothing is posted to Slack.",
-          "エントリー全員(最大6匹)がLv50以下で出場します。Slackには何も投稿されません。",
-          "Todo tu equipo (hasta seis) combate a Nv50 o menos. No se publica nada en Slack.",
-          "Toute ton équipe (jusqu'à six) combat à N50 max. Rien n'est publié sur Slack.",
-          "Toda a sua equipe (até seis) luta no Nv50 ou menos. Nada é publicado no Slack.",
-          "Dein ganzes Team (bis zu sechs) kämpft mit höchstens Lv50. Nichts wird in Slack gepostet.",
-          "Вся команда (до шести) сражается на Ур50 или ниже. В Slack ничего не публикуется.")
+        t("대결 엔트리 전원(최대 6마리)이 Lv50 이하로 출전해요. 슬랙에는 아무것도 올라가지 않아요.",
+          "Your whole lineup (up to six) fights at Lv50 or below. Nothing is posted to Slack.",
+          "対戦エントリー全員(最大6匹)がLv50以下で出場します。Slackには何も投稿されません。",
+          "Toda tu alineación (hasta seis) combate a Nv50 o menos. No se publica nada en Slack.",
+          "Toute ta sélection (jusqu'à six) combat à N50 max. Rien n'est publié sur Slack.",
+          "Toda a sua escalação (até seis) luta no Nv50 ou menos. Nada é publicado no Slack.",
+          "Dein ganzer Kader (bis zu sechs) kämpft mit höchstens Lv50. Nichts wird in Slack gepostet.",
+          "Весь состав (до шести) сражается на Ур50 или ниже. В Slack ничего не публикуется.")
     }
 
     // MARK: Coworker ghosts
 
     var ghostTitle: String { t("네임드", "Named", "ネームド", "Rivales", "Rivaux", "Rivais", "Rivalen", "Соперники") }
     var ghostHint: String {
-        t("동료가 마지막으로 올린 파티와 Lv50으로 겨뤄요. 상대에게 알림이 가지 않고 전적에도 남지 않아요. 처음 이기면 트로피를 받아요.",
-          "Battle a coworker's last uploaded party at Lv50. They aren't told and no record is kept. Your first win earns their trophy.",
-          "同僚が最後にアップロードしたパーティとLv50で対戦します。相手に通知されず、戦績にも残りません。初勝利でトロフィーがもらえます。",
-          "Combate contra el último equipo que subió un compañero, a Nv50. No se le avisa ni queda registro. Tu primera victoria te da su trofeo.",
-          "Affronte la dernière équipe envoyée par un collègue, au N50. Il n'est pas prévenu et rien n'est enregistré. Ta première victoire rapporte son trophée.",
-          "Lute contra a última equipe enviada por um colega, no Nv50. Ele não é avisado e nada fica registrado. A primeira vitória dá o troféu dele.",
-          "Kämpfe gegen das zuletzt hochgeladene Team eines Kollegen auf Lv50. Er wird nicht benachrichtigt, nichts wird gespeichert. Dein erster Sieg bringt seine Trophäe.",
-          "Сразитесь с последней загруженной командой коллеги на Ур50. Коллега не узнает, запись не сохраняется. Первая победа даёт его трофей.")
+        t("동료가 마지막으로 올린 대결 엔트리와 Lv50으로 겨뤄요. 상대에게 알림이 가지 않고 전적에도 남지 않아요. 처음 이기면 트로피를 받아요.",
+          "Battle a coworker's last uploaded lineup at Lv50. They aren't told and no record is kept. Your first win earns their trophy.",
+          "同僚が最後にアップロードした対戦エントリーとLv50で対戦します。相手に通知されず、戦績にも残りません。初勝利でトロフィーがもらえます。",
+          "Combate contra la última alineación que subió un compañero, a Nv50. No se le avisa ni queda registro. Tu primera victoria te da su trofeo.",
+          "Affronte la dernière sélection envoyée par un collègue, au N50. Il n'est pas prévenu et rien n'est enregistré. Ta première victoire rapporte son trophée.",
+          "Lute contra a última escalação enviada por um colega, no Nv50. Ele não é avisado e nada fica registrado. A primeira vitória dá o troféu dele.",
+          "Kämpfe gegen den zuletzt hochgeladenen Kader eines Kollegen auf Lv50. Er wird nicht benachrichtigt, nichts wird gespeichert. Dein erster Sieg bringt seine Trophäe.",
+          "Сразитесь с последним загруженным составом коллеги на Ур50. Коллега не узнает, запись не сохраняется. Первая победа даёт его трофей.")
     }
     var ghostLine: String {
-        t("마지막으로 올린 파티 · Lv50", "Last uploaded party · Lv50", "最後にアップロードしたパーティ · Lv50",
-          "Último equipo subido · Nv50", "Dernière équipe envoyée · N50", "Última equipe enviada · Nv50",
-          "Zuletzt hochgeladenes Team · Lv50", "Последняя загруженная команда · Ур50")
+        t("마지막으로 올린 대결 엔트리 · Lv50", "Last uploaded lineup · Lv50", "最後にアップロードした対戦エントリー · Lv50",
+          "Última alineación subida · Nv50", "Dernière sélection envoyée · N50", "Última escalação enviada · Nv50",
+          "Zuletzt hochgeladener Kader · Lv50", "Последний загруженный состав · Ур50")
     }
     var ghostEmpty: String {
-        t("아직 겨룰 동료가 없어요. 최근 30일 안에 파티를 올린 동료가 여기 보여요.",
-          "No coworkers to battle yet. Coworkers who uploaded a party in the last 30 days show here.",
-          "まだ対戦できる同僚がいません。30日以内にパーティをアップロードした同僚がここに表示されます。",
-          "Aún no hay compañeros. Aquí salen los que subieron un equipo en los últimos 30 días.",
-          "Aucun collègue pour l'instant. Ceux qui ont envoyé une équipe ces 30 derniers jours s'affichent ici.",
-          "Ainda não há colegas. Quem enviou uma equipe nos últimos 30 dias aparece aqui.",
-          "Noch keine Kollegen. Hier erscheint, wer in den letzten 30 Tagen ein Team hochgeladen hat.",
-          "Пока нет коллег. Здесь появятся те, кто загрузил команду за последние 30 дней.")
+        t("아직 겨룰 동료가 없어요. 최근 30일 안에 대결 엔트리를 올린 동료가 여기 보여요.",
+          "No coworkers to battle yet. Coworkers who uploaded a lineup in the last 30 days show here.",
+          "まだ対戦できる同僚がいません。30日以内に対戦エントリーをアップロードした同僚がここに表示されます。",
+          "Aún no hay compañeros. Aquí salen los que subieron una alineación en los últimos 30 días.",
+          "Aucun collègue pour l'instant. Ceux qui ont envoyé une sélection ces 30 derniers jours s'affichent ici.",
+          "Ainda não há colegas. Quem enviou uma escalação nos últimos 30 dias aparece aqui.",
+          "Noch keine Kollegen. Hier erscheint, wer in den letzten 30 Tagen einen Kader hochgeladen hat.",
+          "Пока нет коллег. Здесь появятся те, кто загрузил состав за последние 30 дней.")
     }
     var ghostBotTooOld: String {
         t("봇이 업데이트되면 동료와 겨룰 수 있어요.", "Coworker battles open once the bot is updated.",
@@ -111,13 +111,13 @@ extension L {
     }
     var gymRunRule: String {
         t("연속 대결이에요. 전투마다 완전히 회복하고, 지면 처음부터 다시 시작해요.",
-          "Battles in a row. Your team is fully healed before each one, and a loss starts the run again.",
+          "Battles in a row. Your lineup is fully healed before each one, and a loss starts the run again.",
           "連戦です。毎戦の前に全回復し、負けると最初からやり直しです。",
-          "Combates seguidos. Tu equipo se cura del todo antes de cada uno y una derrota reinicia la serie.",
-          "Combats à la suite. Ton équipe est soignée avant chacun ; une défaite fait recommencer.",
-          "Batalhas seguidas. A equipe é curada antes de cada uma, e uma derrota recomeça a série.",
-          "Kämpfe am Stück. Dein Team wird vor jedem Kampf voll geheilt, eine Niederlage startet von vorn.",
-          "Бои подряд. Перед каждым боем команда полностью лечится, поражение начинает всё заново.")
+          "Combates seguidos. Tu alineación se cura del todo antes de cada uno y una derrota reinicia la serie.",
+          "Combats à la suite. Ta sélection est soignée avant chacun ; une défaite fait recommencer.",
+          "Batalhas seguidas. A escalação é curada antes de cada uma, e uma derrota recomeça a série.",
+          "Kämpfe am Stück. Dein Kader wird vor jedem Kampf voll geheilt, eine Niederlage startet von vorn.",
+          "Бои подряд. Перед каждым боем состав полностью лечится, поражение начинает всё заново.")
     }
 
     // MARK: Hideout
@@ -186,8 +186,14 @@ extension L {
     func gymTurnCount(_ turns: Int) -> String {
         t("\(turns)턴", "\(turns) turns", "\(turns)ターン", "\(turns) turnos", "\(turns) tours", "\(turns) turnos", "\(turns) Runden", "\(turns) ходов")
     }
-    var gymYourTeam: String { t("내 팀", "Your team", "自分のチーム", "Tu equipo", "Ton équipe", "Sua equipe", "Dein Team", "Ваша команда") }
-    var gymTheirTeam: String { t("상대 팀", "Their team", "相手のチーム", "Su equipo", "Son équipe", "Equipe rival", "Gegnerteam", "Команда соперника") }
+    var gymYourTeam: String {
+        t("내 엔트리", "Your lineup", "自分のエントリー", "Tu alineación", "Ta sélection", "Sua escalação",
+          "Dein Kader", "Ваш состав")
+    }
+    var gymTheirTeam: String {
+        t("상대 엔트리", "Their lineup", "相手のエントリー", "Su alineación", "Sa sélection", "Escalação rival",
+          "Gegnerischer Kader", "Состав соперника")
+    }
     var gymNeverSentOut: String { t("나오지 못함", "Not sent out", "出番なし", "No salió", "Pas sorti", "Não entrou", "Nicht eingesetzt", "Не выходил") }
     var gymFainted: String { t("기절", "Fainted", "ひんし", "Debilitado", "K.O.", "Desmaiou", "Besiegt", "Побеждён") }
     var gymShowLog: String { t("턴 기록 보기", "Show turn log", "ターンの記録を見る", "Ver registro", "Voir le journal", "Ver registro", "Rundenlog zeigen", "Показать журнал") }

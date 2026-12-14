@@ -11,7 +11,7 @@ extension L {
     }
 
     var battleSubTabEntry: String {
-        t("엔트리", "Entry", "エントリー", "Equipo", "Équipe", "Equipe", "Team", "Состав")
+        t("엔트리", "Lineup", "エントリー", "Alineación", "Sélection", "Escalação", "Kader", "Состав")
     }
 
     var battleSubTabBattle: String {
@@ -23,13 +23,13 @@ extension L {
     }
 
     var battleSpeciesClause: String {
-        t("같은 포켓몬이 이미 엔트리에 있어요",
+        t("같은 포켓몬이 이미 대결 엔트리에 있어요",
           "The same Pokémon is already in the lineup",
-          "同じポケモンがすでにエントリーにいます",
-          "Ese Pokémon ya está en el equipo",
-          "Ce Pokémon est déjà dans l'équipe",
-          "Esse Pokémon já está na equipe",
-          "Dieses Pokémon ist schon in der Aufstellung",
+          "同じポケモンがすでに対戦エントリーにいます",
+          "Ese Pokémon ya está en la alineación",
+          "Ce Pokémon est déjà dans la sélection",
+          "Esse Pokémon já está na escalação",
+          "Dieses Pokémon ist schon im Kader",
           "Такой покемон уже в составе")
     }
 

@@ -306,10 +306,10 @@ The move picker now lists a Pokémon's attacking <b>egg moves</b> after its TMs.
 <td width="45%" align="center"><img src="assets/screenshot-egg-moves.png" width="300" alt="Charizard's move picker with two locked egg moves, Needs a Mirror Herb and the Use Mirror Herb button"></td>
 </tr>
 <tr>
-<td width="45%" align="center"><img src="assets/screenshot-battle.png" width="300" alt="Battle tab, Entry sub-tab — up to six Pokémon in fighting order"><br><br><img src="assets/screenshot-gyms.png" width="300" alt="Gym leaders, hideout, Elite Four and the badge case"></td>
+<td width="45%" align="center"><img src="assets/screenshot-battle.png" width="300" alt="Battle tab, Lineup sub-tab — up to six Pokémon in fighting order"><br><br><img src="assets/screenshot-gyms.png" width="300" alt="Gym leaders, hideout, Elite Four and the badge case"></td>
 <td width="55%" valign="middle">
 <h3>⚔️ Gyms, the Elite Four, and a badge case</h3>
-With the <a href="bot/README.md">YPoke</a> link set up, the <b>Battle</b> tab has three sub-tabs. <b>Entry</b> holds up to six Pokémon that fight in order, <b>Battle</b> holds the gyms, and <b>History</b> lists your recent battles. When one faints the next comes in; nothing switches mid-battle. A lineup takes one Pokémon per species (forms and Megas count as their species), and no two of them hold the same item; the bot applies both rules to every battle. <b>Auto</b> sends the Pokémon you're raising. Each row shows the stats it fights with at its battle level, with ↑ and ↓ on the stats its nature raises and lowers, and follows the Pokémon's form.
+With the <a href="bot/README.md">YPoke</a> link set up, the <b>Battle</b> tab has three sub-tabs. <b>Lineup</b> holds up to six Pokémon that fight in order, <b>Battle</b> holds the gyms, and <b>History</b> lists your recent battles. When one faints the next comes in; nothing switches mid-battle. A lineup takes one Pokémon per species (forms and Megas count as their species), and no two of them hold the same item; the bot applies both rules to every battle. <b>Auto</b> sends the Pokémon you're raising. Each row shows the stats it fights with at its battle level, with ↑ and ↓ on the stats its nature raises and lowers, and follows the Pokémon's form.
 <br><br>
 A battle with a coworker in Slack (<code>/대결</code>) posts its result card in the channel and the turn log in the card's thread. Each time the matchup changes, the log shows a large picture of both Pokémon, the challenger's on the left.
 <br><br>
@@ -327,7 +327,7 @@ A gym fight plays back turn by turn: moves, damage, HP bars, and each side's rem
 <td width="45%" align="center"><img src="assets/screenshot-tower.png" width="300" alt="Battle tab, Tower sub-tab — a streak of 23 with the entry's three Pokémon, 37 BP and the Fight button"></td>
 <td width="55%" valign="middle">
 <h3>🗼 The Battle Tower</h3>
-The <b>Tower</b> sub-tab in the Battle tab is a streak of 3-on-3 battles at Lv50. Pick <b>My team</b> or <b>Rental</b>: your own three, or three rented Pokémon with their moves set for you. Battles come in sets of 10. A win moves you to the next battle; a loss ends the run, and your best streak stays. At battles <b>20</b> and <b>50</b> the tower owner waits, and beating them earns a trophy. With rentals, each win lets you swap in one of the Pokémon you beat.
+The <b>Tower</b> sub-tab in the Battle tab is a streak of 3-on-3 battles at Lv50. Pick <b>My lineup</b> or <b>Rental</b>: your own three, or three rented Pokémon with their moves set for you. Battles come in sets of 10. A win moves you to the next battle; a loss ends the run, and your best streak stays. At battles <b>20</b> and <b>50</b> the tower owner waits, and beating them earns a trophy. With rentals, each win lets you swap in one of the Pokémon you beat.
 <br><br>
 Wins pay <b>BP</b>. Spend them at the exchange in the Tower, where the <b>Legendary Scout Ticket</b> is sold. The Coworkers tab shows a Tower ranking of your linked coworkers. In Slack, <code>/타워</code> posts the best-streak ranking to the channel, or one coworker's record when you add their name. Your first owner win and new bests are posted to the battle channel too; turn that off with the checkbox under the Fight button.
 </td>
@@ -336,7 +336,7 @@ Wins pay <b>BP</b>. Spend them at the exchange in the Tower, where the <b>Legend
 <td width="45%" align="center"><img src="assets/screenshot-named.png" width="300" alt="Battle tab, Named card — linked coworkers with a Challenge button, and a trophy beside one"></td>
 <td width="55%" valign="middle">
 <h3>🎯 Named ghosts</h3>
-Under <b>Named</b> on the Battle sub-tab, pick a linked coworker and fight their last uploaded party at Lv50. They aren't told and no record is kept. The result and the replay look like a gym fight. Your first win against a coworker earns their trophy, which then shows beside their name in the Coworkers tab.
+Under <b>Named</b> on the Battle sub-tab, pick a linked coworker and fight their last uploaded lineup at Lv50. They aren't told and no record is kept. The result and the replay look like a gym fight. Your first win against a coworker earns their trophy, which then shows beside their name in the Coworkers tab.
 </td>
 </tr>
 <tr>
