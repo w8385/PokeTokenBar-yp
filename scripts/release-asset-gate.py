@@ -29,7 +29,7 @@ REMOVED_TOOLS = ("ccusage",)
 
 # UI file glob (relative to UI_ROOT) -> README image families that draw that screen. A screen is fresh when
 # at least one of its families had every language variant changed in range. Unlisted files fall back to
-# "some README image changed".
+# "some README image changed". An empty tuple marks a screen no README image draws.
 SCREENS = (
     ("ShopView.swift", ("screenshot-shop", "screenshot-held-items", "screenshot-shop-search")),
     ("BattleGroupChips.swift", ("screenshot-held-items",)),
@@ -46,6 +46,7 @@ SCREENS = (
     ("BoxDetailView.swift", ("screenshot-pokemon-profile", "screenshot-nature-picker", "screenshot-miracle-trade")),
     ("BattleSlotControl.swift", ("screenshot-pokemon-profile",)),
     ("MiracleTradeControls.swift", ("screenshot-miracle-trade",)),
+    ("TradeOfferView.swift", ()),
     ("PokemonDetailParts.swift", ("screenshot-pokemon-profile", "screenshot-nature-picker")),
     ("NaturePicker.swift", ("screenshot-nature-picker",)),
     ("BoxTrainingControls.swift", ("screenshot-nature-picker", "screenshot-form-items")),
@@ -120,6 +121,8 @@ def stale_screens(base, head):
         if families is None:
             if not changed_images:
                 found.append(f"{path} changed and no README image changed since {base}.")
+            continue
+        if not families:
             continue
         redrawn = [f for f in families if family_redrawn(f, images_at_head, changed_images)]
         if redrawn:
