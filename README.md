@@ -154,7 +154,7 @@ One search field above the chips covers every item, Mega Stone, egg, scouting ti
 <tr>
 <td width="55%" valign="middle">
 <h3>⚪ A ball for each party Pokémon</h3>
-The Shop's <b>Balls</b> tab sells 27 balls, from the Poké Ball to the Master Ball. Each is bought once and never used up, and any number of Pokémon can wear the same one. Pick a ball by right-clicking a party ball on Home or from a party member's menu, with <b>Put on</b> in the Bag, or in a Pokémon's Box detail. The ball stays with that Pokémon or egg when it moves, goes to the Box, hatches or graduates. Battles look the same.
+Every party Pokémon and egg starts in a Poké Ball. The Shop's <b>Balls</b> tab sells 26 more, from the Great Ball to the Master Ball. Each is bought once and never used up, and any number of Pokémon can wear the same one. Pick a ball by right-clicking a party ball on Home or from a party member's menu, with <b>Put on</b> in the Bag, or in a Pokémon's Box detail. The ball stays with that Pokémon or egg when it moves, goes to the Box, hatches or graduates. Battles look the same.
 </td>
 <td width="45%" align="center"><img src="assets/screenshot-ball-skins.png" width="300" alt="Home's party wearing Master, Quick, Love and Dusk Balls"><br><img src="assets/screenshot-ball-shop.png" width="300" alt="The Shop's Balls tab over the balls in the Bag"></td>
 </tr>
