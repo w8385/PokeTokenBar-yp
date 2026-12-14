@@ -835,18 +835,23 @@ final class LocalUsageCacheTests: XCTestCase {
 
         try writeFile("a.jsonl", lines: [claudeLine(id: "1", output: 1)], mtime: fakeNow)
         _ = await cache.claudeEntries(modifiedSince: since)   // 첫 저장
-        let firstSnap = try Data(contentsOf: cacheFile)
+        let firstSnap = savedBytes()
 
         // 30초 뒤 파일 변경 → dirty 지만 throttle 로 저장 생략
         fakeNow = fakeNow.addingTimeInterval(30)
         try writeFile("a.jsonl", lines: [claudeLine(id: "1", output: 2)], mtime: fakeNow)
         _ = await cache.claudeEntries(modifiedSince: since)
-        XCTAssertEqual(try Data(contentsOf: cacheFile), firstSnap, "60초 내 재저장은 생략")
+        XCTAssertEqual(savedBytes(), firstSnap, "60초 내 재저장은 생략")
 
         // 61초 경과 → 저장됨
         fakeNow = fakeNow.addingTimeInterval(61)
         _ = await cache.claudeEntries(modifiedSince: since)
-        XCTAssertNotEqual(try Data(contentsOf: cacheFile), firstSnap, "throttle 해제 후 저장")
+        XCTAssertNotEqual(savedBytes(), firstSnap, "throttle 해제 후 저장")
+    }
+
+    private func savedBytes() -> Data {
+        let journal = (try? Data(contentsOf: cacheFile.appendingPathExtension("journal"))) ?? Data()
+        return ((try? Data(contentsOf: cacheFile)) ?? Data()) + journal
     }
 
     /// modifiedSince 이전 파일은 아예 수집하지 않는다.
