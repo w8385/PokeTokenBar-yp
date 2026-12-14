@@ -52,7 +52,7 @@ struct BagView: View {
                     ForEach(store.ownedMegaStones(in: category), id: \.stone) { item in
                         MegaStoneCard(l: store.l, stone: item.stone, count: item.count)
                     }
-                    ForEach(store.ownedBalls(in: category), id: \.self) { ball in
+                    ForEach(store.baggedBalls(in: category), id: \.self) { ball in
                         BallBagCard(store: store, ball: ball)
                     }
                 }

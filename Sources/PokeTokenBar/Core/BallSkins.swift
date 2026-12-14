@@ -1,7 +1,7 @@
 import Foundation
 
-/// A ball a party Pokémon or egg sits in on Home. Every Pokémon starts in the Poké Ball; the others are bought once
-/// in the token Shop and never used up: any number of Pokémon can wear the same one.
+/// A ball a party Pokémon or egg sits in on Home. Every Pokémon starts in the Poké Ball; the others are bought in the
+/// token Shop, and putting a Pokémon or egg in one uses it up.
 /// The raw value is the PokéAPI item name without "-ball".
 enum BallSkin: String, CaseIterable, Sendable {
     case poke, great, ultra, master, premier, luxury, dusk, heal, quick, timer, net, dive, nest, `repeat`, level

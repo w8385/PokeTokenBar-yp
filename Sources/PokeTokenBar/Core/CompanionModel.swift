@@ -1361,7 +1361,7 @@ struct CompanionState: Codable, Sendable, Equatable {
     var shinyEgg = false
     // 지닌 도구: 개체 instanceID → 인벤토리 키. 단 도구는 인벤토리에서 빠져 있다(뗄 때 돌아온다).
     var heldItems: [String: String] = [:]
-    /// Party id (instance ID or egg id) → `BallSkin.rawValue`. The ball stays in the bag while worn.
+    /// Party id (instance ID or egg id) → `BallSkin.rawValue`. Putting it on took one out of the bag for good.
     var ballSkins: [String: String] = [:]
     // 사탕 지급 엣지 상태(창 key → 지급한 tier). ★영속 — notifiedTier(인메모리)와 달리 재시작 무한지급 방지.
     var candyGrantTier: [String: Int] = [:]
@@ -1578,13 +1578,11 @@ struct CompanionState: Codable, Sendable, Equatable {
 
     func ownsBall(_ ball: BallSkin) -> Bool { inventory[ball.inventoryKey, default: 0] > 0 }
 
-    /// A skin leaves with its Pokémon or egg, and with its ball when the purchase is undone.
+    /// A skin leaves with its Pokémon or egg. A worn ball is no longer in the Bag, so the Bag count does not matter.
     mutating func dropOrphanedBallSkins() {
         guard !ballSkins.isEmpty else { return }
         let holders = ballSkinHolderIDs
-        ballSkins = ballSkins.filter { id, _ in
-            holders.contains(id) && ballSkin(of: id).map(ownsBall) == true
-        }
+        ballSkins = ballSkins.filter { id, _ in holders.contains(id) && ballSkin(of: id) != nil }
     }
 
     /// A Keep waiting mark leaves with its Pokémon.

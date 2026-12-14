@@ -31,7 +31,8 @@ final class BallSkinTests: XCTestCase {
                  names: [species: ["en": "Mon \(species)"]])
     }
 
-    static func partyState(owned balls: [BallSkin] = [], tokens: Int = 90_000_000_000) -> CompanionState {
+    static func partyState(owned balls: [BallSkin] = [], count: Int = 1,
+                           tokens: Int = 90_000_000_000) -> CompanionState {
         var state = CompanionState()
         state.installBaselineSet = true
         state.language = .en
@@ -43,7 +44,7 @@ final class BallSkinTests: XCTestCase {
         state.dex = [graduate("g1", species: 25), graduate("g2", species: 133)]
         state.storedEggs = ["egg-a": StoredEgg(usage: 300)]
         state.party = [lineID, "g1", "g2", "egg-a"]
-        for ball in balls { state.inventory[ball.inventoryKey] = 1 }
+        for ball in balls { state.inventory[ball.inventoryKey] = count }
         return state
     }
 
@@ -94,18 +95,14 @@ final class BallSkinTests: XCTestCase {
 
     // MARK: Buying
 
-    func testABallIsBoughtOnceAndWearingItNeverUsesItUp() throws {
+    func testFourBoughtBallsDressTheWholePartyAndStayOnInTheBox() throws {
         let store = try makeStore(Self.partyState())
         let wallet = store.availableTokens
-        XCTAssertTrue(store.canBuy(.great))
-        XCTAssertTrue(store.buy(.great))
-        XCTAssertEqual(store.availableTokens, wallet - BallSkin.great.price)
-        XCTAssertFalse(store.canBuy(.great))
-        XCTAssertFalse(store.buy(.great))
-        XCTAssertEqual(store.availableTokens, wallet - BallSkin.great.price)
+        for _ in 0..<4 { XCTAssertTrue(store.buy(.great)) }
+        XCTAssertEqual(store.availableTokens, wallet - 4 * BallSkin.great.price)
 
         for id in [Self.lineID, "g1", "g2", "egg-a"] { XCTAssertTrue(store.setBallSkin(.great, for: id)) }
-        XCTAssertEqual(store.state.inventory[BallSkin.great.inventoryKey], 1)
+        XCTAssertNil(store.state.inventory[BallSkin.great.inventoryKey])
         XCTAssertEqual(store.wearerCount(of: .great), 4)
         XCTAssertTrue(store.sendToBox("g2"))
         XCTAssertEqual(store.wearerCount(of: .great), 4)
@@ -131,7 +128,7 @@ final class BallSkinTests: XCTestCase {
     }
 
     func testOnlyOwnedPokemonAndEggsCanWearABall() throws {
-        var state = Self.partyState(owned: [.great])
+        var state = Self.partyState(owned: [.great], count: 2)
         state.dex.append({ var gone = Self.graduate("gone", species: 1); gone.releasedAt = Date(); return gone }())
         let store = try makeStore(state)
         XCTAssertFalse(store.setBallSkin(.great, for: "nobody"))
@@ -149,7 +146,6 @@ final class BallSkinTests: XCTestCase {
         XCTAssertTrue(store.setBallSkin(nil, for: "g1"))
         XCTAssertEqual(store.ballSkin(of: "g1"), .standard)
         XCTAssertTrue(store.state.ballSkins.isEmpty)
-        XCTAssertEqual(store.state.inventory[BallSkin.great.inventoryKey], 1)
     }
 
     func testTheSkinFollowsReorderAndABoxRoundTrip() throws {
@@ -185,7 +181,7 @@ final class BallSkinTests: XCTestCase {
     // MARK: Orphans
 
     func testASkinLeavesWithItsPokemonOnSave() throws {
-        let store = try makeStore(Self.partyState(owned: [.great]))
+        let store = try makeStore(Self.partyState(owned: [.great], count: 2))
         XCTAssertTrue(store.setBallSkin(.great, for: "g1"))
         XCTAssertTrue(store.setBallSkin(.great, for: "g2"))
         XCTAssertTrue(store.sendToBox("g2"))
@@ -204,27 +200,26 @@ final class BallSkinTests: XCTestCase {
         XCTAssertTrue(store.state.ballSkins.isEmpty)
     }
 
-    func testUndoingTheBallPurchaseTakesItOffEveryone() throws {
+    func testUndoingAnUnwornBallPurchaseGivesTheTokensBack() throws {
         let store = try makeStore(Self.partyState())
+        let wallet = store.availableTokens
         XCTAssertTrue(store.buy(.quick))
-        XCTAssertTrue(store.setBallSkin(.quick, for: "g1"))
-        XCTAssertTrue(store.setBallSkin(.quick, for: Self.lineID))
         let receipt = try XCTUnwrap(store.purchaseReceipts[BallSkin.quick.inventoryKey])
         XCTAssertTrue(store.undoPurchase(receipt))
-        XCTAssertTrue(store.state.ballSkins.isEmpty)
-        XCTAssertEqual(store.ballSkin(of: "g1"), .standard)
+        XCTAssertEqual(store.availableTokens, wallet)
+        XCTAssertEqual(store.ballCount(.quick), 0)
     }
 
-    func testLoadingDropsSkinsWithoutAHolderOrABall() throws {
+    func testLoadingDropsSkinsWithoutAHolderOrAKnownBall() throws {
         var state = Self.partyState(owned: [.great])
         state.ballSkins = ["g1": "great", "gone": "great", "g2": "master", "egg-a": "great", "line": "nothing"]
         let store = try makeStore(state)
-        XCTAssertEqual(store.state.ballSkins, ["g1": "great", "egg-a": "great"])
+        XCTAssertEqual(store.state.ballSkins, ["g1": "great", "g2": "master", "egg-a": "great"])
     }
 
-    func testSanitizingKeepsWornOwnedBallsAndDropsTheRest() {
-        var state = Self.partyState(owned: [.great, .net])
-        state.ballSkins = ["g1": "great", Self.lineID: "net", "gone": "great", "g2": "master"]
+    func testSanitizingKeepsWornBallsWithoutASpareAndDropsSkinsWithoutAHolder() {
+        var state = Self.partyState(owned: [.great])
+        state.ballSkins = ["g1": "great", Self.lineID: "net", "gone": "great", "g2": "nothing"]
         XCTAssertEqual(SaveTransfer.sanitized(state).ballSkins, ["g1": "great", Self.lineID: "net"])
     }
 
@@ -260,7 +255,7 @@ final class BallSkinTests: XCTestCase {
         try target.applySave(SaveTransfer.decode(export), todayTokensByProvider: [:], todayDate: "d1",
                              hasUsageData: false)
         XCTAssertEqual(target.ballSkin(of: "g1"), .ultra)
-        XCTAssertTrue(target.state.ownsBall(.ultra))
+        XCTAssertEqual(target.ownedBalls, [.ultra])
     }
 
     func testSnapshotRestoreKeepsTheSkins() throws {
@@ -281,18 +276,18 @@ final class BallSkinTests: XCTestCase {
         XCTAssertFalse(store.shopEntries.contains { $0.category == .ball })
     }
 
-    func testTheBagShowsBallsOnlyOnceOneIsOwned() throws {
+    func testTheBagShowsBallsOnlyOnceOneIsInIt() throws {
         let empty = try makeStore(Self.partyState())
         XCTAssertFalse(empty.bagCategories.contains(.ball))
-        XCTAssertTrue(empty.ownedBalls(in: nil).isEmpty)
+        XCTAssertTrue(empty.baggedBalls(in: nil).isEmpty)
         XCTAssertTrue(empty.bagIsEmpty)
 
         let store = try makeStore(Self.partyState(owned: [.moon, .great]))
         XCTAssertFalse(store.bagIsEmpty)
         XCTAssertTrue(store.bagCategories.contains(.ball))
-        XCTAssertEqual(store.ownedBalls(in: nil), [.great, .moon])
-        XCTAssertEqual(store.ownedBalls(in: .ball), [.great, .moon])
-        XCTAssertTrue(store.ownedBalls(in: .growth).isEmpty)
+        XCTAssertEqual(store.baggedBalls(in: nil), [.great, .moon])
+        XCTAssertEqual(store.baggedBalls(in: .ball), [.great, .moon])
+        XCTAssertTrue(store.baggedBalls(in: .growth).isEmpty)
     }
 
     func testSearchFindsBallsByNameInAnyLanguage() throws {

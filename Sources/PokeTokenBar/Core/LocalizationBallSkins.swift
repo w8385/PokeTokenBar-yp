@@ -6,14 +6,38 @@ extension L {
     var ballLabel: String { t("볼", "Ball", "ボール", "Ball", "Ball", "Bola", "Ball", "Болл") }
 
     var ballDescription: String {
-        t("홈 파티 칸의 볼이에요. 한 번 사면 계속 써요.",
-          "A ball for Home's party slots. Buy once, use forever.",
-          "ホームのパーティ枠のボール。一度買えばずっと使えます。",
-          "Una Ball para el equipo en Inicio. Se compra una vez y no se gasta.",
-          "Une Ball pour l'équipe de l'accueil. Achetée une fois, jamais consommée.",
-          "Uma bola para a equipe no Início. Compra única, nunca se gasta.",
-          "Ein Ball für das Team auf dem Startbildschirm. Einmal kaufen, nie verbraucht.",
-          "Болл для команды на главном экране. Покупается один раз и не тратится.")
+        t("홈 파티 칸의 볼이에요. 포켓몬에게 씌우면 가방에서 1개를 써요.",
+          "A ball for Home's party slots. Putting a Pokémon in it uses one from the Bag.",
+          "ホームのパーティ枠のボール。ポケモンに使うとバッグから1個減ります。",
+          "Una Ball para el equipo en Inicio. Al usarla con un Pokémon se gasta 1 de la Bolsa.",
+          "Une Ball pour l'équipe de l'accueil. L'utiliser sur un Pokémon en retire 1 du Sac.",
+          "Uma bola para a equipe no Início. Usar em um Pokémon gasta 1 da Bolsa.",
+          "Ein Ball für das Team auf dem Startbildschirm. Für ein Pokémon verwendet, geht 1 aus dem Beutel.",
+          "Болл для команды на главном экране. Надеть на покемона — минус 1 из сумки.")
+    }
+
+    var ballSpendNote: String {
+        t("고르면 가방에서 1개를 써요. 쓰던 볼은 돌아오지 않아요.",
+          "Picking a ball uses 1 from the Bag. The old ball is not returned.",
+          "選ぶとバッグから1個使います。前のボールは戻りません。",
+          "Elegir una Ball gasta 1 de la Bolsa. La anterior no se devuelve.",
+          "Choisir une Ball en retire 1 du Sac. L'ancienne n'est pas rendue.",
+          "Escolher uma bola gasta 1 da Bolsa. A anterior não volta.",
+          "Ein Ball verbraucht 1 aus dem Beutel. Der alte kommt nicht zurück.",
+          "Выбор болла тратит 1 из сумки. Прежний не возвращается.")
+    }
+
+    var ballNotInBag: String {
+        t("가방에 없어요 · 상점에서 사요", "Not in the Bag · buy in the Shop", "バッグにありません・ショップで買えます",
+          "No está en la Bolsa · cómprala en la Tienda", "Pas dans le Sac · en vente à la Boutique",
+          "Não está na Bolsa · compre na Loja", "Nicht im Beutel · im Laden kaufen", "Нет в сумке · купите в магазине")
+    }
+
+    /// A picker row: the ball's name, with its Bag count, or saying it is not in the Bag when it cannot be picked.
+    func ballChoiceTitle(_ ball: BallSkin, spare: Int, isWorn: Bool) -> String {
+        if ball == .standard { return ballName(ball) }
+        if spare > 0 { return "\(ballName(ball)) ×\(spare)" }
+        return isWorn ? ballName(ball) : "\(ballName(ball)) — \(ballNotInBag)"
     }
 
     var ballNotWorn: String {
