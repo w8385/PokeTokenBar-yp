@@ -44,10 +44,23 @@ final class BoxDetailFixture {
     let battle: BattleEntryStore
     private let cleanups: [() -> Void]
 
-    /// `steelix` adds a graduate that evolved by trade, so its page carries an evolution card.
-    init(language: AppLanguage = .en, raisingGraduate: String? = nil, steelix: Bool = false) throws {
+    /// `steelix` adds a graduate that evolved by trade, so its page carries an evolution card. `fullParty` fills the
+    /// party with five more graduates beside Charizard.
+    init(language: AppLanguage = .en, raisingGraduate: String? = nil, steelix: Bool = false,
+         fullParty: Bool = false) throws {
         let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: { state in
             state.inventory[ItemKind.linkingCord.rawValue] = 1
+            if fullParty {
+                let members = (1..<CompanionState.partySize).map { index -> DexEntry in
+                    let species = 129 + index
+                    return DexEntry(id: "party-\(index)", baseID: species, finalID: species, chainOrder: [species],
+                                    rarity: .common, caughtAt: Date(timeIntervalSince1970: 1_700_000_700),
+                                    profile: PokemonProfile.generate(seed: UInt64(species), instanceID: "party-\(index)"),
+                                    names: [species: ["en": "Member \(index)"]])
+                }
+                state.dex += members
+                state.party = [BoxDexFixture.charizardID] + members.map(\.id)
+            }
             if let raisingGraduate { state.raisedEntryID = raisingGraduate }
             if steelix {
                 var profile = PokemonProfile.generate(seed: 208, instanceID: Self.steelixID)
@@ -188,24 +201,24 @@ final class BoxDetailControlsTests: XCTestCase {
 
         let raisingControls = try await controls(raised.id, in: fixture)
         XCTAssertEqual(raisingControls,
-                       [.battleSlots: true, .dexLink: true, .mint: true, .representative: true, .trade: false],
+                       [.battleCaption: true, .battleSlots: true, .dexLink: true, .mint: true, .representative: true, .trade: false],
                        "raising: no raise or friend button, trade shown but refused")
         let fightingControls = try await controls(pikachu.id, in: fixture)
         XCTAssertEqual(fightingControls,
-                       [.battleSlots: true, .dexLink: true, .friendAdd: true, .linkingCord: true, .mint: true,
+                       [.battleCaption: true, .battleSlots: true, .dexLink: true, .friendAdd: true, .linkingCord: true, .mint: true,
                         .raise: true, .representative: true, .trade: false],
                        "a graduate in the lineup: trade refused, no Miracle post")
         let friendControls = try await controls(charizard.id, in: fixture)
         XCTAssertEqual(friendControls,
-                       [.battleSlots: true, .dexLink: true, .friendRemove: true, .linkingCord: true, .mint: true,
+                       [.battleCaption: true, .battleSlots: true, .dexLink: true, .friendRemove: true, .linkingCord: true, .mint: true,
                         .miracle: true, .raise: true, .representative: true, .trade: true])
         let graduatedControls = try await controls(eevee.id, in: fixture)
         XCTAssertEqual(graduatedControls,
-                       [.battleSlots: true, .dexLink: true, .friendAdd: true, .linkingCord: true, .mint: true,
+                       [.battleCaption: true, .battleSlots: true, .dexLink: true, .friendAdd: true, .linkingCord: true, .mint: true,
                         .miracle: true, .raise: true, .representative: true, .trade: true])
         let offlineControls = try await controls(eevee.id, in: fixture, bot: false)
         XCTAssertEqual(offlineControls,
-                       [.battleSlots: true, .dexLink: true, .friendAdd: true, .linkingCord: true, .mint: true,
+                       [.battleCaption: true, .battleSlots: true, .dexLink: true, .friendAdd: true, .linkingCord: true, .mint: true,
                         .raise: true, .representative: true],
                        "without the bot there is no trade or Miracle button")
         let storedControls = try await controls(stored.id, in: fixture)
@@ -226,7 +239,7 @@ final class BoxDetailControlsTests: XCTestCase {
                        [.dexLink: true, .mint: true, .representative: true, .resumeLine: true, .trade: false])
         let raisingControls = try await controls(onix.id, in: fixture)
         XCTAssertEqual(raisingControls,
-                       [.battleSlots: true, .dexLink: true, .mint: true, .representative: true, .trade: false])
+                       [.battleCaption: true, .battleSlots: true, .dexLink: true, .mint: true, .representative: true, .trade: false])
     }
 }
 

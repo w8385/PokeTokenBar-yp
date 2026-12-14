@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The Box page's six battle slots: each shows who holds it, this Pokémon's own slot is highlighted.
+/// The Box page's six lineup slots under a caption with the lineup count: each shows who holds it, this
+/// Pokémon's own slot is highlighted.
 @MainActor
 struct BattleSlotControl: View {
     let store: CompanionStore
@@ -16,6 +17,21 @@ struct BattleSlotControl: View {
         let mine = battleEntry.slotIndex(of: entry, in: store)
         let candidate = store.battleCandidate(for: entry)
         let locked = candidate.map { store.isTradeLocked($0.id) } ?? false
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Label(Self.caption(l, state: store.state, slots: battleEntry.slots), systemImage: "flame")
+                .font(.caption).foregroundStyle(.secondary)
+                .boxDetailMark(.battleCaption)
+            slots(lineup: lineup, mine: mine, candidate: candidate, locked: locked)
+        }
+        .padding(Spacing.sm)
+        .ptbPanel()
+    }
+
+    static func caption(_ l: L, state: CompanionState, slots: [BattleEntrySlot]) -> String {
+        "\(l.battleEntryLabel) · \(BattleEntry.lineup(state: state, slots: slots).count)/\(BattleEntry.maxSlots)"
+    }
+
+    private func slots(lineup: [BattleCandidate], mine: Int?, candidate: BattleCandidate?, locked: Bool) -> some View {
         HStack(spacing: 4) {
             ForEach(0..<BattleEntry.maxSlots, id: \.self) { index in
                 let holder = index < lineup.count ? lineup[index] : nil

@@ -173,6 +173,12 @@ struct BoxDetailView: View {
                 representativeButton
                 friendButton
             }
+            if offersPartyAdd && store.state.isPartyFull {
+                Text(l.friendAddPartyFull(CompanionState.partySize))
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .boxDetailMark(.partyFullNote)
+            }
             if let battleEntry, store.battleCandidate(for: entry) != nil {
                 BattleSlotControl(store: store, entry: entry, battleEntry: battleEntry) {
                     Task { await uploader?.tick() }
@@ -270,7 +276,7 @@ struct BoxDetailView: View {
             }
             .buttonStyle(.bordered).controlSize(.mini).fixedSize()
             .boxDetailMark(.friendRemove)
-        } else if individual.role == .graduated || individual.role == .stored {
+        } else if offersPartyAdd {
             Button { store.addToParty(entryID: individual.id) } label: {
                 Label(l.friendAdd, systemImage: "circle.circle")
             }
@@ -278,6 +284,10 @@ struct BoxDetailView: View {
             .boxDetailMark(.friendAdd)
             .disabled(store.state.isPartyFull)
         }
+    }
+
+    private var offersPartyAdd: Bool {
+        !individual.isFriend && (individual.role == .graduated || individual.role == .stored)
     }
 
     private var tradeRefusal: TradeRefusal? {

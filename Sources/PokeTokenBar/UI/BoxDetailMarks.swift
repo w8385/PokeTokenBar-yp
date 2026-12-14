@@ -6,6 +6,7 @@ enum BoxDetailMark: String, Hashable, CaseIterable, Sendable {
     case header, quickActions, heldItem, moveTraining, activeMoves, individual, evolution, exchange
     case battleSlots, raise, resumeLine, resumeStored, representative, friendAdd, friendRemove, dexLink, mint
     case trade, miracle, linkingCord, evolve
+    case battleCaption, partyFullNote
 }
 
 struct BoxDetailMarkValue {
