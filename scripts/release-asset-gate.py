@@ -58,6 +58,7 @@ SCREENS = (
     ("GymReplayView.swift", ("screenshot-gym-replay",)),
     ("GymResultView.swift", ("screenshot-gym-replay", "screenshot-hidden-boss")),
     ("Gym*.swift", ("screenshot-gyms",)),
+    ("BattleEntrySection.swift", ("screenshot-battle", "screenshot-lineup-actions")),
     ("Battle*.swift", ("screenshot-battle",)),
     ("Tower*.swift", ("screenshot-tower",)),
     ("CoworkerGhostSection.swift", ("screenshot-named",)),
@@ -75,7 +76,7 @@ SCREENS = (
     ("EvolutionCardView.swift", ("screenshot-dex-next-evolution", "screenshot-ready-to-evolve")),
     ("FloatingPetPanel.swift", ("screenshot-pet-interactions", "floating-pet", "screenshot-floating-friends")),
     ("PetCrowdViews.swift", ("screenshot-home", "screenshot-pet-interactions", "floating-pet",
-                             "screenshot-floating-friends", "screenshot-stored-friends")),
+                             "screenshot-floating-friends", "screenshot-stored-friends", "screenshot-lineup-actions")),
     ("MenuBarContent.swift", ("menubar", "screenshot-menu-growth")),
 )
 
