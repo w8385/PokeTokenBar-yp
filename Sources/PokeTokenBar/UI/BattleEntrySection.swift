@@ -45,6 +45,9 @@ struct BattleEntrySection: View {
                 }
                 Text(l.battleEntryHint).foregroundStyle(.tertiary)
                     .fixedSize(horizontal: false, vertical: true)
+                Text(l.battleEntryGrowthHint).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineupMark(.growthHint)
             }
             .font(.caption2)
             .padding(.horizontal, 12).padding(.bottom, 6)
@@ -90,6 +93,7 @@ struct BattleEntrySection: View {
         let statLines = BattleStatPreview.lines(for: fighter, speciesID: speciesID, forms: forms, in: companion)
         let changesForm = mega != nil || tera?.stats != nil || forms.held?.takesMegaSlot == true
         let losesMega = slotTaken && !benched && BattleStatPreview.takesMegaSlot(fighter, in: companion)
+        let grows = BattleEntry.grows(fighter, in: companion.state)
         return VStack(alignment: .leading, spacing: 4) {
             row {
                 SpriteView(speciesID: megaSprite ?? speciesID, size: 56, animated: true, shiny: fighter.member.shiny,
@@ -140,8 +144,12 @@ struct BattleEntrySection: View {
                         Label(l.battleTraining, systemImage: "figure.strengthtraining.traditional")
                     }
                     .buttonStyle(.borderless).font(.caption)
-                    .help(l.battleTraining)                }
+                    .help(l.battleTraining)
+                }
             }
+            LineupGrowthBadge(l: l, grows: grows)
+                .lineupMark(grows ? .growing : .notGrowing, id: fighter.id)
+                .padding(.horizontal, 12)
             if !statLines.isEmpty || changesForm || losesMega {
                 VStack(alignment: .leading, spacing: 2) {
                     ForEach(statLines, id: \.form) { line in

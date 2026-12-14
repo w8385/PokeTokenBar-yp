@@ -1005,6 +1005,19 @@ struct L {
           "\(turns) Runden", "\(turns) ходов")
     }
     var battleEntryRaising: String { t("육성 중", "Raising", "育成中", "Criando", "En élevage", "Criando", "Wird aufgezogen", "Растёт") }
+    func lineupGrowthBadge(grows: Bool) -> String {
+        grows
+            ? t("파티 · 자라는 중", "In party · growing", "パーティ · 成長中", "En el equipo · crece",
+                "Dans l'équipe · grandit", "Na equipe · cresce", "Im Team · wächst", "В команде · растёт")
+            : t("파티 밖 · 안 자람", "Not in party · not growing", "パーティ外 · 育たない", "Fuera del equipo · no crece",
+                "Hors équipe · ne grandit pas", "Fora da equipe · não cresce", "Nicht im Team · wächst nicht",
+                "Вне команды · не растёт")
+    }
+    var battleEntryGrowthHint: String {
+        t("파티에 있어야 자라요.", "Only Pokémon in your party grow.", "パーティにいるポケモンだけが育ちます。",
+          "Solo crecen los Pokémon de tu equipo.", "Seuls les Pokémon de ton équipe grandissent.",
+          "Só crescem os Pokémon da sua equipe.", "Nur Pokémon im Team wachsen.", "Растут только покемоны в команде.")
+    }
     var battleEntryMoves: String { t("기술", "Moves", "わざ", "Movimientos", "Capacités", "Golpes", "Attacken", "Приёмы") }
     var battleEntryAutoMoves: String {
         t("자동 (최근 배운 4개)", "Auto (4 most recent)", "自動(最近覚えた4つ)", "Auto (los 4 más recientes)",
