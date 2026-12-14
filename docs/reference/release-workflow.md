@@ -49,7 +49,8 @@ read_when:
   테스트로 뜨는 캡처(`PTB_*_DIR` 환경변수, `swift test --filter <Suite>`)는 `OffscreenRender` 로 화면 밖에서 그려서
   앱을 띄우거나 창을 보이지 않는다 — 릴리스 중에도 사용자의 포커스를 건드리지 않는다.
   README 팝오버 화면(홈·상점·가방·도감·박스·프로필·대결·체육관·리플레이·플로팅 친구)은
-  `PTB_README_SHOT_DIR=assets swift test --filter ReadmeScreenshotTests` 한 번으로 en/ko/ja 다크 720px 를 다시 그린다.
+  `PTB_README_SHOT_DIR=assets swift test --filter 'ReadmeScreenshotTests|PetInteractionsBoardTests'` 한 번으로 en/ko/ja 다크 720px 를 다시 그린다
+  (`PetInteractionsBoardTests` 가 `screenshot-pet-interactions` 를 그린다).
   샘플 세이브(`BoxDexFixture`)와 봇의 관동 체육관 목록을 쓰고, 사용자 세이브는 읽지 않는다.
 - homebrew-tap cask caveat.
 
@@ -65,11 +66,15 @@ read_when:
   새 에셋은 **README 이미지**(`assets/screenshot-*`·`settings*`·최상위 GIF)이고 **README 셋 모두에 실려야** 센다.
   `assets/trainers/` 같은 앱 리소스는 세지 않는다.
 - **화면별 갱신 검사.** `release-asset-gate.py` 의 `SCREENS` 표가 UI 파일을 그 화면의 이미지 묶음(`screenshot-shop` 등,
-  `-ko`/`-ja` 포함)에 잇는다. 바뀐 UI 파일마다 그 묶음 하나는 언어별 이미지가 모두 다시 그려져야 한다 — 다른 화면 이미지를
-  다시 그려도 넘어가지 않는다. 표에 없는 UI 파일만 "README 이미지가 하나라도 바뀌었나"로 본다. 새 화면을 README 에 올리면 표에도 더한다
+  `-ko`/`-ja` 포함)에 잇는다. 바뀐 UI 파일마다 표에 걸린 PNG 묶음 **전부**가 언어별로 다시 그려졌거나 새 렌더와 같아야 한다.
+  다른 화면 이미지를 다시 그려도 넘어가지 않는다. GIF 만 있는 묶음(`floating-pet`·`menubar`)은 보지 않는다.
+  아래 새 렌더 명령이 그리지 않는 묶음은 새 렌더로 통과할 수 없다: `screenshot-growth-mode`(`PTB_GROWTH_MODE_SHOT_DIR` +
+  `GrowthModeScreenshotTests`)·`screenshot-pet-xp`(`PTB_PET_XP_SHOT_DIR` + `PetXPScreenshotTests`)는 그 변수를 같은 폴더로 주고
+  필터에 더하면 같이 그려진다. `screenshot-provider-settings`·`screenshot-activity-views`·`screenshot-pokemon-forms`·
+  `screenshot-menu-growth` 는 그리는 테스트가 없어 실제로 다시 그려 커밋해야 한다. 표에 없는 UI 파일만 "README 이미지가 하나라도 바뀌었나"로 본다. 새 화면을 README 에 올리면 표에도 더한다
   (`ScreenMapTests` 가 표의 글롭·이미지가 실제로 있는지 본다).
 - **다시 그려도 바이트가 같은 화면.** 바뀐 UI 가 어떤 언어에서 보이지 않으면(한국어 기술 이름, 화면이 안 바뀐 리팩터) 다시 그린 이미지가
-  커밋된 것과 같아 위 검사를 못 넘긴다. 그때는 HEAD 에서 `ReadmeScreenshotTests` 를 두 번 그려
+  커밋된 것과 같아 위 검사를 못 넘긴다. 그때는 HEAD 에서 `swift test --filter 'ReadmeScreenshotTests|PetInteractionsBoardTests'` 로 두 번 그려
   (`PTB_README_SHOT_DIR=<A>`, `PTB_README_SHOT_DIR=<B>`, 1분 넘게 띄워 시계 글자가 갈리게) `PTB_README_FRESH_DIR=<A> PTB_README_NOISE_DIR=<B>` 로
   게이트를 돌린다. A 가 커밋된 이미지와 png-diff 로 같으면(두 렌더가 서로 다른 픽셀은 잡음으로 뺀다) 그 화면을 통과시키고, 출력에 어느 길로
   통과했는지 찍는다. 렌더가 없거나 언어 하나가 빠지거나 다르면 그대로 막는다.
