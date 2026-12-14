@@ -810,6 +810,10 @@ read_when:
   `testMenuPrefersTheSessionLimitOverTheWeeklyOne`·`testHeadlineWindowPicksTheSessionThenTheWeeklyWindow`,
   `AdditionalClaudeAccountsTests.testTheMenuToolTipOnlyNamesAnAccountBehindAShownPercentage`.
 
+- **Cache that re-encodes the whole store on every refresh: write only what changed (append journal with checksum
+  framing, compact at a size cap); an unchanged refresh must write 0 bytes.** Guard:
+  `UsageCacheJournalTests/testRefreshWithoutChangesWritesNothing`.
+
 ## 빌드·도구체인
 
 - **새 SDK에서 통과해도 CI의 AppKit Sendable 선언을 가정하지 마라.** 동시 캐시 로드 테스트가
