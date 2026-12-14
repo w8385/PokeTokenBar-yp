@@ -1711,7 +1711,7 @@ struct CompanionState: Codable, Sendable, Equatable {
     /// party at `partySize` by dropping the last Box members to the Box. Call wherever the dex, the Box, the egg
     /// or the raised Pokémon can change.
     mutating func reconcileParty() {
-        if active == nil, eggID == nil { eggID = UUID().uuidString }
+        mintLineEggIfNeeded()
         let pinned = pinnedPartyIDs
         var seen = Set<String>()
         party = party.filter { (pinned.contains($0) || isBoxMember($0)) && seen.insert($0).inserted }
@@ -1725,6 +1725,23 @@ struct CompanionState: Codable, Sendable, Equatable {
         while party.count > Self.partySize, let last = party.lastIndex(where: { !pinned.contains($0) }) {
             party.remove(at: last)
         }
+    }
+
+    /// Puts a new main in slot 1 without moving anyone else. The member it replaces takes the main's old slot, else
+    /// `sending`'s (which goes to the Box), else the first free one, where a full party sends its last Box member
+    /// away. With `replacedLeaves`, or when it is `sending`, the replaced member goes to the Box instead.
+    mutating func seatMain(replacedLeaves: Bool = false, sending: String? = nil) {
+        mintLineEggIfNeeded()
+        defer { reconcileParty() }
+        guard let main = mainPartyID, let replaced = party.first else { return }
+        let freed = party.firstIndex(of: main) ?? sending.flatMap { party.firstIndex(of: $0) }
+        party[0] = main
+        guard !replacedLeaves, replaced != sending else { return }
+        if let freed { party[freed] = replaced } else { party.append(replaced) }
+    }
+
+    private mutating func mintLineEggIfNeeded() {
+        if active == nil, eggID == nil { eggID = UUID().uuidString }
     }
 
     /// Party members other than the main that stand beside it as Pokémon: graduates and stored lines.
