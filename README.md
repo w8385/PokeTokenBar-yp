@@ -228,6 +228,13 @@ Your companion travels with a party of six. Home shows six balls: tap one to mak
 <td width="45%" align="center"><img src="assets/screenshot-party.png" width="300" alt="Home with a party of six: Charizard first, then four Box friends in their balls"></td>
 </tr>
 <tr>
+<td width="45%" align="center"><img src="assets/screenshot-lineup-actions.png" width="300" alt="Onix's party ball offering Add to battle lineup, and a lineup row where Kyogre, outside the party, offers Add to party"></td>
+<td width="55%" valign="middle">
+<h3>🔥 Party and lineup, one tap apart</h3>
+The party grows and the battle lineup fights, and they stay separate. Tap a party ball to <b>Add to battle lineup</b> or <b>Remove from battle lineup</b>; a lineup row outside the party offers <b>Add to party</b>, so it grows too. The lineup rules still apply: six at most, one per species, no shared item, nothing in a trade, and one always stays. When a move can't happen, the reason shows under the button.
+</td>
+</tr>
+<tr>
 <td width="55%" valign="middle">
 <h3>➡️ A stuck Pokémon moves on by itself</h3>
 Sometimes your Pokémon has all the EXP it needs, but its next step waits on something only you can do, such as pets, a friend or an item. Home then shows what it needs and how long until it moves on. If you don't open the app for 30 minutes, it goes to the Box with its progress. The Box Pokémon closest to its next step takes its place, or a new egg starts if there is none. Press <b>Keep waiting</b> to keep that Pokémon until it evolves.
