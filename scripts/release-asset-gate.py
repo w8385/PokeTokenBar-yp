@@ -77,6 +77,7 @@ SCREENS = (
     ("FloatingPetPanel.swift", ("screenshot-pet-interactions", "floating-pet", "screenshot-floating-friends")),
     ("PetCrowdViews.swift", ("screenshot-home", "screenshot-pet-interactions", "floating-pet",
                              "screenshot-floating-friends", "screenshot-stored-friends", "screenshot-lineup-actions")),
+    ("Design/Bubble.swift",("screenshot-pet-interactions", "floating-pet", "screenshot-floating-friends")),
     ("MenuBarContent.swift", ("menubar", "screenshot-menu-growth")),
 )
 
