@@ -103,6 +103,11 @@ enum BattleEntry {
         return owned.filter { PartyBuilder.isAcceptedPokemonID($0.member.pokemonID) }
     }
 
+    /// Usage grows the raised Pokémon and the party (`creditUsage`); a lineup member outside both does not grow.
+    static func grows(_ candidate: BattleCandidate, in state: CompanionState) -> Bool {
+        candidate.isRaised || state.isInParty(candidate.id)
+    }
+
     /// The Pokémon being raised (the line Pokémon or the raised graduate), else (during an egg) the highest-level
     /// kept catch; nil when nothing is owned.
     static func autoFighter(state: CompanionState) -> BattleCandidate? {

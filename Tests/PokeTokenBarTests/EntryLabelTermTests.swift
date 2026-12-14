@@ -58,7 +58,8 @@ final class EntryLabelTermTests: XCTestCase {
         for language in AppLanguage.allCases {
             let l = L(language)
             let party = Self.partyWord[language]!
-            for text in [l.friendAdd, l.friendLabel] {
+            for text in [l.friendAdd, l.friendLabel, l.lineupGrowthBadge(grows: true),
+                         l.lineupGrowthBadge(grows: false), l.battleEntryGrowthHint] {
                 XCTAssertTrue(text.lowercased().contains(party),
                               "\(language) party string lost the party word: \(text)")
                 XCTAssertFalse(text.lowercased().contains(Self.lineupWord[language]!), "\(language): \(text)")

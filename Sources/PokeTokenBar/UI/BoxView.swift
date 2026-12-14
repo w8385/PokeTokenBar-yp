@@ -40,9 +40,10 @@ struct BoxView: View {
     }
 
     private func grid(_ all: [BoxIndividual]) -> some View {
+        let fightingIDs = TradePool.fightingIDs(state: store.state, slots: battleEntry?.slots ?? [])
         let visible = store.filteredBoxIndividuals(
             query: filters.searchText, speciesID: navigation.boxSpeciesFilter, filter: filters.filter,
-            fightingIDs: TradePool.fightingIDs(state: store.state, slots: battleEntry?.slots ?? []))
+            fightingIDs: fightingIDs)
         return VStack(alignment: .leading, spacing: 6) {
             toolbar
             if showFilters { BoxFilterPanel(store: store, filters: filters) }
@@ -69,7 +70,8 @@ struct BoxView: View {
                             Color.clear.frame(height: 0).id("boxTop")
                             LazyVGrid(columns: Self.columns, spacing: 4) {
                                 ForEach(visible) { individual in
-                                    BoxCell(store: store, individual: individual) {
+                                    BoxCell(store: store, individual: individual,
+                                            inLineup: fightingIDs.contains(individual.id)) {
                                         navigation.boxDetailID = individual.id
                                     }
                                     .id(individual.id)
@@ -222,6 +224,7 @@ struct BoxView: View {
 struct BoxCell: View {
     let store: CompanionStore
     let individual: BoxIndividual
+    var inLineup = false
     let onTap: () -> Void
     @State private var isHovered = false
 
@@ -251,7 +254,9 @@ struct BoxCell: View {
                     .overlay(alignment: .bottomLeading) {
                         HStack(spacing: 1) {
                             if individual.role == .raising { roleIcon("figure.walk", tint: .accentColor) }
-                            else if individual.isFriend { roleIcon("heart.fill", tint: .pink) }
+                            else if individual.isFriend {
+                                roleIcon("heart.fill", tint: .pink).lineupMark(.boxParty, id: individual.id)
+                            }
                             if individual.role == .parked { textTag(store.l.parkedBadge, tint: .orange) }
                             if individual.role == .stored { textTag(store.l.storedBadge, tint: .secondary) }
                             if isRepresentative { textTag(store.l.representativeBadge, tint: Palette.representative) }
@@ -266,9 +271,14 @@ struct BoxCell: View {
             .frame(maxWidth: .infinity)
             .overlay(alignment: .topLeading) { levelTag }
             .overlay(alignment: .topTrailing) {
-                if entry.isShiny {
-                    Text("✨").font(.ptb(.small)).padding(.horizontal, 2)
-                        .background(.regularMaterial, in: Capsule())
+                if inLineup || entry.isShiny {
+                    HStack(spacing: 1) {
+                        if inLineup { roleIcon("flame", tint: .orange).lineupMark(.boxLineup, id: individual.id) }
+                        if entry.isShiny {
+                            Text("✨").font(.ptb(.small)).padding(.horizontal, 2)
+                                .background(.regularMaterial, in: Capsule())
+                        }
+                    }
                 }
             }
             .padding(2)
@@ -327,6 +337,7 @@ struct BoxCell: View {
         if individual.role == .parked { parts.append(l.parkedBadge) }
         if individual.role == .stored { parts.append(l.storedBadge) }
         if individual.isFriend { parts.append(l.friendLabel) }
+        if inLineup { parts.append(l.battleEntryLabel) }
         if isRepresentative { parts.append(l.representativeBadge) }
         if let held { parts.append("\(l.heldItemLabel): \(held.name(l))") }
         return parts.joined(separator: " · ")
