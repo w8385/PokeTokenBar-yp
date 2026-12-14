@@ -354,8 +354,8 @@ final class CompanionStoreTests: XCTestCase {
         s.applyUsage(PokemonBalance.phaseThreshold(rarity: .common, totalForms: 3, stageIndex: 2))  // 졸업
         XCTAssertEqual(s.state.dex.count, 1)
         XCTAssertEqual(s.state.dex.first?.chainOrder, [1, 2, 3])
-        XCTAssertEqual(s.state.dex.first?.names?[1]?["ko"], "포1")   // 초기 단계도 저장
-        XCTAssertEqual(s.state.dex.first?.names?[3]?["ja"], "ポ3")   // 최종 단계도 저장
+        XCTAssertEqual(s.speciesNameBook.names[1]?["ko"], "포1")
+        XCTAssertEqual(s.speciesNameBook.names[3]?["ja"], "ポ3")
         s.setLanguage(.ko)
         XCTAssertEqual(s.state.dex.first.map { s.dexStoredChainNames($0) }, [1: "포1", 2: "포2", 3: "포3"])
     }
@@ -373,7 +373,7 @@ final class CompanionStoreTests: XCTestCase {
         XCTAssertNil(s.state.dex.first?.names)                      // 이름 없음(구버전)
         let names = await s.dexResolveChainNames(s.state.dex[0])
         XCTAssertEqual(names, [1: "포1", 2: "포2", 3: "포3"])       // fetch 로 체인 전부
-        XCTAssertEqual(s.state.dex.first?.names?[2]?["ko"], "포2")  // 항목에 백필 저장됨(트리거 브랜치)
+        XCTAssertEqual(s.speciesNameBook.names[2]?["ko"], "포2")
     }
 
     // MARK: 도감 (종 단위 집계 — 로그의 개체 단위와 축이 다르다)
@@ -651,7 +651,7 @@ final class CompanionStoreTests: XCTestCase {
         await s.backfillMissingDexNames()
 
         XCTAssertEqual(s.dexSpecies.map(\.name), ["포1", "포2", "포3"])
-        XCTAssertNotNil(s.state.dex.first?.names, "항목에 저장돼 다음 실행부터 네트워크 0")
+        XCTAssertNotNil(s.speciesNameBook.names[1], "이름 책에 남아 다음 실행부터 네트워크 0")
     }
 
     /// 이미 이름이 저장된 항목은 조회하지 않는다 — 격자를 열 때마다 도감 전체를 다시 받아오면 안 된다.

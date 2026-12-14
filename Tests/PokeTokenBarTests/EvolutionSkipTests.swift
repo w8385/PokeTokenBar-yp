@@ -196,9 +196,8 @@ final class EvolutionSkipTests: XCTestCase {
         XCTAssertEqual(s.currentSpeciesID, 446)
         pet(s, clock, times: 1)
         XCTAssertEqual(s.currentSpeciesID, 143)
-        let entry = try XCTUnwrap(s.state.dex.first)
-        XCTAssertEqual(entry.names?[143]?["en"], "Snorlax", "the new form is named offline")
-        XCTAssertEqual(entry.namesVersion, DexEntry.currentNamesVersion)
+        XCTAssertEqual(s.speciesNames(143)?["en"], "Snorlax", "the new form is named offline")
+        XCTAssertFalse(s.needsSpeciesNames(143))
     }
 
     func testAConditionBlockPointsTheNotificationAtTheSkip() async throws {

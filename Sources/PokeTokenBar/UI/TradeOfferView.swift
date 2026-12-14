@@ -126,7 +126,7 @@ struct TradeOfferView: View {
         CompanionStore.DexSpecies(id: entry.finalID, name: store.dexEntryName(entry), rarity: entry.rarity,
                                   isShiny: entry.isShiny, isRaising: false,
                                   form: PokemonForm.resolved(speciesID: entry.finalID, form: entry.form),
-                                  names: entry.names?[entry.finalID], hasNormal: !entry.isShiny)
+                                  names: store.speciesNames(entry.finalID, of: entry), hasNormal: !entry.isShiny)
     }
 
     private func sectionTitle(_ text: String) -> some View {

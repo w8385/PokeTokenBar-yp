@@ -1188,15 +1188,10 @@ struct DexEntry: Codable, Sendable, Identifiable, Equatable {
     var profile: PokemonProfile?
     /// Prayers said over the egg this individual hatched from. Nil = none (and every pre-prayer save).
     var prayers: PrayerRecord?
-    /// 진화 체인 각 종의 다국어 이름(speciesID → langCode → name). 졸업 시 로드된 라인에서 저장 →
-    /// 도감의 단계별 스프라이트 밑 이름 표시가 네트워크 없이 즉시 + 언어 전환 대응. 구버전 저장분엔
-    /// 없어(nil) 뷰가 line fetch 로 조회 후 백필한다.
+    /// Names of the chain's species (speciesID → langCode → name) from older saves, imports and new records.
+    /// The store moves them into `SpeciesNameBook` and clears them before every save, so saves carry none.
     var names: [Int: [String: String]]?
     var namesVersion: Int?
-    var needsNamesRefresh: Bool {
-        namesVersion != Self.currentNamesVersion
-            || chainOrder.contains { names?[$0]?.isEmpty != false }
-    }
     /// 놓아준 시각 — 알을 새로 사서 육성을 포기한 기록. nil = 졸업분(구버전 저장분 포함).
     ///
     /// 두 기록을 한 배열에 두는 이유: 도감(`dexSpecies`)은 종이 어떻게 확보됐는지와 무관하게
