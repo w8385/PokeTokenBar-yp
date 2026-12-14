@@ -157,7 +157,7 @@ PokeTokenBar は、あなたがすでに使っている AI コーディングト
 <h3>⚪ パーティのポケモンごとに選べるボール</h3>
 パーティのポケモンとタマゴは、みんなモンスターボールから始まります。ショップの <b>ボール</b> タブで、スーパーボールからマスターボールまでさらに26種類のボールを売っています。一度買えばずっと使えて、同じボールを何匹でも使えます。ホームのパーティのボールを右クリックするか、パーティのメニュー、バッグの <b>使う</b>、ボックスの個体詳細でボールを選びます。ボールはそのポケモンやタマゴについていき、並べ替え・ボックス・孵化・卒業のあとも変わりません。バトル画面はそのままです。
 </td>
-<td width="45%" align="center"><img src="assets/screenshot-ball-skins-ja.png" width="300" alt="マスターボール・クイックボール・ラブラブボール・ダークボールを使うホームのパーティ"><br><img src="assets/screenshot-ball-shop-ja.png" width="300" alt="ショップのボールタブとバッグのボール"></td>
+<td width="45%" align="center"><img src="assets/screenshot-default-ball-ja.png" width="300" alt="全員がモンスターボールに入っているホームのパーティ"><br><img src="assets/screenshot-ball-skins-ja.png" width="300" alt="マスターボール・クイックボール・ラブラブボール・ダークボールを使うホームのパーティ"><br><img src="assets/screenshot-ball-shop-ja.png" width="300" alt="ショップのボールタブとバッグのボール"></td>
 </tr>
 <tr>
 <td width="55%" valign="middle">
