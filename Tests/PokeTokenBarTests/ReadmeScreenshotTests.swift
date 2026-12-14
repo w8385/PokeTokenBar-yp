@@ -246,6 +246,8 @@ final class ReadmeScreenshotTests: XCTestCase {
                            "screenshot-ball-consumable\(suffix)", in: dir, height: nil)
             try await shot(try await partyGrowth(language: language, defaults: defaults),
                            "screenshot-party-growth\(suffix)", in: dir, height: nil)
+            try await shot(try await lineupActions(language: language, defaults: defaults, uploader: uploader),
+                           "screenshot-lineup-actions\(suffix)", in: dir, height: nil)
             try await shot(popover { $0.tab = .shop }, "screenshot-shop\(suffix)", in: dir, height: 640)
             try await shot(popover { $0.tab = .bag }, "screenshot-bag\(suffix)", in: dir, height: 420)
             try await shot(heldItems(store: store), "screenshot-held-items\(suffix)", in: dir, height: nil)
@@ -325,6 +327,48 @@ final class ReadmeScreenshotTests: XCTestCase {
             box(after)
         }
         .padding(PopoverMetrics.padding)
+    }
+
+    /// Onix's party actions offering the lineup, over a lineup whose Kyogre, outside the party, offers the party.
+    private func lineupActions(language: AppLanguage, defaults: UserDefaults,
+                               uploader: PartyUploader) async throws -> some View {
+        let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: {
+            Self.sample(&$0)
+            Self.addKyogre(&$0)
+        }, defaults: defaults, provider: ReadmeAbilityProvider(), clock: { Self.pinnedNow })
+        addTeardownBlock { @MainActor in cleanup() }
+        for id in [BoxDexFixture.pikachuID, BoxDexFixture.onixID, BoxDexFixture.eeveeID] {
+            XCTAssertTrue(store.addToParty(entryID: id))
+        }
+        for id in Self.species + [382] { await store.loadPokemonDetails(speciesID: id) }
+        store.update(todayTokensByProvider: ["claude_code": 0], todayDate: "d1", monthTotal: 0, burnTier: .idle,
+                     limitWarning: false, hasUsageData: true)
+        try await waitUntil("the lineup store's line to load") { store.currentLine != nil }
+        let suite = "readme-lineup-actions-\(UUID())"
+        let lineupDefaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        addTeardownBlock { @MainActor in lineupDefaults.removePersistentDomain(forName: suite) }
+        let lineup = BattleEntryStore(defaults: lineupDefaults)
+        for id in [Self.kyogreID, BoxDexFixture.pikachuID] { XCTAssertTrue(lineup.add(id)) }
+        XCTAssertNil(lineup.joinRefusal(BoxDexFixture.onixID, in: store))
+        XCTAssertFalse(store.state.isInParty(Self.kyogreID))
+        let index = try XCTUnwrap(store.state.party.firstIndex(of: BoxDexFixture.onixID))
+        return VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                PartyBallRow(store: store, crowd: PetCrowd())
+                PartyMemberActions(store: store, id: BoxDexFixture.onixID, index: index, count: store.state.party.count,
+                                   battleEntry: lineup, uploader: uploader) {}
+                    .ptbPanel()
+            }
+            .padding(12)
+            .ptbCard()
+            VStack(alignment: .leading, spacing: 0) {
+                BattleEntrySection(entry: lineup, uploader: uploader, openPicker: { _ in })
+            }
+            .ptbCard()
+        }
+        .padding(PopoverMetrics.padding)
+        .environment(uploader).environment(lineup).environment(store).environment(PopoverNavigation())
+        .environment(\.locale, language.displayLocale)
     }
 
     private func partyStore(language: AppLanguage, defaults: UserDefaults, usage: Int) async throws -> CompanionStore {
