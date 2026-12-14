@@ -49,9 +49,11 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
     /// Squared movement (pt²) below which a mouse-up counts as a click, not a drag.
     static let clickThresholdSquared: CGFloat = 16  // ~4pt
 
-    /// Vertical space above the sprite for the bubble + VStack spacing (pt).
+    /// Vertical space above the sprite for the bubble + `bubbleGap` (pt).
     /// Sized for two wrapped body lines + title + padding + tail (ja strings).
     nonisolated static let bubbleHeadroom: CGFloat = 72
+    /// Space between the speech bubble's tail tip and the sprite box top.
+    nonisolated static let bubbleGap: CGFloat = 8
     /// Minimum panel width while a bubble is showing.
     nonisolated static let bubbleMinWidth: CGFloat = 180
     /// Horizontal padding inside the bubble chrome (each side). Content + 2× this = `bubbleMinWidth`.
@@ -1288,10 +1290,10 @@ struct FloatingPetView: View {
         if pet.slot == 0 {
             mainSprite(size: size, subject: companion.representativeSubject)
                 .overlay(alignment: .top) {
-                    if let bubble {
-                        speechBubble(bubble)
-                            .fixedSize()
-                            .alignmentGuide(.top) { $0[.bottom] + 8 }
+                    HungFromTop(top: { -($0.height + FloatingPetController.bubbleGap) }) {
+                        if let bubble {
+                            speechBubble(bubble).fixedSize().petStageMark(.speech)
+                        }
                     }
                 }
         } else if friends.indices.contains(pet.slot - 1) {

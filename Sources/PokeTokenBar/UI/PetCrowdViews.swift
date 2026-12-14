@@ -10,6 +10,7 @@ struct CrowdMember: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .petStageMark(.sprite(slot))
             .scaleEffect(x: crowd.isFacingRight(slot) ? -1 : 1, y: 1)
             .animation(crowd.motionAllowed ? .easeInOut(duration: 0.18) : nil, value: crowd.isFacingRight(slot))
             .keyframeAnimator(initialValue: 0.0, trigger: crowd.hopTick(slot)) { view, lift in
@@ -21,12 +22,15 @@ struct CrowdMember: ViewModifier {
                 }
             }
             .overlayPreferenceValue(SpriteVisibleTopKey.self, alignment: .top) { visibleTop in
-                if let bubble = crowd.bubble(slot) {
-                    CrowdBubble(bubble: bubble, size: size)
-                        .alignmentGuide(.top) { d in -CrowdBubble.topOffset(visibleTop: visibleTop, bubbleHeight: d.height) }
-                        .transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity))
+                HungFromTop(top: { CrowdBubble.topOffset(visibleTop: visibleTop, bubbleHeight: $0.height) }) {
+                    if let bubble = crowd.bubble(slot) {
+                        CrowdBubble(bubble: bubble, size: size)
+                            .petStageMark(.emote(slot))
+                            .transition(.scale(scale: 0.6, anchor: .bottom).combined(with: .opacity))
+                    }
                 }
-            }            .animation(crowd.motionAllowed ? .spring(response: 0.3, dampingFraction: 0.7) : nil,
+            }
+            .animation(crowd.motionAllowed ? .spring(response: 0.3, dampingFraction: 0.7) : nil,
                        value: crowd.bubble(slot))
     }
 }
@@ -34,6 +38,25 @@ struct CrowdMember: ViewModifier {
 extension View {
     func crowdMember(_ crowd: PetCrowd, slot: Int, size: CGFloat) -> some View {
         modifier(CrowdMember(crowd: crowd, slot: slot, size: size))
+    }
+
+    func petStageMark(_ mark: PetStageMark) -> some View {
+        transformAnchorPreference(key: PetStageMarks.self, value: .bounds) { marks, bounds in
+            marks[mark] = bounds
+        }
+    }
+}
+
+/// Where a pet's sprite box, emote and speech bubble sit, so tests read placement from SwiftUI's layout.
+enum PetStageMark: Hashable, Sendable {
+    case sprite(Int), emote(Int), speech
+}
+
+struct PetStageMarks: PreferenceKey {
+    static var defaultValue: [PetStageMark: Anchor<CGRect>] { [:] }
+
+    static func reduce(value: inout [PetStageMark: Anchor<CGRect>], nextValue: () -> [PetStageMark: Anchor<CGRect>]) {
+        value.merge(nextValue()) { _, next in next }
     }
 }
 
