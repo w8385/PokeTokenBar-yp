@@ -794,6 +794,24 @@ struct L {
         t("대결 엔트리", "Battle lineup", "対戦エントリー", "Alineación de combate", "Sélection de combat",
           "Escalação de batalha", "Kampfkader", "Боевой состав")
     }
+    var lineupJoin: String {
+        t("대결 엔트리에 넣기", "Add to battle lineup", "対戦エントリーに入れる", "Añadir a la alineación",
+          "Ajouter à la sélection", "Pôr na escalação", "In den Kampfkader", "Добавить в состав")
+    }
+    var lineupLeave: String {
+        t("대결 엔트리에서 빼기", "Remove from battle lineup", "対戦エントリーから外す", "Quitar de la alineación",
+          "Retirer de la sélection", "Tirar da escalação", "Aus dem Kampfkader", "Убрать из состава")
+    }
+    func battleLineupFull(_ max: Int) -> String {
+        t("대결 엔트리가 꽉 찼어요 (\(max)/\(max)). 먼저 대결 엔트리에서 한 마리를 빼요.",
+          "Battle lineup is full (\(max)/\(max)). Take one out of the lineup first.",
+          "対戦エントリーがいっぱいです(\(max)/\(max))。先に対戦エントリーから1匹外してください。",
+          "La alineación está llena (\(max)/\(max)). Quita primero uno de la alineación.",
+          "La sélection est pleine (\(max)/\(max)). Retire d'abord un Pokémon de la sélection.",
+          "A escalação está cheia (\(max)/\(max)). Tire primeiro um da escalação.",
+          "Der Kampfkader ist voll (\(max)/\(max)). Nimm zuerst eins aus dem Kader.",
+          "Боевой состав заполнен (\(max)/\(max)). Сначала уберите одного из состава.")
+    }
     func friendAddPartyFull(_ max: Int) -> String {
         t("파티가 꽉 찼어요 (\(max)/\(max)). 먼저 파티에서 한 마리를 박스로 보내요.",
           "Party is full (\(max)/\(max)). Send one from the party to the Box first.",

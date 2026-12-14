@@ -40,6 +40,11 @@ struct BattleEntrySection: View {
                 .padding(.horizontal, 12).padding(.vertical, 4)
             }
             VStack(alignment: .leading, spacing: 2) {
+                if companion.state.isPartyFull, lineup.contains(where: offersPartyJoin) {
+                    Text(l.friendAddPartyFull(CompanionState.partySize)).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineupMark(.partyFullReason)
+                }
                 if entry.slots.isEmpty {
                     Text(l.battleEntryAutoPick).foregroundStyle(Color.accentColor)
                 }
@@ -147,9 +152,12 @@ struct BattleEntrySection: View {
                     .help(l.battleTraining)
                 }
             }
-            LineupGrowthBadge(l: l, grows: grows)
-                .lineupMark(grows ? .growing : .notGrowing, id: fighter.id)
-                .padding(.horizontal, 12)
+            WrappingHStack(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
+                LineupGrowthBadge(l: l, grows: grows)
+                    .lineupMark(grows ? .growing : .notGrowing, id: fighter.id)
+                if offersPartyJoin(fighter) { partyJoinButton(fighter) }
+            }
+            .padding(.horizontal, 12)
             if !statLines.isEmpty || changesForm || losesMega {
                 VStack(alignment: .leading, spacing: 2) {
                     ForEach(statLines, id: \.form) { line in
@@ -180,6 +188,21 @@ struct BattleEntrySection: View {
             }
         }
         .task(id: speciesID) { await companion.loadPokemonDetails(speciesID: speciesID) }
+    }
+
+    /// A Box member outside the party; joining the party makes it grow.
+    private func offersPartyJoin(_ fighter: BattleCandidate) -> Bool {
+        !BattleEntry.grows(fighter, in: companion.state) && companion.state.isBoxMember(fighter.id)
+    }
+
+    private func partyJoinButton(_ fighter: BattleCandidate) -> some View {
+        let full = companion.state.isPartyFull
+        return Button { companion.addToParty(entryID: fighter.id) } label: {
+            Label(l.friendAdd, systemImage: "circle.circle")
+        }
+        .buttonStyle(.bordered).controlSize(.mini).fixedSize()
+        .disabled(full)
+        .lineupMark(full ? .partyJoinBlocked : .partyJoin, id: fighter.id)
     }
 
     private func statText(_ line: BattleStatLine) -> Text {

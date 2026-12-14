@@ -130,6 +130,8 @@ struct PartyBallRow: View {
     let crowd: PetCrowd
     var spriteStore: SpriteStore = .shared
     var cryPlayer: CryPlayer = .shared
+    @Environment(BattleEntryStore.self) private var battleEntry: BattleEntryStore?
+    @Environment(PartyUploader.self) private var uploader: PartyUploader?
     @State private var openMember: String?
     @State private var pickingSlot: Int?
 
@@ -171,7 +173,8 @@ struct PartyBallRow: View {
         }
         .popover(isPresented: Binding(get: { openMember == member.id }, set: { if !$0 { openMember = nil } }),
                  arrowEdge: .bottom) {
-            PartyMemberActions(store: store, id: member.id, index: index, count: count) { openMember = nil }
+            PartyMemberActions(store: store, id: member.id, index: index, count: count, battleEntry: battleEntry,
+                               uploader: uploader) { openMember = nil }
         }
     }
 
@@ -269,13 +272,18 @@ struct EggSendPicker: View {
     }
 }
 
-/// What a party member other than the main can do: take slot 1, move, or go to the Box.
+/// What a party member other than the main can do: take slot 1, move, go to the Box, or join or leave the
+/// battle lineup.
 @MainActor
 struct PartyMemberActions: View {
+    static let width: CGFloat = 240
+
     let store: CompanionStore
     let id: String
     let index: Int
     let count: Int
+    var battleEntry: BattleEntryStore?
+    var uploader: PartyUploader?
     let onDone: () -> Void
 
     var body: some View {
@@ -291,6 +299,9 @@ struct PartyMemberActions: View {
             action(l.friendRemove, systemImage: "tray.and.arrow.down", enabled: store.canSendToBox(id)) {
                 store.sendToBox(id)
             }
+            if let battleEntry, battleEntry.canJoin(id, in: store) {
+                lineupAction(battleEntry, l: l)
+            }
             if !store.ownedBalls.isEmpty {
                 Menu {
                     BallSkinChoices(store: store, id: id)
@@ -301,6 +312,32 @@ struct PartyMemberActions: View {
             }
         }
         .padding(Spacing.md)
+        .frame(width: Self.width, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func lineupAction(_ battleEntry: BattleEntryStore, l: L) -> some View {
+        let inLineup = battleEntry.isInLineup(id, in: store)
+        let refusal = inLineup ? battleEntry.leaveRefusal(id, in: store) : battleEntry.joinRefusal(id, in: store)
+        let kind: LineupMarkKey.Kind = switch (inLineup, refusal == nil) {
+        case (false, true): .lineupJoin
+        case (false, false): .lineupJoinBlocked
+        case (true, true): .lineupLeave
+        case (true, false): .lineupLeaveBlocked
+        }
+        action(inLineup ? l.lineupLeave : l.lineupJoin, systemImage: inLineup ? "flame.fill" : "flame",
+               enabled: refusal == nil) {
+            let changed = inLineup ? battleEntry.leave(id, in: store) : battleEntry.join(id, in: store)
+            if changed, let uploader { Task { await uploader.tick() } }
+            return changed
+        }
+        .lineupMark(kind, id: id)
+        if let refusal {
+            Text(l.lineupRefusal(refusal))
+                .font(.caption2).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .lineupMark(.lineupReason, id: id)
+        }
     }
 
     private func action(_ title: String, systemImage: String, enabled: Bool, run: @escaping () -> Bool) -> some View {
