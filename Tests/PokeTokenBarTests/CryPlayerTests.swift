@@ -94,6 +94,62 @@ final class CryPlayerTests: XCTestCase {
         XCTAssertFalse(CryPlayer.isEnabledInSettings(defaults))
     }
 
+    func test_rapidClicksOnOneSpeciesLoadAndPlayItsCryOnce() async {
+        let requests = Requests()
+        var played: [Data] = []
+        let player = CryPlayer(store: store(requests, identifiers: [25: "pikachu"], cries: ["pikachu.mp3"]),
+                               isEnabled: { true }, output: { played.append($0) })
+        let tasks = (0..<5).compactMap { _ in player.play(speciesID: 25, form: nil) }
+        for task in tasks { await task.value }
+        XCTAssertEqual(played, [Data("mp3:pikachu.mp3".utf8)])
+        XCTAssertEqual(requests.all.map(\.lastPathComponent), ["25", "pikachu.mp3"])
+    }
+
+    func test_aDifferentSpeciesStopsTheCryStillLoading() async {
+        let requests = Requests()
+        var played: [Data] = []
+        let player = CryPlayer(store: store(requests, identifiers: [25: "pikachu", 1: "bulbasaur"],
+                                            cries: ["pikachu.mp3", "bulbasaur.mp3"]),
+                               isEnabled: { true }, output: { played.append($0) })
+        let first = player.play(speciesID: 25, form: nil)
+        let second = player.play(speciesID: 1, form: nil)
+        await first?.value
+        await second?.value
+        XCTAssertEqual(played, [Data("mp3:bulbasaur.mp3".utf8)])
+    }
+
+    private final class FakeVoice: CryVoice {
+        var isPlaying = false
+        var currentTime: TimeInterval = 0
+        var volume: Float = 1
+        var starts: [TimeInterval] = []
+        var plays: Int { starts.count }
+        var stopped = false
+        func play() -> Bool { starts.append(currentTime); isPlaying = true; currentTime = 0.4; return true }
+        func stop() { stopped = true; isPlaying = false }
+    }
+
+    func test_speakerLeavesTheSameCryPlayingAndReplaysItWithoutDecodingAgain() throws {
+        var voices: [FakeVoice] = []
+        let speaker = CrySpeaker { _ in let v = FakeVoice(); voices.append(v); return v }
+        let cry = Data("pikachu".utf8)
+        speaker.play(cry)
+        speaker.play(cry)
+        XCTAssertEqual(voices.count, 1)
+        let voice = try XCTUnwrap(voices.first)
+        XCTAssertEqual(voice.plays, 1, "a click while the cry plays does not cut it off")
+
+        voice.isPlaying = false
+        speaker.play(cry)
+        XCTAssertEqual(voices.count, 1, "the ended cry replays from the decoded voice")
+        XCTAssertEqual(voice.starts, [0, 0], "the replay starts from the beginning")
+
+        speaker.play(Data("bulbasaur".utf8))
+        XCTAssertEqual(voices.count, 2)
+        XCTAssertTrue(voice.stopped)
+        XCTAssertEqual(voices.last?.plays, 1)
+    }
+
     func test_offlineIsSilent() async {
         let player = CryPlayer(store: CryStore(directory: tempDir()) { _ in nil }, isEnabled: { true },
                                output: { _ in XCTFail("nothing to play offline") })
