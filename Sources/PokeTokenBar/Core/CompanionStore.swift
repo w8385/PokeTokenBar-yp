@@ -84,8 +84,10 @@ final class CompanionStore {
     var timeActiveNow = false
     var rebaseUsageOnNextUpdate = false
     var tokenModeSinceUnsaved = false
-    var deferTimeSaves = false
-    var timeSavePending = false
+    var deferSaves = false
+    var savePending = false
+    @ObservationIgnored var clickSaveTask: Task<Void, Never>?
+    @ObservationIgnored var clickSaveDelay: Duration = .seconds(1)
     var lastTimeSaveUptime: TimeInterval?
     /// Called after each write of the save file.
     var didWriteSave: (() -> Void)?
@@ -381,11 +383,11 @@ final class CompanionStore {
     func saveIfChanged() { persist(onlyIfChanged: true) }
 
     private func persist(onlyIfChanged: Bool) {
-        if deferTimeSaves {
-            timeSavePending = true
+        if deferSaves {
+            savePending = true
             return
         }
-        timeSavePending = false
+        savePending = false
         state.reconcileRaised()
         state.reconcileParty()
         state.returnOrphanedHeldItems()

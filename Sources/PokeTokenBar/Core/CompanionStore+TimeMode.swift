@@ -21,12 +21,12 @@ extension CompanionStore {
     func noteActivityBreak() {
         timeMeter.reanchor()
         timeActiveNow = false
-        flushTimeSave()
+        flushPendingSave()
     }
 
-    /// Writes time-mode credit that is still only in memory.
-    func flushTimeSave() {
-        guard timeSavePending else { return }
+    /// Writes time-mode credit and click growth that are still only in memory.
+    func flushPendingSave() {
+        guard savePending else { return }
         save()
     }
 
@@ -53,15 +53,15 @@ extension CompanionStore {
         state.timeCredit += tokens
         state.installBaselineSet = true
         let milestone = growthMilestone
-        deferTimeSaves = true
+        deferSaves = true
         creditUsage(tokens)
-        deferTimeSaves = false
+        deferSaves = false
         let saveDue = lastTimeSaveUptime.map { uptime - $0 >= PokemonBalance.timeSaveInterval } ?? true
         if saveDue || growthMilestone != milestone {
             lastTimeSaveUptime = uptime
             save()
         } else {
-            timeSavePending = true
+            savePending = true
         }
         if state.active == nil, state.raisedEntry == nil, !isHatching {
             if state.eggUsage >= eggHatchThreshold {
@@ -74,8 +74,8 @@ extension CompanionStore {
         return tokens
     }
 
-    /// Changes here are written at once, not at the next throttled time-mode save.
-    private var growthMilestone: [String] {
+    /// Changes here are written at once, not at the next throttled time-mode or click save.
+    var growthMilestone: [String] {
         [state.active.map { "\($0.currentID)/\($0.stageIndex)" } ?? "egg", "\(state.dex.count)",
          state.raisedEntryID ?? "", "\(state.raisedEntry?.finalID ?? 0)"]
             + state.storedLines.map { "\($0.key):\($0.value.mon.currentID)" }.sorted()

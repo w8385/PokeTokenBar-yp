@@ -842,6 +842,7 @@ final class FloatingPetController: NSObject, NSWindowDelegate {
         runPhase = .home
         runGeneration += 1
         guard let p = panel else { return }
+        if p.isVisible { companion.flushPendingSave() }
         friendDragStart = nil
         friendDragPosition = nil
         p.orderOut(nil)

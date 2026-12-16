@@ -132,7 +132,7 @@ final class TimeModeTests: XCTestCase {
 
         tick(s, clock, uptime: &up, times: 4, step: 1)
         XCTAssertLessThan(try onDisk(), s.state.timeCredit)
-        s.flushTimeSave()
+        s.flushPendingSave()
         XCTAssertEqual(try onDisk(), s.state.timeCredit)
 
         tick(s, clock, uptime: &up, times: 3, step: 1)
