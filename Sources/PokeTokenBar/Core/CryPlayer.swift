@@ -76,7 +76,7 @@ actor CryStore {
     }
 }
 
-/// Plays one cry at a time: a new cry stops the one still playing.
+/// Plays one cry at a time: a different cry stops the one still loading or playing, the same one is not restarted.
 @MainActor
 final class CryPlayer {
     /// Silent under `swift test` and raw binaries, like the app's other network side effects.
@@ -90,7 +90,7 @@ final class CryPlayer {
     private let store: CryStore
     private let isEnabled: () -> Bool
     private let output: @MainActor (Data) -> Void
-    private var pending: Task<Void, Never>?
+    private var pending: (key: String, task: Task<Void, Never>)?
 
     init(store: CryStore = .shared, isEnabled: @escaping () -> Bool,
          output: (@MainActor (Data) -> Void)? = nil) {
@@ -104,24 +104,52 @@ final class CryPlayer {
     @discardableResult
     func play(speciesID: Int?, form: PokemonForm?) -> Task<Void, Never>? {
         guard let speciesID, isEnabled() else { return nil }
-        pending?.cancel()
-        let task = Task { [store, output] in
-            guard let data = await store.data(speciesID: speciesID, form: form), !Task.isCancelled else { return }
-            output(data)
+        let key = PokemonForm.assetName(speciesID: speciesID, form: form)
+        if let pending, pending.key == key { return pending.task }
+        pending?.task.cancel()
+        let task = Task { [weak self, store, output] in
+            let data = await store.data(speciesID: speciesID, form: form)
+            guard !Task.isCancelled else { return }
+            self?.pending = nil
+            if let data { output(data) }
         }
-        pending = task
+        pending = (key, task)
         return task
     }
 }
 
+/// The audio a cry plays through: `AVAudioPlayer` in the app.
+protocol CryVoice: AnyObject {
+    var isPlaying: Bool { get }
+    var currentTime: TimeInterval { get set }
+    var volume: Float { get set }
+    @discardableResult func play() -> Bool
+    func stop()
+}
+
+extension AVAudioPlayer: CryVoice {}
+
 @MainActor
 final class CrySpeaker {
-    private var player: AVAudioPlayer?
+    private let makeVoice: (Data) -> (any CryVoice)?
+    private var voice: (any CryVoice)?
+    private var voiceData: Data?
 
+    init(makeVoice: @escaping (Data) -> (any CryVoice)? = { try? AVAudioPlayer(data: $0) }) {
+        self.makeVoice = makeVoice
+    }
+
+    /// The same cry still playing is left alone; once it has ended it replays without decoding again.
     func play(_ data: Data) {
-        player?.stop()
-        player = try? AVAudioPlayer(data: data)
-        player?.volume = 0.5
-        player?.play()
+        if let voice, data == voiceData {
+            guard !voice.isPlaying else { return }
+            voice.currentTime = 0
+        } else {
+            voice?.stop()
+            voice = makeVoice(data)
+            voice?.volume = 0.5
+            voiceData = data
+        }
+        voice?.play()
     }
 }
