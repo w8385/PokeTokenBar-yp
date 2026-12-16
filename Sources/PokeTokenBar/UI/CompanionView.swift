@@ -787,6 +787,7 @@ struct CompanionHeader: View {
     // 연출 상태 — 부화/진화 순간 흰 플래시 + 스프링 스케일(본가 진화 신 오마주)
     @State private var flashOpacity: Double = 0
     @State private var celebScale: CGFloat = 1
+    @State private var petKick = 0
     @State private var petTurn: Double = 0
     @State private var shinyBurst = false
     @State private var dittoBurst = false   // 메타몽 리빌 🎭 버스트
@@ -795,6 +796,7 @@ struct CompanionHeader: View {
     // 사탕 "+XP" 순간 표시 (진화 없이 부분 진행일 때도 피드백)
     @State private var seenCandySeq = -1
     @State var xpFlash = XPFlash()
+    @State private var xpFlashHide: Task<Void, Never>?
     // 민트 사용 시 "반짝" 스파클 (성격 변경 피드백 — 텍스트 없이 짧은 이펙트)
     @State private var seenMintSeq = -1
     @State private var mintSparkle = false
@@ -1051,7 +1053,10 @@ struct CompanionHeader: View {
             syncEggWiggle()
             configureCrowd()
         }
-        .onDisappear { crowd.stop() }
+        .onDisappear {
+            crowd.stop()
+            celebScale = 1
+        }
         .onChange(of: reduceMotion) { configureCrowd() }
         .onChange(of: store.cheerSeq) { crowd.cheer() }
         .onChange(of: store.celebrationSeq) { playCelebrationIfNeeded() }
@@ -1108,17 +1113,27 @@ struct CompanionHeader: View {
 
     private func pet() {
         crowd.clicked(slot: 0)
-        celebScale = 0.9
-        withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) { celebScale = 1 }
+        bounce()
         cryPlayer.play(speciesID: store.currentSpeciesID, form: store.currentForm)
         flashXP(store.growByClick())
+    }
+
+    /// Squeezes and springs back. Both legs animate, so a click mid-bounce squeezes from where the sprite is.
+    private func bounce() {
+        petKick += 1
+        let kick = petKick
+        withAnimation(.spring(duration: 0.05, bounce: 0)) { celebScale = 0.9 } completion: {
+            guard kick == petKick else { return }
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) { celebScale = 1 }
+        }
     }
 
     private func flashXP(_ amount: Int) {
         var shown = 0
         withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) { shown = xpFlash.show(amount) }
-        Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 1_300_000_000)
+        xpFlashHide?.cancel()
+        xpFlashHide = Task { @MainActor in
+            do { try await Task.sleep(for: .milliseconds(1300)) } catch { return }
             withAnimation(.easeOut(duration: 0.4)) { xpFlash.hide(shown) }
         }
     }
