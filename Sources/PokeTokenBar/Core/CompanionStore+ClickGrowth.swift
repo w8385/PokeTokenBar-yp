@@ -5,9 +5,23 @@ extension CompanionStore {
     // MARK: 클릭 성장
 
     /// One click or pat on the pet. Grows the egg or Pokémon like tokens do and returns the XP it added.
+    /// The state changes at once; the write waits up to `clickSaveDelay` unless the click evolved or hatched.
     @discardableResult
     func growByClick() -> Int {
         let xp = ClickGrowth.tokensPerClick
+        let milestone = growthMilestone
+        deferSaves = true
+        applyClick(xp)
+        deferSaves = false
+        if growthMilestone != milestone {
+            save()
+        } else if savePending {
+            scheduleClickSave()
+        }
+        return xp
+    }
+
+    private func applyClick(_ xp: Int) {
         state.clickGrowth += xp
         if state.raisedEntry != nil {
             recordPet()
@@ -21,7 +35,16 @@ extension CompanionStore {
             recordPet()
             applyUsage(xp)
         }
-        return xp
+    }
+
+    /// One write per `clickSaveDelay` however fast the clicks come. The task holds the store until it writes.
+    private func scheduleClickSave() {
+        guard clickSaveTask == nil else { return }
+        clickSaveTask = Task { [self] in
+            try? await Task.sleep(for: clickSaveDelay)
+            clickSaveTask = nil
+            flushPendingSave()
+        }
     }
 
     /// Pray over the egg. A placebo: it only counts, and never touches an RNG or a roll — the species is

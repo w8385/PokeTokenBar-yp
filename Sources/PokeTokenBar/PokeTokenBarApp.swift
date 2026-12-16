@@ -96,7 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        companion?.flushTimeSave()
+        companion?.flushPendingSave()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {

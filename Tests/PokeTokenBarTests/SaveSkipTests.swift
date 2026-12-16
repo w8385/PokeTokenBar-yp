@@ -202,10 +202,11 @@ final class SaveSkipTests: XCTestCase {
         XCTAssertEqual(writes(), settled)
     }
 
-    func testPettingIsWritten() throws {
+    func testPettingIsWritten() async throws {
         let (store, url, writes) = try settledStore()
+        store.clickSaveDelay = .zero
         store.growByClick()
-        XCTAssertGreaterThanOrEqual(writes(), 1)
+        try await waitUntil("the click save") { writes() >= 1 }
         XCTAssertEqual(try onDisk(url).clickGrowth, store.state.clickGrowth)
         let settled = writes()
         refresh(store, ["test": 0])
