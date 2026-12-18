@@ -4,7 +4,7 @@ import SwiftUI
 /// so a new card cannot exist without a tab (`SettingsTab.sections`).
 enum SettingsSection: CaseIterable {
     case general, growthMode, menuBar, trackedProviders, floatingPet, notifications
-    case update, transfer, advanced, aboutSupport, ypoke
+    case update, transfer, terminalControl, advanced, aboutSupport, ypoke
 }
 
 enum SettingsTab: String, CaseIterable {
@@ -17,7 +17,7 @@ enum SettingsTab: String, CaseIterable {
         case .companion: [.growthMode, .floatingPet]
         case .notifications: [.notifications]
         case .ypoke: [.ypoke]
-        case .advanced: [.transfer, .advanced]
+        case .advanced: [.transfer, .terminalControl, .advanced]
         }
     }
 

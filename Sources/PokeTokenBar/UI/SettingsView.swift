@@ -193,6 +193,7 @@ struct SettingsView: View {
         case .notifications: notificationsGroup(store)
         case .update: updateGroup(store)
         case .transfer: transferGroup(store)
+        case .terminalControl: TerminalControlSection(l: l)
         case .advanced: advancedGroup(store).id("advancedSettingsSection")
         case .aboutSupport: aboutSupportGroup
         case .ypoke: if let uploader { ypokeGroup(uploader) }
