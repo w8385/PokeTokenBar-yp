@@ -14,12 +14,13 @@ extension CompanionStore {
 
     /// Owned candidates matching the Pokédex search and filters, the raised one first, then by level.
     func filteredBattleCandidates(query: String = "", rarity: Rarity? = nil,
-                                  shinyOnly: Bool = false) -> [BattleCandidate] {
+                                  shinyOnly: Bool = false, hasItemOnly: Bool = false) -> [BattleCandidate] {
         let matcher = DexSearchMatcher(query)
         return BattleEntry.candidates(in: state).compactMap { candidate -> (BattleCandidate, DexEntry)? in
             guard let entry = dexEntry(for: candidate) else { return nil }
             if let rarity, entry.rarity != rarity { return nil }
             if shinyOnly, !entry.isShiny { return nil }
+            if hasItemOnly, state.heldItems[candidate.id] == nil { return nil }
             if let matcher, !matcher.matches(entry, names: dexSearchNames(entry)) { return nil }
             return (candidate, entry)
         }

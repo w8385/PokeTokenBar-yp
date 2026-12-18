@@ -71,6 +71,16 @@ final class BattlePickerTests: XCTestCase {
         XCTAssertEqual(store.filteredBattleCandidates(rarity: .common, shinyOnly: true).map(\.id), [])
     }
 
+    func testHasItemOnlyKeepsHolderCandidatesAndCombinesWithShinyAndQuery() {
+        let store = store()
+        store.state.heldItems = ["pikachu": ItemKind.blackSludge.rawValue, "caterpie": ItemKind.blackSludge.rawValue]
+
+        XCTAssertEqual(store.filteredBattleCandidates(hasItemOnly: true).map(\.id), ["pikachu", "caterpie"])
+        XCTAssertEqual(store.filteredBattleCandidates(shinyOnly: true, hasItemOnly: true).map(\.id), ["pikachu"])
+        XCTAssertEqual(store.filteredBattleCandidates(query: "캐터", hasItemOnly: true).map(\.id), ["caterpie"])
+        XCTAssertEqual(store.filteredBattleCandidates(rarity: .common, shinyOnly: true, hasItemOnly: true).map(\.id), [])
+    }
+
     func testPlacingFromTheBoxKeepsTheRaisedPokemonInSlotOneAndTouchesNothingElse() throws {
         let store = store()
         _ = store.setRepresentativeSpeciesID(10)
