@@ -33,6 +33,10 @@ push 전에 `./scripts/invariant-tests.sh`(저장소 전체를 훑는 불변식 
 스캐너를 놓쳐 CI에서 터진다. 워크플로 파일(`.github/workflows/*.yml`)을 고쳤으면 `actionlint`도 돌린다.
 세부는 `CONTRIBUTING.md` "Build & test".
 
+로컬에서 전체 `swift test`와 `./scripts/test-gate.sh`(커버리지 게이트)는 돌리지 않는다 — CI가 한 번 돈다
+(`build-slot.sh`가 둘 다 거절한다). 모든 swift·invariant 실행은 `~/.claude/plans/poketokenbar/build-slot.sh <명령>`으로
+감싼다(PTB 슬롯 1개 + 맥 전역 heavy 슬롯, `nice 10`). 새 워크트리는 첫 빌드가 처음부터 컴파일이다(약 3분, 컴파일러 10개, 6–7GB) — 빌드할 워크트리만 연다.
+
 PTB 리프는 push하지 않고 로컬 브랜치를 넘긴다. 통합자가 train PR 하나로 CI를 한 번 돌린다.
 세부는 `CONTRIBUTING.md` "Build & test".
 
