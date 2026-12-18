@@ -19,10 +19,13 @@ if [[ "${PTB_NATIVE_ARCH_ONLY:-0}" == "1" ]]; then
     ARCHS=("$(uname -m)")
 fi
 SLICES=()
+CLI_SLICES=()
 for arch in "${ARCHS[@]}"; do
     echo "==> swift build -c release --arch $arch"
     swift build -c release --arch "$arch"
-    SLICES+=("$(swift build -c release --arch "$arch" --show-bin-path)/$APP_NAME")
+    BIN_PATH="$(swift build -c release --arch "$arch" --show-bin-path)"
+    SLICES+=("$BIN_PATH/$APP_NAME")
+    CLI_SLICES+=("$BIN_PATH/ptb")
 done
 
 echo "==> $APP 조립"
@@ -33,6 +36,12 @@ lipo "$APP/Contents/MacOS/$APP_NAME" -verify_arch "${ARCHS[@]}"
 echo "   archs: $(lipo -archs "$APP/Contents/MacOS/$APP_NAME")"
 # 심볼 strip — 릴리스 바이너리 1.84MB → 0.80MB(-57%). codesign 전에 수행(서명 무효화 방지).
 strip -rSTx "$APP/Contents/MacOS/$APP_NAME" 2>/dev/null || strip -rSx "$APP/Contents/MacOS/$APP_NAME"
+# The ptb control CLI (docs/CONTROL.md). Settings shows this path; the app never links it onto the PATH itself.
+CLI="$APP/Contents/Helpers/ptb"
+mkdir -p "$APP/Contents/Helpers"
+lipo -create "${CLI_SLICES[@]}" -output "$CLI"
+lipo "$CLI" -verify_arch "${ARCHS[@]}"
+strip -rSTx "$CLI" 2>/dev/null || strip -rSx "$CLI"
 cp assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 mkdir -p "$APP/Contents/Resources/trainers"
 cp assets/trainers/*.png "$APP/Contents/Resources/trainers/"
@@ -94,12 +103,14 @@ AGENT
 
 echo "==> codesign"
 SIGN_IDENTITY="${CODESIGN_IDENTITY:-PokeTokenBar Local}"
+CLI_ID="$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Contents/Info.plist").ptb"
 # 안정적 Keychain ACL 을 위해서는 인증서 존재가 아니라 유효한 codesigning identity 가 필요하다.
 if [[ "${PTB_SIGN_WITH_KEY:-0}" == "1" ]]; then
     # 키 파일 서명 — 키체인에 못 닿는 백그라운드 세션에서도 된다 (fork-release.sh 가 세팅)
     ./scripts/sign-with-key.sh sign "$APP"
 elif security find-identity -v -p codesigning | grep -F "\"$SIGN_IDENTITY\"" >/dev/null; then
     # 안정적 자체 서명 신원 → 재빌드해도 Keychain "항상 허용" 유지
+    codesign --force -s "$SIGN_IDENTITY" -i "$CLI_ID" "$CLI"
     codesign --force -s "$SIGN_IDENTITY" "$APP"
 else
     # 인증서 없음 → ad-hoc (빌드마다 cdhash 변경 = Keychain 재프롬프트 가능)
@@ -111,8 +122,10 @@ else
     fi
     echo "   ('$SIGN_IDENTITY' 유효 codesigning identity 없음 → ad-hoc 서명 — 로컬 개발용)"
     echo "   반복 Keychain 허용 프롬프트를 줄이려면 ./scripts/create-signing-cert.sh 실행 후 다시 빌드하세요."
+    codesign --force -s - -i "$CLI_ID" "$CLI"
     codesign --force -s - "$APP"
 fi
+codesign --verify --strict "$CLI"
 
 [[ "${PTB_SKIP_INSTALL:-0}" == "1" ]] && { echo "완료: $APP"; exit 0; }
 
