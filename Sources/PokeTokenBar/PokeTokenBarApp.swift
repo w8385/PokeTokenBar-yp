@@ -30,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private let battleEntry = BattleEntryStore()
     /// The local control socket (`docs/CONTROL.md`); nil until launch finishes and in a yielding duplicate.
     private var controlServer: ControlServer?
+    private var controlSettings: ControlSettings?
     private var pendingPartyLink: PartyRegistrationLink?
     private var floatingPet: FloatingPetController!
     private let navigation = PopoverNavigation()
@@ -98,7 +99,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     private func startControlServer(actions: ControlActions) {
         let router = ControlRouter(store: companion, battleEntry: battleEntry, actions: actions,
-                                   appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
+                                   appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+                                   settings: controlSettings)
         let server = ControlServer(path: AppStatePaths.directory().appendingPathComponent(ControlProtocol.socketName).path) {
             await router.handle($0)
         }
@@ -152,7 +154,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         battleEntry.bind(to: companion)
         Task { await companion.preparePokemonProfiles() }
         updater = UpdateChecker()
-        let controlActions = ControlActions(registry: RemoteOpAppliers.registry(battleEntry: battleEntry))
+        let settings = ControlSettings(usage: store, uploader: { [weak self] in self?.partyUploader })
+        controlSettings = settings
+        let controlActions = ControlActions(registry: RemoteOpAppliers.registry(battleEntry: battleEntry, settings: settings))
         let trades = TradeSync(
             pool: { [weak companion, battleEntry] in
                 companion.map { store in

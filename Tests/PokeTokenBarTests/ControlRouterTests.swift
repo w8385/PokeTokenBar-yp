@@ -96,8 +96,9 @@ final class ControlRouterTests: XCTestCase {
         let rig = try await rig()
         let object = try await read(rig, "/v1/kinds")
         let kinds = try XCTUnwrap(object["kinds"] as? [[String: Any]])
-        XCTAssertEqual(kinds.compactMap { $0["kind"] as? String }, ["buy", "lineup", "train"])
-        XCTAssertTrue(kinds.allSatisfy { $0["slack"] as? Bool == true && $0["destructive"] as? Bool == false })
+        let slack = kinds.filter { $0["slack"] as? Bool == true }
+        XCTAssertEqual(slack.compactMap { $0["kind"] as? String }, ["buy", "lineup", "train"])
+        XCTAssertTrue(slack.allSatisfy { $0["destructive"] as? Bool == false })
     }
 
     // MARK: Writes
@@ -156,7 +157,7 @@ final class ControlRouterTests: XCTestCase {
         let response = await rig.router.handle(post("hatch", [:]))
         XCTAssertEqual(response.status, 404)
         XCTAssertEqual(response.jsonObject?["reason"] as? String, ControlReason.unknownKind)
-        XCTAssertEqual(response.jsonObject?["kinds"] as? [String], ["buy", "lineup", "train"])
+        XCTAssertTrue(Set(response.jsonObject?["kinds"] as? [String] ?? []).isSuperset(of: ["buy", "lineup", "train"]))
     }
 
     func testMalformedJSONAndUnknownPathsAreRefused() async throws {

@@ -36,7 +36,9 @@ final class ControlDocsTests: XCTestCase {
         let commands = try commandCells()
         let sections = try text().components(separatedBy: "\n")
         for kind in try registryKinds() {
-            XCTAssertTrue(commands.contains { $0.hasPrefix("`ptb \(kind)") }, "\(kind) has no row in the coverage table")
+            let spelled = kind.replacingOccurrences(of: "_", with: " ")
+            XCTAssertTrue(commands.contains { $0.hasPrefix("`ptb \(kind)") || $0.hasPrefix("`ptb \(spelled)") },
+                          "\(kind) has no row in the coverage table")
             XCTAssertTrue(sections.contains("### \(kind)"), "\(kind) has no section under Writes")
         }
     }
