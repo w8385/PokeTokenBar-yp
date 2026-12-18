@@ -314,6 +314,13 @@ extension CompanionStore {
         reevaluateEvolution()
     }
 
+    /// The towers the raised Pokémon may pick now: its waiting step asks for one and none is picked yet.
+    var towerChoices: [String] {
+        guard let gate = pendingEvolutionGate(), gate.context.progress.tower == nil,
+              gate.rule.paths.contains(where: { $0.contains(.towerChosen) }) else { return [] }
+        return gate.rule.towerForms.keys.sorted()
+    }
+
     func chooseTower(_ tower: String) {
         guard var progress = raisedEvolutionProgress, progress.tower == nil else { return }
         progress.tower = tower
