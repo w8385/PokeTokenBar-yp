@@ -67,6 +67,8 @@ read_when:
   정확히 이것이다(`settings.png` 를 갱신해 둔 탓에 조용히 통과). 갱신(stale)과 커버리지(신규)는 다른 질문이다.
   새 에셋은 **README 이미지**(`assets/screenshot-*`·`settings*`·최상위 GIF)이고 **README 셋 모두에 실려야** 센다.
   `assets/trainers/` 같은 앱 리소스는 세지 않는다.
+  UI diff 의 바뀐 줄이 전부 접근 제어자(`private`·`fileprivate`·`internal`·`public`·`open`, `private(set)` …)만 다르고 그 밖엔
+  같은 `feat:` 커밋은 세지 않는다. 줄 추가·삭제, 새·삭제·이름 바꾼 파일, 공백만 바뀐 줄은 그대로 센다.
 - **화면별 갱신 검사.** `release-asset-gate.py` 의 `SCREENS` 표가 UI 파일을 그 화면의 이미지 묶음(`screenshot-shop` 등,
   `-ko`/`-ja` 포함)에 잇는다. 바뀐 UI 파일마다 표에 걸린 PNG 묶음 **전부**가 언어별로 다시 그려졌거나 새 렌더와 같아야 한다.
   다른 화면 이미지를 다시 그려도 넘어가지 않는다. GIF 만 있는 묶음(`floating-pet`·`menubar`)은 보지 않는다.

@@ -152,6 +152,53 @@ class ReleaseAssetGateTests(unittest.TestCase):
         self.commit("fix(trade): offer view")
         self.assertEqual(self.gate().returncode, 0)
 
+    def test_a_feat_that_only_loosens_access_control_needs_no_new_image(self):
+        self.base_with("TradeOfferView.swift", "struct TradeOfferView {\n    private static var deviceName = \"x\"\n"
+                                               "    private(set) var appVersion = 1\n}\n")
+        self.write(f"{UI}/TradeOfferView.swift", "struct TradeOfferView {\n    static var deviceName = \"x\"\n"
+                                                 "    fileprivate(set)   var appVersion = 1\n}\n")
+        self.commit("feat(settings): expose the device name")
+        result = self.gate()
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_an_access_change_next_to_one_real_line_still_needs_a_new_image(self):
+        self.base_with("TradeOfferView.swift", "struct TradeOfferView {\n    private static var deviceName = \"x\"\n}\n")
+        self.write(f"{UI}/TradeOfferView.swift", "struct TradeOfferView {\n    static var deviceName = \"y\"\n}\n")
+        self.commit("feat(settings): expose the device name")
+        self.assertEqual(self.gate().returncode, 2)
+
+    def test_a_feat_that_adds_a_line_under_ui_still_needs_a_new_image(self):
+        self.base_with("TradeOfferView.swift", "struct TradeOfferView {\n    static var deviceName = \"x\"\n}\n")
+        self.write(f"{UI}/TradeOfferView.swift", "struct TradeOfferView {\n    static var deviceName = \"x\"\n"
+                                                 "    static var appVersion = 1\n}\n")
+        self.commit("feat(settings): show the version")
+        self.assertEqual(self.gate().returncode, 2)
+
+    def test_a_feat_with_one_access_only_file_and_one_real_file_still_needs_a_new_image(self):
+        self.base_with("TradeOfferView.swift", "struct TradeOfferView {\n    private static var deviceName = \"x\"\n}\n")
+        self.write(f"{UI}/TradeOfferView.swift", "struct TradeOfferView {\n    static var deviceName = \"x\"\n}\n")
+        self.write(f"{UI}/Design/Palette.swift", "enum Palette { static let a = 1 }\n")
+        self.commit("feat(settings): expose the device name")
+        self.assertEqual(self.gate().returncode, 2)
+
+    def test_a_feat_that_only_renames_a_ui_file_still_needs_a_new_image(self):
+        self.base_with("TradeOfferView.swift", "struct TradeOfferView {}\n")
+        self.git("mv", f"{UI}/TradeOfferView.swift", f"{UI}/TradeCard.swift")
+        self.commit("feat(trade): rename the offer view")
+        self.assertEqual(self.gate().returncode, 2)
+
+    def test_a_feat_that_only_reindents_a_line_still_needs_a_new_image(self):
+        self.base_with("TradeOfferView.swift", "struct TradeOfferView {\n    let title = 1\n}\n")
+        self.write(f"{UI}/TradeOfferView.swift", "struct TradeOfferView {\n        let title = 1\n}\n")
+        self.commit("feat(trade): reindent the title")
+        self.assertEqual(self.gate().returncode, 2)
+
+    def test_removing_the_word_private_from_a_string_literal_is_a_real_change(self):
+        self.base_with("TradeOfferView.swift", "struct TradeOfferView {\n    let title = \"private static var\"\n}\n")
+        self.write(f"{UI}/TradeOfferView.swift", "struct TradeOfferView {\n    let title = \"static var\"\n}\n")
+        self.commit("feat(trade): rename the title")
+        self.assertEqual(self.gate().returncode, 2)
+
     def test_fork_release_stops_before_building_when_the_gate_fails(self):
         self.write(f"{UI}/ShopView.swift", "struct ShopView { let eggs = 3 }\n")
         self.commit("feat(shop): sell eggs")
@@ -206,6 +253,11 @@ class ReleaseAssetGateTests(unittest.TestCase):
         self.git("tag", "-f", "v1.0.0")
         self.write(f"{UI}/FloatingPetPanel.swift", "struct FloatingPetPanel { let bubble = true }\n")
         self.commit("fix(pet): speech bubble")
+
+    def base_with(self, ui_file, text):
+        self.write(f"{UI}/{ui_file}", text)
+        self.commit("chore: seed the file")
+        self.git("tag", "-f", "v1.0.0")
 
     def render(self, name, content, clock=None):
         renders = tempfile.TemporaryDirectory()

@@ -2428,6 +2428,17 @@ read_when:
   failed once with the any-family rule restored; `ScreenMapTests.test_every_drawn_screen_maps_a_png_family`
   keeps a screen from mapping only GIF families, which the gate skips.
 
+- **A feat whose only UI change was access control still demanded a new README image, so v3.61.0 stopped
+  at the hard gate.** `missing_new_image` took every `feat` commit that touched `Sources/PokeTokenBar/UI/`
+  and never looked at the diff. The feat only turned `private static var deviceName` and `appVersion` in
+  `SettingsView.swift` into `static var`; both fresh renders matched every asset. Why no test caught it:
+  every feat in `test_release_asset_gate.py` added a real line, so "a feat touches UI" and "a feat changes
+  the screen" were never told apart. Fix: a feat commit is skipped when every hunk of its UI diff
+  (`git diff -U0 --no-renames`) equals its counterpart once access modifiers before a declaration keyword are
+  removed and whitespace is squashed. Whole-line adds and removes, new, deleted and renamed files, a hunk
+  that differs only in whitespace, and a `private` inside a string literal still count. Guards: the access-only
+  test failed once with the skip removed; six sibling tests (one per case above) pin the cases that must still count.
+
 ## README renders that read the wall clock
 
 - **The Home README image changed on every redraw, so the asset gate's fresh-render path could never
