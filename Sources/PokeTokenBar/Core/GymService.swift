@@ -52,7 +52,7 @@ extension GymOpponent {
 }
 
 /// Talks to the bot's gym endpoints and keeps where a run stands. Rewards are handed to `applyReward` with the
-/// trainer and region; the store behind it owns the save.
+/// trainer and region; the store behind it owns the save and answers the reward as paid.
 @MainActor
 @Observable
 final class GymService {
@@ -88,7 +88,7 @@ final class GymService {
     @ObservationIgnored private let exchange: Exchange
     @ObservationIgnored private let badges: @MainActor () -> GymBadges
     @ObservationIgnored private let ownedTMs: @MainActor () -> Set<Int>
-    @ObservationIgnored private let applyReward: @MainActor (GymReward, GymOpponent, GymRegion) -> Void
+    @ObservationIgnored private let applyReward: @MainActor (GymReward, GymOpponent, GymRegion) -> GymReward
     @ObservationIgnored private let claimCoworkerTrophy: @MainActor (String) -> Bool
     @ObservationIgnored let session: GymSession
 
@@ -96,7 +96,7 @@ final class GymService {
          exchange: @escaping Exchange = PartyUploader.urlSessionFetch,
          badges: @escaping @MainActor () -> GymBadges,
          ownedTMs: @escaping @MainActor () -> Set<Int>,
-         applyReward: @escaping @MainActor (GymReward, GymOpponent, GymRegion) -> Void,
+         applyReward: @escaping @MainActor (GymReward, GymOpponent, GymRegion) -> GymReward,
          claimCoworkerTrophy: @escaping @MainActor (String) -> Bool = { _ in false },
          session: GymSession = .shared) {
         self.link = link
@@ -228,11 +228,10 @@ final class GymService {
                 session.setRun(nil, for: run.id)
             }
         }
-        var reward: GymReward?
-        if outcome.won {
-            reward = GymRewards.reward(for: opponent, region: region.id, badges: badges(), ownedTMs: ownedTMs())
-            if let reward { applyReward(reward, opponent, region) }
-        }
+        let reward = outcome.won
+            ? GymRewards.reward(for: opponent, region: region.id, badges: badges(), ownedTMs: ownedTMs())
+                .map { applyReward($0, opponent, region) }
+            : nil
         last = GymFightRecord(opponent: opponent, outcome: outcome, reward: reward)
     }
 

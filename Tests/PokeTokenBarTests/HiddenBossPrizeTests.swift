@@ -160,6 +160,24 @@ final class HiddenBossPrizeTests: XCTestCase {
         XCTAssertFalse(try XCTUnwrap(s.latestEvent?.text).contains(L(.en).itemName(.stellarCrystal)))
     }
 
+    func testTheResultSheetListsOnlyThePrizeItemsPaid() throws {
+        let file = url()
+        defer { try? FileManager.default.removeItem(at: file) }
+        let owner = try store(file: file, extra: hallOfFame("paldea") + ",\"inventory\":{\"stellarCrystal\":1}")
+        let reward = try XCTUnwrap(GymRewards.reward(for: opponent("paldea", "hidden"), region: "paldea",
+                                                     badges: owner.state.gymBadges, ownedTMs: []))
+        XCTAssertEqual(reward.prize?.itemKeys, [ItemKind.stellarCrystal.rawValue])
+        let paid = owner.applyGymReward(reward, trainer: "Hidden", region: "paldea")
+        XCTAssertEqual(paid.prize?.eggSpeciesID, 1024)
+        XCTAssertEqual(paid.prize?.itemKeys, [])
+
+        let freshFile = url()
+        defer { try? FileManager.default.removeItem(at: freshFile) }
+        let fresh = try store(file: freshFile, extra: hallOfFame("paldea"))
+        XCTAssertEqual(fresh.applyGymReward(reward, trainer: "Hidden", region: "paldea").prize?.itemKeys,
+                       [ItemKind.stellarCrystal.rawValue])
+    }
+
     func testThePrizeEggHatchesAsItsSpeciesAndShiny() async throws {
         let file = url()
         defer { try? FileManager.default.removeItem(at: file) }

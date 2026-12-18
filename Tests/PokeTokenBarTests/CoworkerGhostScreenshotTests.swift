@@ -45,7 +45,7 @@ final class CoworkerGhostScreenshotTests: XCTestCase {
             let info = try XCTUnwrap(BattleInfo.decode(Data(syntheticCoworkers.utf8)))
             let suffix = language == .ko ? "-ko" : ""
 
-            let idle = GymService(link: { nil }, badges: { GymBadges() }, ownedTMs: { [] }, applyReward: { _, _, _ in },
+            let idle = GymService(link: { nil }, badges: { GymBadges() }, ownedTMs: { [] }, applyReward: { reward, _, _ in reward },
                                   session: GymSession())
             try await capture(section(store, info: info, entry: entry, service: idle), language: language,
                               height: 250, to: directory.appendingPathComponent("named-section\(suffix).png"))
@@ -53,7 +53,7 @@ final class CoworkerGhostScreenshotTests: XCTestCase {
             let reply = GymFixtures.outcomeData(gymID: GymOpponent.ghostID, kind: GymOpponent.ghostID, won: true)
             let fought = GymService(link: { GymService.Link(server: "http://bot-host:8790", token: "synthetic-token") },
                                     exchange: { _ in (reply, 200) }, badges: { GymBadges() }, ownedTMs: { [] },
-                                    applyReward: { _, _, _ in }, claimCoworkerTrophy: { store.claimCoworkerTrophy($0) },
+                                    applyReward: { reward, _, _ in reward }, claimCoworkerTrophy: { store.claimCoworkerTrophy($0) },
                                     session: GymSession())
             await fought.fightCoworker(info.coworkers[0], l: store.l, team: GymTeam.Team(ids: ["pikachu"], members: [
                 PartyMember(pokemonID: 25, level: 50, shiny: false, ivs: nil, moves: [85]),
@@ -66,7 +66,7 @@ final class CoworkerGhostScreenshotTests: XCTestCase {
                                                    events: GymFixtures.replayEvents)
             let replaying = GymService(link: { GymService.Link(server: "http://bot-host:8790", token: "synthetic-token") },
                                        exchange: { _ in (replayed, 200) }, badges: { GymBadges() }, ownedTMs: { [] },
-                                       applyReward: { _, _, _ in }, session: GymSession())
+                                       applyReward: { reward, _, _ in reward }, session: GymSession())
             await replaying.fightCoworker(info.coworkers[1], l: store.l, team: GymTeam.Team(ids: ["pikachu"], members: [
                 PartyMember(pokemonID: 25, level: 50, shiny: false, ivs: nil, moves: [85]),
             ]))

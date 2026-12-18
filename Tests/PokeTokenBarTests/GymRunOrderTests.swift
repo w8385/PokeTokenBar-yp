@@ -55,7 +55,7 @@ final class GymRunOrderTests: XCTestCase {
         session.setCatalog(try GymCatalog.decode(GymFixtures.catalogData(hidden: true)), for: "http://bot-host:8790")
         let service = GymService(link: { uploader.gymLink }, exchange: { _ in (Data(), 503) },
                                  badges: { store.state.gymBadges }, ownedTMs: { [] },
-                                 applyReward: { _, _, _ in }, session: session)
+                                 applyReward: { reward, _, _ in reward }, session: session)
         return GymSection(store: store, uploader: uploader, entry: BattleEntryStore(defaults: defaults), service: service)
             .ptbCard()
             .padding(.horizontal, 12).padding(.top, 8)

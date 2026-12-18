@@ -13,7 +13,7 @@ struct CoworkerGhostSection: View {
 
     static func makeService(store: CompanionStore, uploader: PartyUploader) -> GymService {
         GymService(link: { uploader.gymLink }, badges: { store.state.gymBadges }, ownedTMs: { [] },
-                   applyReward: { _, _, _ in }, claimCoworkerTrophy: { store.claimCoworkerTrophy($0) })
+                   applyReward: { reward, _, _ in reward }, claimCoworkerTrophy: { store.claimCoworkerTrophy($0) })
     }
 
     var body: some View {

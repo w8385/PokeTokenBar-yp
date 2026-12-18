@@ -16,8 +16,23 @@ struct GymReward: Equatable, Sendable {
     let tmMoveID: Int?
     /// The badges after the reward.
     let badges: GymBadges
+    /// A hidden boss's prize; once applied, only what it paid (`CompanionStore.applyGymReward`).
+    private(set) var prize: HiddenBossPrize?
 
-    var prize: HiddenBossPrize? { kind == .hiddenBoss ? HiddenBossPrize.prize(for: region) : nil }
+    init(region: String, battleID: String, kind: Kind, tmMoveID: Int?, badges: GymBadges) {
+        self.region = region
+        self.battleID = battleID
+        self.kind = kind
+        self.tmMoveID = tmMoveID
+        self.badges = badges
+        prize = kind == .hiddenBoss ? HiddenBossPrize.prize(for: region) : nil
+    }
+
+    func paying(_ paid: HiddenBossPrize) -> GymReward {
+        var reward = self
+        reward.prize = paid
+        return reward
+    }
 }
 
 enum GymRewards {

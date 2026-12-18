@@ -37,9 +37,9 @@ final class BattleControl {
             badges: { [weak store] in store?.state.gymBadges ?? GymBadges() },
             ownedTMs: { [weak store] in store.map { MachineMove.ownedIDs(in: $0.state.inventory) } ?? [] },
             applyReward: { [weak store] reward, opponent, region in
-                guard let store else { return }
-                store.applyGymReward(reward, trainer: opponent.trainer.displayName(store.language),
-                                     region: store.l.gymRegionName(region))
+                guard let store else { return reward }
+                return store.applyGymReward(reward, trainer: opponent.trainer.displayName(store.language),
+                                            region: store.l.gymRegionName(region))
             },
             claimCoworkerTrophy: { [weak store] id in store?.claimCoworkerTrophy(id) ?? false })
     }

@@ -107,7 +107,7 @@ final class BattleSubTabsTests: XCTestCase {
         var made = 0
         let make = {
             made += 1
-            return GymService(link: { nil }, badges: { GymBadges() }, ownedTMs: { [] }, applyReward: { _, _, _ in })
+            return GymService(link: { nil }, badges: { GymBadges() }, ownedTMs: { [] }, applyReward: { reward, _, _ in reward })
         }
         let first = holder.resolve(make)
         let second = holder.resolve(make)
