@@ -43,6 +43,7 @@ CLASSES=(
   EntryLabelTermTests              # the battle lineup has one name per language, never the party's
   RarityNameTests                  # tier names in every language and the READMEs
   RemoteOpsContractTests           # remote op kinds, actions, reasons match bot/contract/remote_ops.json
+  ControlDocsTests                 # docs/CONTROL.md lists every action kind and reason, and its coverage count adds up
   WalletLedgerScanTests            # spentTokens is written only by CompanionStore.spend and refund
   FormDisplayScanTests             # screens read details through the individual's form and draw its gender
   SaveFormatPinTests               # every saved field, nested ones too, is in the save fixture
