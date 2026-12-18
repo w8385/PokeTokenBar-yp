@@ -551,7 +551,7 @@ struct EvoLineView: View {
         let target = onOpenDexEntry == nil ? nil : Self.dexLinkTarget(for: node, links: dexLinks, line: nodes)
         var name: String?
         if case .species(let id) = node.content, let names, let raw = names[id] {
-            name = PokemonForm.displayName(raw, speciesID: id, form: form, label: nil)
+            name = PokemonForm.displayName(raw, speciesID: id, form: node.form ?? form, label: nil)
         }
         return DexEntryLink(target: target, hint: L(language).dexOpenEntryHint,
                             accessibilityName: name, cornerRadius: Radius.chip, open: onOpenDexEntry)
@@ -570,8 +570,8 @@ struct EvoLineView: View {
                     Group {
                         switch node.content {
                         case .species(let id):
-                            SpriteView(speciesID: id, size: thumb, shiny: shiny, spriteStore: spriteStore, form: form,
-                                       female: female)
+                            SpriteView(speciesID: id, size: thumb, shiny: shiny, spriteStore: spriteStore,
+                                       form: node.form ?? form, female: female)
                         case .mystery:
                             Text("?")
                                 .font(.system(size: thumb * 0.55, weight: .bold, design: .rounded))
@@ -588,7 +588,7 @@ struct EvoLineView: View {
                         }
                     if let names, case .species(let id) = node.content {
                         // Labels are one thumbnail wide: only Unown's letter fits, the sprite shows other forms.
-                        Text(PokemonForm.displayName(names[id] ?? "…", speciesID: id, form: form, label: nil))
+                        Text(PokemonForm.displayName(names[id] ?? "…", speciesID: id, form: node.form ?? form, label: nil))
                             .font(.system(size: nameFontSize)).foregroundStyle(.secondary)
                             .lineLimit(nameLineLimit).minimumScaleFactor(nameMinimumScaleFactor)
                             .multilineTextAlignment(.center)

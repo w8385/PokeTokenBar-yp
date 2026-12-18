@@ -314,10 +314,24 @@ extension CompanionStore {
         return Self.repairedPlan(realizedPath: a.pathIDs, stageIndex: a.stageIndex, fallbackRoute: fallbackRoute)
     }
 
+    /// The form `a` takes stepping into `speciesID` through `path`: the one the step picks, else its own.
+    func evolvedForm(of a: MonState, into speciesID: Int, through path: [EvolutionRequirement]) -> PokemonForm? {
+        EvolutionRules.rule(for: speciesID)?.form(through: path, in: evolutionContext(for: a)) ?? a.form
+    }
+
+    /// The form the home line draws for the raised Pokémon's next step when the step changes it: the path open now,
+    /// else the first way its form may take, so a chosen tower or a nature already shows. Nil when it keeps its own.
+    func nextStepForm(of a: MonState, into speciesID: Int) -> PokemonForm? {
+        guard let rule = EvolutionRules.rule(for: speciesID) else { return nil }
+        let path = rule.openPath(in: evolutionContext(for: a)) ?? rule.shown(to: a.form).paths.first ?? []
+        let form = PokemonForm.resolved(speciesID: speciesID, form: evolvedForm(of: a, into: speciesID, through: path))
+        return form == PokemonForm.resolved(speciesID: speciesID, form: a.form) ? nil : form
+    }
+
     /// 다음 형태로 넘어가는 공통 처리 — 경로·단계·프로필·연출·알림. 저장은 호출부가 한다.
     func completeEvolution(of a: MonState, to next: EvoNode, through path: [EvolutionRequirement], in line: EvoLine,
                            usedAtStage: Int) {
-        let form = EvolutionRules.rule(for: next.speciesID)?.form(through: path, in: evolutionContext(for: a)) ?? a.form
+        let form = evolvedForm(of: a, into: next.speciesID, through: path)
         state.active!.pathIDs = Array(a.pathIDs.prefix(a.stageIndex + 1)) + [next.speciesID]
         state.active!.stageIndex += 1
         state.active!.usedAtStage = usedAtStage

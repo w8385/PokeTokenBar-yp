@@ -286,11 +286,12 @@ extension CompanionStore {
                 node = child
             }
 
+            out += guaranteedPrefix.enumerated().map { index, child in
+                EvoLineItem(.species(child.speciesID), .future,
+                            form: index == 0 ? nextStepForm(of: a, into: child.speciesID) : nil)
+            }
             if Self.nextStages(of: node, gender: gender, form: a.form).count > 1 {
-                out += guaranteedPrefix.map { EvoLineItem(.species($0.speciesID), .future) }
                 out.append(EvoLineItem(.mystery, .future))
-            } else {
-                out += guaranteedPrefix.map { EvoLineItem(.species($0.speciesID), .future) }
             }
         }
         return out

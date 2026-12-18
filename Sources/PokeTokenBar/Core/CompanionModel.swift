@@ -914,10 +914,13 @@ enum EvoLineItemState: Equatable, Sendable {
 struct EvoLineItem: Equatable, Sendable {
     let content: EvoLineItemContent
     let state: EvoLineItemState
+    /// The form this step gives, when it is not the line's own (Lycanroc, Toxtricity, Urshifu, Sinistcha).
+    var form: PokemonForm?
 
-    init(_ content: EvoLineItemContent, _ state: EvoLineItemState) {
+    init(_ content: EvoLineItemContent, _ state: EvoLineItemState, form: PokemonForm? = nil) {
         self.content = content
         self.state = state
+        self.form = form
     }
 }
 
