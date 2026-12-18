@@ -482,6 +482,10 @@ ptb status                     # 지갑, BP, 키우는 포켓몬, 알
 ptb buy rare-candy 3           # 오늘 가격으로 상점에서 구매
 ```
 
+앱의 모든 동작에 명령이 있어요. 설정과 세이브, 박스 관리, 알과 스카우트, 배틀과 교환까지요.
+
+<p align="center"><img src="assets/screenshot-terminal-commands-ko.png" width="560" alt="터미널 세션 — ptb status, ptb eggs, ptb scout auto kanto 3, ptb tower fight -n 3, ptb settings get language 와 그 출력"></p>
+
 전체 명령, `curl` API, 지금까지 지원하는 동작은 [docs/CONTROL.md](docs/CONTROL.md) 에 있어요.
 
 ## 지원 도구
