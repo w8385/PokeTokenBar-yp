@@ -45,7 +45,14 @@ final class CompanionStore {
     enum Celebration: Equatable { case hatch(shiny: Bool), evolve, dittoReveal(shiny: Bool) }
     var celebration: Celebration?
     private(set) var celebrationSeq = 0
-    func fireCelebration(_ c: Celebration) { celebration = c; celebrationSeq += 1; cheerSeq += 1 }
+    /// The Pokémon the celebration is for, as it was when it fired: its cry plays even if a graduation follows.
+    private(set) var celebrated: (speciesID: Int?, form: PokemonForm?) = (nil, nil)
+    func fireCelebration(_ c: Celebration) {
+        celebration = c
+        celebrated = (currentSpeciesID, currentForm)
+        celebrationSeq += 1
+        cheerSeq += 1
+    }
     /// 연출 재생 후 UI 가 호출(1회성 보장).
     func consumeCelebration() { celebration = nil }
 

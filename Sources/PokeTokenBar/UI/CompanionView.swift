@@ -1077,7 +1077,7 @@ struct CompanionHeader: View {
         celebScale = 0.6
         withAnimation(.easeOut(duration: 0.8)) { flashOpacity = 0 }
         withAnimation(.spring(response: 0.5, dampingFraction: 0.55)) { celebScale = 1 }
-        cryPlayer.play(speciesID: store.currentSpeciesID, form: store.currentForm)
+        cryPlayer.play(speciesID: store.celebrated.speciesID, form: store.celebrated.form)
         if case .hatch(shiny: true) = c {
             withAnimation(.spring(response: 0.4, dampingFraction: 0.5).delay(0.3)) { shinyBurst = true }
             Task { @MainActor in

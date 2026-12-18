@@ -602,6 +602,16 @@ final class RareCandyStoreTests: XCTestCase {
     }
 
     /// 알(부화 전)에는 사용 불가 — 재고가 있어도 소모되지 않는다.
+    func testTheCelebrationCryIsTheEvolvedSpeciesEvenWhenItGraduatesAtOnce() async throws {
+        let s = store(rcLinear3)
+        await s.hatch(baseID: 1)
+        giveCandies(s, 1)
+        XCTAssertEqual(s.useRareCandy(), .graduated)
+        XCTAssertEqual(s.celebration, .evolve)
+        XCTAssertEqual(s.celebrated.speciesID, 3)
+        XCTAssertNotEqual(s.currentSpeciesID, 3, "the live species has moved on")
+    }
+
     func testCannotUseOnEgg() {
         let s = store(rcLinear3)
         giveCandies(s, 2)
