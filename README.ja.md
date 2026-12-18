@@ -468,6 +468,8 @@ exit 0
 
 アプリの起動中は、`ptb` コマンドでゲームの状態を見たり、ショップ・出場メンバー・トレーニングを実行したりできます。スクリプトやエージェントがクリックなしで遊べます。自分のユーザーだけが開けるソケットでアプリと話し、ネットワークのポートはありません。設定 → 詳細に `ptb` を PATH に通す行があります。
 
+<p align="center"><img src="assets/screenshot-terminal-control-ja.png" width="300" alt="設定の詳細タブ — ptb コマンドの場所と ln -s 行のコピーボタン"></p>
+
 ```sh
 ptb status                     # ウォレット、BP、育成中のポケモン、タマゴ
 ptb buy rare-candy 3           # 今日の値段でショップから購入

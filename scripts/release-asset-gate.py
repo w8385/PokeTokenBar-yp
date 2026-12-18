@@ -67,6 +67,7 @@ SCREENS = (
     ("SettingsView.swift", ("settings", "screenshot-provider-settings")),
     ("SettingsTab.swift", ("settings", "screenshot-provider-settings")),
     ("GrowthModeSection.swift", ("screenshot-growth-mode",)),
+    ("TerminalControlSection.swift", ("screenshot-terminal-control",)),
     ("UsageRecapView.swift", ("screenshot-usage-recap",)),
     ("ActivityHeatmap.swift", ("screenshot-activity-views", "screenshot-home")),
     ("ActivityVisualization.swift", ("screenshot-activity-views", "screenshot-home")),

@@ -1333,6 +1333,21 @@ final class ReadmeScreenshotTests: XCTestCase {
     }
 
     /// `height: nil` draws the view at its own height.
+    func testDrawTerminalControlReadmeImage() async throws {
+        guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
+            throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")
+        }
+        let dir = URL(fileURLWithPath: output)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let command = TerminalControlCommand(helper: URL(fileURLWithPath: "/Applications/PokeTokenBar.app/Contents/Helpers/ptb"))
+        for (language, suffix) in languages {
+            let section = TerminalControlSection(l: L(language), command: command)
+                .padding(PopoverMetrics.padding)
+                .environment(\.locale, language.displayLocale)
+            try await shot(section, "screenshot-terminal-control\(suffix)", in: dir, height: nil)
+        }
+    }
+
     func shot<V: View>(_ view: V, _ name: String, in dir: URL, height: CGFloat?,
                                width: CGFloat = PopoverMetrics.width) async throws {
         let host = try await hosted(view, name, height: height, width: width)
