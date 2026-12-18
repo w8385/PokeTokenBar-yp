@@ -194,6 +194,105 @@ ptb call buy '{"key":"mint","count":1,"price":2000}'
 echo '{"members":[]}' | ptb call lineup -
 ```
 
+### settings
+
+Every setting in Settings, with the same values the screen offers. `GET /v1/settings` lists them as
+`{"settings": [{"key", "value", "allowed", "summary", "writable"}]}`; `allowed` is empty for free text.
+
+| Key | Values | Settings screen |
+|---|---|---|
+| `growth_mode` | `token`, `time` | Growth mode |
+| `language` | `ko`, `en`, `ja`, `es`, `fr`, `pt`, `de`, `ru` | Language |
+| `floating_pet` | `on`, `off` | Floating pet (off is the pet's Hide) |
+| `pet_faces_back` | `on`, `off` | Always show the back view |
+| `agent_activity` | `on`, `off` | Show agent activity |
+| `provider.ID` | `on`, `off` | Tracked providers, one key per provider |
+| `menu_bar.tokens`, `.cost`, `.growth`, `.limit` | `on`, `off` | Menu bar display |
+| `menu_bar.limit_color` | `gauge`, `attention`, `off` | Menu bar limit color |
+| `ypoke_server` | a `http(s)://` address, or empty to clear | YPoke server |
+| `ypoke_token` | read only: `set` or `not set` | YPoke token |
+
+```sh
+curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock http://ptb/v1/settings
+curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock \
+  -d '{"key":"language","value":"ko"}' http://ptb/v1/actions/settings
+ptb settings
+ptb settings get language
+ptb settings set menu_bar.cost on
+```
+
+A value outside `allowed` refuses with `invalid`, and `ptb` prints the allowed values. Setting the value a key
+already has succeeds. `ptb` reads `on` and `off` as `true` and `false` too. Result: `{"key", "value"}`.
+
+### token_set
+
+Stores the YPoke token where Settings stores it. The token goes in the request body only; `ptb token set` reads it
+from stdin, never from an argument, and nothing ever answers with it. Settings reads show only `set` or `not set`.
+
+```sh
+pbpaste | ptb token set
+curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock \
+  -d "{\"token\":\"$TOKEN\"}" http://ptb/v1/actions/token_set
+```
+
+A token the Settings screen would refuse (empty, spaces, over 512 characters) refuses with `invalid`.
+Result: `{"token": "set"}`.
+
+### token_clear
+
+```sh
+ptb token clear
+```
+
+Result: `{"token": "not set"}`.
+
+### save_export
+
+Writes the save to a file, the same file Settings → Export writes. `path` must be absolute (`ptb` makes it so);
+the app writes it with your own rights. A file already there refuses with `exists` unless the payload has
+`"overwrite": true` (`--overwrite`).
+
+```sh
+ptb save export ~/Desktop/ptb-save.json
+```
+
+Result: `{"path"}`.
+
+### save_import
+
+Replaces the save with a file Settings → Import would accept. The current save is backed up first, as Import does.
+It cannot be undone by a command, so `ptb` asks for `--yes`.
+
+```sh
+ptb save import ~/Desktop/ptb-save.json --yes
+```
+
+Result: `{"dex_count", "lifetime_tokens"}` of the new save. A file that is not a save refuses with `invalid_save`, one
+that cannot be read with `file_error`.
+
+### snapshot_take
+
+Takes a snapshot of the save, like Settings → Create snapshot. `GET /v1/snapshots` and `ptb snapshot list` list
+them, newest first, as `{"items": [{"id", "date", "dex_count", "lifetime_tokens"}]}`.
+
+```sh
+ptb snapshot take
+ptb snapshot list
+```
+
+Result: `{"id"}`.
+
+### snapshot_restore
+
+Restores a snapshot by `id`. The current save is snapshotted first, as Settings does. `ptb` asks for `--yes`. An id
+that is not listed refuses with `no_snapshot`.
+
+```sh
+ptb snapshot restore companion-snapshot-2026-12-18-101500.json --yes
+```
+
+Result: `{"dex_count", "lifetime_tokens"}` of the restored save.
+
 ## Reason codes
 
 | Reason | Meaning |
@@ -223,13 +322,17 @@ echo '{"members":[]}' | ptb call lineup -
 | `not_ready` | it cannot evolve that way yet |
 | `everstone` | it holds an Everstone |
 | `night` | only works during the day |
+| `exists` | a file is already at that path; add `--overwrite` |
+| `file_error` | the app could not read or write that file |
+| `invalid_save` | that file is not a PokeTokenBar save |
+| `no_snapshot` | no snapshot has that id |
 
 ## Coverage
 
 Every action a player can take in the app, and the command that runs it. Later slices replace the "not yet" rows.
 `ControlDocsTests` fails when an action kind the app runs is missing here or the count below is off.
 
-Coverage: 19 of 87 actions.
+Coverage: 34 of 85 actions.
 
 | Action | In the app | Command |
 |---|---|---|
@@ -305,18 +408,18 @@ Coverage: 19 of 87 actions.
 | Dismiss a trade arrival | Trades | not yet (S4) |
 | Post a miracle trade | Trades | not yet (S4) |
 | Cancel a miracle trade | Trades | not yet (S4) |
-| Set the growth mode | Settings | not yet (no slice) |
-| Set the language | Settings | not yet (no slice) |
-| Show the floating pet | Settings | not yet (no slice) |
-| Hide the pet | Settings | not yet (no slice) |
-| Pet always faces back | Settings | not yet (no slice) |
-| Show agent activity | Settings | not yet (no slice) |
-| Save the YPoke token | Settings | not yet (no slice) |
-| Clear the YPoke token | Settings | not yet (no slice) |
-| Set the YPoke server | Settings | not yet (no slice) |
-| Export the save | Settings | not yet (no slice) |
-| Import a save | Settings | not yet (no slice) |
-| Take a snapshot | Settings | not yet (no slice) |
-| Restore a snapshot | Settings | not yet (no slice) |
-| Toggle a tracked provider | Settings | not yet (no slice) |
-| Set the menu bar display | Settings | not yet (no slice) |
+| Set the growth mode | Settings | `ptb settings set growth_mode time` |
+| Set the language | Settings | `ptb settings set language ko` |
+| Show the floating pet | Settings | `ptb settings set floating_pet on` |
+| Hide the pet | Settings | `ptb settings set floating_pet off` |
+| Pet always faces back | Settings | `ptb settings set pet_faces_back on` |
+| Show agent activity | Settings | `ptb settings set agent_activity on` |
+| Save the YPoke token | Settings | `ptb token set` |
+| Clear the YPoke token | Settings | `ptb token clear` |
+| Set the YPoke server | Settings | `ptb settings set ypoke_server URL` |
+| Export the save | Settings | `ptb save export PATH` |
+| Import a save | Settings | `ptb save import PATH` |
+| Take a snapshot | Settings | `ptb snapshot take` |
+| Restore a snapshot | Settings | `ptb snapshot restore ID` |
+| Toggle a tracked provider | Settings | `ptb settings set provider.ID on` |
+| Set the menu bar display | Settings | `ptb settings set menu_bar.tokens on` |
