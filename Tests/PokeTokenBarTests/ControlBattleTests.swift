@@ -377,6 +377,7 @@ final class ControlBattleTests: XCTestCase {
         state.tower.entry = ["pika", "onix", "pie"]
         edit(&state)
         let store = try await fixture.store(state)
+        fixture.defaults.set(1, forKey: BattleEntryStore.rentalDefaultsKey)
         let battleEntry = BattleEntryStore(defaults: fixture.defaults)
         let tower = TowerFakeBot(), bot = TowerFakeBot(), sleeper = TowerTestSleeper()
         let link: @MainActor () -> GymService.Link? = { linked ? GymService.Link(server: Self.server, token: "synthetic") : nil }
