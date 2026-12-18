@@ -819,10 +819,10 @@ ptb miracle_cancel --yes
 
 ## Coverage
 
-Every action a player can take in the app, and the command that runs it. Later slices replace the "not yet" rows.
+Every action a player can take in the app, and the command that runs it.
 `ControlDocsTests` fails when an action kind the app runs is missing here or the count below is off.
 
-Coverage: 38 of 85 actions.
+Coverage: 87 of 87 actions.
 
 | Action | In the app | Command |
 |---|---|---|
