@@ -22,11 +22,12 @@ struct BattleFighterPicker: View {
     @State private var query: String
     @State private var rarity: Rarity?
     @State private var shinyOnly = false
+    @State private var hasItemOnly = false
 
     private static let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 4)
 
     init(store: CompanionStore, current: String?, excluding: Set<String> = [], blocked: Set<String> = [],
-         sameSpecies: Set<String> = [], allowsAuto: Bool = true, initialQuery: String = "",
+         sameSpecies: Set<String> = [], allowsAuto: Bool = true, initialQuery: String = "", initialHasItemOnly: Bool = false,
          onPick: @escaping (String?) -> Void, onBack: @escaping () -> Void) {
         self.store = store
         self.current = current
@@ -37,12 +38,14 @@ struct BattleFighterPicker: View {
         self.onPick = onPick
         self.onBack = onBack
         _query = State(initialValue: initialQuery)
+        _hasItemOnly = State(initialValue: initialHasItemOnly)
     }
 
     var body: some View {
         let l = store.l
         let all = BattleEntry.candidates(in: store.state).filter { !excluding.contains($0.id) }
-        let visible = store.filteredBattleCandidates(query: query, rarity: rarity, shinyOnly: shinyOnly)
+        let visible = store.filteredBattleCandidates(query: query, rarity: rarity, shinyOnly: shinyOnly,
+                                                  hasItemOnly: hasItemOnly)
             .filter { !excluding.contains($0.id) }
         VStack(alignment: .leading, spacing: 6) {
             HStack {
@@ -54,6 +57,7 @@ struct BattleFighterPicker: View {
             HStack(spacing: 6) {
                 DexSearchField(l: l, text: $query)
                 DexShinyToggle(l: l, isOn: $shinyOnly)
+                BattleHeldItemToggle(l: l, isOn: $hasItemOnly)
             }
             rarityChips(all)
             if allowsAuto {
@@ -119,7 +123,7 @@ struct BattleFighterPicker: View {
             Image(systemName: "magnifyingglass").font(.ptb(.display)).foregroundStyle(.tertiary)
             Text(store.l.noSearchResults).font(.callout.weight(.medium)).foregroundStyle(.secondary)
             Button(store.l.clearFilters) {
-                query = ""; rarity = nil; shinyOnly = false
+                query = ""; rarity = nil; shinyOnly = false; hasItemOnly = false
             }
             .buttonStyle(.bordered).controlSize(.small)
             Spacer()
