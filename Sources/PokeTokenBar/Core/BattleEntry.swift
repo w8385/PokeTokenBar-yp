@@ -375,41 +375,48 @@ final class BattleEntryStore {
 
     /// Puts `moveID` at move position `index` (0-based) of `instanceID`, starting from `current` (what is shown:
     /// the choice, or the bot's defaults). A move already in the list swaps places with the one it replaces;
-    /// a position past the end appends. Nothing changes at four moves with a position past the end.
+    /// a position past the end appends. Nothing changes at four moves with a position past the end. False when nothing
+    /// changed.
+    @discardableResult
     func chooseMove(_ moveID: Int, at index: Int, for instanceID: String, pokemonID: Int, current: [Int],
-                    isMachine: Bool = false) {
+                    isMachine: Bool = false) -> Bool {
         var moves = current
         if let found = moves.firstIndex(of: moveID) {
-            guard found != index else { return }
+            guard found != index else { return false }
             if moves.indices.contains(index) { moves.swapAt(found, index) } else { moves.remove(at: found); moves.append(moveID) }
         } else if moves.indices.contains(index) {
             moves[index] = moveID
         } else if moves.count < BattleEntry.maxMoves {
             moves.append(moveID)
         } else {
-            return
+            return false
         }
         var machine = (moveChoices[instanceID]?.carried(to: pokemonID)?.machine ?? [])
             .filter(moves.contains)
         if isMachine, !machine.contains(moveID) { machine.append(moveID) }
         moveChoices[instanceID] = MoveChoice(pokemonID: pokemonID, moves: moves, machine: machine)
+        return true
     }
 
-    /// Swaps move positions `a` and `b` (0-based) of `current`, saving it as the custom list.
-    func swapMoves(_ a: Int, _ b: Int, for instanceID: String, pokemonID: Int, current: [Int]) {
-        guard a != b, current.indices.contains(a), current.indices.contains(b) else { return }
-        chooseMove(current[b], at: a, for: instanceID, pokemonID: pokemonID, current: current)
+    /// Swaps move positions `a` and `b` (0-based) of `current`, saving it as the custom list. False when nothing
+    /// changed.
+    @discardableResult
+    func swapMoves(_ a: Int, _ b: Int, for instanceID: String, pokemonID: Int, current: [Int]) -> Bool {
+        guard a != b, current.indices.contains(a), current.indices.contains(b) else { return false }
+        return chooseMove(current[b], at: a, for: instanceID, pokemonID: pokemonID, current: current)
     }
 
     /// Drops move position `index` (0-based) of `current`, saving the rest in order as the custom list.
-    /// The last move stays.
-    func forgetMove(at index: Int, for instanceID: String, pokemonID: Int, current: [Int]) {
-        guard current.count > 1, current.indices.contains(index) else { return }
+    /// The last move stays. False when nothing changed.
+    @discardableResult
+    func forgetMove(at index: Int, for instanceID: String, pokemonID: Int, current: [Int]) -> Bool {
+        guard current.count > 1, current.indices.contains(index) else { return false }
         var moves = current
         moves.remove(at: index)
         let machine = (moveChoices[instanceID]?.carried(to: pokemonID)?.machine ?? [])
             .filter(moves.contains)
         moveChoices[instanceID] = MoveChoice(pokemonID: pokemonID, moves: moves, machine: machine)
+        return true
     }
 
     func resetMoves(for instanceID: String) {
