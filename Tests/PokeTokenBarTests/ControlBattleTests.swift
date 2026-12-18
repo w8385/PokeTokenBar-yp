@@ -262,8 +262,10 @@ final class ControlBattleTests: XCTestCase {
     func testTradeDismissClosesTheArrival() async throws {
         let rig = try await rig()
         await expectRefusal(rig, "trade", ["action": "dismiss"], BattleReason.unchanged)
-        rig.store.tradeArrival = CompanionStore.TradeArrival(id: 1, entryID: "pika", fromName: "Sam", receivedID: 25,
-                                                             receivedName: "Pikachu", isShiny: false)
+        let pikachu = DexEntry(id: "pika", baseID: 25, finalID: 25, chainOrder: [25], rarity: .common,
+                               caughtAt: Date(timeIntervalSince1970: 0), isShiny: false)
+        rig.store.tradeArrival = CompanionStore.TradeArrival(id: 1, entry: pikachu, fromName: "Sam", receivedID: 25,
+                                                             receivedName: "Pikachu")
         _ = try await expectSuccess(rig, "trade", ["action": "dismiss"])
         XCTAssertNil(rig.store.tradeArrival)
     }

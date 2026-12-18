@@ -15,7 +15,28 @@ extension CompanionStore {
         var evolvedID: Int?
         var evolvedName: String?
         let isShiny: Bool
-        var isFemale = false
+        let isFemale: Bool
+        var form: PokemonForm?
+
+        init(id: Int, entry: DexEntry, fromName: String?, receivedID: Int, receivedName: String,
+             evolvedID: Int? = nil, evolvedName: String? = nil) {
+            self.id = id
+            entryID = entry.id
+            self.fromName = fromName
+            self.receivedID = receivedID
+            self.receivedName = receivedName
+            self.evolvedID = evolvedID
+            self.evolvedName = evolvedName
+            isShiny = entry.isShiny
+            isFemale = entry.profile?.gender == .female
+            form = entry.form
+        }
+
+        /// How the banner draws the individual: the species it is now, in its own form and gender.
+        var sprite: (speciesID: Int, form: PokemonForm?, shiny: Bool, female: Bool) {
+            let speciesID = evolvedID ?? receivedID
+            return (speciesID, PokemonForm.resolved(speciesID: speciesID, form: form), isShiny, isFemale)
+        }
     }
 
     func dismissTradeArrival() { tradeArrival = nil }
@@ -97,9 +118,8 @@ extension CompanionStore {
             changed = true
             tradeArrivalSeq += 1
             let name = delivery.receive.name
-            tradeArrival = TradeArrival(id: tradeArrivalSeq, entryID: arrived.id, fromName: sender,
-                                        receivedID: arrived.finalID, receivedName: name, isShiny: arrived.isShiny,
-                                        isFemale: arrived.profile?.gender == .female)
+            tradeArrival = TradeArrival(id: tradeArrivalSeq, entry: arrived, fromName: sender,
+                                        receivedID: arrived.finalID, receivedName: name)
             notifyCompanionEvent(l.notifTradeTitle, l.notifTradeBody(name, from: sender))
         }
         guard changed else { return settled }
@@ -303,12 +323,12 @@ extension CompanionStore {
             arrival.receivedName = name(fromID)
             arrival.evolvedID = toID
             arrival.evolvedName = name(toID)
+            arrival.form = entry.form
             tradeArrival = arrival
         } else {
             tradeArrivalSeq += 1
-            tradeArrival = TradeArrival(id: tradeArrivalSeq, entryID: entry.id, fromName: nil, receivedID: fromID,
-                                        receivedName: name(fromID), evolvedID: toID, evolvedName: name(toID),
-                                        isShiny: entry.isShiny)
+            tradeArrival = TradeArrival(id: tradeArrivalSeq, entry: entry, fromName: nil, receivedID: fromID,
+                                        receivedName: name(fromID), evolvedID: toID, evolvedName: name(toID))
         }
         notifyCompanionEvent(l.notifTradeEvolveTitle, l.notifTradeEvolveBody(name(fromID), name(toID)))
     }
