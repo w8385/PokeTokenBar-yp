@@ -463,6 +463,17 @@ Then add the hooks to `~/.claude/settings.json`. The `Notification` matcher skip
 
 **Other agents** — open the URL from any hook or script, e.g. `pgrep -xq PokeTokenBar && open -g 'poketokenbar://agent?state=done&label=my-app&message=Build%20passed' >/dev/null 2>&1 || true`.
 
+## Control from the terminal
+
+While the app runs, the `ptb` command reads your game and runs shop, lineup and training actions, so a script or an agent can play without clicking. It talks to the app over a socket only your user can open; there is no network port. Settings → Advanced shows the line that puts `ptb` on your PATH.
+
+```sh
+ptb status                     # wallet, BP, the Pokémon you're raising, the egg
+ptb buy rare-candy 3           # buy from the shop at today's price
+```
+
+Every command, the raw `curl` API and which actions are covered so far: [docs/CONTROL.md](docs/CONTROL.md).
+
 ## Works with
 
 | Tool | Tracked | Official limits |

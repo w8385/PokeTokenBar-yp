@@ -464,6 +464,17 @@ exit 0
 
 **다른 에이전트** — 훅이나 스크립트에서 URL 을 열면 됩니다. 예: `pgrep -xq PokeTokenBar && open -g 'poketokenbar://agent?state=done&label=my-app&message=Build%20passed' >/dev/null 2>&1 || true`
 
+## 터미널에서 조작
+
+앱이 켜져 있으면 `ptb` 명령으로 게임 상태를 보고 상점·출전 멤버·트레이닝을 실행할 수 있어요. 스크립트나 에이전트가 클릭 없이 플레이할 수 있습니다. 내 사용자만 여는 소켓으로 앱과 이야기하고, 네트워크 포트는 없어요. 설정 → 고급에 `ptb` 를 PATH 에 거는 줄이 있습니다.
+
+```sh
+ptb status                     # 지갑, BP, 키우는 포켓몬, 알
+ptb buy rare-candy 3           # 오늘 가격으로 상점에서 구매
+```
+
+전체 명령, `curl` API, 지금까지 지원하는 동작은 [docs/CONTROL.md](docs/CONTROL.md) 에 있어요.
+
 ## 지원 도구
 
 | 도구 | 집계 범위 | 공식 한도 |
