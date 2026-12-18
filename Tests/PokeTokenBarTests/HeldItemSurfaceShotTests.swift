@@ -60,7 +60,7 @@ final class HeldItemSurfaceShotTests: XCTestCase {
                        {"id": "c2", "name": "Sam", "pokemon_id": 773, "level": 60, "shiny": false,
                         "held_item": "water-memory"}]}
         """#.utf8)))
-        let idle = GymService(link: { nil }, badges: { GymBadges() }, ownedTMs: { [] }, applyReward: { _, _, _ in },
+        let idle = GymService(link: { nil }, badges: { GymBadges() }, ownedTMs: { [] }, applyReward: { reward, _, _ in reward },
                               session: GymSession())
         try await capture(VStack(spacing: 0) { CoworkerGhostSection(store: store, info: info, entry: entry, service: idle) }
             .ptbCard().padding(12), height: 200, to: directory.appendingPathComponent("coworker-ghost.png"))

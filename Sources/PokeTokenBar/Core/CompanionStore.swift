@@ -411,16 +411,21 @@ final class CompanionStore {
         didWriteSave?()
     }
 
-    /// Records a first gym clear: the badge, its TM if any is left, a save and a notification.
-    func applyGymReward(_ reward: GymReward, trainer: String, region: String) {
+    /// Records a first gym clear: the badge, its TM if any is left, a save and a notification. Returns the reward as
+    /// paid, which the result sheet shows.
+    @discardableResult
+    func applyGymReward(_ reward: GymReward, trainer: String, region: String) -> GymReward {
         state.gymBadges = reward.badges
         if let moveID = reward.tmMoveID { grantTM(moveID: moveID) }
-        let prizeLines = reward.prize.map(grantPrize)
+        let paid = reward.prize.map { reward.paying(grantPrize($0)) } ?? reward
         save()
         let tm = reward.tmMoveID.flatMap { id in MachineCatalog.moves.first { $0.id == id }?.name(language) }
         var body = l.gymRewardBody(reward.kind, trainer: trainer, region: region, tm: tm)
-        if let prizeLines { body += " " + l.gymRewardPrize(prizeLines) }
+        if let prize = paid.prize {
+            body += " " + l.gymRewardPrize(l.hiddenBossPrizeLines(eggSpeciesID: prize.eggSpeciesID, itemKeys: prize.itemKeys))
+        }
         notifyCompanionEvent(l.gymRewardTitle(reward.kind), body)
+        return paid
     }
 
     /// Records the first win against a coworker's ghost; false when the trophy was already there.
@@ -430,9 +435,9 @@ final class CompanionStore {
         return true
     }
 
-    /// Adds the prize to the bag and returns what it paid as display lines. A single-copy item already owned
-    /// is skipped. Mutates state only; the caller saves.
-    private func grantPrize(_ prize: HiddenBossPrize) -> [String] {
+    /// Adds the prize to the bag and returns what it paid. A single-copy item already owned is skipped.
+    /// Mutates state only; the caller saves.
+    private func grantPrize(_ prize: HiddenBossPrize) -> HiddenBossPrize {
         state.inventory[prize.eggKey, default: 0] += 1
         state.inventory[ItemKind.rareCandy.rawValue, default: 0] += HiddenBossPrize.candyCount
         let granted = prize.itemKeys.filter { key in
@@ -440,6 +445,6 @@ final class CompanionStore {
             state.inventory[key, default: 0] += 1
             return true
         }
-        return l.hiddenBossPrizeLines(eggSpeciesID: prize.eggSpeciesID, itemKeys: granted)
+        return HiddenBossPrize(region: prize.region, eggSpeciesID: prize.eggSpeciesID, itemKeys: granted)
     }
 }

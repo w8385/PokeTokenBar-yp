@@ -159,7 +159,7 @@ final class GymScreenshotTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: offline.scratch) }
         let unreachable = GymSession()
         let down = GymService(link: { offline.uploader.gymLink }, exchange: { _ in throw URLError(.cannotConnectToHost) },
-                              badges: { GymBadges() }, ownedTMs: { [] }, applyReward: { _, _, _ in }, session: unreachable)
+                              badges: { GymBadges() }, ownedTMs: { [] }, applyReward: { reward, _, _ in reward }, session: unreachable)
         await down.loadCatalog()
         XCTAssertEqual(down.unavailable, .unreachable)
         let downRig = Rig(store: offline.store, entry: offline.entry, uploader: offline.uploader, session: unreachable,

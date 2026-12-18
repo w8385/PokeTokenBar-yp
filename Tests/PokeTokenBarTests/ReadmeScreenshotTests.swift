@@ -1147,7 +1147,7 @@ final class ReadmeScreenshotTests: XCTestCase {
             let entry = BattleEntryStore(defaults: defaults)
             for id in ["a", "b", "c"] { entry.add(id) }
             let service = GymService(link: { nil }, badges: { GymBadges() }, ownedTMs: { [] },
-                                     applyReward: { _, _, _ in }, session: GymSession())
+                                     applyReward: { reward, _, _ in reward }, session: GymSession())
             let named = VStack(alignment: .leading, spacing: 6) {
                 Text(store.l.ghostTitle).font(.caption).fontWeight(.semibold).foregroundStyle(.secondary)
                     .textCase(.uppercase).padding(.leading, 4)

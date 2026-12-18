@@ -51,7 +51,10 @@ final class CoworkerGhostTests: XCTestCase {
 
     private func service(_ exchange: GhostExchange) -> GymService {
         GymService(link: { [self] in link }, exchange: exchange.exchange, badges: { GymBadges() }, ownedTMs: { [] },
-                   applyReward: { [self] _, _, _ in rewards += 1 },
+                   applyReward: { [self] reward, _, _ in
+                       rewards += 1
+                       return reward
+                   },
                    claimCoworkerTrophy: { [self] in trophies.insert($0).inserted },
                    session: GymSession())
     }

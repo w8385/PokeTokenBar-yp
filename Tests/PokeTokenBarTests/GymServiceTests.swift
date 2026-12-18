@@ -49,6 +49,7 @@ final class GymServiceTests: XCTestCase {
                        applied.append(reward)
                        badges = reward.badges
                        if let move = reward.tmMoveID { owned.insert(move) }
+                       return reward
                    },
                    session: session)
     }
@@ -143,6 +144,19 @@ final class GymServiceTests: XCTestCase {
         XCTAssertEqual(applied.count, 1)
         XCTAssertNil(service.last?.reward)
         XCTAssertTrue(service.last?.outcome.won == true)
+    }
+
+    func testTheResultKeepsTheRewardAsTheStorePaidIt() async throws {
+        let gym = kanto.gyms[0]
+        let paid = HiddenBossPrize(region: .paldea, eggSpeciesID: 1024, itemKeys: [])
+        let script = ExchangeScript([(GymFixtures.outcomeData(gymID: gym.id, kind: "gym", won: true), 200)])
+        let service = GymService(link: { [self] in link }, exchange: script.exchange, badges: { GymBadges() },
+                                 ownedTMs: { [] }, applyReward: { reward, _, _ in reward.paying(paid) },
+                                 session: GymSession())
+
+        await service.fightGym(gym, region: kanto, team: team)
+
+        XCTAssertEqual(service.last?.reward?.prize, paid)
     }
 
     func testGymLossRewardsNothing() async {
