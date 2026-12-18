@@ -594,6 +594,158 @@ ptb ball buy great
 ptb ball set 9C01… great
 ```
 
+## Battles and trades
+
+These talk to the linked YPoke bot, so a read or action can take a few seconds and refuses with `not_linked`,
+`token_rejected`, `unreachable` or `bot_too_old` when the bot is out of reach. A battle runs alone: anything sent
+while it runs gets `409 busy`. A refusal can carry `retry_after` (seconds, with `rate_limited`) or `detail` (the
+bot's own text, with `bot_refused`). Battles return `seed`; the bot keeps no replay id.
+
+### tower state
+
+```sh
+curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock http://ptb/v1/tower
+ptb tower
+```
+
+`{"bp", "boast", "entry": [{"id", "pokemon_id", "species_id", "level"}], "entry_locked", "auto_modes",
+"auto_running", "busy", "modes": {"entry", "rental"}, "last", "failure", "goods": [{"key", "bp", "can_exchange"}],
+"lineup_rental"}`. Each mode is a run: `{"mode", "streak", "best", "trophies", "next": {"battle", "set", "owner"},
+"offer", "team", "beaten"}`; the rental lists are `{"pokemon_id", "moves", "held_item", "ivs", "nature"}`. `last` is
+the newest fight, shaped like a `tower` fight result.
+
+### gyms
+
+```sh
+curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock http://ptb/v1/gyms
+ptb gyms
+```
+
+`{"regions": [{"id", "name", "badges", "gyms": [{"id", "index", "leader", "types", "level", "badge"}], "hideout",
+"elite", "hidden"}], "team", "coworkers": [{"id", "name", "pokemon_id", "level", "trophy"}]}`. `hideout` and `elite`
+carry `run`, `battles`, `cleared` and `next_step`; `elite` also `open` and `badges_needed`.
+
+### trades
+
+```sh
+curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock http://ptb/v1/trades
+ptb trades
+```
+
+`{"partners": [{"id", "name"}], "miracle": {"available", "offer"}, "arrival", "locked": [ids]}`. `partners` is
+`null` when the bot cannot be reached. Trade offers made to you arrive as Slack DMs; the bot has no list of them yet.
+
+### tower
+
+One tower step. `mode` is `entry` (default) or `rental`.
+
+| `action` | Fields | Waits for the bot |
+|---|---|---|
+| `entry` | `ids`: up to three Box ids of different species | no |
+| `fight` | `mode` | yes |
+| `auto` | `mode`, `on` (default `true`) | when turning on |
+| `stop` | none | no |
+| `offer` | none | yes |
+| `pick` | `indexes`: three offer indexes | yes |
+| `swap` | `give` (team slot), `take` (beaten index) | yes |
+| `dismiss` | none | no |
+| `boast` | `on` | no |
+
+```sh
+curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock \
+  -d '{"action":"fight","mode":"entry"}' http://ptb/v1/actions/tower
+ptb tower fight -n 5            # up to five battles, one line each, stops at a loss
+ptb tower auto rental --follow  # start auto mode and print each battle until it stops
+```
+
+A fight returns `{"mode", "won", "battle", "set", "bp_won", "bp", "streak", "best", "trophy", "opponent", "turns",
+"seed", "summary", "player", "foe"}`. `auto` on starts the run and returns at once; `ptb tower auto --follow` polls
+`/v1/tower` until `auto_running` is `null`. `offer`, `pick` and `swap` return `{"run"}`. `ptb tower fight` waits out
+`rate_limited` and sends again.
+
+### tower_quit
+
+Ends a run; the streak goes back to 0. Needs `--yes`.
+
+```sh
+ptb tower_quit rental --yes
+```
+
+Result: `{"mode", "run"}`.
+
+### bp_exchange
+
+Spends Battle Points. `key` is a `goods` key from `/v1/tower`, `count` defaults to 1, `bp` is the unit price you saw
+(`price_changed` when it moved). Needs `--yes`.
+
+```sh
+ptb bp_exchange rare-candy 3 --yes
+```
+
+Result: `{"key", "count", "bp_spent", "bp"}`. `ptb bp_exchange` reads the price from `/v1/tower`.
+
+### rental
+
+The rental the battle lineup fights with when nothing is picked: `species` 1, 4 or 7.
+
+```sh
+ptb rental 4
+```
+
+### gym
+
+`{"action": "fight", "gym": ID}` fights one gym or a region's hidden boss (after the Hall of Fame).
+`{"action": "run", "region": ID, "run": "elite"|"hideout"}` fights the next battle of a run; the elite run needs the
+region's badges.
+
+```sh
+ptb gym fight kanto-3
+ptb gym run kanto elite
+```
+
+Result: `{"won", "opponent", "gym", "turns", "seed", "reward", "summary", "player", "foe"}`; a run adds `step`,
+`steps` and `next_step`. `reward` is `{"kind", "tm"}` or `null`.
+
+### coworker
+
+Fights a coworker's party from `/v1/gyms`. The first win keeps their trophy (`"trophy": true`).
+
+```sh
+ptb coworker U0EXAMPLE
+```
+
+Result: the `gym` result plus `coworker` and `trophy`. `ptb coworker` also takes a name.
+
+### trade
+
+`{"action": "propose", "to": COWORKER, "give": ID}` offers a Box Pokémon to a partner from `/v1/trades`; the trade
+finishes once both accept in Slack. `{"action": "dismiss"}` closes the trade arrival banner.
+
+```sh
+ptb trade propose U0EXAMPLE 3F2A…
+ptb trade dismiss
+```
+
+The Box's trade checks apply: `trade_locked`, `raising`, `parked`, `fighting`, `arriving`, `pool_full`.
+
+### miracle
+
+Posts one Box Pokémon as a miracle trade, with the same checks as `trade`.
+
+```sh
+ptb miracle 3F2A…
+```
+
+Result: `{"offer": {"offer_id", "give", "name", "expires_at"}}`.
+
+### miracle_cancel
+
+Takes the open miracle trade down; `unchanged` when none is open. Needs `--yes`.
+
+```sh
+ptb miracle_cancel --yes
+```
+
 ## Reason codes
 
 | Reason | Meaning |
@@ -640,13 +792,37 @@ ptb ball set 9C01… great
 | `not_owned` | the Pokédex does not have that species or form |
 | `no_moves` | it uses the server's default moves; set its moves first |
 | `last_move` | a Pokémon keeps at least one move |
+| `not_linked` | the app is not linked to a YPoke bot |
+| `token_rejected` | the bot rejected the app's token; link again |
+| `unreachable` | the bot could not be reached |
+| `bot_too_old` | the bot needs an update for this |
+| `failed` | the bot's answer could not be read |
+| `rate_limited` | one battle every few seconds; wait `retry_after` seconds |
+| `bot_refused` | the bot refused; `detail` has its reason |
+| `no_team` | the tower entry needs three owned Pokémon of different species |
+| `team_locked` | a live entry run keeps its team |
+| `no_rental` | pick three rentals first |
+| `no_offer` | the rental team is already picked |
+| `nothing_to_swap` | no rental swap is open |
+| `entry_locked` | the entry cannot change during a live entry run |
+| `unknown_opponent` | no gym, run or region with that id |
+| `unknown_coworker` | no coworker with that id now |
+| `locked` | that run is still locked |
+| `no_bp` | not enough Battle Points |
+| `sold_out` | that cannot be exchanged now |
+| `raising` | that Pokémon is being raised |
+| `parked` | that line is set aside while a graduate is raised |
+| `fighting` | that Pokémon is in the battle lineup |
+| `arriving` | that Pokémon is still evolving after a trade |
+| `pool_full` | that Pokémon is past the newest 2,000 the bot keeps |
+| `miracle_unavailable` | the bot does not run miracle trades |
 
 ## Coverage
 
 Every action a player can take in the app, and the command that runs it. Later slices replace the "not yet" rows.
 `ControlDocsTests` fails when an action kind the app runs is missing here or the count below is off.
 
-Coverage: 68 of 87 actions.
+Coverage: 38 of 85 actions.
 
 | Action | In the app | Command |
 |---|---|---|
@@ -703,25 +879,25 @@ Coverage: 68 of 87 actions.
 | Join the lineup | Battle → lineup | `ptb lineup set ID...` |
 | Leave the lineup | Battle → lineup | `ptb lineup set ID...` |
 | Place a lineup member | Battle → lineup | `ptb lineup set ID...` |
-| Choose a rental | Battle → lineup | not yet (S4) |
-| Set the tower entry | Tower | not yet (S4) |
-| Challenge the tower | Tower | not yet (S4) |
-| Turn tower auto mode on | Tower | not yet (S4) |
-| Stop tower auto mode | Tower | not yet (S4) |
-| Quit the tower run | Tower | not yet (S4) |
-| Pick a tower rental | Tower | not yet (S4) |
-| Swap a tower rental | Tower | not yet (S4) |
-| Dismiss the tower result | Tower | not yet (S4) |
-| Set the tower boast | Tower | not yet (S4) |
-| Exchange Battle Points | Tower | not yet (S4) |
-| Fight a gym | Gyms | not yet (S4) |
-| Fight a gym run | Gyms | not yet (S4) |
-| Fight a coworker | Coworkers | not yet (S4) |
-| Claim a coworker trophy | Coworkers | not yet (S4) |
-| Propose a trade | Trades | not yet (S4) |
-| Dismiss a trade arrival | Trades | not yet (S4) |
-| Post a miracle trade | Trades | not yet (S4) |
-| Cancel a miracle trade | Trades | not yet (S4) |
+| Choose a rental | Battle → lineup | `ptb rental SPECIES` |
+| Set the tower entry | Tower | `ptb tower entry ID ID ID` |
+| Challenge the tower | Tower | `ptb tower fight [MODE] [-n N]` |
+| Turn tower auto mode on | Tower | `ptb tower auto [MODE] [--follow]` |
+| Stop tower auto mode | Tower | `ptb tower stop` |
+| Quit the tower run | Tower | `ptb tower_quit MODE --yes` |
+| Pick a tower rental | Tower | `ptb tower pick I J K` |
+| Swap a tower rental | Tower | `ptb tower swap GIVE TAKE` |
+| Dismiss the tower result | Tower | `ptb tower dismiss` |
+| Set the tower boast | Tower | `ptb tower boast on` |
+| Exchange Battle Points | Tower | `ptb bp_exchange KEY [N] --yes` |
+| Fight a gym | Gyms | `ptb gym fight ID` |
+| Fight a gym run | Gyms | `ptb gym run REGION elite` |
+| Fight a coworker | Coworkers | `ptb coworker ID` |
+| Claim a coworker trophy | Coworkers | `ptb coworker ID` (the first win) |
+| Propose a trade | Trades | `ptb trade propose COWORKER ID` |
+| Dismiss a trade arrival | Trades | `ptb trade dismiss` |
+| Post a miracle trade | Trades | `ptb miracle ID` |
+| Cancel a miracle trade | Trades | `ptb miracle_cancel --yes` |
 | Set the growth mode | Settings | `ptb settings set growth_mode time` |
 | Set the language | Settings | `ptb settings set language ko` |
 | Show the floating pet | Settings | `ptb settings set floating_pet on` |
