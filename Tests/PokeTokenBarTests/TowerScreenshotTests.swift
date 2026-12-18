@@ -41,6 +41,7 @@ final class TowerScreenshotTests: XCTestCase {
         let entry: BattleEntryStore
         let service: TowerService
         let bot: TowerFakeBot
+        let sleeper: TowerTestSleeper
     }
 
     private func rig(_ language: AppLanguage, bp: Int = 37) throws -> Rig {
@@ -55,9 +56,11 @@ final class TowerScreenshotTests: XCTestCase {
         let store = CompanionStore(provider: OfflineProvider(), fileURL: file)
         let bot = TowerFakeBot()
         let defaults = try XCTUnwrap(UserDefaults(suiteName: "tower-shot-\(UUID())"))
+        let sleeper = TowerTestSleeper()
         let service = TowerService(link: { GymService.Link(server: "http://bot-host:8790", token: "synthetic") },
-                                   exchange: bot.exchange, apply: { run, gain in store.applyTower(run, gain: gain) })
-        return Rig(store: store, entry: BattleEntryStore(defaults: defaults), service: service, bot: bot)
+                                   exchange: bot.exchange, defaults: defaults, sleep: sleeper.sleep,
+                                   apply: { run, gain in store.applyTower(run, gain: gain) })
+        return Rig(store: store, entry: BattleEntryStore(defaults: defaults), service: service, bot: bot, sleeper: sleeper)
     }
 
     private func shot(_ rig: Rig, height: CGFloat, to file: URL) async throws {
@@ -124,6 +127,49 @@ final class TowerScreenshotTests: XCTestCase {
                     size: size, appearance: .aqua,
                     to: directory.appendingPathComponent("subtabs-\(name)-\(language.rawValue).png"))
             }
+        }
+    }
+
+    func testCaptureAutoMode() async throws {
+        guard let output = ProcessInfo.processInfo.environment["PTB_TOWER_SCREENSHOT_DIR"] else {
+            throw XCTSkip("Set PTB_TOWER_SCREENSHOT_DIR to write the PR screenshots")
+        }
+        let directory = URL(fileURLWithPath: output)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let entryRecord = record(entry: TowerFixtures.run(streak: 23, best: 31, trophies: ["silver"]))
+        for language in [AppLanguage.ko, .en, .ja] {
+            for on in [false, true] {
+                let home = try rig(language)
+                home.store.state.tower.records["entry"] = TowerModeRecord(streak: 23, best: 31, trophies: ["silver"])
+                home.bot.replies["/v1/tower/record"] = [(entryRecord, 200)]
+                home.service.setAuto(on, for: .entry)
+                try await shot(home, height: 420,
+                               to: directory.appendingPathComponent("tower-auto-\(on ? "on" : "off")-\(language.rawValue).png"))
+            }
+
+            let running = try rig(language)
+            running.store.state.tower.records["entry"] = TowerModeRecord(streak: 23, best: 31, trophies: ["silver"])
+            running.bot.replies["/v1/tower/record"] = [(record(entry: TowerFixtures.run(streak: 24, best: 31, trophies: ["silver"])), 200)]
+            running.bot.replies["/v1/tower/battle"] = [(TowerFixtures.battle(won: true, battle: 24, best: 31, bp: 3), 200)]
+            running.service.setAuto(true, for: .entry)
+            let store = running.store
+            running.service.challenge(.entry, team: {
+                TowerEntry.team(state: store.state, ids: store.state.tower.entry, moveChoices: [:])
+            })
+            try await waitUntil("the auto loop to wait after the win") { running.sleeper.isHolding }
+            try await shot(running, height: 560,
+                           to: directory.appendingPathComponent("tower-auto-running-\(language.rawValue).png"))
+            running.service.stopAuto()
+
+            let rental = try rig(language)
+            rental.service.mode = .rental
+            rental.store.state.tower.records["rental"] = TowerModeRecord(streak: 4, best: 12)
+            let run = TowerFixtures.run("rental", streak: 4, best: 12, extra: [
+                "team": TowerTests.rentals([112, 149, 9]), "beaten": TowerTests.rentals([143, 130, 65], item: "leftovers")])
+            rental.bot.replies["/v1/tower/record"] = [(record(entry: TowerFixtures.run(streak: 0, best: 31), rental: run), 200)]
+            rental.service.setAuto(true, for: .rental)
+            try await shot(rental, height: 560,
+                           to: directory.appendingPathComponent("tower-auto-rental-on-\(language.rawValue).png"))
         }
     }
 

@@ -343,6 +343,13 @@ Pi는 모델 여러 개를 세션 로그 하나로 흘려보낼 수 있습니다
 </td>
 </tr>
 <tr>
+<td width="55%" valign="middle">
+<h3>⏩ 타워 자동 진행</h3>
+두 모드 모두 도전 버튼 위의 <b>자동 진행</b>을 켜면 도전이 이어져요. 이길 때마다 결과 화면이 리플레이를 보여 주고, 끝나면 다음 배틀을 시작해요. 대여로 싸울 때는 팀을 그대로 둬요. 지거나, 요청이 실패하거나, <b>멈추기</b>를 누르면 끝나고 마지막 결과가 화면에 남아요. 팝오버를 닫아도 계속 진행되고, 체크박스는 모드마다 기억해요.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-tower-auto-ko.png" width="300" alt="타워 결과 카드 — 자동 진행 중 · 24연승 줄과 멈추기 버튼"></td>
+</tr>
+<tr>
 <td width="45%" align="center"><img src="assets/screenshot-named-ko.png" width="300" alt="대결 탭 네임드 카드 — 연결한 동료와 도전 버튼, 한 명 옆의 트로피"></td>
 <td width="55%" valign="middle">
 <h3>🎯 네임드 고스트</h3>

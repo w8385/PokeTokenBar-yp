@@ -342,6 +342,13 @@ Wins pay <b>BP</b>. Spend them at the exchange in the Tower, where the <b>Legend
 </td>
 </tr>
 <tr>
+<td width="55%" valign="middle">
+<h3>⏩ Let the Tower run itself</h3>
+Check <b>Auto</b> above the Fight button, in either mode, and a challenge keeps going: after each win the result stays up while its replay plays, then the next battle starts. A rental run keeps its team. A loss, a failed request or <b>Stop</b> ends it, and the last result stays on screen. It goes on with the popover closed, and the app remembers the checkbox for each mode.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-tower-auto.png" width="300" alt="Tower result card with the line Auto battling · 24 wins in a row and a Stop button"></td>
+</tr>
+<tr>
 <td width="45%" align="center"><img src="assets/screenshot-named.png" width="300" alt="Battle tab, Named card — linked coworkers with a Challenge button, and a trophy beside one"></td>
 <td width="55%" valign="middle">
 <h3>🎯 Named ghosts</h3>

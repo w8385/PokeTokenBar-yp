@@ -8,6 +8,8 @@ struct BattleView: View {
     let navigation: PopoverNavigation
     @Environment(PartyUploader.self) private var uploader: PartyUploader?
     @Environment(BattleEntryStore.self) private var entry: BattleEntryStore?
+    /// The app's tower service, which outlives the popover; screenshot rigs leave it out and get `tower`'s.
+    @Environment(TowerService.self) private var appTower: TowerService?
 
     private let initialPickerQuery: String
     /// One gym service for the whole tab, so a result on screen survives a trip to another sub-tab.
@@ -111,7 +113,8 @@ struct BattleView: View {
             if let entry, let uploader {
                 self.section(l.towerTitle) {
                     TowerSection(store: store, entry: entry,
-                                 service: tower.resolve { TowerSection.makeService(store: store, uploader: uploader) },
+                                 service: appTower
+                                     ?? tower.resolve { TowerSection.makeService(store: store, uploader: uploader) },
                                  onPickSlot: { towerSlot = $0 })
                 }
             }

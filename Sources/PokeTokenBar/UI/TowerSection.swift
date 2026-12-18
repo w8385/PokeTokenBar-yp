@@ -33,23 +33,61 @@ struct TowerSection: View {
         return canRematch ? .rematch : nil
     }
 
+    private var entryTeam: TowerService.Team {
+        { [store, entry] in TowerEntry.team(state: store.state, ids: store.state.tower.entry, moveChoices: entry.moveChoices) }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             if let reason = service.unavailable {
                 unavailableRow(reason)
-            } else if let outcome = service.last {
-                result(outcome)
-            } else if showsExchange {
-                TowerExchangeView(store: store, onClose: { showsExchange = false })
-            } else if service.runs.isEmpty {
-                Text(l.towerLoading).font(.caption).foregroundStyle(.secondary)
-                    .padding(.horizontal, Spacing.lg).padding(.vertical, Spacing.md)
             } else {
-                home
+                if let running = service.autoRunning { autoLine(running) }
+                content
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .task { await service.load() }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if let outcome = service.last {
+            result(outcome)
+        } else if showsExchange {
+            TowerExchangeView(store: store, onClose: { showsExchange = false })
+        } else if service.runs.isEmpty {
+            Text(l.towerLoading).font(.caption).foregroundStyle(.secondary)
+                .padding(.horizontal, Spacing.lg).padding(.vertical, Spacing.md)
+        } else {
+            home
+        }
+    }
+
+    private func autoLine(_ mode: TowerMode) -> some View {
+        HStack(spacing: Spacing.md) {
+            Image(systemName: "repeat").font(.caption).foregroundStyle(.secondary)
+            Text(l.towerAutoRunning(tower.record(mode).streak)).font(.caption).monospacedDigit()
+            Spacer(minLength: Spacing.xs)
+            Button(l.towerAutoStop) { service.stopAuto() }.controlSize(.small)
+        }
+        .padding(.horizontal, Spacing.lg).padding(.top, Spacing.md)
+    }
+
+    private func autoToggle(_ mode: TowerMode) -> some View {
+        Toggle(l.towerAuto, isOn: Binding(get: { service.autoModes.contains(mode) },
+                                          set: { service.setAuto($0, for: mode) }))
+            .toggleStyle(.checkbox).font(.caption2)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+
+    private func challengeButton(_ mode: TowerMode, battle: Int, enabled: Bool) -> some View {
+        Button(service.busy ? l.gymFighting : l.towerChallenge(battle)) {
+            clearSwap()
+            service.challenge(mode, team: entryTeam)
+        }
+        .controlSize(.small).buttonStyle(.borderedProminent)
+        .disabled(!enabled || service.busy || service.autoRunning != nil)
     }
 
     private func unavailableRow(_ reason: GymService.Unavailable) -> some View {
@@ -72,7 +110,7 @@ struct TowerSection: View {
             case .entry: entryPanel
             case .rental: rentalPanel
             }
-            if let failure = service.failure {
+            if let failure = service.shownFailure {
                 Text(l.towerFailure(failure)).font(.caption2).foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -117,7 +155,7 @@ struct TowerSection: View {
     private var entryPanel: some View {
         let members = TowerEntry.members(state: store.state, ids: tower.entry)
         let locked = tower.entryLocked
-        let team = TowerEntry.team(state: store.state, ids: tower.entry, moveChoices: entry.moveChoices)
+        let team = entryTeam()
         let next = service.runs[.entry]?.next.battle ?? tower.record(.entry).streak + 1
         return VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(spacing: Spacing.md) {
@@ -130,17 +168,14 @@ struct TowerSection: View {
             if team == nil, !locked {
                 Text(l.towerNeedsThree).font(.caption2).foregroundStyle(.secondary)
             }
+            autoToggle(.entry)
             HStack {
                 if tower.record(.entry).streak > 0 {
                     Button(l.towerQuit) { Task { await service.quit(.entry) } }
                         .controlSize(.small).disabled(service.busy)
                 }
                 Spacer()
-                Button(service.busy ? l.gymFighting : l.towerChallenge(next)) {
-                    Task { await service.fight(.entry, team: team) }
-                }
-                .controlSize(.small).buttonStyle(.borderedProminent)
-                .disabled(team == nil || service.busy)
+                challengeButton(.entry, battle: next, enabled: team != nil)
             }
         }
     }
@@ -160,6 +195,7 @@ struct TowerSection: View {
                 }
                 Text(run?.beaten == nil ? l.towerRentalNote : l.towerSwapNote).font(.caption2).foregroundStyle(.tertiary)
                     .fixedSize(horizontal: false, vertical: true)
+                autoToggle(.rental)
                 HStack {
                     if tower.record(.rental).streak > 0 {
                         Button(l.towerQuit) { Task { await service.quit(.rental) } }
@@ -176,11 +212,7 @@ struct TowerSection: View {
                         }
                         .controlSize(.small).disabled(give == nil || take == nil || service.busy)
                     }
-                    Button(service.busy ? l.gymFighting : l.towerChallenge(next)) {
-                        clearSwap()
-                        Task { await service.fight(.rental, team: nil) }
-                    }
-                    .controlSize(.small).buttonStyle(.borderedProminent).disabled(service.busy)
+                    challengeButton(.rental, battle: next, enabled: true)
                 }
             } else if let offer = run?.offer {
                 rentalRow(offer, selected: picked) { index in
@@ -292,9 +324,9 @@ struct TowerSection: View {
         if let trophy = outcome.gain.trophy { notes.append(l.towerTrophyEarned(trophy)) }
         if !outcome.battle.won { notes.append(l.towerStreakEnded(outcome.gain.battle - 1)) }
         if outcome.run.beaten != nil { notes.append(l.towerSwapNote) }
-        let team = TowerEntry.team(state: store.state, ids: tower.entry, moveChoices: entry.moveChoices)
-        let action = Self.resultAction(won: outcome.battle.won, swapOpen: outcome.run.beaten != nil,
-                                       canRematch: mode == .entry && team != nil)
+        let action = service.autoRunning != nil ? nil
+            : Self.resultAction(won: outcome.battle.won, swapOpen: outcome.run.beaten != nil,
+                                canRematch: mode == .entry && entryTeam() != nil)
         let primary: String? = switch action {
         case .swap: l.towerSwap
         case .nextBattle: l.towerNextBattle
@@ -307,11 +339,11 @@ struct TowerSection: View {
                 language: language, l: l, regionName: l.towerTitle,
                 tmName: { _ in nil }, primaryTitle: primary, busy: service.busy,
                 onPrimary: {
-                    if action == .swap { service.dismissResult() } else { Task { await service.fight(mode, team: team) } }
+                    if action == .swap { service.dismissResult() } else { service.challenge(mode, team: entryTeam) }
                 },
                 onClose: { service.dismissResult() }, notes: notes)
             .id("\(outcome.battle.gymId)-\(outcome.battle.seed)")
-            if let failure = service.failure {
+            if let failure = service.shownFailure {
                 Text(l.towerFailure(failure)).font(.caption2).foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, Spacing.lg).padding(.bottom, Spacing.md)

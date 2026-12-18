@@ -989,11 +989,12 @@ final class ReadmeScreenshotTests: XCTestCase {
             bot.replies["/v1/tower/record"] = [(TowerFixtures.record(
                 entry: TowerFixtures.run(streak: 23, best: 31, trophies: ["silver"]),
                 rental: TowerFixtures.run("rental", streak: 0, best: 12)), 200)]
+            let defaults = try XCTUnwrap(UserDefaults(suiteName: "readme-tower-\(UUID())"))
             let service = TowerService(link: { GymService.Link(server: Self.server, token: "synthetic") },
-                                       exchange: bot.exchange, apply: { run, gain in store.applyTower(run, gain: gain) })
+                                       exchange: bot.exchange, defaults: defaults,
+                                       apply: { run, gain in store.applyTower(run, gain: gain) })
             await service.load()
             XCTAssertFalse(service.runs.isEmpty)
-            let defaults = try XCTUnwrap(UserDefaults(suiteName: "readme-tower-\(UUID())"))
             let tower = VStack(alignment: .leading, spacing: 6) {
                 Text(store.l.towerTitle).font(.caption).fontWeight(.semibold).foregroundStyle(.secondary)
                     .textCase(.uppercase).padding(.leading, 4)
@@ -1003,6 +1004,62 @@ final class ReadmeScreenshotTests: XCTestCase {
             .padding(PopoverMetrics.padding)
             .environment(\.locale, language.displayLocale)
             try await shot(tower, "screenshot-tower\(suffix)", in: dir, height: nil)
+        }
+    }
+
+    func testDrawTowerAutoReadmeImage() async throws {
+        guard let output = ProcessInfo.processInfo.environment["PTB_README_SHOT_DIR"] else {
+            throw XCTSkip("Set PTB_README_SHOT_DIR to draw the README images")
+        }
+        let dir = URL(fileURLWithPath: output)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-tower-auto-\(UUID())")
+        try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+        let originalArt = GymTrainerArt.directory
+        GymTrainerArt.directory = GymRepo.trainerAssets
+        GymTrainerArt.clearCache()
+        defer {
+            try? FileManager.default.removeItem(at: scratch)
+            GymTrainerArt.directory = originalArt
+            GymTrainerArt.clearCache()
+        }
+        for id in [25, 6, 9, 143, 130, 65] { _ = await SpriteLoader.image(speciesID: id) }
+        for (language, suffix) in languages {
+            var state = CompanionState()
+            state.language = language
+            state.installBaselineSet = true
+            state.dex = [TowerFixtures.entry(448, id: "a"), TowerFixtures.entry(445, id: "b"), TowerFixtures.entry(373, id: "c")]
+            state.tower.bp = 37
+            state.tower.entry = ["a", "b", "c"]
+            state.tower.records["entry"] = TowerModeRecord(streak: 23, best: 31, trophies: ["silver"])
+            let file = scratch.appendingPathComponent("state-\(UUID()).json")
+            try JSONEncoder().encode(state).write(to: file)
+            let store = CompanionStore(provider: ReadmeTowerProvider(), fileURL: file)
+            let bot = TowerFakeBot()
+            bot.replies["/v1/tower/record"] = [(TowerFixtures.record(
+                entry: TowerFixtures.run(streak: 24, best: 31, trophies: ["silver"]),
+                rental: TowerFixtures.run("rental", streak: 0, best: 12)), 200)]
+            bot.replies["/v1/tower/battle"] = [(TowerFixtures.battle(won: true, battle: 24, best: 31, bp: 3), 200)]
+            let defaults = try XCTUnwrap(UserDefaults(suiteName: "readme-tower-auto-\(UUID())"))
+            let sleeper = TowerTestSleeper()
+            let service = TowerService(link: { GymService.Link(server: Self.server, token: "synthetic") },
+                                       exchange: bot.exchange, defaults: defaults, sleep: sleeper.sleep,
+                                       apply: { run, gain in store.applyTower(run, gain: gain) })
+            service.setAuto(true, for: .entry)
+            service.challenge(.entry, team: {
+                TowerEntry.team(state: store.state, ids: store.state.tower.entry, moveChoices: [:])
+            })
+            try await waitUntil("the auto loop to wait after the win") { sleeper.isHolding }
+            let tower = VStack(alignment: .leading, spacing: 6) {
+                Text(store.l.towerTitle).font(.caption).fontWeight(.semibold).foregroundStyle(.secondary)
+                    .textCase(.uppercase).padding(.leading, 4)
+                TowerSection(store: store, entry: BattleEntryStore(defaults: defaults), service: service,
+                             onPickSlot: { _ in }).ptbCard()
+            }
+            .padding(PopoverMetrics.padding)
+            .environment(\.locale, language.displayLocale)
+            try await shot(tower, "screenshot-tower-auto\(suffix)", in: dir, height: nil)
+            service.stopAuto()
         }
     }
 
