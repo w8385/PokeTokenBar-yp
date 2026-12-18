@@ -84,16 +84,9 @@ extension CompanionStore {
     func pendingEvolutionGate() -> (rule: EvolutionRule, context: EvolutionContext)? {
         if raisedGraduate != nil { return raisedGraduateGate() }
         guard let a = state.active, let node = currentLine?.tree.node(withID: a.currentID) else { return nil }
-        let gender = a.profile?.gender
-        let options = growthOptions(of: node, gender: gender, form: a.form)
-        let traits = evolutionTraits(of: a)
-        let nextIndex = a.stageIndex + 1
-        let planned = a.plannedPathIDs.indices.contains(nextIndex)
-            ? options.first { $0.speciesID == a.plannedPathIDs[nextIndex] } : nil
-        guard let target = planned ?? EvolutionRules.plannable(options, traits: traits).first else { return nil }
-        let timed = EvoNode.resolvingTimeOfDay(target, among: options, at: DayPeriod.at(clock()))
-        let next = EvolutionRules.resolvingSelector(timed, among: options, traits: traits)
-        guard let rule = EvolutionRules.rule(for: next.speciesID), !rule.paths.isEmpty else { return nil }
+        let options = growthOptions(of: node, gender: a.profile?.gender, form: a.form)
+        guard let next = previewStep(of: a, among: options),
+              let rule = EvolutionRules.rule(for: next.speciesID), !rule.paths.isEmpty else { return nil }
         return (rule, evolutionContext(for: a))
     }
 

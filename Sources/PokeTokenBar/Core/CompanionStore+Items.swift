@@ -270,22 +270,39 @@ extension CompanionStore {
     /// 라인 미로딩(재시작 직후·오프라인)이면 비활성 — 사탕이 진화 없이 적립만 되는 것 방지.
     var canUseRareCandy: Bool { maxRareCandyUseCount > 0 }
 
-    /// Use the same rounded thresholds as actual growth.
-    /// Preview the apparent evolution path so hidden identities cannot change the picker.
-    private var rareCandyStageCosts: [Int] {
-        guard var mon = state.active, !isLineParked, currentLine != nil else { return [] }
-        if mon.dittoDisguise != nil && !mon.dittoRevealed && mon.usedAtStage >= stageThreshold(for: mon) {
+    /// Each stage a batch of `count` candies could fill, with the same rounded thresholds as actual growth, and what
+    /// the line meets when it is full (`growthBoundary`, nil past the plan). The apparent path is previewed, so a
+    /// disguised Ditto cannot change the picker.
+    private func rareCandyStages(eating count: Int) -> [(cost: Int, boundary: GrowthBoundary?)] {
+        guard let active = state.active, !isLineParked, let line = currentLine else { return [] }
+        if active.dittoDisguise != nil && !active.dittoRevealed && active.usedAtStage >= stageThreshold(for: active) {
             // The accepted batch is already saved. Wait for the reveal before accepting another.
             return []
         }
-        return (mon.stageIndex..<mon.totalForms).map { stage in
-            mon.stageIndex = stage
-            return stageThreshold(for: mon)
+        var mon = active
+        mon.dittoDisguise = nil
+        mon.evolution.candies += count
+        return (active.stageIndex..<active.totalForms).map { stage in
+            if stage > active.stageIndex {
+                let planned = mon.plannedPathIDs.indices.contains(stage) ? mon.plannedPathIDs[stage] : mon.currentID
+                mon.pathIDs = Array(mon.pathIDs.prefix(stage)) + [planned]
+                mon.stageIndex = stage
+                mon.evolution = mon.evolution.nextForm(spentBaseline: state.spentTokens)
+            }
+            let cost = stageThreshold(for: mon)
+            mon.usedAtStage = cost
+            let boundary = line.tree.node(withID: mon.currentID).map {
+                growthBoundary(of: mon, at: $0, threshold: cost) { mon, _, options in
+                    (previewStep(of: mon, among: options) ?? options[0], false)
+                }
+            }
+            return (cost, boundary)
         }
     }
 
     var maxRareCandyUseCount: Int {
-        let remaining = max(0, rareCandyStageCosts.reduce(0, +) - (state.active?.usedAtStage ?? 0))
+        let costs = rareCandyStages(eating: 0).map(\.cost)
+        let remaining = max(0, costs.reduce(0, +) - (state.active?.usedAtStage ?? 0))
         let needed = remaining / RareCandy.xp + (remaining % RareCandy.xp == 0 ? 0 : 1)
         return min(rareCandyCount, needed)
     }
@@ -302,17 +319,20 @@ extension CompanionStore {
     func planRareCandyUse(count requested: Int) -> RareCandyUsePlan? {
         let count = min(max(0, requested), maxRareCandyUseCount)
         guard count > 0, let mon = state.active else { return nil }
-        let costs = rareCandyStageCosts
         var remaining = mon.usedAtStage + count * RareCandy.xp
         var evolves = false
-        for (index, cost) in costs.enumerated() {
-            guard remaining >= cost else { break }
-            remaining -= cost
-            if index == costs.count - 1 {
+        stages: for stage in rareCandyStages(eating: count) {
+            guard remaining >= stage.cost else { break }
+            switch stage.boundary {
+            case .graduates?:
                 return RareCandyUsePlan(count: count, evolves: evolves, graduates: true,
-                                       carryoverXP: 0, discardedXP: remaining)
+                                       carryoverXP: 0, discardedXP: remaining - stage.cost)
+            case .opens?:
+                remaining -= stage.cost
+                evolves = true
+            case .disguised?, .everstone?, .closed?, nil:
+                break stages
             }
-            evolves = true
         }
         return RareCandyUsePlan(count: count, evolves: evolves, graduates: false,
                                carryoverXP: evolves ? remaining : 0, discardedXP: 0)

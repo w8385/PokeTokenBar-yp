@@ -181,37 +181,27 @@ extension CompanionStore {
         reconcileActiveProfileGrowth()
         guard let line = currentLine else { save(); return }
         var guardCount = 0
-        while state.active != nil, guardCount < 50 {
+        growth: while state.active != nil, guardCount < 50 {
             guardCount += 1
             let a = state.active!
             let thr = stageThreshold(for: a)
             guard a.usedAtStage >= thr else { break }
             guard let node = line.tree.node(withID: a.currentID) else { break }
-            // 위장체는 부화 때는 다형태지만, 에셋 정규화/마이그레이션 뒤 leaf가 될 수 있다.
-            // 따라서 terminal 졸업보다 먼저 리빌해야 위장 종이 도감으로 잘못 졸업하지 않는다.
-            if a.dittoDisguise != nil, !a.dittoRevealed {
+            switch growthBoundary(of: a, at: node, threshold: thr, resolve: lineStep(of:at:among:)) {
+            case .disguised:
                 if !isRevealingDitto { Task { await revealDitto() } }
-                break
-            }
-            let gender = a.profile?.gender
-            let options = growthOptions(of: node, gender: gender, form: a.form)
-            if options.isEmpty {
+                break growth
+            case .graduates:
                 graduate()
-                break
-            } else if holdsEverstone(a.profile?.instanceID) {
-                break
-            } else {
-                let step = lineStep(of: a, at: node, among: options)
-                let next = step.next
-                let context = evolutionContext(for: a, thresholdOverride: thr)
-                let openPath = EvolutionRules.openPath(into: next.speciesID, in: context)
-                // A closed gate keeps the stage open: the XP keeps adding up and carries over once it opens.
-                guard let openPath else {
-                    notifyEvolutionStuckIfNeeded(of: a, into: next, in: line, context: context)
-                    break
-                }
-                guard takesStep(&requestedSteps) else { break }
-                if step.replans {
+                break growth
+            case .everstone:
+                break growth
+            case let .closed(next, context):
+                notifyEvolutionStuckIfNeeded(of: a, into: next, in: line, context: context)
+                break growth
+            case let .opens(next, replans, openPath):
+                guard takesStep(&requestedSteps) else { break growth }
+                if replans {
                     replanEvolution(from: node, to: next, base: a)
                     AppLog.write("evolve: replanned path for base \(a.baseID)")
                 }
@@ -223,6 +213,31 @@ extension CompanionStore {
         }
         reconcileActiveProfileGrowth()
         save()
+    }
+
+    /// What the raised line does at a full stage. `applyUsage` acts on it and the Rare Candy plan reads it.
+    enum GrowthBoundary {
+        /// A Ditto in disguise shows itself first, so it never graduates as the species it imitates.
+        case disguised
+        case graduates
+        case everstone
+        /// The XP keeps adding up and carries over once the gate opens.
+        case closed(next: EvoNode, context: EvolutionContext)
+        case opens(next: EvoNode, replans: Bool, path: [EvolutionRequirement])
+    }
+
+    func growthBoundary(of a: MonState, at node: EvoNode, threshold: Int,
+                        resolve: (MonState, EvoNode, [EvoNode]) -> (next: EvoNode, replans: Bool)) -> GrowthBoundary {
+        if a.dittoDisguise != nil, !a.dittoRevealed { return .disguised }
+        let options = growthOptions(of: node, gender: a.profile?.gender, form: a.form)
+        if options.isEmpty { return .graduates }
+        if holdsEverstone(a.profile?.instanceID) { return .everstone }
+        let step = resolve(a, node, options)
+        let context = evolutionContext(for: a, thresholdOverride: threshold)
+        guard let path = EvolutionRules.openPath(into: step.next.speciesID, in: context) else {
+            return .closed(next: step.next, context: context)
+        }
+        return .opens(next: step.next, replans: step.replans, path: path)
     }
 
     /// Tells the player once per blocking reason that the form is ready but a condition is unmet. Time is one
@@ -259,15 +274,30 @@ extension CompanionStore {
     /// The form a line moves into next: its planned child (else a fresh pick), resolved for the clock and its traits.
     /// `replans` when that is not the plan. The raised line and a stored holder both choose here.
     func lineStep(of a: MonState, at node: EvoNode, among options: [EvoNode]) -> (next: EvoNode, replans: Bool) {
-        let nextIndex = a.stageIndex + 1
-        let traits = evolutionTraits(of: a)
-        let planned = a.plannedPathIDs.indices.contains(nextIndex)
-            ? options.first(where: { $0.speciesID == a.plannedPathIDs[nextIndex] }) : nil
+        let planned = plannedChild(of: a, among: options)
         let picked = planned ?? pickPlannedChild(node, baseID: a.baseID, gender: a.profile?.gender, form: a.form,
-                                                 traits: traits)
-        let timed = EvoNode.resolvingTimeOfDay(picked, among: options, at: DayPeriod.at(clock()))
-        let next = EvolutionRules.resolvingSelector(timed, among: options, traits: traits)
+                                                 traits: evolutionTraits(of: a))
+        let next = resolvedStep(of: a, from: picked, among: options)
         return (next, planned == nil || next.speciesID != picked.speciesID)
+    }
+
+    /// The step a preview shows: `lineStep`'s, except an unplanned stage shows the first child a plan may pick
+    /// instead of rolling one.
+    func previewStep(of a: MonState, among options: [EvoNode]) -> EvoNode? {
+        guard let picked = plannedChild(of: a, among: options)
+                ?? EvolutionRules.plannable(options, traits: evolutionTraits(of: a)).first else { return nil }
+        return resolvedStep(of: a, from: picked, among: options)
+    }
+
+    private func plannedChild(of a: MonState, among options: [EvoNode]) -> EvoNode? {
+        let nextIndex = a.stageIndex + 1
+        guard a.plannedPathIDs.indices.contains(nextIndex) else { return nil }
+        return options.first { $0.speciesID == a.plannedPathIDs[nextIndex] }
+    }
+
+    private func resolvedStep(of a: MonState, from picked: EvoNode, among options: [EvoNode]) -> EvoNode {
+        let timed = EvoNode.resolvingTimeOfDay(picked, among: options, at: DayPeriod.at(clock()))
+        return EvolutionRules.resolvingSelector(timed, among: options, traits: evolutionTraits(of: a))
     }
 
     func replanEvolution(from node: EvoNode, to next: EvoNode, base a: MonState) {
