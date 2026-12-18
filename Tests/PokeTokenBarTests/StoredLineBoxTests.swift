@@ -175,17 +175,17 @@ final class StoredLineFriendsTests: StoredLineHarness {
         XCTAssertEqual(store.friendSubjects.map(\.speciesID), [5])
     }
 
-    func testAnEggSwapWithAFullPartyNeedsAMemberToSendToTheBox() throws {
+    func testAnEggSwapWithAFullPartySendsTheLineToTheBoxAndKeepsTheRest() throws {
         var state = baseState()
         state.dex += ["g3", "g4", "g5"].map { graduate($0, species: 133, seed: 13, caught: 3_000) }
         state.party = [Self.lineID, Self.gradID, Self.otherGradID, "g3", "g4", "g5"]
         let store = try makeStore(state)
-        XCTAssertTrue(store.eggNeedsSendToBox)
-        XCTAssertFalse(store.buyEgg(nil), "no slot for the egg yet")
-        XCTAssertTrue(store.buyEgg(nil, sending: Self.gradID))
-        XCTAssertFalse(store.state.isInParty(Self.gradID))
-        XCTAssertTrue(store.state.isInParty(Self.lineID))
-        XCTAssertEqual(Set(store.state.party), [try XCTUnwrap(store.state.eggID), Self.lineID, Self.otherGradID, "g3", "g4", "g5"])
+        XCTAssertTrue(store.newEggSendsActiveToBox)
+        XCTAssertTrue(store.buyEgg(nil))
+        XCTAssertFalse(store.state.isInParty(Self.lineID))
+        XCTAssertNotNil(store.state.storedLines[Self.lineID])
+        XCTAssertEqual(store.state.party,
+                       [try XCTUnwrap(store.state.eggID), Self.gradID, Self.otherGradID, "g3", "g4", "g5"])
     }
 
     // MARK: saves

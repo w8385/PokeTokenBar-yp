@@ -1724,15 +1724,15 @@ struct CompanionState: Codable, Sendable, Equatable {
     }
 
     /// Puts a new main in slot 1 without moving anyone else. The member it replaces takes the main's old slot, else
-    /// `sending`'s (which goes to the Box), else the first free one, where a full party sends its last Box member
-    /// away. With `replacedLeaves`, or when it is `sending`, the replaced member goes to the Box instead.
-    mutating func seatMain(replacedLeaves: Bool = false, sending: String? = nil) {
+    /// the first free one, where a full party sends its last Box member away. With `replacedLeaves` the replaced
+    /// member goes to the Box instead.
+    mutating func seatMain(replacedLeaves: Bool = false) {
         mintLineEggIfNeeded()
         defer { reconcileParty() }
         guard let main = mainPartyID, let replaced = party.first else { return }
-        let freed = party.firstIndex(of: main) ?? sending.flatMap { party.firstIndex(of: $0) }
+        let freed = party.firstIndex(of: main)
         party[0] = main
-        guard !replacedLeaves, replaced != sending else { return }
+        guard !replacedLeaves else { return }
         if let freed { party[freed] = replaced } else { party.append(replaced) }
     }
 

@@ -28,31 +28,32 @@ extension CompanionStore {
     /// 여기서 종을 롤하지 않는다 — 롤에는 네트워크가 필요해서 오프라인이면 토큰만 사라진다. 보증만
     /// 상태(`eggTier`)에 적고, 실제 롤은 프리패치/부화 경로가 그 보증을 읽어 수행한다.
     @discardableResult
-    func buyEgg(_ tier: Rarity?, sending: String? = nil) -> Bool {
-        guard sellsEgg(tier), eggHasSlot(sending: sending), spend(price(of: .egg(tier))) else { return false }
-        storeActiveForNewEgg(tier: tier, pendingHatchID: nil, sending: sending)
+    func buyEgg(_ tier: Rarity?) -> Bool {
+        guard sellsEgg(tier), spend(price(of: .egg(tier))) else { return false }
+        swapInNewEgg(tier: tier, pendingHatchID: nil)
         return true
     }
 
-    /// A new egg takes slot 1 and the Pokémon it replaces moves to a free slot. With a full party the player names a
-    /// member to send to the Box: a graduate or a stored line, whose slot it takes, or the replaced Pokémon itself.
-    var eggNeedsSendToBox: Bool { state.isPartyFull }
+    /// A new egg takes slot 1. The Pokémon it replaces keeps its progress as a stored line and takes the first free
+    /// slot, or goes to the Box when the party is full; no other member moves.
+    var newEggSendsActiveToBox: Bool { state.isPartyFull }
 
-    var eggSendCandidates: [String] {
-        state.party.filter { state.isBoxMember($0) || ($0 == state.linePartyID && state.active != nil) }
-    }
-
-    func eggHasSlot(sending: String?) -> Bool {
-        !eggNeedsSendToBox || sending.map(eggSendCandidates.contains) == true
+    /// `storeActiveForNewEgg` for an egg the player chose, with one event line saying where the replaced Pokémon went.
+    private func swapInNewEgg(tier: Rarity?, pendingHatchID: Int?, form: PokemonForm? = nil, shiny: Bool = false) {
+        let name = activeDexEntry.map { formDisplayName(dexEntryName($0), speciesID: $0.finalID, form: $0.form) }
+        let storedID = storeActiveForNewEgg(tier: tier, pendingHatchID: pendingHatchID, form: form, shiny: shiny)
+        guard let name, let storedID else { return }
+        notifyCompanionEvent(l.newEggTitle, l.newEggMovedReplaced(name, toBox: !state.isInParty(storedID)))
     }
 
     /// 활성 포켓몬을 박스로 보내고 처음부터 인큐베이션하는 새 알로 — 상점 알과 스카우트가 같이 쓴다.
     /// `pendingHatchID` 가 있으면(스카우트) 그 종으로 미리 정해 두고 메타몽 위장도 끈다. Its form is `form`, else the
-    /// line's first form: the egg hatches as the card showed it.
-    func storeActiveForNewEgg(tier: Rarity?, pendingHatchID: Int?, form: PokemonForm? = nil, shiny: Bool = false,
-                              sending: String? = nil) {
-        storeActiveInBox()
-        state.seatMain(sending: sending)
+    /// line's first form: the egg hatches as the card showed it. Returns the stored line's Box id.
+    @discardableResult
+    func storeActiveForNewEgg(tier: Rarity?, pendingHatchID: Int?, form: PokemonForm? = nil,
+                              shiny: Bool = false) -> String? {
+        let storedID = storeActiveInBox()
+        state.seatMain()
         state.reconcileRepresentativeSelection()
         activeGeneration += 1
         currentLine = nil
@@ -69,6 +70,7 @@ extension CompanionStore {
         AppLog.write("egg purchased: active stored in the Box, tier=\(tier?.rawValue ?? "none") scouted=\(pendingHatchID.map(String.init) ?? "no")")
         Task { await self.ensureEggPrefetch() }   // 다음 부화 예열
         save()
+        return storedID
     }
 
     // MARK: 스카우트 (티켓 → 후보 10종 → 하나 골라 그 종의 알)
@@ -132,14 +134,14 @@ extension CompanionStore {
 
     /// 고른 종의 알로 바꾼다 — 티켓 1장과 그 풀의 후보를 지운다. 현재 포켓몬은 박스로 간다.
     @discardableResult
-    func pickScout(_ pool: ScoutPool, speciesID: Int, sending: String? = nil) -> Bool {
-        guard canPickScout, eggHasSlot(sending: sending), scoutTicketCount(pool) > 0,
+    func pickScout(_ pool: ScoutPool, speciesID: Int) -> Bool {
+        guard canPickScout, scoutTicketCount(pool) > 0,
               scoutDraw(for: pool)?.contains(speciesID) == true else { return false }
         let form = scoutForm(pool, speciesID: speciesID)
         state.inventory[pool.inventoryKey] = scoutTicketCount(pool) - 1
         state.scoutDraws[pool.key] = nil
         state.scoutDrawForms[pool.key] = nil
-        storeActiveForNewEgg(tier: nil, pendingHatchID: speciesID, form: form, sending: sending)
+        swapInNewEgg(tier: nil, pendingHatchID: speciesID, form: form)
         return true
     }
 
@@ -161,10 +163,10 @@ extension CompanionStore {
     var canHatchPrizeEgg: Bool { hasActive }
 
     @discardableResult
-    func hatchPrizeEgg(speciesID: Int, sending: String? = nil) -> Bool {
-        guard canHatchPrizeEgg, eggHasSlot(sending: sending), prizeEggCount(speciesID: speciesID) > 0 else { return false }
+    func hatchPrizeEgg(speciesID: Int) -> Bool {
+        guard canHatchPrizeEgg, prizeEggCount(speciesID: speciesID) > 0 else { return false }
         state.inventory[HiddenBossPrize.eggKey(speciesID)] = prizeEggCount(speciesID: speciesID) - 1
-        storeActiveForNewEgg(tier: nil, pendingHatchID: speciesID, shiny: true, sending: sending)
+        swapInNewEgg(tier: nil, pendingHatchID: speciesID, shiny: true)
         return true
     }
 

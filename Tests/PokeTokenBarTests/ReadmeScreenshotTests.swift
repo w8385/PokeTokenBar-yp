@@ -253,6 +253,8 @@ final class ReadmeScreenshotTests: XCTestCase {
             try await shot(heldItems(store: store), "screenshot-held-items\(suffix)", in: dir, height: nil)
             try await shot(shopSearch(store: store, language: language), "screenshot-shop-search\(suffix)", in: dir,
                            height: nil)
+            try await shot(try await eggSwap(language: language, defaults: defaults, sprites: scratch),
+                           "screenshot-egg-swap\(suffix)", in: dir, height: nil)
             try await shot(setPowerTMs(store: store, language: language), "screenshot-set-power-tms\(suffix)", in: dir,
                            height: 540)
             try await shot(popover { $0.tab = .dex }, "screenshot-collection-pokedex\(suffix)", in: dir, height: 420)
@@ -694,6 +696,19 @@ final class ReadmeScreenshotTests: XCTestCase {
         return VStack(alignment: .leading, spacing: 18) {
             cropped(l.shop, height: 520) { ShopView(store: store, nav: PopoverNavigation(), initialCategory: .ball) }
             cropped(l.bag, height: 250) { BagView(store: store, nav: PopoverNavigation(), initialCategory: .ball) }
+        }
+        .padding(PopoverMetrics.padding)
+        .environment(store)
+    }
+
+    /// The Shop's eggs and a prize egg in the Bag with a full party: the line goes to the Box, no member to pick.
+    private func eggSwap(language: AppLanguage, defaults: UserDefaults, sprites: URL) async throws -> some View {
+        let (store, _) = try await homePartyStore(language: language, defaults: defaults, sprites: sprites)
+        XCTAssertTrue(store.newEggSendsActiveToBox)
+        let l = store.l
+        return VStack(alignment: .leading, spacing: 18) {
+            cropped(l.shop, height: 330) { ShopView(store: store, nav: PopoverNavigation(), initialCategory: .egg) }
+            cropped(l.bag, height: 170) { BagView(store: store, nav: PopoverNavigation(), initialCategory: .egg) }
         }
         .padding(PopoverMetrics.padding)
         .environment(store)

@@ -37,14 +37,28 @@ extension L {
     var partyMoveRight: String {
         t("오른쪽으로", "Move right", "右へ", "Mover a la derecha", "Déplacer à droite", "Mover para a direita", "Nach rechts", "Вправо")
     }
-    var partyFullPickForEgg: String {
-        t("파티가 꽉 찼어요. 박스로 보낼 포켓몬을 골라 주세요.",
-          "Your party is full. Pick a Pokémon to send to the Box.",
-          "パーティがいっぱいです。ボックスに送るポケモンを選んでください。",
-          "Tu equipo está lleno. Elige un Pokémon para enviar a la Caja.",
-          "Ton équipe est pleine. Choisis un Pokémon à envoyer dans la Boîte.",
-          "Sua equipe está cheia. Escolha um Pokémon para enviar para a Caixa.",
-          "Dein Team ist voll. Wähle ein Pokémon, das in die Box geht.",
-          "Команда заполнена. Выбери покемона, который уйдёт в Коробку.")
+    var partyFullEggSendsActiveToBox: String {
+        t("파티가 꽉 차서 지금 포켓몬은 박스로 가요. 다른 파티 포켓몬은 그대로예요.",
+          "Your party is full, so your current Pokémon goes to the Box. The rest of your party stays.",
+          "パーティがいっぱいなので、今のポケモンはボックスに行きます。ほかのパーティはそのままです。",
+          "Tu equipo está lleno: tu Pokémon actual va a la Caja. El resto del equipo se queda.",
+          "Ton équipe est pleine : ton Pokémon actuel part dans la Boîte. Le reste de l'équipe reste.",
+          "Sua equipe está cheia: seu Pokémon atual vai para a Caixa. O resto da equipe fica.",
+          "Dein Team ist voll: Dein aktuelles Pokémon geht in die Box. Der Rest des Teams bleibt.",
+          "Команда заполнена: текущий покемон уйдёт в Коробку. Остальные остаются в команде.")
+    }
+    var newEggTitle: String {
+        t("🥚 새 알", "🥚 New egg", "🥚 新しいタマゴ", "🥚 Huevo nuevo", "🥚 Nouvel œuf", "🥚 Ovo novo", "🥚 Neues Ei", "🥚 Новое яйцо")
+    }
+    func newEggMovedReplaced(_ name: String, toBox: Bool) -> String {
+        let object = KoreanParticle.object.attach(to: name)
+        return toBox
+            ? t("\(object) 박스로 보냈어요.", "\(name) went to the Box.", "\(name) をボックスに送りました。",
+                "\(name) fue a la Caja.", "\(name) est parti dans la Boîte.", "\(name) foi para a Caixa.",
+                "\(name) ist in die Box gegangen.", "\(name) отправлен в Коробку.")
+            : t("\(object) 파티 빈 칸으로 옮겼어요.", "\(name) moved to a free party slot.", "\(name) をパーティの空き枠に移しました。",
+                "\(name) pasó a un hueco libre del equipo.", "\(name) est passé à une place libre de l'équipe.",
+                "\(name) foi para uma vaga livre da equipe.", "\(name) ist auf einen freien Teamplatz gewechselt.",
+                "\(name) перешёл на свободное место в команде.")
     }
 }
