@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+import PTBControl
 @testable import PokeTokenBar
 
 /// Checks the app side of `bot/contract/remote_ops.json`; `bot/tests/test_remote_contract.py` checks the bot side.
@@ -37,6 +38,12 @@ final class RemoteOpsContractTests: XCTestCase {
 
     func testTheUnsupportedReasonMatches() throws {
         XCTAssertEqual(RemoteOpReason.unsupported, try contract().unsupportedReason)
+        XCTAssertEqual(ControlReason.unsupported, try contract().unsupportedReason)
+    }
+
+    func testEveryAppReasonHasAControlMessage() throws {
+        let reasons = Set(try contract().ops.values.flatMap(\.appReasons))
+        XCTAssertEqual(reasons.subtracting(ControlReason.messages.keys), [])
     }
 
     func testTheAppReasonsMatchTheContract() throws {
