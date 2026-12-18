@@ -283,6 +283,18 @@ final class EvolutionGateStoreTests: XCTestCase {
         XCTAssertEqual(pending.rule.species, 700)
     }
 
+    func testTurnFromTheControlAPIIsTheGestureHomeOffers() async throws {
+        let s = try store(tree: node(686, [node(687)]), state: savedMon(base: 686, plan: [686, 687]))
+        await loadLine(s)
+        s.applyUsage(s.tokensToNext)
+        let spin = try await postControlAction(s, "turn", ["gesture": "spin"])
+        XCTAssertEqual(spin.status, 422)
+        XCTAssertEqual(s.currentSpeciesID, 686)
+        let flip = try await postControlAction(s, "turn", ["gesture": "flip"])
+        XCTAssertEqual(flip.status, 200)
+        XCTAssertEqual(s.currentSpeciesID, 687, "the flip opens the waiting step as the Home button does")
+    }
+
     func testOldInkaySaveKeepsItsMalamarPlanUntilTheFlip() async throws {
         let s = try store(tree: node(686, [node(687)]), state: savedMon(base: 686, plan: [686, 687]))
         await loadLine(s)

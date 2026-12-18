@@ -99,6 +99,18 @@ final class StuckMoveOnTests: StoredLineHarness {
         XCTAssertNil(store.moveOnStatus)
     }
 
+    func testKeepWaitingFromTheControlAPIStopsTheCountdown() async throws {
+        let store = try await loadedStore(stuckState())
+        store.checkEvolutionGate()
+        XCTAssertNotNil(store.moveOnStatus)
+        let kept = try await postControlAction(store, "keep_waiting")
+        XCTAssertEqual(kept.status, 200)
+        XCTAssertEqual(store.state.keepWaiting, [Self.munchID: 446])
+        XCTAssertNil(store.moveOnStatus)
+        let again = try await postControlAction(store, "keep_waiting")
+        XCTAssertEqual(again.status, 422)
+    }
+
     func testKeepWaitingStopsItForThatPokemon() async throws {
         let store = try await loadedStore(stuckState())
         store.checkEvolutionGate()

@@ -24,6 +24,7 @@ public struct PTBCommandLine {
 
     writes:
       buy KEY [COUNT]            buy at the shop's current price
+    \(eggsUsage)
       lineup                     show the lineup
       lineup set ID[@ITEM|@none]...
                                  set the whole lineup; each member keeps its moves
@@ -127,6 +128,7 @@ public struct PTBCommandLine {
         case "bag": try show(get("/v1/bag"), { Self.lines($0, columns: ["key", "count", "name"]) })
         case "shop": try shop(args)
         case "kinds": try show(get("/v1/kinds"), Self.kindsText)
+        case "eggs", "egg", "scout", "prize", "pet", "pray", "turn", "keep", "hint", "hatched": try eggsCommand(command, args)
         case "buy": try buy(args)
         case "lineup": try lineup(args)
         case "train": try train(args)
