@@ -58,6 +58,8 @@ SCREENS = (
     ("GymReplayView.swift", ("screenshot-gym-replay",)),
     ("GymResultView.swift", ("screenshot-gym-replay", "screenshot-hidden-boss")),
     ("Gym*.swift", ("screenshot-gyms",)),
+    ("BattleFighterPicker.swift", ("screenshot-battle-held-item",)),
+    ("BattleHeldItemToggle.swift", ("screenshot-battle-held-item",)),
     ("BattleEntrySection.swift", ("screenshot-battle", "screenshot-lineup-actions")),
     ("Battle*.swift", ("screenshot-battle",)),
     ("Tower*.swift", ("screenshot-tower",)),
