@@ -202,14 +202,8 @@ extension CompanionStore {
         }
         let mon = stored.mon
         let options = growthOptions(of: node, gender: mon.profile?.gender, form: mon.form)
-        let traits = evolutionTraits(of: mon)
-        let nextIndex = mon.stageIndex + 1
-        let planned = mon.plannedPathIDs.indices.contains(nextIndex)
-            ? options.first { $0.speciesID == mon.plannedPathIDs[nextIndex] } : nil
-        guard let target = planned ?? EvolutionRules.plannable(options, traits: traits).first else { return nil }
-        let timed = EvoNode.resolvingTimeOfDay(target, among: options, at: DayPeriod.at(clock()))
-        let next = EvolutionRules.resolvingSelector(timed, among: options, traits: traits)
-        guard let rule = EvolutionRules.rule(for: next.speciesID), !rule.paths.isEmpty else { return nil }
+        guard let next = previewStep(of: mon, among: options),
+              let rule = EvolutionRules.rule(for: next.speciesID), !rule.paths.isEmpty else { return nil }
         return (rule, storedLineContext(stored))
     }
 

@@ -508,6 +508,39 @@ final class RareCandyStoreTests: XCTestCase {
         XCTAssertEqual(s.dexEntries.count, 1)
     }
 
+    func testThePreviewKeepsAnEverstoneHolderFromEvolving() async throws {
+        let s = store(rcLegend3)
+        await s.hatch(baseID: 1)
+        let instanceID = try XCTUnwrap(s.state.active?.profile?.instanceID)
+        s.state.inventory[ItemKind.everstone.rawValue] = 1
+        XCTAssertTrue(s.equip(.everstone, to: instanceID))
+        giveCandies(s, 3)
+        let preview = try XCTUnwrap(s.planRareCandyUse(count: 3))
+        XCTAssertFalse(preview.evolves)
+        XCTAssertFalse(preview.graduates)
+        XCTAssertEqual(preview.carryoverXP, 0)
+        XCTAssertEqual(s.useRareCandy(count: 3), .progressed)
+        XCTAssertEqual(s.state.active?.stageIndex, 0)
+    }
+
+    func testThePreviewWaitsForAClosedGateAndCountsTheBatchTowardsIt() async throws {
+        let meltan = rcLine(base: 808, tree: rcNode(808, [rcNode(809)]), rarity: .legendary)   // 40M/80M
+        let s = store(meltan)
+        await s.hatch(baseID: 808)
+        giveCandies(s, 10)
+        let short = try XCTUnwrap(s.planRareCandyUse(count: 2))
+        XCTAssertFalse(short.evolves)
+        let enough = try XCTUnwrap(s.planRareCandyUse(count: 5))
+        XCTAssertTrue(enough.evolves)
+        XCTAssertEqual(enough.carryoverXP, 5 * RareCandy.xp - 40_000_000)
+        XCTAssertEqual(s.useRareCandy(count: 2), .progressed)
+        XCTAssertEqual(s.state.active?.stageIndex, 0)
+        let rest = try XCTUnwrap(s.planRareCandyUse(count: 3))
+        XCTAssertTrue(rest.evolves)
+        XCTAssertEqual(s.useRareCandy(count: 3), .evolved)
+        XCTAssertEqual(s.state.active?.usedAtStage, rest.carryoverXP)
+    }
+
     func testCandyJustBelowAStageStopsBeforeTheNextOne() async {
         let s = store(rcLegend3)
         await s.hatch(baseID: 1)
