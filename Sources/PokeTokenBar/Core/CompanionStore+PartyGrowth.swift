@@ -307,6 +307,10 @@ extension CompanionStore {
         reevaluateEvolution()
     }
 
+    func recordGesture(_ gesture: EvolutionGesture) {
+        if gesture == .flip { recordFlip() } else { recordSpin() }
+    }
+
     func recordTokenRain() {
         guard var progress = raisedEvolutionProgress, !progress.rained else { return }
         progress.rained = true
