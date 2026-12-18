@@ -1,5 +1,6 @@
 import AppKit
 import QuartzCore
+import PTBControl
 import SwiftUI
 
 @main
@@ -27,6 +28,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     /// Lives with the app, not the popover, so tower auto mode keeps fighting while the popover is closed.
     private var towerService: TowerService!
     private let battleEntry = BattleEntryStore()
+    /// The local control socket (`docs/CONTROL.md`); nil until launch finishes and in a yielding duplicate.
+    private var controlServer: ControlServer?
     private var pendingPartyLink: PartyRegistrationLink?
     private var floatingPet: FloatingPetController!
     private let navigation = PopoverNavigation()
@@ -93,11 +96,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         navigation.showSettings = true
     }
 
+    private func startControlServer(actions: ControlActions) {
+        let router = ControlRouter(store: companion, battleEntry: battleEntry, actions: actions,
+                                   appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
+        let server = ControlServer(path: AppStatePaths.directory().appendingPathComponent(ControlProtocol.socketName).path) {
+            await router.handle($0)
+        }
+        do {
+            try server.start()
+            controlServer = server
+        } catch {
+            AppLog.write("control socket not started: \(error)")
+        }
+    }
+
     nonisolated static func url(fromGetURLEvent event: NSAppleEventDescriptor) -> URL? {
         event.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue.flatMap { URL(string: $0) }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        controlServer?.stop()
         companion?.flushPendingSave()
     }
 
@@ -134,6 +152,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         battleEntry.bind(to: companion)
         Task { await companion.preparePokemonProfiles() }
         updater = UpdateChecker()
+        let controlActions = ControlActions(registry: RemoteOpAppliers.registry(battleEntry: battleEntry))
         let trades = TradeSync(
             pool: { [weak companion, battleEntry] in
                 companion.map { store in
@@ -151,7 +170,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             } ?? []
         }, dexSource: { [weak companion] in
             companion.map { DexSummary($0) }
-        }, trades: trades, remoteOps: RemoteOpsSync(store: companion, battleEntry: battleEntry))
+        }, trades: trades, remoteOps: RemoteOpsSync(store: companion, actions: controlActions))
+        startControlServer(actions: controlActions)
         partyUploader.onBattleInfo = { [weak companion] in companion?.syncBattles($0.recentBattles) }
         towerService = TowerSection.makeService(store: companion, uploader: partyUploader)
         Task { await companion.resolveTradeEvolutions() }

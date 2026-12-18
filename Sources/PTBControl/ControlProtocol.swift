@@ -1,0 +1,67 @@
+import Foundation
+
+/// The local control API's fixed parts, shared by the app's server and the `ptb` CLI (`docs/CONTROL.md`).
+public enum ControlProtocol {
+    /// Raised when a response shape changes in a way an older `ptb` would misread.
+    public static let apiVersion = 1
+    /// Sent on every response, so a client can tell this server from anything else on the socket.
+    public static let apiHeader = "X-PTB-API"
+    public static let socketName = "control.sock"
+    /// The host name clients put in the URL; the server ignores it.
+    public static let host = "ptb"
+
+    /// `PTB_STATE_DIR` when set, the same override the app's state files use.
+    public static func stateDirectory(environment: [String: String] = ProcessInfo.processInfo.environment) -> URL {
+        let override = (environment["PTB_STATE_DIR"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        if !override.isEmpty { return URL(fileURLWithPath: override, isDirectory: true) }
+        return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("PokeTokenBar", isDirectory: true)
+    }
+
+    public static func socketURL(environment: [String: String] = ProcessInfo.processInfo.environment) -> URL {
+        stateDirectory(environment: environment).appendingPathComponent(socketName)
+    }
+}
+
+/// Reason codes the server answers with besides the action reasons (`bot/contract/remote_ops.json`).
+public enum ControlReason {
+    public static let unknownKind = "unknown_kind"
+    public static let notFound = "not_found"
+    public static let invalidJSON = "invalid_json"
+    public static let badRequest = "bad_request"
+    public static let busy = "busy"
+    public static let unsupported = "unsupported"
+
+    /// English text for a reason code; an unknown code gets a generic line that still names it.
+    public static func message(for reason: String) -> String {
+        messages[reason] ?? "The app refused the request (\(reason))."
+    }
+
+    public static let messages: [String: String] = [
+        unknownKind: "No action of that kind. Run `ptb kinds` for the list.",
+        notFound: "No such endpoint.",
+        invalidJSON: "The request body is not a JSON object.",
+        badRequest: "The request could not be read.",
+        busy: "Another action is still running. Try again.",
+        unsupported: "This app does not run that action.",
+        "invalid": "The payload is missing a field or has a value out of range.",
+        "not_sold": "The shop does not sell that now.",
+        "price_changed": "The price changed since you looked. Check again and retry.",
+        "no_tokens": "Not enough tokens in the wallet.",
+        "gone": "That Pokémon is no longer in the Box.",
+        "evolved": "That Pokémon changed species since you looked.",
+        "trade_locked": "That Pokémon is listed in a trade.",
+        "no_item": "The bag does not have the item this needs.",
+        "no_machine": "A move needs a TM the bag does not have.",
+        "species_clause": "Two members are the same species.",
+        "item_clause": "Two members hold the same item.",
+        "unchanged": "Nothing would change.",
+        "not_applicable": "That does not apply to this Pokémon.",
+        "no_herb": "Egg moves need a Mirror Herb used on this Pokémon first.",
+        "no_data": "The app has not loaded the data this needs yet. Open the Pokémon in the app once and retry.",
+        "wrong_target": "That item does not work on this Pokémon.",
+        "not_ready": "This Pokémon cannot evolve that way yet.",
+        "everstone": "This Pokémon holds an Everstone.",
+        "night": "This only works during the day.",
+    ]
+}
