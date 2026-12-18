@@ -59,7 +59,8 @@ enum RemoteOpAppliers {
                               return ["id": train?.id ?? "", "action": train?.action ?? ""]
                           }),
         ]
-        return Dictionary(uniqueKeysWithValues: (actions + settingsActions(settings)).map { ($0.kind, $0) })
+        return Dictionary(uniqueKeysWithValues: (actions + settingsActions(settings) + boxActions(battleEntry: battleEntry))
+            .map { ($0.kind, $0) })
     }
 
     /// The Slack ops' appliers.

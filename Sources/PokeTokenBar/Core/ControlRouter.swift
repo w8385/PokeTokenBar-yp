@@ -8,8 +8,8 @@ final class ControlRouter {
     static let boxPageLimit = 50
     static let boxMaxLimit = 500
 
-    private let store: CompanionStore
-    private let battleEntry: BattleEntryStore
+    let store: CompanionStore
+    let battleEntry: BattleEntryStore
     private let actions: ControlActions
     private let appVersion: String?
     private let settings: ControlSettings?
@@ -38,6 +38,7 @@ final class ControlRouter {
             "/v1/kinds": { _ in self.kinds() },
             "/v1/settings": { _ in self.settings?.settingsRead(self.store) ?? ["settings": []] },
             "/v1/snapshots": { _ in self.settings?.snapshotsRead(self.store) ?? ["items": []] },
+            "/v1/pokemon": { self.pokemon($0.query) },
         ]
         guard let read = reads[request.path] else { return ControlResponse.refusal(404, reason: ControlReason.notFound) }
         guard request.method == "GET" else { return ControlResponse.refusal(405, reason: ControlReason.badRequest) }
@@ -154,7 +155,7 @@ final class ControlRouter {
         let tradeLocked: Bool
     }
 
-    private func boxLine(_ candidate: BattleCandidate) -> BoxLine {
+    func boxLine(_ candidate: BattleCandidate) -> BoxLine {
         BoxLine(id: candidate.id, pokemonId: candidate.member.pokemonID, speciesId: candidate.speciesID,
                 name: name(of: candidate), level: candidate.member.level, shiny: candidate.member.shiny,
                 nature: candidate.member.nature, ability: candidate.member.ability,
@@ -169,7 +170,7 @@ final class ControlRouter {
         return store.formDisplayName(store.dexEntryName(entry), speciesID: entry.finalID, form: entry.form)
     }
 
-    private func encoded<T: Encodable>(_ value: T) -> Any {
+    func encoded<T: Encodable>(_ value: T) -> Any {
         let encoder = JSONEncoder()
         encoder.keyEncodingStrategy = .convertToSnakeCase
         guard let data = try? encoder.encode(value), let object = try? JSONSerialization.jsonObject(with: data)

@@ -115,6 +115,19 @@ curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock h
 ptb shop candy
 ```
 
+### pokemon
+
+One Pokémon by id: its box line plus `role` (`raised`, `line`, `parked`, `stored`, `graduate`), `ball`, `moves`
+(`chosen` and `machine` move ids; empty `chosen` means the YPoke server's defaults), `evolution` (`waiting`,
+`auto_evolve`, `towers`, `cord`, `stones`), `candy_max`, and what each box action would answer now: `actions`,
+`equip` (per Bag item) and `balls` (per ball skin) hold `ok` or the reason code. `{"pokemon": null}` when the id is
+not yours.
+
+```sh
+curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock 'http://ptb/v1/pokemon?id=3F2A…'
+ptb pokemon 3F2A…
+```
+
 ### kinds
 
 The write actions this app runs, with `destructive` (needs `--yes`) and `slack` (Slack can queue it too).
@@ -293,6 +306,143 @@ ptb snapshot restore companion-snapshot-2026-12-18-101500.json --yes
 
 Result: `{"dex_count", "lifetime_tokens"}` of the restored save.
 
+The kinds below run only here; Slack does not queue them. Each refuses where the app disables or hides the control,
+and `ptb pokemon ID` shows those answers before you send. Instance payloads take an optional `pokemon_id`: when the
+Pokémon changed species since you looked, the answer is `evolved`.
+
+### undo
+
+Undo a purchase made on the shop screen while its receipt is open (5 seconds). `ptb buy` closes its receipt at
+once, so only in-app purchases can be undone. Destructive. Payload `{"key"}`; result `{"key", "wallet"}`.
+
+```sh
+ptb undo mint --yes
+```
+
+### receipt
+
+Close the shop screen's open receipt for an item. Payload `{"key"}`.
+
+```sh
+ptb receipt dismiss mint
+```
+
+### candy
+
+Rare Candies on the line Pokémon being raised (not a graduate). Payload `{"id", "count"}`; more than `candy_max` is
+`too_many`. Result `{"id", "left", "pokemon_id"}`.
+
+```sh
+ptb candy 3F2A… 3
+```
+
+### stone
+
+An evolution stone from the Bag on the line Pokémon being raised. Payload `{"id", "key"}`; a stone its step does not
+take is `wrong_target`.
+
+```sh
+ptb stone 3F2A… fireStone
+```
+
+### raise
+
+Raise a Box Pokémon; the line moves aside (parked) until you raise it again. The parked line's id takes it back.
+Payload `{"id"}`.
+
+```sh
+ptb raise 9C01…
+```
+
+### representative
+
+The Pokémon the menu bar shows. `toggle` pins or unpins one Pokémon, `set` picks a species (and form) from the
+Pokédex, `clear` follows the raised Pokémon again. Payload `{"action", "id"}` or `{"action", "species_id", "form"}`.
+
+```sh
+ptb representative toggle 9C01…
+ptb representative set 25
+ptb representative clear
+```
+
+### party
+
+Edit the party slots. Slot 1 is the main Pokémon. `add` and `remove` move a Pokémon between the Box and the party,
+`main` makes one the main (raised) Pokémon, `move` shifts a member one slot (`by` -1 or 1). The main Pokémon, a
+parked line and eggs keep their slots (`pinned`). Payload `{"action", "id", "by"}`; result `{"party": [ids]}`.
+
+```sh
+ptb party add 9C01…
+ptb party remove 9C01…
+ptb party main 9C01…
+ptb party move 9C01… left
+```
+
+### item
+
+Equip a held item from the Bag, or unequip one. A Mega Stone is equipped the same way; the Pokémon mega evolves in
+battle when it holds its own stone. Two lineup members cannot hold the same item (`item_clause`). Payload
+`{"action", "id", "key"}`; result `{"id", "item_key"}`.
+
+```sh
+ptb item equip 9C01… leftovers
+ptb item unequip 9C01…
+```
+
+### evolve
+
+Evolve a Pokémon that waits at an open step (auto-evolve off), or pick the tower its step asks for. Payload
+`{"id"}` or `{"action": "tower", "id", "tower"}`; `ptb pokemon` lists `towers`.
+
+```sh
+ptb evolve 3F2A…
+ptb evolve 3F2A… --tower darkness
+```
+
+### graduate
+
+Skip the waiting evolution: the line Pokémon graduates in its current form and a new egg starts. Destructive.
+Payload `{"id"}`.
+
+```sh
+ptb graduate 3F2A… --yes
+```
+
+### moves
+
+Edit a Pokémon's chosen moves one slot at a time. A Pokémon on the server's default moves has no list to edit
+(`no_moves`): set four with `ptb moves set`, which sends `train` `moves`. `tm:ID` marks a TM move. Payload
+`{"action": "choose", "id", "slot", "move", "machine"}` or `{"action": "swap", "id", "slot", "with"}`; slots count
+from 1. Result `{"id", "moves"}`.
+
+```sh
+ptb moves 3F2A…
+ptb moves set 3F2A… 85 98 tm:247 86
+ptb moves choose 3F2A… 2 tm:85
+ptb moves swap 3F2A… 1 4
+```
+
+### forget
+
+Forget one chosen move, or all of them (back to the server's defaults). A Pokémon keeps at least one move.
+Destructive. Payload `{"id", "slot"}` or `{"id", "all": true}`.
+
+```sh
+ptb forget 3F2A… 3 --yes
+ptb forget 3F2A… --all --yes
+```
+
+### ball
+
+Buy a ball skin, or put a Pokémon or egg in one you own. `BALL` is the skin name (`great`, `ultra`, …) or its Bag
+key; `standard` is the plain ball. `buy` takes an optional `price`. Payload `{"action", "ball", "id", "price"}`;
+result `{"ball", "bag", "wallet"}`.
+
+```sh
+ptb ball buy great
+ptb ball set 9C01… great
+```
+
 ## Reason codes
 
 | Reason | Meaning |
@@ -326,13 +476,22 @@ Result: `{"dex_count", "lifetime_tokens"}` of the restored save.
 | `file_error` | the app could not read or write that file |
 | `invalid_save` | that file is not a PokeTokenBar save |
 | `no_snapshot` | no snapshot has that id |
+| `no_receipt` | no shop-screen purchase of that item can be undone now |
+| `party_full` | the party has no free slot |
+| `pinned` | the main Pokémon, a parked line and eggs keep their party slots |
+| `hatching` | an egg is hatching or a Ditto is changing; retry in a moment |
+| `too_many` | more Rare Candies than it can use now (`candy_max` in `ptb pokemon`) |
+| `auto_evolve` | auto-evolve is on, so the app evolves it by itself |
+| `not_owned` | the Pokédex does not have that species or form |
+| `no_moves` | it uses the server's default moves; set its moves first |
+| `last_move` | a Pokémon keeps at least one move |
 
 ## Coverage
 
 Every action a player can take in the app, and the command that runs it. Later slices replace the "not yet" rows.
 `ControlDocsTests` fails when an action kind the app runs is missing here or the count below is off.
 
-Coverage: 34 of 87 actions.
+Coverage: 42 of 87 actions.
 
 | Action | In the app | Command |
 |---|---|---|
@@ -363,29 +522,29 @@ Coverage: 34 of 87 actions.
 | Pick a scout offer | Scout | not yet (S2) |
 | Pick offers for several scout tickets at once | Bag | not yet (S2) |
 | Dismiss the hatched-while-away card | Home | not yet (S2) |
-| Undo a purchase | Shop | not yet (S3) |
-| Dismiss the receipt | Shop | not yet (S3) |
-| Use a Rare Candy | Bag | not yet (S3) |
-| Use an evolution stone from the bag | Bag | not yet (S3) |
-| Raise a Pokémon | Box | not yet (S3) |
-| Toggle the representative | Box | not yet (S3) |
-| Send to the Box | Party | not yet (S3) |
-| Add to the party | Box | not yet (S3) |
-| Set the main Pokémon | Party | not yet (S3) |
-| Move a party member | Party | not yet (S3) |
-| Equip a held item | Box → Pokémon | not yet (S3) |
-| Unequip a held item | Box → Pokémon | not yet (S3) |
-| Set the representative species | Box | not yet (S3) |
-| Evolve on request | Box → Pokémon | not yet (S3) |
-| Choose the tower path on evolution | Evolution | not yet (S3) |
-| Skip evolution and graduate | Evolution | not yet (S3) |
-| Mega evolve through a held stone | Box → Pokémon | not yet (S3) |
-| Choose a move | Moves | not yet (S3) |
-| Forget a move | Moves | not yet (S3) |
-| Swap two moves | Moves | not yet (S3) |
-| Reset moves | Moves | not yet (S3) |
-| Buy a ball skin | Shop | not yet (S3) |
-| Set the ball skin | Box → Pokémon | not yet (S3) |
+| Undo a purchase | Shop | `ptb undo KEY --yes` |
+| Dismiss the receipt | Shop | `ptb receipt dismiss KEY` |
+| Use a Rare Candy | Bag | `ptb candy ID [N]` |
+| Use an evolution stone from the bag | Bag | `ptb stone ID KEY` |
+| Raise a Pokémon | Box | `ptb raise ID` |
+| Toggle the representative | Box | `ptb representative toggle ID` |
+| Send to the Box | Party | `ptb party remove ID` |
+| Add to the party | Box | `ptb party add ID` |
+| Set the main Pokémon | Party | `ptb party main ID` |
+| Move a party member | Party | `ptb party move ID SIDE` |
+| Equip a held item | Box → Pokémon | `ptb item equip ID KEY` |
+| Unequip a held item | Box → Pokémon | `ptb item unequip ID` |
+| Set the representative species | Box | `ptb representative set SPECIES [FORM]` |
+| Evolve on request | Box → Pokémon | `ptb evolve ID` |
+| Choose the tower path on evolution | Evolution | `ptb evolve ID --tower NAME` |
+| Skip evolution and graduate | Evolution | `ptb graduate ID --yes` |
+| Mega evolve through a held stone | Box → Pokémon | `ptb item equip ID STONE` |
+| Choose a move | Moves | `ptb moves choose ID SLOT MOVE` |
+| Forget a move | Moves | `ptb forget ID SLOT --yes` |
+| Swap two moves | Moves | `ptb moves swap ID SLOT SLOT` |
+| Reset moves | Moves | `ptb forget ID --all --yes` |
+| Buy a ball skin | Shop | `ptb ball buy BALL` |
+| Set the ball skin | Box → Pokémon | `ptb ball set ID BALL` |
 | Join the lineup | Battle → lineup | `ptb lineup set ID...` |
 | Leave the lineup | Battle → lineup | `ptb lineup set ID...` |
 | Place a lineup member | Battle → lineup | `ptb lineup set ID...` |
