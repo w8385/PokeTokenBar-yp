@@ -41,21 +41,6 @@ enum RemoteOpReason {
 /// Applies one op's payload. Returns nil when applied, or the reason code when the op cannot be applied.
 typealias RemoteOpApplier = @MainActor @Sendable (CompanionStore, Data) -> String?
 
-@MainActor
-enum RemoteOpAppliers {
-    static func all(battleEntry: BattleEntryStore) -> [String: RemoteOpApplier] {
-        [RemoteLineup.kind: { [weak battleEntry] store, payload in
-            guard let battleEntry else { return RemoteOpReason.unsupported }
-            return RemoteLineup.apply(payload, store: store, battleEntry: battleEntry)
-        },
-         RemoteBuy.kind: { store, payload in RemoteBuy.apply(payload, store: store) },
-         RemoteTrain.kind: { [weak battleEntry] store, payload in
-             guard let battleEntry else { return RemoteOpReason.unsupported }
-             return RemoteTrain.apply(payload, store: store, battleEntry: battleEntry)
-         }]
-    }
-}
-
 /// One bag line in the upload; `key` is the inventory key. `equip` marks what a Pokémon can hold, and `heldItem`
 /// is its battle slug.
 struct RemoteBagLine: Encodable, Equatable, Sendable {
@@ -107,50 +92,24 @@ struct RemoteOpsSync: Sendable {
     var evolutions: @MainActor @Sendable () -> [String: RemoteEvolution] = { [:] }
 }
 
-/// Applies ops in id order, each once. An `evolve` op waits for the evolution line, so it runs alone and its result
-/// is recorded before the next op starts; while one run waits, another sync's run does nothing.
-@MainActor
-final class RemoteOpsRunner {
-    private let appliers: [String: RemoteOpApplier]
-    private var isRunning = false
-
-    init(appliers: [String: RemoteOpApplier]) {
-        self.appliers = appliers
-    }
-
-    func run(_ ops: [RemoteOp], store: CompanionStore) async {
-        guard !isRunning else { return }
-        isRunning = true
-        defer { isRunning = false }
-        var batch: [RemoteOp] = []
-        for op in ops.sorted(by: { $0.id < $1.id }) where op.id > store.state.remoteOpsLastID {
-            guard RemoteTrain.isEvolution(op) else {
-                batch.append(op)
-                continue
-            }
-            store.applyRemoteOps(batch, appliers: appliers)
-            batch = []
-            let reason = await RemoteTrain.evolve(op.payload, store: store)
-            store.applyRemoteOps([op], appliers: [op.kind: { _, _ in reason }])
-        }
-        store.applyRemoteOps(batch, appliers: appliers)
-    }
-}
-
 extension RemoteOpsSync {
     @MainActor
     init(store: CompanionStore, battleEntry: BattleEntryStore) {
-        let appliers = RemoteOpAppliers.all(battleEntry: battleEntry)
-        let runner = RemoteOpsRunner(appliers: appliers)
+        self.init(store: store, actions: ControlActions(registry: RemoteOpAppliers.registry(battleEntry: battleEntry)))
+    }
+
+    /// Slack ops run through `actions`, the table and gate the local control API shares.
+    @MainActor
+    init(store: CompanionStore, actions: ControlActions) {
         self.init(apply: { [weak store] ops in
                       guard let store else { return }
-                      await runner.run(ops, store: store)
+                      await actions.runRemote(ops, store: store)
                   },
                   lastID: { [weak store] in store?.state.remoteOpsLastID ?? 0 },
                   results: { [weak store] in store?.state.remoteOpResults ?? [] },
                   acknowledged: { [weak store] ids in store?.acknowledgeRemoteOps(ids) },
                   snapshot: { [weak store] in store?.remoteSnapshot ?? RemoteSnapshot(wallet: 0, bag: [], shop: []) },
-                  kinds: appliers.keys.sorted(),
+                  kinds: actions.slackKinds,
                   adoptEpoch: { [weak store] epoch in store?.adoptRemoteOpsEpoch(epoch) },
                   epoch: { [weak store] in store?.state.remoteOpsEpoch },
                   prepare: { [weak store] ops in await store?.prepareRemoteOps(ops) },
