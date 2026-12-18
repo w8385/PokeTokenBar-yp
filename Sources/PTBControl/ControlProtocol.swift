@@ -63,5 +63,9 @@ public enum ControlReason {
         "not_ready": "This Pokémon cannot evolve that way yet.",
         "everstone": "This Pokémon holds an Everstone.",
         "night": "This only works during the day.",
+        "exists": "A file is already there. Pick another path or add --overwrite.",
+        "file_error": "The app could not read or write that file.",
+        "invalid_save": "That file is not a PokeTokenBar save.",
+        "no_snapshot": "No snapshot has that id. Run `ptb snapshot list`.",
     ]
 }

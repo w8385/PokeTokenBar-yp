@@ -30,11 +30,12 @@ public struct PTBCommandLine {
       train ACTION ID [FIELD=VALUE]...
                                  one training action (see docs/CONTROL.md)
       call KIND JSON|-           send any action payload (- reads stdin)
+    \(settingsUsage)
 
     exit codes: 0 ok, 1 refused, 2 app not reachable, 64 bad usage
     """
 
-    private enum Failure: Error {
+    enum Failure: Error {
         case usage(String)
         case refused(ControlResponse?, String)
         case unreachable(String)
@@ -42,9 +43,9 @@ public struct PTBCommandLine {
 
     private let send: Send
     private let socketPath: String
-    private let readStandardInput: () -> Data
-    private var json = false
-    private var yes = false
+    let readStandardInput: () -> Data
+    var json = false
+    var yes = false
     private var output: [String] = []
     private var errors: [String] = []
 
@@ -125,6 +126,7 @@ public struct PTBCommandLine {
         case "lineup": try lineup(args)
         case "train": try train(args)
         case "call": try call(args)
+        case "settings", "token", "save", "snapshot": try settingsCommand(command, args)
         default: throw Failure.usage("unknown command `\(command)`")
         }
     }
@@ -243,7 +245,7 @@ public struct PTBCommandLine {
 
     // MARK: Transport
 
-    private mutating func write(_ kind: String, _ payload: [String: Any]) throws -> [String: Any] {
+    mutating func write(_ kind: String, _ payload: [String: Any]) throws -> [String: Any] {
         let kinds = try get("/v1/kinds")["kinds"] as? [[String: Any]] ?? []
         guard let action = kinds.first(where: { $0["kind"] as? String == kind }) else {
             let names = kinds.compactMap { $0["kind"] as? String }.joined(separator: ", ")
@@ -256,7 +258,7 @@ public struct PTBCommandLine {
         return try exchange(ControlRequest(method: "POST", path: "/v1/actions/\(kind)", body: body))
     }
 
-    private func get(_ path: String, query: [String: String] = [:]) throws -> [String: Any] {
+    func get(_ path: String, query: [String: String] = [:]) throws -> [String: Any] {
         try exchange(ControlRequest(method: "GET", path: path, query: query))
     }
 
@@ -287,7 +289,7 @@ public struct PTBCommandLine {
 
     // MARK: Output
 
-    private mutating func show(_ object: [String: Any], _ text: ([String: Any]) -> String) throws {
+    mutating func show(_ object: [String: Any], _ text: ([String: Any]) -> String) throws {
         if json {
             let data = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys, .prettyPrinted])
             output.append(String(decoding: data, as: UTF8.self))

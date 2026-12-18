@@ -12,12 +12,15 @@ final class ControlRouter {
     private let battleEntry: BattleEntryStore
     private let actions: ControlActions
     private let appVersion: String?
+    private let settings: ControlSettings?
 
-    init(store: CompanionStore, battleEntry: BattleEntryStore, actions: ControlActions, appVersion: String?) {
+    init(store: CompanionStore, battleEntry: BattleEntryStore, actions: ControlActions, appVersion: String?,
+         settings: ControlSettings? = nil) {
         self.store = store
         self.battleEntry = battleEntry
         self.actions = actions
         self.appVersion = appVersion
+        self.settings = settings
     }
 
     func handle(_ request: ControlRequest) async -> ControlResponse {
@@ -33,6 +36,8 @@ final class ControlRouter {
             "/v1/bag": { _ in self.bag() },
             "/v1/shop": { _ in self.shop() },
             "/v1/kinds": { _ in self.kinds() },
+            "/v1/settings": { _ in self.settings?.settingsRead(self.store) ?? ["settings": []] },
+            "/v1/snapshots": { _ in self.settings?.snapshotsRead(self.store) ?? ["items": []] },
         ]
         guard let read = reads[request.path] else { return ControlResponse.refusal(404, reason: ControlReason.notFound) }
         guard request.method == "GET" else { return ControlResponse.refusal(405, reason: ControlReason.badRequest) }

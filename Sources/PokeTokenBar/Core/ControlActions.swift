@@ -27,7 +27,7 @@ struct ControlAction {
 /// The table of write actions.
 @MainActor
 enum RemoteOpAppliers {
-    static func registry(battleEntry: BattleEntryStore) -> [String: ControlAction] {
+    static func registry(battleEntry: BattleEntryStore, settings: ControlSettings? = nil) -> [String: ControlAction] {
         let actions = [
             ControlAction(kind: RemoteBuy.kind, summary: "Buy from the shop at the price you saw.", slack: true,
                           apply: { store, payload in RemoteBuy.apply(payload, store: store) },
@@ -59,7 +59,7 @@ enum RemoteOpAppliers {
                               return ["id": train?.id ?? "", "action": train?.action ?? ""]
                           }),
         ]
-        return Dictionary(uniqueKeysWithValues: actions.map { ($0.kind, $0) })
+        return Dictionary(uniqueKeysWithValues: (actions + settingsActions(settings)).map { ($0.kind, $0) })
     }
 
     /// The Slack ops' appliers.
