@@ -178,6 +178,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         startControlServer(actions: controlActions)
         partyUploader.onBattleInfo = { [weak companion] in companion?.syncBattles($0.recentBattles) }
         towerService = TowerSection.makeService(store: companion, uploader: partyUploader)
+        BattleControl.shared.attach(store: companion, uploader: partyUploader, tower: towerService)
         Task { await companion.resolveTradeEvolutions() }
         partyUploader.start()
         store.localizationLanguage = companion.language   // 알림 현지화용 미러 시드

@@ -19,6 +19,8 @@ struct ControlAction {
     var applyWaiting: (@MainActor @Sendable (CompanionStore, Data) async -> String?)? = nil
     /// What a local caller gets back after a success.
     var result: (@MainActor @Sendable (CompanionStore, Data) -> [String: Any])? = nil
+    /// Extra fields a local caller gets with a refusal, such as `retry_after`.
+    var detail: (@MainActor @Sendable (CompanionStore, Data) -> [String: Any])? = nil
 
     @MainActor
     func waits(_ payload: Data) -> Bool {
@@ -62,6 +64,7 @@ enum RemoteOpAppliers {
                           }),
         ]
         let all = actions + eggActions() + settingsActions(settings) + boxActions(battleEntry: battleEntry)
+            + battleActions(battleEntry: battleEntry)
         return Dictionary(uniqueKeysWithValues: all.map { ($0.kind, $0) })
     }
 
@@ -126,7 +129,7 @@ final class ControlActions {
         } else {
             reason = action.apply(store, payload)
         }
-        guard reason == nil else { return ControlOutcome(reason: reason) }
+        guard reason == nil else { return ControlOutcome(reason: reason, result: action.detail?(store, payload) ?? [:]) }
         if action.saves { store.save() }
         return ControlOutcome(reason: nil, result: action.result?(store, payload) ?? [:])
     }

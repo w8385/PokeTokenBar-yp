@@ -35,6 +35,7 @@ public struct PTBCommandLine {
 
     box and Pokémon care:
     \(boxUsage)
+    \(battleUsage)
 
     exit codes: 0 ok, 1 refused, 2 app not reachable, 64 bad usage
     """
@@ -50,6 +51,9 @@ public struct PTBCommandLine {
     let readStandardInput: () -> Data
     var json = false
     var yes = false
+    /// Prints a line at once, for commands that keep running; nil collects it in `printed`.
+    var stream: ((String) -> Void)?
+    var pause: (Double) -> Void = { Thread.sleep(forTimeInterval: $0) }
     private var output: [String] = []
     private var errors: [String] = []
 
@@ -72,6 +76,7 @@ public struct PTBCommandLine {
         }
         let client = ControlClient(socketPath: path)
         var command = PTBCommandLine(socketPath: path, send: { try client.send($0) })
+        command.stream = { FileHandle.standardOutput.write(Data(($0 + "\n").utf8)) }
         let code = command.run(arguments)
         return (code, command.output.map { $0 + "\n" }.joined(), command.errors.map { $0 + "\n" }.joined())
     }
@@ -134,6 +139,7 @@ public struct PTBCommandLine {
         case "train": try train(args)
         case "call": try call(args)
         case "settings", "token", "save", "snapshot": try settingsCommand(command, args)
+        case _ where Self.battleCommands.contains(command): try battle(command, args)
         default: throw Failure.usage("unknown command `\(command)`")
         }
     }

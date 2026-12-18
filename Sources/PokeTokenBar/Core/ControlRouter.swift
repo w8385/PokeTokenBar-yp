@@ -29,6 +29,7 @@ final class ControlRouter {
             guard request.method == "POST" else { return ControlResponse.refusal(405, reason: ControlReason.badRequest) }
             return await perform(kind: String(request.path.dropFirst(actionPrefix.count)), body: request.body)
         }
+        if let response = await Self.battleRead(request, store: store, battleEntry: battleEntry) { return response }
         let reads: [String: (ControlRequest) -> [String: Any]] = [
             "/v1/status": { _ in self.status() },
             "/v1/eggs": { _ in EggControl.read(self.store) },
@@ -60,7 +61,7 @@ final class ControlRouter {
         }
         let outcome = await actions.perform(kind: kind, payload: body, store: store)
         if let reason = outcome.reason {
-            return ControlResponse.refusal(reason == ControlReason.busy ? 409 : 422, reason: reason)
+            return ControlResponse.refusal(reason == ControlReason.busy ? 409 : 422, reason: reason, extra: outcome.result)
         }
         return ControlResponse.json(200, ["ok": true, "kind": kind, "result": outcome.result])
     }
