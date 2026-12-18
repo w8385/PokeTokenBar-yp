@@ -307,7 +307,7 @@ final class PartySlotsTests: XCTestCase {
         XCTAssertEqual(reopened.state.storedLines[Self.lineID]?.mon, line)
     }
 
-    func testNoEggSwapWithoutAnActivePokemon() throws {
+    func testEggsGotWhileIncubatingQueueInOrderWithoutTouchingTheParty() throws {
         let prize = try XCTUnwrap(HiddenBossPrize.all.first).eggSpeciesID
         let kanto = ScoutPool.region(.kanto)
         var state = Self.lineState(graduates: ["g1", "g2"])
@@ -319,16 +319,14 @@ final class PartySlotsTests: XCTestCase {
         state.inventory[HiddenBossPrize.eggKey(prize)] = 1
         let store = try makeStore(state)
         let before = store.state
-        let wallet = store.availableTokens
 
-        XCTAssertFalse(store.buyEgg(nil))
-        XCTAssertFalse(store.pickScout(kanto, speciesID: 1))
-        XCTAssertFalse(store.hatchPrizeEgg(speciesID: prize))
+        XCTAssertTrue(store.buyEgg(nil))
+        XCTAssertTrue(store.pickScout(kanto, speciesID: 1))
+        XCTAssertTrue(store.hatchPrizeEgg(speciesID: prize))
         XCTAssertEqual(store.state.party, before.party)
-        XCTAssertEqual(store.state.inventory, before.inventory)
         XCTAssertEqual(store.state.eggID, before.eggID)
-        XCTAssertEqual(store.availableTokens, wallet)
-        XCTAssertNil(store.latestEvent)
+        XCTAssertEqual(store.state.eggQueue.map(\.egg.pendingHatchID), [nil, 1, prize])
+        XCTAssertEqual(store.state.eggQueue.map(\.shownSpeciesID), [nil, 1, prize])
     }
 
     func testANewEggBesideAWaitingEggGetsItsOwnBall() throws {

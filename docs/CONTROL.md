@@ -229,7 +229,7 @@ echo '{"members":[]}' | ptb call lineup -
 Every action a player can take in the app, and the command that runs it. Later slices replace the "not yet" rows.
 `ControlDocsTests` fails when an action kind the app runs is missing here or the count below is off.
 
-Coverage: 19 of 85 actions.
+Coverage: 19 of 87 actions.
 
 | Action | In the app | Command |
 |---|---|---|
@@ -258,6 +258,8 @@ Coverage: 19 of 85 actions.
 | Buy an egg | Shop | not yet (S2) |
 | Draw a scout | Scout | not yet (S2) |
 | Pick a scout offer | Scout | not yet (S2) |
+| Pick offers for several scout tickets at once | Bag | not yet (S2) |
+| Dismiss the hatched-while-away card | Home | not yet (S2) |
 | Undo a purchase | Shop | not yet (S3) |
 | Dismiss the receipt | Shop | not yet (S3) |
 | Use a Rare Candy | Bag | not yet (S3) |

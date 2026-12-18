@@ -290,21 +290,30 @@ private struct MegaStoneShopCard: View {
     }
 }
 
-/// 알 카드 — 구매 = 즉시 현재 포켓몬 폐기 후 새 알로. `tier` 는 보증 등급 하한(nil = 보증 없는 기본 알).
-/// 인라인 2단계 확인: 일반은 1회, 이로치면 한 번 더(사고 폐기 방지). 성공하면 Home 으로 전환해 새 알을 보여준다.
-/// 알 상태(활성 없음)에서도 카드는 노출하되 구매 버튼만 비활성 + 사유 한 줄(eggShopLockedHint).
+/// 알 카드 — `tier` 는 보증 등급 하한(nil = 보증 없는 기본 알). 한 번에 여러 개를 살 수 있고, 첫 알은 키우던
+/// 포켓몬 자리에, 나머지(알을 품는 중이면 전부)는 대기열에 선다. 성공하면 Home 으로 전환해 새 알을 보여준다.
+/// 키우는 졸업생이 라인을 붙잡고 있으면 카드는 노출하되 구매 버튼만 비활성 + 사유 한 줄(parkedLockedHint).
 ///
 /// 등급 알의 시각 구분은 **카드의 등급 배지**로만 한다 — 알 스프라이트는 한 장뿐이고, 메뉴바·플로팅 펫은
 /// 기존 알 그대로 둔다(새 에셋 없이 구분이 서는 최소 범위).
 @MainActor
-private struct EggCard: View {
+struct EggCard: View {
     let store: CompanionStore
     let nav: PopoverNavigation
     let tier: Rarity?
     @State private var stage: Stage = .idle
+    @State private var count: Int
     private enum Stage { case idle, confirm }
 
+    init(store: CompanionStore, nav: PopoverNavigation, tier: Rarity?, initialCount: Int = 1) {
+        self.store = store
+        self.nav = nav
+        self.tier = tier
+        _count = State(initialValue: initialCount)
+    }
+
     private var price: Int { store.price(of: .egg(tier)) }
+    private var total: String { TokenFormatter.compact(store.eggsPrice(tier, count: count)) }
 
     var body: some View {
         let l = store.l
@@ -322,14 +331,22 @@ private struct EggCard: View {
                             Badge(l.rarityLabel(tier).uppercased(), tint: .rarity(tier))
                         }
                     }
-                    Text(l.eggDescription(tier))
-                        .font(.caption).foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    if store.hasActive || !store.canAddEggs {
+                        Text(l.eggDescription(tier))
+                            .font(.caption).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else if let tier {
+                        Text(l.eggGuaranteeHint(tier)).font(.caption).foregroundStyle(.secondary)
+                    }
                     if store.hasActive {
                         Text(l.eggBoxNote)
                             .font(.caption2).foregroundStyle(.tertiary)
                             .fixedSize(horizontal: false, vertical: true)
                         Text(store.newEggSendsActiveToBox ? l.partyFullEggSendsActiveToBox : l.friendJoinsWithEggSwap)
+                            .font(.caption2).foregroundStyle(.tertiary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else if store.canAddEggs {
+                        Text(l.eggQueueNote)
                             .font(.caption2).foregroundStyle(.tertiary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -349,30 +366,36 @@ private struct EggCard: View {
         case .idle:
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("\(l.shopPriceLabel) \(TokenFormatter.compact(price))")
+                    Text(count > 1 ? l.eggsTotal(count, total) : "\(l.shopPriceLabel) \(TokenFormatter.compact(price))")
                         .font(.caption2).foregroundStyle(.tertiary).monospacedDigit()
                     Spacer()
-                    if !store.hasActive {
-                        // 알 상태 — 리롤 대상이 없어 구매만 막는다(canBuyEgg 게이트). 항목을 숨기는 대신
-                        // 비활성 버튼으로 "상점에 있긴 하다"를 보이고, 사유는 아래 한 줄로.
+                    if !store.canAddEggs {
+                        // 키우는 졸업생이 라인을 붙잡고 있다 — 항목을 숨기는 대신 비활성 버튼으로
+                        // "상점에 있긴 하다"를 보이고, 사유는 아래 한 줄로.
                         Button(l.buy) {}
                             .buttonStyle(.bordered).controlSize(.small).disabled(true)
-                    } else if store.canBuyEgg(tier) {
+                    } else if store.canBuyEggs(tier, count: count) {
+                        if store.affordableEggCount(tier) > 1 {
+                            Stepper("×\(count)", value: $count, in: 1...store.affordableEggCount(tier))
+                                .font(.caption2).monospacedDigit().controlSize(.small).fixedSize()
+                        }
                         Button(l.buy) { stage = .confirm }
                             .buttonStyle(.bordered).controlSize(.small)
                     } else {
                         Text(l.notEnoughTokens).font(.caption2).foregroundStyle(.tertiary)
                     }
                 }
-                if !store.hasActive {
-                    Text(store.isLineParked ? l.parkedLockedHint : l.eggShopLockedHint)
+                if !store.canAddEggs {
+                    Text(l.parkedLockedHint)
                         .font(.caption2).foregroundStyle(.tertiary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
+            .onChange(of: store.affordableEggCount(tier)) { _, most in count = min(count, max(1, most)) }
         case .confirm:
             HStack(spacing: 8) {
-                Text(l.eggConfirm(store.displayName, l.eggName(tier)))
+                Text(count == 1 && store.hasActive ? l.eggConfirm(store.displayName, l.eggName(tier))
+                                                   : l.eggsConfirm(count, l.eggName(tier), total))
                     .font(.caption2).foregroundStyle(.secondary).lineLimit(2)
                 Spacer()
                 Button(l.buy) { commit() }
@@ -383,9 +406,12 @@ private struct EggCard: View {
         }
     }
 
-    /// 리롤 실행 → 새 알을 볼 수 있게 Home 으로 전환(가방 사용과 동일 패턴).
+    /// 구매 → 새 알과 대기열을 볼 수 있게 Home 으로 전환(가방 사용과 동일 패턴).
     private func commit() {
         stage = .idle
-        if store.buyEgg(tier) { nav.tab = .home }
+        if store.buyEggs(tier, count: count) {
+            count = 1
+            nav.tab = .home
+        }
     }
 }

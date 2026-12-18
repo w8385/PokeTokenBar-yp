@@ -383,6 +383,7 @@ struct PopoverView: View {
     private var homeContent: some View {
         VStack(alignment: .leading, spacing: 8) {
             IdleTokenHintBanner(store: companion)
+            HatchSummaryCard(store: companion)
             CompanionHeader(store: companion, onOpenDexEntry: { nav.openDexEntry(collectionID: $0) },
                             onChangeNature: { nav.openBoxDetail(id: $0, naturePicker: true) })
             Divider()

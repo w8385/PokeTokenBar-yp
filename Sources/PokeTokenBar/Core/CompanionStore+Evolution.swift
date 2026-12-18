@@ -102,6 +102,7 @@ extension CompanionStore {
     func setAttended(_ attended: Bool) {
         guard attended != isAttended else { return }
         isAttended = attended
+        if attended { takeHatchSummary() }
         guard state.stuckWatch != nil else { return }
         state.stuckWatch?.since = clock()
         save()
@@ -153,11 +154,11 @@ extension CompanionStore {
             }
         } else if let pick = raiseCandidate(excluding: stuck.id) {
             let name = candidateName(pick.id)
-            if state.storedLines[pick.id] == nil { storeActiveForNewEgg(tier: nil, pendingHatchID: nil) }
+            if state.storedLines[pick.id] == nil { storeActiveForNewEgg() }
             raise(entryID: pick.id)
             next = .raise(name)
         } else {
-            storeActiveForNewEgg(tier: nil, pendingHatchID: nil)
+            storeActiveForNewEgg()
             next = .egg
         }
         save()

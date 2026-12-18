@@ -130,6 +130,11 @@ final class CompanionStore {
 
     var prefetchInFlight = false
     var prefetchedLineID: Int?   // 라인·스프라이트 예열 완료한 종(세션 메모리)
+    /// Set while a hatchling grows on its carried-over tokens: its evolution and graduation lines wait here so the
+    /// hatch line names them.
+    var hatchCarry: HatchCarry?
+    /// The hatches Home lists, taken from the save when the popover opens.
+    var hatchSummary: [HatchRecord] = []
 
     /// Today's total at the previous refresh, and when a rise in it was last seen. The enrichment scan's
     /// `lastUsage` lags a refresh behind, so without this the companion would keep its back turned for a

@@ -134,8 +134,15 @@ Max out a 5-hour or weekly usage limit and you're handed a <b>Rare Candy</b> —
 <td width="45%" align="center"><img src="assets/screenshot-shop.png" width="300" alt="Token Shop — Mint, Rare Candy, Pokémon Egg, Rare Egg, Shiny Charm, Epic Egg"><br><br><img src="assets/screenshot-egg-swap.png" width="300" alt="Eggs in the Shop and a prize egg in the Bag with a full party: the current Pokémon goes to the Box"></td>
 <td width="55%" valign="middle">
 <h3>🛒 A shop that runs on your usage</h3>
-The tokens you've already used are your currency. Buy several consumables at once with a quantity selector and total-price preview: <b>Rare Candy</b> grows your Pokémon, and a <b>Mint</b> changes its nature to the one you pick. A <b>Shiny Charm</b> permanently raises your shiny hatch odds. Eggs send off your companion and start over: a plain <b>Pokémon Egg</b>, a <b>Rare Egg</b> guaranteed to hatch Rare or better, or an <b>Epic Egg</b> guaranteed to hatch Epic or better. Legendaries stay in both graded pools. A new egg, a scout pick or a prize egg goes straight into slot 1: the Pokémon it replaces keeps its progress and takes the first free party slot, or goes to the Box when the party is full, and one line on the pet says where it went. An empty Bag links straight to the Shop.
+The tokens you've already used are your currency. Buy several consumables at once with a quantity selector and total-price preview: <b>Rare Candy</b> grows your Pokémon, and a <b>Mint</b> changes its nature to the one you pick. A <b>Shiny Charm</b> permanently raises your shiny hatch odds. Eggs come in three kinds: a plain <b>Pokémon Egg</b>, a <b>Rare Egg</b> guaranteed to hatch Rare or better, or an <b>Epic Egg</b> guaranteed to hatch Epic or better. Legendaries stay in both graded pools. While you raise a hatched Pokémon, a new egg, a scout pick or a prize egg goes straight into slot 1: the Pokémon it replaces keeps its progress and takes the first free party slot, or goes to the Box when the party is full, and one line on the pet says where it went. An empty Bag links straight to the Shop.
 </td>
+</tr>
+<tr>
+<td width="55%" valign="middle">
+<h3>🥚 Eggs wait in line</h3>
+Buy up to ten eggs at once with a quantity stepper and the total price, or spend several scout tickets on one screen: each ticket gets a row of picks that starts on a species missing from your Pokédex, then the rarest, and one tap queues them all. Eggs you get while one is incubating wait in line under it on Home, showing their species when it is already set. When an egg hatches, the Pokémon keeps its progress in the first free party slot or the Box, and the next egg starts incubating by itself. Open the app to see everything that hatched while you were away, including Pokémon that evolved or graduated in the same hatch.
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-egg-queue.png" width="300" alt="Hatched while you were away, eggs waiting under the incubating egg on Home, and the Shop's eggs"></td>
 </tr>
 <tr>
 <td width="55%" valign="middle">

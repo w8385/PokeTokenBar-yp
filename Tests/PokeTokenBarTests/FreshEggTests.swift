@@ -80,13 +80,15 @@ final class FreshEggTests: XCTestCase {
                        "폐기 개체 종은 수집 기록에 없어야 함")
     }
 
-    /// 알 상태(활성 없음)에선 리롤할 게 없어 불가.
-    func testCannotRerollWhenEgg() {
+    func testAnEggBoughtWhileOneIncubatesWaitsInTheQueue() {
         let s = store(active: false, used: 5_000_000_000)
         XCTAssertFalse(s.hasActive)
-        XCTAssertFalse(s.canBuyFreshEgg)
-        XCTAssertFalse(s.buyFreshEgg())
-        XCTAssertEqual(s.state.spentTokens, 0, "no-op")
+        let incubating = s.state.eggID
+        XCTAssertTrue(s.canBuyFreshEgg)
+        XCTAssertTrue(s.buyFreshEgg())
+        XCTAssertEqual(s.state.spentTokens, FreshEgg.price)
+        XCTAssertEqual(s.state.eggID, incubating, "the incubating egg stays main")
+        XCTAssertEqual(s.state.eggQueue.count, 1)
     }
 
     /// 잔액이 가격 미만이면 불가 — 활성 유지.

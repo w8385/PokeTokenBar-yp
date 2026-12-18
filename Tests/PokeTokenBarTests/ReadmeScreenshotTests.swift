@@ -255,6 +255,8 @@ final class ReadmeScreenshotTests: XCTestCase {
                            height: nil)
             try await shot(try await eggSwap(language: language, defaults: defaults, sprites: scratch),
                            "screenshot-egg-swap\(suffix)", in: dir, height: nil)
+            try await shot(try await eggQueue(language: language, usage: usage, defaults: defaults, sprites: scratch),
+                           "screenshot-egg-queue\(suffix)", in: dir, height: nil)
             try await shot(setPowerTMs(store: store, language: language), "screenshot-set-power-tms\(suffix)", in: dir,
                            height: 540)
             try await shot(popover { $0.tab = .dex }, "screenshot-collection-pokedex\(suffix)", in: dir, height: 420)
@@ -711,6 +713,42 @@ final class ReadmeScreenshotTests: XCTestCase {
             cropped(l.bag, height: 170) { BagView(store: store, nav: PopoverNavigation(), initialCategory: .egg) }
         }
         .padding(PopoverMetrics.padding)
+        .environment(store)
+    }
+
+    /// The hatches since the popover was last opened over Home's incubating egg with four eggs waiting behind it
+    /// (a scouted one, a shiny prize, a tier egg and a plain one), and the Shop's egg cards with the queue note.
+    private func eggQueue(language: AppLanguage, usage: UsageStore, defaults: UserDefaults,
+                          sprites: URL) async throws -> some View {
+        let (store, spriteStore) = try await homePartyStore(language: language, defaults: defaults, sprites: sprites)
+        XCTAssertTrue(store.buyEgg(nil))
+        store.state.eggUsage = store.eggHatchThreshold * 3 / 5
+        store.state.eggQueue = [QueuedEgg(id: "q-pikachu", egg: StoredEgg(pendingHatchID: 25, scouted: true)),
+                                QueuedEgg(id: "q-eevee", egg: StoredEgg(pendingHatchID: 133, scouted: true, shiny: true)),
+                                QueuedEgg(id: "q-rare", egg: StoredEgg(tier: .rare))]
+        let name = { (id: Int) in store.speciesName(id) ?? "#\(id)" }
+        store.hatchSummary = [
+            HatchRecord(id: "h-1", chain: [4, 5, 6], names: [4, 5, 6].map(name), form: nil, isShiny: false,
+                        destination: .graduated),
+            HatchRecord(id: "h-2", chain: [1], names: [name(1)], form: nil, isShiny: true, destination: .party),
+            HatchRecord(id: "h-3", chain: [95], names: [name(95)], form: nil, isShiny: false, destination: .box),
+        ]
+        for (id, shiny) in [(25, false), (133, true), (6, false), (1, true), (95, false)] {
+            _ = await SpriteLoader.image(speciesID: id, shiny: shiny, store: spriteStore)
+        }
+        let l = store.l
+        return VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 8) {
+                HatchSummaryCard(store: store, spriteStore: spriteStore)
+                CompanionHeader(store: store, spriteStore: spriteStore)
+            }
+            .padding(12)
+            .ptbCard()
+            .environment(usage)
+            cropped(l.shop, height: 250) { ShopView(store: store, nav: PopoverNavigation(), initialCategory: .egg) }
+        }
+        .padding(PopoverMetrics.padding)
+        .frame(width: PopoverMetrics.contentWidth + PopoverMetrics.padding * 2, alignment: .leading)
         .environment(store)
     }
 

@@ -317,13 +317,65 @@ final class ScoutTests: XCTestCase {
         XCTAssertFalse(hatching.state.scoutedEgg)
     }
 
-    func testPickNeedsAPokemonToSendOff() async throws {
+    func testAPickWhileIncubatingQueuesTheChosenEgg() async throws {
         let s = store(active: false)
+        let egg = s.state.eggID
         let drawn = try XCTUnwrapAsync(await s.drawScout(.region(.kanto)))
-        XCTAssertFalse(s.canPickScout)
-        XCTAssertFalse(s.pickScout(.region(.kanto), speciesID: drawn[0]))
-        XCTAssertEqual(s.scoutTicketCount(.region(.kanto)), 1)
-        XCTAssertNotNil(s.scoutDraw(for: .region(.kanto)))
+        XCTAssertTrue(s.canPickScout)
+        XCTAssertTrue(s.pickScout(.region(.kanto), speciesID: drawn[1]))
+        XCTAssertEqual(s.scoutTicketCount(.region(.kanto)), 0)
+        XCTAssertNil(s.scoutDraw(for: .region(.kanto)))
+        XCTAssertEqual(s.state.eggID, egg)
+        XCTAssertEqual(s.state.eggQueue.map(\.egg.pendingHatchID), [drawn[1]])
+        XCTAssertEqual(s.state.eggQueue.first?.shownSpeciesID, drawn[1])
+    }
+
+    // MARK: 여러 장 한 번에
+
+    func testABatchDrawsOneRowPerTicketAndQueuesAnEggPerRowInRowOrder() async throws {
+        let kanto = ScoutPool.region(.kanto)
+        let s = store(tickets: ["scout.kanto": 3], active: false)
+        let rows = try XCTUnwrapAsync(await s.drawScoutRows(kanto, count: 3))
+        XCTAssertEqual(rows.count, 3)
+        XCTAssertEqual(s.scoutRows(kanto).map(\.ids), rows)
+        let picks = rows.map { $0[0] }
+        let override = rows[1][1]
+
+        XCTAssertTrue(s.pickScouts(kanto, speciesIDs: [picks[0], override, picks[2]]))
+        XCTAssertEqual(s.state.eggQueue.map(\.egg.pendingHatchID), [picks[0], override, picks[2]])
+        XCTAssertTrue(s.state.eggQueue.allSatisfy(\.egg.scouted))
+        XCTAssertEqual(s.scoutTicketCount(kanto), 0)
+        XCTAssertTrue(s.scoutRows(kanto).isEmpty)
+    }
+
+    func testABatchWithOnePickOutsideItsRowUsesNoTicket() async throws {
+        let kanto = ScoutPool.region(.kanto)
+        let s = store(tickets: ["scout.kanto": 2])
+        let rows = try XCTUnwrapAsync(await s.drawScoutRows(kanto, count: 2))
+        let outsider = try XCTUnwrap(rows[0].first { !rows[1].contains($0) })
+        let line = s.state.active
+
+        XCTAssertFalse(s.pickScouts(kanto, speciesIDs: [rows[0][0], outsider]))
+        XCTAssertEqual(s.scoutTicketCount(kanto), 2)
+        XCTAssertEqual(s.scoutRows(kanto).map(\.ids), rows)
+        XCTAssertEqual(s.state.active, line)
+        XCTAssertTrue(s.state.eggQueue.isEmpty)
+    }
+
+    func testTheDefaultPickPrefersASpeciesMissingFromTheDexThenTheRarest() throws {
+        let caterpie = 10, bulbasaur = 1, articuno = 144, zapdos = 145
+        let s = store()
+        s.speciesIndex = SpeciesIndex(entries: try [caterpie, bulbasaur, articuno, zapdos].map { try SpeciesFacts.indexEntry($0) })
+        s.state.dex = [DexEntry(id: "seen", baseID: articuno, finalID: articuno, chainOrder: [articuno], rarity: .legendary,
+                                caughtAt: now, isShiny: false, nature: .adamant,
+                                profile: PokemonProfile.generate(seed: 1, instanceID: "seen"), names: nil)]
+        XCTAssertEqual(s.defaultScoutPick(ScoutDraw(ids: [caterpie, articuno, bulbasaur, zapdos])), zapdos,
+                       "the rarest one not yet in the dex")
+        XCTAssertEqual(s.defaultScoutPick(ScoutDraw(ids: [caterpie, articuno, bulbasaur])), bulbasaur)
+        XCTAssertEqual(s.defaultScoutPick(ScoutDraw(ids: [articuno])), articuno, "an owned one when nothing else is offered")
+        let row = ScoutDraw(ids: [caterpie, articuno, bulbasaur, zapdos])
+        XCTAssertEqual(s.defaultScoutPicks([row, row, ScoutDraw(ids: [zapdos])]), [zapdos, bulbasaur, zapdos],
+                       "a later row skips a species an earlier row already picks while another missing one is offered")
     }
 
     func testPickMustComeFromTheDraw() async throws {

@@ -222,7 +222,7 @@ final class PartyGraduationSlotTests: XCTestCase {
 
     func testAMoveOnEggInAFullPartySendsTheStuckLineToTheBoxInItsPlace() throws {
         let store = try makeStore(Self.state())
-        store.storeActiveForNewEgg(tier: nil, pendingHatchID: nil)
+        store.storeActiveForNewEgg()
         let egg = try XCTUnwrap(store.state.eggID)
         XCTAssertEqual(store.state.party, [egg] + Self.boxFive)
         XCTAssertNotNil(store.state.storedLines[Self.lineID])
