@@ -92,6 +92,11 @@ struct GymReplay: Equatable, Sendable {
         return turn == 0 ? .zero : .seconds(secondsPerTurn / Double(eventsPerTurn[turn] ?? 1))
     }
 
+    /// How long the whole replay plays at normal speed.
+    var playTime: Duration {
+        events.indices.reduce(.zero) { $0 + delay(before: $1) }
+    }
+
     /// A short battle plays at `slowestTurn` a turn; a long one is squeezed into `length`.
     var secondsPerTurn: Double {
         let total = min(max(Double(turns), Self.length.lowerBound), Self.length.upperBound)

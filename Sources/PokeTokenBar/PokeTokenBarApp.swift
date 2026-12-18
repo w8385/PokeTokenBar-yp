@@ -24,6 +24,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var companion: CompanionStore!
     private var updater: UpdateChecker!
     private var partyUploader: PartyUploader!
+    /// Lives with the app, not the popover, so tower auto mode keeps fighting while the popover is closed.
+    private var towerService: TowerService!
     private let battleEntry = BattleEntryStore()
     private var pendingPartyLink: PartyRegistrationLink?
     private var floatingPet: FloatingPetController!
@@ -151,6 +153,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             companion.map { DexSummary($0) }
         }, trades: trades, remoteOps: RemoteOpsSync(store: companion, battleEntry: battleEntry))
         partyUploader.onBattleInfo = { [weak companion] in companion?.syncBattles($0.recentBattles) }
+        towerService = TowerSection.makeService(store: companion, uploader: partyUploader)
         Task { await companion.resolveTradeEvolutions() }
         partyUploader.start()
         store.localizationLanguage = companion.language   // 알림 현지화용 미러 시드
@@ -163,7 +166,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         Task { @MainActor [self] in
             while !Task.isCancelled {
                 await updater.check()
-                await updater.autoInstall { [self] in !popover.isShown && !partyUploader.isSending }
+                await updater.autoInstall { [self] in
+                    !popover.isShown && !partyUploader.isSending && towerService.autoRunning == nil
+                }
                 try? await Task.sleep(for: .seconds(1800))
             }
         }
@@ -663,7 +668,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             rootView: PopoverView(screenHeight: statusItem.button?.window?.screen?.visibleFrame.height
                                     ?? PopoverMetrics.visibleScreenHeight())
                 .environment(store).environment(companion).environment(updater).environment(navigation)
-                .environment(partyUploader).environment(battleEntry))
+                .environment(partyUploader).environment(battleEntry).environment(towerService))
     }
 
     @objc private func statusItemClicked() {

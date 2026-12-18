@@ -343,6 +343,13 @@ Slack で同僚とバトルすると(<code>/대결</code>)、結果カードは�
 </td>
 </tr>
 <tr>
+<td width="55%" valign="middle">
+<h3>⏩ タワーを自動で進める</h3>
+どちらのモードでも、挑戦ボタンの上の<b>自動で進む</b>をオンにすると挑戦が続きます。勝つたびに結果画面でリプレイが流れ、終わると次のバトルが始まります。レンタルではチームをそのまま使います。負けたとき、リクエストが失敗したとき、<b>止める</b>を押したときに終わり、最後の結果が画面に残ります。ポップオーバーを閉じても進み、チェックボックスはモードごとに覚えています。
+</td>
+<td width="45%" align="center"><img src="assets/screenshot-tower-auto-ja.png" width="300" alt="タワーの結果カード — 自動で進行中 · 24連勝の行と止めるボタン"></td>
+</tr>
+<tr>
 <td width="45%" align="center"><img src="assets/screenshot-named-ja.png" width="300" alt="バトルタブのネームド — 連携した同僚と挑戦ボタン、1人の横にトロフィー"></td>
 <td width="55%" valign="middle">
 <h3>🎯 ネームドゴースト</h3>

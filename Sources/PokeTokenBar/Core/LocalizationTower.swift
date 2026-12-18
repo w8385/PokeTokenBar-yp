@@ -80,6 +80,21 @@ extension L {
         t("다음 배틀", "Next battle", "次のバトル", "Siguiente combate", "Combat suivant", "Próxima batalha", "Nächster Kampf", "Следующий бой")
     }
 
+    var towerAuto: String {
+        t("자동 진행", "Auto", "自動で進む", "Auto", "Auto", "Auto", "Auto", "Авто")
+    }
+
+    func towerAutoRunning(_ streak: Int) -> String {
+        t("자동 진행 중 · \(streak)연승", "Auto battling · \(streak) wins in a row", "自動で進行中 · \(streak)連勝",
+          "Combate automático · \(streak) victorias seguidas", "Combat auto · \(streak) victoires d'affilée",
+          "Batalha automática · \(streak) vitórias seguidas", "Auto-Kampf · \(streak) Siege in Folge",
+          "Автобой · \(streak) побед подряд")
+    }
+
+    var towerAutoStop: String {
+        t("멈추기", "Stop", "止める", "Parar", "Arrêter", "Parar", "Stoppen", "Стоп")
+    }
+
     var towerQuit: String {
         t("도전 그만두기", "End the run", "挑戦をやめる", "Terminar la racha", "Arrêter la série", "Encerrar a sequência",
           "Serie beenden", "Закончить серию")
