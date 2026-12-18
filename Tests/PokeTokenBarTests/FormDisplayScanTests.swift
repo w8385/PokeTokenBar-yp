@@ -7,7 +7,7 @@ final class FormDisplayScanTests: XCTestCase {
         .deletingLastPathComponent()
         .appendingPathComponent("Sources/PokeTokenBar/UI")
 
-    /// Sprites that draw no individual: placeholders, fixed art, unowned species, prize eggs and bot gym ids,
+    /// Sprites that draw no individual: placeholders, fixed art, unowned species, unhatched eggs and bot gym ids,
     /// which carry no gender.
     private static let spritesWithoutAnIndividual: Set<String> = [
         "BagView.swift|speciesID: 143, size: 96, animated: true",
@@ -15,6 +15,7 @@ final class FormDisplayScanTests: XCTestCase {
         "BoxView.swift|speciesID: nil, size: 32, animated: false",
         "BoxView.swift|speciesID: 25, size: 96, animated: true",
         "CompanionView.swift|speciesID: 25, size: 96, animated: true",
+        "EggQueueViews.swift|speciesID: id, size: 22, shiny: queued.egg.shiny, spriteStore: spriteStore, form: queued.egg.pendingForm",
         "GymReplayView.swift|speciesID: id, size: 64, shiny: fighter.shiny, back: back",
         "GymResultView.swift|speciesID: spriteID, size: 36, shiny: fighter.shiny",
         "SettingsView.swift|speciesID: nil, size: 28",

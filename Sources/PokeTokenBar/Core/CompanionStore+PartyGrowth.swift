@@ -466,7 +466,11 @@ extension CompanionStore {
         let name = formDisplayName(currentLine?.localizedName(finalID, state.language) ?? "",
                                    speciesID: finalID, form: a.form)
         justGraduated = name
-        notifyCompanionEvent(l.notifGraduateTitle, l.notifGraduateBody(name))
+        if hatchCarry != nil {
+            hatchCarry?.graduated = true
+        } else {
+            notifyCompanionEvent(l.notifGraduateTitle, l.notifGraduateBody(name))
+        }
         eventUntil = clock().addingTimeInterval(6)
         state.active = nil
         state.seatMain(replacedLeaves: true)

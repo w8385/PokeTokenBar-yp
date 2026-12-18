@@ -1004,6 +1004,7 @@ struct CompanionHeader: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
+                    EggQueueRow(store: store, spriteStore: spriteStore)
                     Text(statusLine).font(.caption2).foregroundStyle(.secondary)
                     if let parked = store.parkedLineName {
                         HStack(spacing: 6) {

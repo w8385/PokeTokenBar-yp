@@ -125,6 +125,12 @@ final class SaveFormatPinTests: XCTestCase {
         state.inventory = ["rareCandy": 3, "mint": 1, "ball.master": 1, "ball.poke": 1]
         state.scoutDraws = ["kanto": [1, 4, 7, 37]]
         state.scoutDrawForms = ["kanto": ["37": PokemonForm("alola")]]
+        state.scoutMoreDraws = ["kanto": [ScoutDraw(ids: [10, 37], forms: ["37": PokemonForm("alola")])]]
+        state.eggQueue = [QueuedEgg(id: "egg-3", egg: StoredEgg(tier: .rare)),
+                          QueuedEgg(id: "egg-4", egg: StoredEgg(pendingHatchID: 133, scouted: true, shiny: true))]
+        state.unseenHatches = [HatchRecord(id: "stored-1", chain: [1, 2], names: ["Bulbasaur", "Ivysaur"],
+                                           form: PokemonForm("c"), isShiny: true, isFemale: true,
+                                           destination: .box)]
         state.scoutedEgg = true
         state.shinyEgg = true
         state.heldItems = ["grad-1": "leftovers"]

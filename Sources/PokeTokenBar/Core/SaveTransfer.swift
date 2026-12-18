@@ -173,6 +173,30 @@ enum SaveTransfer {
             }
             if !forms.isEmpty { result[entry.key] = forms }
         }
+        s.scoutMoreDraws = s.scoutMoreDraws.reduce(into: [:]) { result, entry in
+            guard let pool = ScoutPool(key: entry.key), s.scoutDraws[entry.key] != nil else { return }
+            let draws = entry.value.compactMap { draw -> ScoutDraw? in
+                var seen = Set<Int>()
+                let ids = Array(draw.ids.filter { pool.dexRange.contains($0) && seen.insert($0).inserted }
+                    .prefix(ScoutTicket.drawSize))
+                let forms = draw.forms.filter { key, form in
+                    Int(key).map { ids.contains($0) && PokemonForm.hatchForms(baseID: $0).contains(form) } == true
+                }
+                return ids.isEmpty ? nil : ScoutDraw(ids: ids, forms: forms)
+            }
+            if !draws.isEmpty { result[entry.key] = draws }
+        }
+        var queuedIDs = Set(s.storedEggs.keys).union([s.eggID].compactMap { $0 })
+        s.eggQueue = s.eggQueue.compactMap { queued in
+            guard queuedIDs.insert(queued.id).inserted else { return nil }
+            var egg = queued.egg
+            egg.usage = 0
+            egg.prayers = nil
+            if egg.tier?.captureRateCeiling == nil { egg.tier = nil }
+            if egg.pendingHatchID == nil { egg.scouted = false; egg.shiny = false }
+            egg.pendingForm = PokemonForm.resolved(baseID: egg.pendingHatchID ?? 0, form: egg.pendingForm)
+            return QueuedEgg(id: queued.id, egg: egg)
+        }
         if var prayers = s.eggPrayers {   // pray() increments it, so an absurd saved count must not trap
             prayers.count = clampToken(prayers.count)
             s.eggPrayers = prayers

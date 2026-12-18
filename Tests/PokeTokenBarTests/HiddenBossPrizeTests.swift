@@ -202,16 +202,22 @@ final class HiddenBossPrizeTests: XCTestCase {
         XCTAssertEqual(s.state.active?.isShiny, false)
     }
 
-    func testThePrizeEggNeedsAPokemonToSendOff() throws {
+    func testAPrizeEggUsedWhileIncubatingWaitsInTheQueueAsAShinyOfItsSpecies() throws {
         let file = url()
         defer { try? FileManager.default.removeItem(at: file) }
         let json = "{\"economyVersion\":3,\"installBaselineSet\":true,\"usedSinceInstall\":1,\"spentTokens\":0,\"lastDate\":\"d\","
             + "\"active\":null,\"dex\":[],\"collectedFinals\":[],\"inventory\":{\"shiny-egg:150\":1}}"
         try Data(json.utf8).write(to: file)
         let s = CompanionStore(provider: PrizeProvider(), clock: { self.now }, fileURL: file, rng: SeededRNG(seed: 3))
-        XCTAssertFalse(s.canHatchPrizeEgg)
-        XCTAssertFalse(s.hatchPrizeEgg(speciesID: 150))
-        XCTAssertEqual(s.prizeEggCount(speciesID: 150), 1)
+        let egg = s.state.eggID
+        XCTAssertTrue(s.canHatchPrizeEgg)
+        XCTAssertTrue(s.hatchPrizeEgg(speciesID: 150))
+        XCTAssertEqual(s.prizeEggCount(speciesID: 150), 0)
+        XCTAssertEqual(s.state.eggID, egg)
+        let queued = try XCTUnwrap(s.state.eggQueue.first)
+        XCTAssertEqual(queued.egg.pendingHatchID, 150)
+        XCTAssertTrue(queued.egg.shiny)
+        XCTAssertEqual(queued.shownSpeciesID, 150)
     }
 
     func testAShopEggIsNeverForcedShiny() throws {

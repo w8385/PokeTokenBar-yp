@@ -310,6 +310,10 @@ extension CompanionStore {
         // 짧은 levelUp 창 — 진화 순간 "…(으)로 진화했어요" 문구 노출(hatch/graduate 와 동일 패턴).
         // 이게 없으면 computeState 가 .levelUp 을 안 내 statusEvolved 가 도달 불가(dead code)였다.
         eventUntil = clock().addingTimeInterval(4)
-        notifyCompanionEvent(l.notifEvolveTitle, l.notifEvolveBody(from: oldName, to: newName))
+        if hatchCarry != nil {
+            hatchCarry?.steps.append(HatchCarry.Step(id: next.speciesID, name: newName, form: form))
+        } else {
+            notifyCompanionEvent(l.notifEvolveTitle, l.notifEvolveBody(from: oldName, to: newName))
+        }
     }
 }

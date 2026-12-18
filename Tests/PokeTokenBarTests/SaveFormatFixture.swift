@@ -215,6 +215,26 @@ enum SaveFormatFixture {
   "eggPrayers" : {
     "count" : 4
   },
+  "eggQueue" : [
+    {
+      "egg" : {
+        "scouted" : false,
+        "shiny" : false,
+        "tier" : "rare",
+        "usage" : 0
+      },
+      "id" : "egg-3"
+    },
+    {
+      "egg" : {
+        "pendingHatchID" : 133,
+        "scouted" : true,
+        "shiny" : true,
+        "usage" : 0
+      },
+      "id" : "egg-4"
+    }
+  ],
   "eggTier" : "rare",
   "eggUsage" : 1200,
   "expShareRefund" : 60000000,
@@ -304,6 +324,19 @@ enum SaveFormatFixture {
       4,
       7,
       37
+    ]
+  },
+  "scoutMoreDraws" : {
+    "kanto" : [
+      {
+        "forms" : {
+          "37" : "alola"
+        },
+        "ids" : [
+          10,
+          37
+        ]
+      }
     ]
   },
   "scoutedEgg" : true,
@@ -409,6 +442,23 @@ enum SaveFormatFixture {
     }
   },
   "unearnedTradeStepsReverted" : true,
+  "unseenHatches" : [
+    {
+      "chain" : [
+        1,
+        2
+      ],
+      "destination" : "box",
+      "form" : "c",
+      "id" : "stored-1",
+      "isFemale" : true,
+      "isShiny" : true,
+      "names" : [
+        "Bulbasaur",
+        "Ivysaur"
+      ]
+    }
+  ],
   "urshifuStylesRepaired" : true,
   "usedSinceInstall" : 900000000
 }
@@ -607,6 +657,26 @@ enum SaveFormatFixture {
   ],
   "dexCompletionsSeeded" : true,
   "economyVersion" : 3,
+  "eggQueue" : [
+    {
+      "egg" : {
+        "scouted" : false,
+        "shiny" : false,
+        "tier" : "rare",
+        "usage" : 0
+      },
+      "id" : "egg-3"
+    },
+    {
+      "egg" : {
+        "pendingHatchID" : 133,
+        "scouted" : true,
+        "shiny" : true,
+        "usage" : 0
+      },
+      "id" : "egg-4"
+    }
+  ],
   "eggUsage" : 1200,
   "expShareRefund" : 60000000,
   "graduateEvolution" : {
@@ -693,6 +763,19 @@ enum SaveFormatFixture {
       4,
       7,
       37
+    ]
+  },
+  "scoutMoreDraws" : {
+    "kanto" : [
+      {
+        "forms" : {
+          "37" : "alola"
+        },
+        "ids" : [
+          10,
+          37
+        ]
+      }
     ]
   },
   "scoutedEgg" : false,
@@ -798,6 +881,23 @@ enum SaveFormatFixture {
     }
   },
   "unearnedTradeStepsReverted" : true,
+  "unseenHatches" : [
+    {
+      "chain" : [
+        1,
+        2
+      ],
+      "destination" : "box",
+      "form" : "c",
+      "id" : "stored-1",
+      "isFemale" : true,
+      "isShiny" : true,
+      "names" : [
+        "Bulbasaur",
+        "Ivysaur"
+      ]
+    }
+  ],
   "urshifuStylesRepaired" : true,
   "usedSinceInstall" : 900000000
 }

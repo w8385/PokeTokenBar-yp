@@ -95,14 +95,7 @@ extension CompanionStore {
         guard let egg = state.storedEggs.removeValue(forKey: id) else { return false }
         if state.raisedEntryID != nil { state.resumeParkedLine(now: clock()) }
         if state.active != nil { storeActiveInBox() } else { stashLineEgg() }
-        state.eggID = id
-        state.eggUsage = egg.usage
-        state.eggTier = egg.tier
-        state.pendingHatchID = egg.pendingHatchID
-        state.pendingForm = egg.pendingForm
-        state.eggPrayers = egg.prayers
-        state.scoutedEgg = egg.scouted
-        state.shinyEgg = egg.shiny
+        state.loadLineEgg(QueuedEgg(id: id, egg: egg))
         currentLine = nil
         settleRaisedChange()
         return true

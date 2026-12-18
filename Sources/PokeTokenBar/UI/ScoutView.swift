@@ -69,6 +69,8 @@ struct ScoutTicketCard: View {
     let pool: ScoutPool
     let count: Int
     let onOpen: () -> Void
+    /// Opens one screen with a row for each of this many tickets.
+    var onOpenAll: ((Int) -> Void)?
 
     var body: some View {
         let l = store.l
@@ -88,6 +90,11 @@ struct ScoutTicketCard: View {
             }
             HStack {
                 Spacer()
+                let batch = min(count, ScoutBatchView.maxRows)
+                if batch > 1, let onOpenAll {
+                    Button(l.scoutUseAll(batch)) { onOpenAll(batch) }
+                        .buttonStyle(.bordered).controlSize(.small)
+                }
                 Button(l.scoutViewPicks, action: onOpen)
                     .buttonStyle(.bordered).controlSize(.small)
             }
@@ -123,7 +130,7 @@ struct ScoutPickerView: View {
                 Spacer()
                 Text(l.scoutTicketName(pool)).font(.callout.weight(.semibold))
             }
-            Text(store.canPickScout ? l.scoutPickHint : store.isLineParked ? l.parkedLockedHint : l.scoutPickLocked)
+            Text(store.canPickScout ? l.scoutPickHint : l.parkedLockedHint)
                 .font(.caption2).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             content(l)
@@ -186,9 +193,11 @@ struct ScoutPickerView: View {
         if let id = selectedID, let pick = store.scoutPicks(pool, ids ?? []).first(where: { $0.id == id }) {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(l.scoutPickConfirm(store.displayName, pick.species.name))
+                    Text(store.hasActive ? l.scoutPickConfirm(store.displayName, pick.species.name)
+                                         : l.scoutQueueConfirm(pick.species.name))
                         .font(.caption2).foregroundStyle(.secondary).lineLimit(2)
-                    Text(store.newEggSendsActiveToBox ? l.partyFullEggSendsActiveToBox : l.friendJoinsWithEggSwap)
+                    Text(!store.hasActive ? l.eggQueueNote
+                         : store.newEggSendsActiveToBox ? l.partyFullEggSendsActiveToBox : l.friendJoinsWithEggSwap)
                         .font(.caption2).foregroundStyle(.tertiary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -215,5 +224,104 @@ struct ScoutPickerView: View {
         let drawn = await store.drawScout(pool)
         if drawn == nil || store.speciesIndex == nil { failed = true }
         ids = drawn
+    }
+}
+
+/// Several tickets of one pool on one screen: a row of candidates per ticket, each starting on
+/// `defaultScoutPick`. One confirm queues an egg per row.
+@MainActor
+struct ScoutBatchView: View {
+    static let maxRows = 10
+    let store: CompanionStore
+    let pool: ScoutPool
+    let count: Int
+    let onPicked: () -> Void
+    let onBack: () -> Void
+
+    @State private var picks: [Int] = []
+    @State private var failed = false
+
+    private static let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 5)
+
+    var body: some View {
+        let l = store.l
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Button(action: onBack) { Label(l.back, systemImage: "chevron.left") }
+                    .buttonStyle(.borderless)
+                Spacer()
+                Text(l.scoutTicketName(pool)).font(.callout.weight(.semibold))
+            }
+            Text(l.scoutBatchHint).font(.caption2).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(store.hasActive ? (store.newEggSendsActiveToBox ? l.partyFullEggSendsActiveToBox
+                                                                 : l.friendJoinsWithEggSwap)
+                                 : l.eggQueueNote)
+                .font(.caption2).foregroundStyle(.tertiary)
+                .fixedSize(horizontal: false, vertical: true)
+            content(l)
+            HStack {
+                Spacer()
+                Button(l.scoutBatchConfirm(picks.count)) {
+                    if store.pickScouts(pool, speciesIDs: picks) { onPicked() }
+                }
+                .buttonStyle(.borderedProminent).controlSize(.small)
+                .disabled(picks.isEmpty || !store.canPickScout)
+            }
+        }
+        .task { await load() }
+    }
+
+    @ViewBuilder
+    private func content(_ l: L) -> some View {
+        let rows = store.scoutRows(pool).prefix(picks.count)
+        if failed {
+            VStack(spacing: 8) {
+                Spacer()
+                Text(l.scoutLoadFailed).font(.callout).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                Button(l.retry) { Task { await load() } }
+                    .buttonStyle(.bordered).controlSize(.small)
+                Spacer()
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if !rows.isEmpty, store.speciesIndex != nil {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 8) {
+                    ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(l.scoutBatchRow(index + 1)).font(.caption2.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            LazyVGrid(columns: Self.columns, spacing: 4) {
+                                ForEach(store.scoutPicks(row)) { pick in
+                                    DexSpeciesCell(store: store, species: pick.species,
+                                                   isSelected: picks[index] == pick.id, isRepresentative: false,
+                                                   formCount: nil, isScoutPick: true) {
+                                        picks[index] = pick.id
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                .reservesScrollerLane()
+            }
+        } else {
+            VStack(spacing: 8) {
+                Spacer()
+                ProgressView().controlSize(.small)
+                Text(l.scoutLoading).font(.caption).foregroundStyle(.secondary)
+                Spacer()
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+
+    private func load() async {
+        failed = false
+        await store.loadSpeciesIndexIfNeeded()
+        let drawn = await store.drawScoutRows(pool, count: count)
+        guard drawn != nil, store.speciesIndex != nil else { failed = true; return }
+        picks = store.defaultScoutPicks(Array(store.scoutRows(pool).prefix(count)))
     }
 }

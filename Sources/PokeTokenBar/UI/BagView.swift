@@ -7,8 +7,9 @@ struct BagView: View {
     let nav: PopoverNavigation
     @State private var category: ItemCategory?
 
-    /// The ticket whose scout screen is open; it replaces the list while set.
+    /// The ticket whose scout screen is open, and how many of its tickets it shows; it replaces the list while set.
     @State private var scoutPool: ScoutPool?
+    @State private var scoutCount = 1
 
     init(store: CompanionStore, nav: PopoverNavigation, initialCategory: ItemCategory? = nil) {
         self.store = store
@@ -17,7 +18,12 @@ struct BagView: View {
     }
 
     var body: some View {
-        if let pool = scoutPool {
+        if let pool = scoutPool, scoutCount > 1 {
+            ScoutBatchView(store: store, pool: pool, count: scoutCount,
+                           onPicked: { scoutPool = nil; nav.tab = .home },
+                           onBack: { scoutPool = nil })
+                .frame(height: 520)
+        } else if let pool = scoutPool {
             ScoutPickerView(store: store, pool: pool,
                             onPicked: { scoutPool = nil; nav.tab = .home },
                             onBack: { scoutPool = nil })
@@ -44,9 +50,9 @@ struct BagView: View {
                     }
                     if category == nil || category == .scout {
                         ForEach(store.ownedScoutTickets, id: \.pool) { ticket in
-                            ScoutTicketCard(store: store, pool: ticket.pool, count: ticket.count) {
-                                scoutPool = ticket.pool
-                            }
+                            ScoutTicketCard(store: store, pool: ticket.pool, count: ticket.count,
+                                            onOpen: { scoutCount = 1; scoutPool = ticket.pool },
+                                            onOpenAll: { scoutCount = $0; scoutPool = ticket.pool })
                         }
                     }
                     ForEach(store.ownedMegaStones(in: category), id: \.stone) { item in
@@ -101,8 +107,12 @@ struct PrizeEggCard: View {
                         .font(.caption).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if !store.canHatchPrizeEgg {
-                        Text(store.isLineParked ? l.parkedLockedHint : l.scoutPickLocked)
+                        Text(l.parkedLockedHint)
                             .font(.caption2).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else if !store.hasActive {
+                        Text(l.eggQueueNote)
+                            .font(.caption2).foregroundStyle(.tertiary)
                             .fixedSize(horizontal: false, vertical: true)
                     } else if store.newEggSendsActiveToBox {
                         Text(l.partyFullEggSendsActiveToBox)

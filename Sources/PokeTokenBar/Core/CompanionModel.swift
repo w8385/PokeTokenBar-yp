@@ -1165,6 +1165,54 @@ struct StoredEgg: Codable, Sendable, Equatable {
     }
 }
 
+/// One scout ticket's candidates and the form each one shows and hatches as (species id → form).
+struct ScoutDraw: Codable, Sendable, Equatable {
+    var ids: [Int]
+    var forms: [String: PokemonForm] = [:]
+
+    init(ids: [Int], forms: [String: PokemonForm] = [:]) {
+        self.ids = ids
+        self.forms = forms
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        ids = c.lenient([Int].self, forKey: .ids, default: [])
+        forms = c.lenient([String: PokemonForm].self, forKey: .forms, default: [:])
+    }
+}
+
+/// An egg bought, scouted or won while another egg incubates. It waits, unincubated, until it becomes the line egg.
+struct QueuedEgg: Codable, Sendable, Equatable, Identifiable {
+    var id: String
+    var egg: StoredEgg
+
+    init(id: String = UUID().uuidString, egg: StoredEgg) {
+        self.id = id
+        self.egg = egg
+    }
+
+    /// The species it hatches as, when the player chose it (a scout pick or a prize egg). A shop egg rolls at hatch.
+    var shownSpeciesID: Int? { egg.scouted || egg.shiny ? egg.pendingHatchID : nil }
+}
+
+/// One Pokémon hatched while the popover was closed: the species it hatched as, every form its carry-over grew it
+/// into, and where it ended up once the next queued egg took its slot.
+struct HatchRecord: Codable, Sendable, Equatable, Identifiable {
+    enum Destination: String, Codable, Sendable { case main, party, box, graduated }
+    var id: String
+    /// Species ids from the one that hatched to the final one, with their names as shown at the hatch.
+    var chain: [Int]
+    var names: [String]
+    /// The final species' form.
+    var form: PokemonForm?
+    var isShiny: Bool
+    var isFemale = false
+    var destination: Destination
+    var finalID: Int { chain.last ?? 0 }
+    static let limit = 50
+}
+
 /// The raised Pokémon (by instance ID) whose next step waits on the player, and when the popover last closed on it.
 struct StuckWatch: Codable, Equatable, Sendable {
     var id: String
@@ -1328,6 +1376,11 @@ struct CompanionState: Codable, Sendable, Equatable {
     var eggID: String? = nil
     /// Eggs waiting in a party slot, by egg id. Each keeps its own incubation until it becomes the line egg again.
     var storedEggs: [String: StoredEgg] = [:]
+    /// Eggs waiting their turn, first in line first. Not a party slot and not the Box: the head becomes the line egg
+    /// whenever a new one is needed.
+    var eggQueue: [QueuedEgg] = []
+    /// Pokémon hatched since the popover was last opened, oldest first.
+    var unseenHatches: [HatchRecord] = []
     /// A save without the field is 0 and builds its party once from the raised Pokémon and its old friends.
     var partyVersion = CompanionState.currentPartyVersion
     static let currentPartyVersion = 2
@@ -1357,6 +1410,8 @@ struct CompanionState: Codable, Sendable, Equatable {
     var scoutDraws: [String: [Int]] = [:]
     /// The form each drawn candidate shows and hatches as (ScoutPool.key → species id → form), for lines with forms.
     var scoutDrawForms: [String: [String: PokemonForm]] = [:]
+    /// Draws for the pool's second ticket onward, in ticket order. The first ticket's draw is `scoutDraws`.
+    var scoutMoreDraws: [String: [ScoutDraw]] = [:]
     // 지금 품은 알이 스카우트로 고른 종인가 — 메타몽 위장 롤을 건너뛰어 고른 종이 그대로 부화하게 한다.
     var scoutedEgg = false
     /// The egg being incubated is a hidden boss prize and hatches shiny.
@@ -1447,6 +1502,8 @@ struct CompanionState: Codable, Sendable, Equatable {
         eggID              = c.lenientOptional(String.self, forKey: .eggID)
         storedEggs         = c.lenient([String: Lossy<StoredEgg>].self, forKey: .storedEggs, default: [:])
             .compactMapValues(\.value)
+        eggQueue           = c.lenient([Lossy<QueuedEgg>].self, forKey: .eggQueue, default: []).compactMap(\.value)
+        unseenHatches      = c.lenient([Lossy<HatchRecord>].self, forKey: .unseenHatches, default: []).compactMap(\.value)
         partyVersion       = c.lenient(Int.self, forKey: .partyVersion, default: 0)
         raisedEntryID      = c.lenientOptional(String.self, forKey: .raisedEntryID)
         parkedSpentTokens  = c.lenientOptional(Int.self, forKey: .parkedSpentTokens)
@@ -1473,6 +1530,7 @@ struct CompanionState: Codable, Sendable, Equatable {
         partyVersion = Self.currentPartyVersion
         scoutDraws         = c.lenient([String: [Int]].self, forKey: .scoutDraws, default: [:])
         scoutDrawForms     = c.lenient([String: [String: PokemonForm]].self, forKey: .scoutDrawForms, default: [:])
+        scoutMoreDraws     = c.lenient([String: [ScoutDraw]].self, forKey: .scoutMoreDraws, default: [:])
         scoutedEgg         = c.lenient(Bool.self, forKey: .scoutedEgg, default: false)
         shinyEgg           = c.lenient(Bool.self, forKey: .shinyEgg, default: false)
         heldItems          = c.lenient([String: String].self, forKey: .heldItems, default: [:])
@@ -1736,8 +1794,27 @@ struct CompanionState: Codable, Sendable, Equatable {
         if let freed { party[freed] = replaced } else { party.append(replaced) }
     }
 
+    /// A new line egg is the head of the queue when one waits, else a fresh egg.
     private mutating func mintLineEggIfNeeded() {
-        if active == nil, eggID == nil { eggID = UUID().uuidString }
+        guard active == nil, eggID == nil else { return }
+        if eggQueue.isEmpty {
+            eggID = UUID().uuidString
+        } else {
+            loadLineEgg(eggQueue.removeFirst())
+        }
+    }
+
+    /// Fills the line egg fields from `queued`. Every egg that becomes the line egg passes through here.
+    mutating func loadLineEgg(_ queued: QueuedEgg) {
+        let egg = queued.egg
+        eggID = queued.id
+        eggUsage = egg.usage
+        eggTier = egg.tier
+        pendingHatchID = egg.pendingHatchID
+        pendingForm = egg.pendingForm
+        eggPrayers = egg.prayers
+        scoutedEgg = egg.scouted
+        shinyEgg = egg.shiny
     }
 
     /// Party members other than the main that stand beside it as Pokémon: graduates and stored lines.

@@ -191,15 +191,15 @@ final class PremiumEggTests: XCTestCase {
         XCTAssertTrue(s.state.collectedFinals.isEmpty, "최종체 완성으로 세지 않는다")
     }
 
-    /// 알 상태에선 등급 알도 못 산다 — 기존 새 알과 게이트 통일.
-    func testCannotBuyAnyEggWhileIncubating() {
+    func testATierEggBoughtWhileIncubatingKeepsItsTierInTheQueue() {
         let s = eggStore(tier: nil, seed: 1, provider: TieredProvider())
         XCTAssertFalse(s.hasActive)
-        for tier in FreshEgg.shopTiers {
-            XCTAssertFalse(s.canBuyEgg(tier))
-            XCTAssertFalse(s.buyEgg(tier))
-        }
-        XCTAssertEqual(s.state.spentTokens, 0, "no-op")
+        s.state.usedSinceInstall = FreshEgg.price(guaranteeing: .uncommon)
+        XCTAssertTrue(s.canBuyEgg(.uncommon))
+        XCTAssertTrue(s.buyEgg(.uncommon))
+        XCTAssertNil(s.state.eggTier, "the incubating egg keeps its own tier")
+        XCTAssertEqual(s.state.eggQueue.map(\.egg.tier), [.uncommon])
+        XCTAssertEqual(s.state.spentTokens, FreshEgg.price(guaranteeing: .uncommon))
     }
 
     /// 잔액이 그 **티어의** 가격에 미달이면 불가 — 기본 알은 살 수 있어도 희귀 알은 못 산다.

@@ -285,22 +285,23 @@ final class ShopTests: XCTestCase {
         assertPriceOrderKeepsFamilies(s.shopEntries)
     }
 
-    /// 활성 포켓몬이 없어도(알 상태) 알 3종은 목록에 **남는다** — 숨기면 "상점에 알이 원래 없다"로
-    /// 읽힌다. 대신 구매는 `canBuyEgg` 의 `hasActive` 게이트가 전부 막는다(EggCard 는 비활성 버튼 +
-    /// 사유 한 줄). 잔액이 충분한 상태로 검증해 게이트가 잔액이 아니라 hasActive 에서 걸림을 확인한다.
-    func testShopEntriesKeepsEggsVisibleButUnbuyableWhenNoActive() {
+    /// 알을 품는 중에도 알 3종을 살 수 있다 — 산 알은 대기열에 서고 지금 알은 그대로다.
+    func testEggsBoughtWhileIncubatingWaitInTheQueue() {
         let s = store(used: 1_000_000_000)   // active 없음, 잔액은 전 티어 가격 이상
         XCTAssertFalse(s.hasActive)
+        let egg = s.state.eggID
         XCTAssertEqual(withoutHeldItems(s.shopEntries),
                        Self.cheapEntries
                        + [.item(.shinyCharm), .egg(.rare)])
         XCTAssertEqual(Set(s.shopEntries).subtracting(withoutHeldItems(s.shopEntries)), Set(heldItemEntries))
         for tier in FreshEgg.shopTiers {
-            XCTAssertTrue(s.shopEntries.contains(.egg(tier)), "알 상태에서도 \(tier?.rawValue ?? "기본") 알은 노출 유지")
-            XCTAssertFalse(s.canBuyEgg(tier), "노출은 되지만 \(tier?.rawValue ?? "기본") 알 구매는 hasActive 게이트로 차단")
-            XCTAssertFalse(s.buyEgg(tier), "buyEgg 도 no-op — 토큰이 빠져나가면 안 된다")
+            XCTAssertTrue(s.canBuyEgg(tier))
+            XCTAssertTrue(s.buyEgg(tier))
         }
-        XCTAssertEqual(s.availableTokens, 1_000_000_000, "차단된 구매 시도로 잔액이 줄지 않는다")
+        XCTAssertEqual(s.state.eggQueue.map(\.egg.tier), FreshEgg.shopTiers)
+        XCTAssertEqual(s.state.eggID, egg, "the incubating egg stays main")
+        XCTAssertEqual(s.availableTokens,
+                       1_000_000_000 - FreshEgg.shopTiers.map { s.price(of: .egg($0)) }.reduce(0, +))
     }
     // MARK: 분류 탭
 

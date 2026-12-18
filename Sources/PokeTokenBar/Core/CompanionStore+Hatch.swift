@@ -163,6 +163,27 @@ extension CompanionStore {
         await hatchCore(baseID: baseID, generation: generation)
     }
 
+    /// Moves the hatches since the popover last opened to `hatchSummary`, which Home lists until the next open.
+    func takeHatchSummary() {
+        hatchSummary = state.unseenHatches
+        guard !state.unseenHatches.isEmpty else { return }
+        state.unseenHatches = []
+        save()
+    }
+
+    func dismissHatchSummary() { hatchSummary = [] }
+
+    func speciesName(_ id: Int) -> String? {
+        speciesNames(id).flatMap(state.language.resolveName)
+    }
+
+    /// What a hatchling's carried-over tokens grew it into before its hatch line goes out.
+    struct HatchCarry {
+        struct Step { let id: Int; let name: String; let form: PokemonForm? }
+        var steps: [Step] = []
+        var graduated = false
+    }
+
     // MARK: 메타몽 위장/리빌
 
     /// 메타몽 위장 롤 판정(순수) — common·≥2형태만, 미리 뽑은 roll 값으로 1/128. (부수효과 없이 xctest)
@@ -262,20 +283,37 @@ extension CompanionStore {
         AppLog.write("hatch: base=\(line.baseID) rarity=\(line.rarity) shiny=\(isShiny) forms=\(evolutionPlan.count) boost=\(hasGrowthBoost) ditto=\(dittoDisguise != nil)")
         let name = formDisplayName(line.localizedName(line.baseID, state.language),
                                    speciesID: line.baseID, form: form)
+        let instanceID = profile.instanceID
+        let batched = !state.eggQueue.isEmpty
+        justEvolvedTo = nil        // 새 부화는 "성장" 문구(진화 아님) — 직전 진화명이 남아 표시되지 않게
+        displayState = .levelUp
+        eventUntil = clock().addingTimeInterval(4)
+        hatchCarry = HatchCarry()
+        if overflow > 0 { applyUsage(overflow) }   // 이월분 즉시 반영(필요 시 진화/리빌까지)
+        let carry = hatchCarry ?? HatchCarry()
+        hatchCarry = nil
         let hatchBody: String
-        if let prayers, prayers.count > 0 {
+        if !carry.steps.isEmpty || carry.graduated {
+            hatchBody = l.notifHatchGrewBody(name, into: carry.steps.map(\.name), graduated: carry.graduated)
+        } else if let prayers, prayers.count > 0 {
             hatchBody = l.notifPrayerHatchBody(name, prayers: prayers.count, shiny: showShiny,
                                                rarity: line.rarity)
         } else {
             hatchBody = showShiny ? l.notifShinyHatchBody(name, odds: shinyOdds) : l.notifHatchBody(name)
         }
-        notifyCompanionEvent(showShiny ? l.notifShinyHatchTitle : l.notifHatchTitle, hatchBody)
-        justEvolvedTo = nil        // 새 부화는 "성장" 문구(진화 아님) — 직전 진화명이 남아 표시되지 않게
-        displayState = .levelUp
-        eventUntil = clock().addingTimeInterval(4)
-        if overflow > 0 { applyUsage(overflow) }   // 이월분 즉시 반영(필요 시 진화/리빌까지)
+        notifyCompanionEvent(showShiny ? l.notifShinyHatchTitle : l.notifHatchTitle, hatchBody,
+                             postsNotification: !batched)
+        var destination: HatchRecord.Destination = carry.graduated ? .graduated : .main
+        if state.active != nil, !state.eggQueue.isEmpty, let storedID = storeActiveForNewEgg() {
+            destination = state.isInParty(storedID) ? .party : .box
+        }
+        state.unseenHatches.append(HatchRecord(id: instanceID, chain: [line.baseID] + carry.steps.map(\.id),
+                                               names: [name] + carry.steps.map(\.name),
+                                               form: carry.steps.last?.form ?? form, isShiny: showShiny,
+                                               isFemale: profile.gender == .female, destination: destination))
+        state.unseenHatches = Array(state.unseenHatches.suffix(HatchRecord.limit))
         // 연출은 이월 진화 뒤에 발화 — 이월 evolve 가 shiny 부화 버스트를 덮지 않도록
-        // 마지막 이벤트를 hatch 로 유지한다. 이월로 즉시 졸업한 극단 케이스면 생략(이미 도감행).
+        // 마지막 이벤트를 hatch 로 유지한다. 이월로 졸업했거나 다음 알이 자리를 받았으면 생략.
         if state.active != nil { fireCelebration(.hatch(shiny: showShiny)) }
         save()
         if detailProvider != nil { Task { await self.loadPokemonDetails(speciesID: line.baseID) } }

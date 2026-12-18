@@ -2510,17 +2510,6 @@ struct L {
                  "Schick dein aktuelles Pokémon in die Box und erhalte ein Ei, aus dem garantiert ein Pokémon der Seltenheitsstufe \(r) oder höher schlüpft.",
                  "Отправьте текущего покемона в Коробку и получите яйцо с гарантией: \(r) или выше.")
     }
-    /// 알 상태의 상점 알 카드 비활성 사유 — 항목은 보이되 구매 버튼 아래에 한 줄로 붙는다(EggCard).
-    var eggShopLockedHint: String {
-        t("지금 품고 있는 알이 부화하면 살 수 있어요.",
-          "Available once your current egg hatches.",
-          "いま抱えているタマゴが孵ると購入できます。",
-          "Disponible cuando eclosione tu huevo actual.",
-          "Disponible une fois ton œuf actuel éclos.",
-          "Disponível quando seu ovo atual chocar.",
-          "Verfügbar, sobald dein aktuelles Ei geschlüpft ist.",
-          "Станет доступно, когда вылупится текущее яйцо.")
-    }
     /// What the Box keeps, under `eggDescription` (EggCard).
     var eggBoxNote: String {
         t("레벨과 진화 진행은 그대로예요. 박스에서 언제든 다시 키울 수 있어요.",
@@ -2588,7 +2577,6 @@ struct L {
     }
     var scoutLoading: String { t("후보를 뽑는 중…", "Drawing picks…", "候補を選んでいます…", "Eligiendo candidatos…", "Tirage en cours…", "Sorteando candidatos…", "Kandidaten werden gezogen …", "Подбираем варианты…") }
     var scoutLoadFailed: String { t("후보를 불러오지 못했어요. 티켓은 그대로예요.", "Couldn't load the picks. Your ticket is untouched.", "候補を読み込めませんでした。チケットは減っていません。", "No se pudieron cargar los candidatos. El boleto sigue intacto.", "Impossible de charger les candidats. Ton ticket est intact.", "Não deu para carregar os candidatos. O bilhete continua intacto.", "Kandidaten konnten nicht geladen werden. Dein Ticket ist unberührt.", "Не удалось загрузить варианты. Билет не потрачен.") }
-    var scoutPickLocked: String { t("알이 부화하면 고를 수 있어요.", "You can pick once your egg hatches.", "タマゴが孵ると選べます。", "Podrás elegir cuando eclosione tu huevo.", "Tu pourras choisir une fois ton œuf éclos.", "Dá para escolher quando seu ovo chocar.", "Auswählen kannst du, sobald dein Ei geschlüpft ist.", "Выбрать можно, когда вылупится яйцо.") }
     func scoutPickConfirm(_ monName: String, _ speciesName: String) -> String {
         t("\(KoreanParticle.object.attach(to: monName)) 박스로 보내고 \(speciesName) 알을 받을까요?",
           "Send \(monName) to the Box for a \(speciesName) egg?",

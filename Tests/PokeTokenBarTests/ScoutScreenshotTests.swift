@@ -64,12 +64,58 @@ final class ScoutScreenshotTests: XCTestCase {
                           height: 520, to: directory.appendingPathComponent("scout-sheet.png"))
     }
 
-    private func capture<V: View>(_ view: V, height: CGFloat, to file: URL) async throws {
+    /// Three Kanto tickets on one screen, and the Shop's egg cards with the stepper past one egg.
+    func testCaptureBatchScoutAndEggStepper() async throws {
+        guard let output = ProcessInfo.processInfo.environment["PTB_SCOUT_SCREENSHOT_DIR"] else {
+            throw XCTSkip("Set PTB_SCOUT_SCREENSHOT_DIR to write the PR screenshots")
+        }
+        let directory = URL(fileURLWithPath: output)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("scout-batch-shot-\(UUID())")
+        try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: scratch) }
+        let ids = ScoutShotProvider.picks.map(\.id)
+        for language in [AppLanguage.ko, .en, .ja] {
+            var state = CompanionState()
+            state.language = language
+            state.installBaselineSet = true
+            state.usedSinceInstall = 80_000_000_000
+            state.inventory = ["scout.kanto": 3]
+            state.scoutDraws = ["kanto": ids]
+            state.scoutMoreDraws = ["kanto": [ScoutDraw(ids: ids.reversed()),
+                                              ScoutDraw(ids: Array(ids[5...] + ids[..<5]))]]
+            state.eggID = "egg-main"
+            state.eggUsage = 1
+            state.party = ["egg-main"]
+            state.dex = ScoutShotProvider.picks.filter { ![147, 150, 92].contains($0.id) }.map {
+                owned($0.id, ko: $0.ko, en: $0.en, rarity: Rarity.from(captureRate: $0.captureRate,
+                                                                      isLegendary: $0.isLegendary,
+                                                                      isMythical: $0.isMythical))
+            }
+            let file = scratch.appendingPathComponent("state-\(language.rawValue).json")
+            try JSONEncoder().encode(state).write(to: file)
+            let defaults = try XCTUnwrap(UserDefaults(suiteName: "scout-batch-shot-\(UUID())"))
+            let store = CompanionStore(provider: ScoutShotProvider(), fileURL: file, defaults: defaults)
+            await store.loadSpeciesIndexIfNeeded()
+            try await capture(ScoutBatchView(store: store, pool: .region(.kanto), count: 3, onPicked: {}, onBack: {}),
+                              height: 560, language: language,
+                              to: directory.appendingPathComponent("scout-batch-\(language.rawValue).png"))
+            try await capture(VStack(spacing: 8) {
+                EggCard(store: store, nav: PopoverNavigation(), tier: nil, initialCount: 3)
+                EggCard(store: store, nav: PopoverNavigation(), tier: .uncommon, initialCount: 2)
+                Spacer(minLength: 0)
+            }.padding(8), height: 300, language: language,
+                              to: directory.appendingPathComponent("shop-egg-stepper-\(language.rawValue).png"))
+        }
+    }
+
+    private func capture<V: View>(_ view: V, height: CGFloat, language: AppLanguage = .ko,
+                                  to file: URL) async throws {
         let size = NSSize(width: PopoverMetrics.contentWidth, height: height)
         try await OffscreenRender.capture(view.frame(width: size.width, height: size.height)
             .background(Color.white)
             .environment(\.colorScheme, .light)
-            .environment(\.locale, AppLanguage.ko.displayLocale),
+            .environment(\.locale, language.displayLocale),
             size: size, appearance: .aqua, to: file)
     }
 }

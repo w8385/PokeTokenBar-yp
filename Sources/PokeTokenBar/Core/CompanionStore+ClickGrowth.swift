@@ -177,12 +177,12 @@ extension CompanionStore {
     }
 
 
-    func notifyCompanionEvent(_ title: String, _ body: String, showsOnPet: Bool = true) {
+    func notifyCompanionEvent(_ title: String, _ body: String, showsOnPet: Bool = true, postsNotification: Bool = true) {
         if showsOnPet {
             eventSeq += 1
             latestEvent = CompanionEvent(seq: eventSeq, text: body, at: clock())
         }
-        guard AppEnv.isBundledApp else { return }
+        guard postsNotification, AppEnv.isBundledApp else { return }
         guard UserDefaults.standard.object(forKey: "companionNotifications") as? Bool ?? true else { return }
         notifSeq += 1
         let content = UNMutableNotificationContent()
