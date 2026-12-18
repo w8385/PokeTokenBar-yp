@@ -68,6 +68,7 @@ jobs:
         run: ./scripts/xcode-pin.sh select
 
       # Waits while a local build (build-slot.sh) runs on the same Mac, then holds the slot to the end.
+      # Each heavy step below also takes a Mac-wide heavy slot at nice 10 (ci-heavy.sh), like a local build.
       - name: Take the local build slot (self-hosted)
         if: runner.environment == 'self-hosted'
         run: ./scripts/ci-build-slot.sh acquire
@@ -78,7 +79,7 @@ jobs:
       # Same flags as test-gate.sh's `swift test --enable-code-coverage`, so the gate reuses this
       # build instead of recompiling. A compile error fails here, before any test starts.
       - name: Build (app + tests, with coverage)
-        run: swift build --build-tests --enable-code-coverage
+        run: ./scripts/ci-heavy.sh build -- swift build --build-tests --enable-code-coverage
 
       # test-gate.sh runs `swift test --enable-code-coverage` and then enforces a
       # line-coverage floor on the logic-core files. It replaces a bare `swift test`:
@@ -86,21 +87,21 @@ jobs:
       - name: Test + coverage gate (all but the UI render tests)
         env:
           SWIFT_TEST_SKIP: ${{ env.UI_TESTS_DEX }}|${{ env.UI_TESTS_SETTINGS }}
-        run: ./scripts/test-gate.sh
+        run: ./scripts/ci-heavy.sh test-gate -- ./scripts/test-gate.sh
 
       - name: UI render tests (dex)
         if: ${{ !cancelled() }}
         env:
           PTB_SNAPSHOT_SCREENSHOT_DIR: ${{ runner.temp }}/dex-renders
           PTB_ZERO_USAGE_SCREENSHOT_DIR: ${{ runner.temp }}/dex-renders/zero-usage
-        run: ./scripts/swift-test-filter.py --skip-build --enable-code-coverage --filter "$UI_TESTS_DEX"
+        run: ./scripts/ci-heavy.sh ui-dex -- ./scripts/swift-test-filter.py --skip-build --enable-code-coverage --filter "$UI_TESTS_DEX"
 
       - name: UI render tests (settings)
         if: ${{ !cancelled() }}
         env:
           PTB_SNAPSHOT_SCREENSHOT_DIR: ${{ runner.temp }}/snapshot-history-renders
           PTB_ZERO_USAGE_SCREENSHOT_DIR: ${{ runner.temp }}/snapshot-history-renders/zero-usage
-        run: ./scripts/swift-test-filter.py --skip-build --enable-code-coverage --filter "$UI_TESTS_SETTINGS"
+        run: ./scripts/ci-heavy.sh ui-settings -- ./scripts/swift-test-filter.py --skip-build --enable-code-coverage --filter "$UI_TESTS_SETTINGS"
 
       - name: Release the local build slot (self-hosted)
         if: always() && runner.environment == 'self-hosted'

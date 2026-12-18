@@ -55,7 +55,11 @@ duration: `OffscreenRenderGuardTests` fails on `Task.sleep`, `settle(for:)` and 
 Maintainer branches ride a train: each change lands on a local branch, and one integrator opens one
 PR with one CI run. That run and every push to `main` use the maintainer's self-hosted Mac (labels
 `self-hosted`, `macOS`, `ptb`) with the Xcode major in `.xcode-version`. The CI job waits for the
-local build slot, so it never builds at the same time as a local `build-slot.sh` build.
+local build slot, so it never builds at the same time as a local `build-slot.sh` build. Each heavy CI
+step (build, test gate, the two UI render steps) also runs through `scripts/ci-heavy.sh`: it takes
+one of the Mac-wide heavy slots at `nice 10`, so CI shares the machine with local builds and with
+other repos' heavy runs instead of competing with them. Without the heavy-slot script it runs the
+step directly.
 
 External contributors open normal PRs from forks. Their CI runs only after a maintainer approves it,
 on a GitHub-hosted image with the same Xcode major. Before approving, read the PR's
