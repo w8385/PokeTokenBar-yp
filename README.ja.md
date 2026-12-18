@@ -464,6 +464,17 @@ exit 0
 
 **ほかのエージェント** — フックやスクリプトから URL を開きます。例: `pgrep -xq PokeTokenBar && open -g 'poketokenbar://agent?state=done&label=my-app&message=Build%20passed' >/dev/null 2>&1 || true`
 
+## ターミナルから操作
+
+アプリの起動中は、`ptb` コマンドでゲームの状態を見たり、ショップ・出場メンバー・トレーニングを実行したりできます。スクリプトやエージェントがクリックなしで遊べます。自分のユーザーだけが開けるソケットでアプリと話し、ネットワークのポートはありません。設定 → 詳細に `ptb` を PATH に通す行があります。
+
+```sh
+ptb status                     # ウォレット、BP、育成中のポケモン、タマゴ
+ptb buy rare-candy 3           # 今日の値段でショップから購入
+```
+
+すべてのコマンド、`curl` API、対応済みの操作は [docs/CONTROL.md](docs/CONTROL.md) にあります。
+
 ## 対応ツール
 
 | ツール | 集計範囲 | 公式の上限 |
