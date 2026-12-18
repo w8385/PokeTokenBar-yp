@@ -115,6 +115,24 @@ final class RemoteTrainEvolveTests: XCTestCase {
         XCTAssertEqual(store.state.remoteOpResults, [RemoteOpResult(id: 1)])
     }
 
+    func testAnEvolveThroughTheControlSocketPathWaitsForTheLineAndSpendsOneCord() async throws {
+        let store = try makeStore(LineProvider(trees: [524: roggenrola])) { state in
+            state.dex = [Self.boldore]
+            state.inventory[ItemKind.linkingCord.rawValue] = 2
+        }
+        let suite = "remote-evolve-control-\(UUID().uuidString)"
+        suites.append(suite)
+        let battle = BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))
+        let actions = ControlActions(registry: RemoteOpAppliers.registry(battleEntry: battle))
+
+        let outcome = await actions.perform(kind: RemoteTrain.kind, payload: payload(), store: store)
+
+        XCTAssertNil(outcome.reason)
+        XCTAssertEqual(store.state.dex.first?.finalID, 526)
+        XCTAssertEqual(store.itemCount(.linkingCord), 1)
+        XCTAssertEqual(store.state.remoteOpResults, [])
+    }
+
     func testAnEvolveOpEvolvesWithAutomaticEvolutionOff() async throws {
         let store = try makeStore(LineProvider(trees: [524: roggenrola])) { state in
             state.dex = [Self.boldore]
