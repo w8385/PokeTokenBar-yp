@@ -198,6 +198,157 @@ ptb train moves 3F2A… 'moves=[85,247]'
 `ptb train` fills `pokemon_id` from the box. Values are read as JSON when they parse (`3`, `[1,2]`, `true`), as
 text otherwise. Result: `{"id", "action"}`.
 
+### eggs
+
+A read: `GET /v1/eggs`. The egg being raised, the eggs waiting in the queue, the Pokémon hatched since the popover
+last opened, the shop's egg prices, the scout tickets with their drawn rows, prize eggs, and what Home is waiting on.
+Reading leaves the hatched card alone; `hatched_dismiss` clears it.
+
+```sh
+curl -s --unix-socket ~/Library/Application\ Support/PokeTokenBar/control.sock http://ptb/v1/eggs
+ptb eggs
+ptb hatched
+```
+
+```json
+{"ok": true,
+ "egg": {"id": "…", "tier": "rare", "progress": 0.42, "tokens_to_hatch": 81200, "species_id": null,
+         "scouted": false, "shiny": false, "prayers": 3},
+ "queue": [{"id": "…", "tier": "plain", "species_id": 25, "scouted": true, "shiny": false}],
+ "hatched": [{"id": "…", "chain": [1, 2], "names": ["Bulbasaur", "Ivysaur"], "final_id": 2, "shiny": false,
+              "destination": "party"}],
+ "shop": [{"tier": "plain", "price": 30000, "most": 6}, {"tier": "uncommon", …}, {"tier": "rare", …}],
+ "scout": [{"ticket": "kanto", "count": 2,
+            "rows": [{"row": 1, "default": 4, "offers": [{"species_id": 4, "name": "Charmander"}, …]}]}],
+ "prize_eggs": [{"key": "shiny-egg:150", "species_id": 150, "count": 1}],
+ "can_add_eggs": true, "gestures": [], "stuck": false, "idle_hint": false}
+```
+
+`egg` is `null` while a Pokémon is raised. `species_id` shows only for an egg whose species was chosen (a scout pick
+or a prize egg). A row's `default` is the pick Scout starts with, or `null` until the app has loaded the species
+index. `most` is how many eggs of that tier one purchase can take now.
+
+### egg_buy
+
+Buys 1 to 10 eggs of one tier: `plain`, `uncommon` or `rare`. `price` is the unit price you saw and is optional.
+While an egg incubates, the new eggs wait in the queue; while a Pokémon is raised, the first one takes its slot.
+
+```sh
+ptb egg buy rare 3
+ptb call egg_buy '{"tier":"plain","count":1,"price":30000}'
+```
+
+Refusals: `not_sold`, `price_changed`, `no_tokens`, `line_parked`, `invalid`. Result: `{"tier", "count", "wallet",
+"queued"}`.
+
+### scout_draw
+
+Draws the offers for the next `count` tickets of a pool (`kanto` … `paldea`, `national`, `legendary`). Rows drawn
+before stay as they are and use no ticket; picking uses the ticket.
+
+```sh
+ptb scout draw kanto 2
+ptb call scout_draw '{"ticket":"kanto","count":2}'
+```
+
+Refusals: `no_ticket` (fewer tickets than `count`), `no_data` (no species index; the ticket stays), `invalid`.
+Result: `{"ticket", "rows"}`, each row as in `/v1/eggs`.
+
+### scout_pick
+
+One species per drawn row, first row first: `picks[0]` is row 1's. All or nothing.
+
+```sh
+ptb scout pick kanto 1=4 2=133      # rows left out take their default
+ptb call scout_pick '{"ticket":"kanto","picks":[4,133]}'
+```
+
+Refusals: `no_ticket`, `not_drawn` (more picks than drawn rows), `not_offered` (a species not in its row),
+`line_parked`, `invalid`. Result: `{"ticket", "picked", "tickets_left", "queued"}`.
+
+### scout_auto
+
+Draws the next `count` rows and takes each row's default pick, in one command: buy a ticket with `ptb buy`, then
+`ptb scout auto` queues the egg.
+
+```sh
+ptb scout auto kanto 3
+```
+
+Refusals: those of `scout_draw` and `scout_pick`. Result: `{"ticket", "picked", "tickets_left", "queued"}`.
+
+### prize_hatch
+
+Hatches a hidden boss prize egg from the bag: a shiny egg of that species joins the queue.
+
+```sh
+ptb prize hatch shiny-egg:150
+ptb call prize_hatch '{"species_id":150}'
+```
+
+Refusals: `no_item`, `line_parked`, `invalid`. Result: `{"species_id", "queued"}`.
+
+### pet
+
+`count` clicks on the Home sprite, 1 to 100 (default 1). Each grows the egg or the Pokémon like a click and counts
+toward a pet evolution. The save waits for the click save, as it does for clicks.
+
+```sh
+ptb pet 20
+```
+
+Refusals: `invalid`. Result: `{"clicks", "xp", "egg"}`.
+
+### pray
+
+Prays over the egg once. Only counts; it does not change what hatches.
+
+```sh
+ptb pray
+```
+
+Refusals: `not_applicable` (no egg). Result: `{"prayers"}`.
+
+### turn
+
+The gesture a waiting evolution asks for: `flip` or `spin`. `/v1/eggs` lists the ones it asks for in `gestures`.
+
+```sh
+ptb turn flip
+```
+
+Refusals: `not_applicable` (the evolution does not ask for it now), `invalid`. Result: `{"gestures"}` still asked.
+
+### keep_waiting
+
+Keeps a stuck Pokémon raised instead of moving on (`stuck` in `/v1/eggs`).
+
+```sh
+ptb keep waiting
+```
+
+Refusals: `not_applicable`.
+
+### hint_dismiss
+
+Dismisses the idle token hint (`idle_hint` in `/v1/eggs`).
+
+```sh
+ptb hint dismiss
+```
+
+Refusals: `unchanged` (the hint is not showing).
+
+### hatched_dismiss
+
+Dismisses the card of Pokémon hatched while the popover was closed.
+
+```sh
+ptb hatched --dismiss
+```
+
+Refusals: `unchanged` (nothing hatched).
+
 ### call
 
 Any kind with a raw JSON payload, or `-` to read it from stdin.
@@ -465,6 +616,10 @@ ptb ball set 9C01… great
 | `species_clause` | two lineup members are the same species |
 | `item_clause` | two lineup members hold the same item |
 | `unchanged` | nothing would change |
+| `line_parked` | a raised graduate holds the line; resume the line before adding eggs |
+| `no_ticket` | the bag lacks that many scout tickets of that kind |
+| `not_drawn` | those scout rows are not drawn yet |
+| `not_offered` | that species is not an offer in its scout row |
 | `not_applicable` | that does not apply to this Pokémon |
 | `no_herb` | egg moves need a Mirror Herb first |
 | `no_data` | the app has not loaded this Pokémon's data yet |
@@ -491,7 +646,7 @@ ptb ball set 9C01… great
 Every action a player can take in the app, and the command that runs it. Later slices replace the "not yet" rows.
 `ControlDocsTests` fails when an action kind the app runs is missing here or the count below is off.
 
-Coverage: 57 of 87 actions.
+Coverage: 30 of 87 actions.
 
 | Action | In the app | Command |
 |---|---|---|
@@ -511,17 +666,17 @@ Coverage: 57 of 87 actions.
 | Change form | Box → Pokémon | `ptb train form ID form=F to_pokemon_id=N` |
 | Learn moves | Box → Pokémon | `ptb train moves ID moves=[...]` |
 | Evolve with a Linking Cord | Box → Pokémon | `ptb train evolve ID item=linkingCord to_pokemon_id=N` |
-| Pet the Pokémon | Home | not yet (S2) |
-| Pray | Home | not yet (S2) |
-| Flip or spin the egg | Home | not yet (S2) |
-| Keep waiting on a stuck Pokémon | Home | not yet (S2) |
-| Dismiss the idle token hint | Home | not yet (S2) |
-| Hatch a prize egg | Home | not yet (S2) |
-| Buy an egg | Shop | not yet (S2) |
-| Draw a scout | Scout | not yet (S2) |
-| Pick a scout offer | Scout | not yet (S2) |
-| Pick offers for several scout tickets at once | Bag | not yet (S2) |
-| Dismiss the hatched-while-away card | Home | not yet (S2) |
+| Pet the Pokémon | Home | `ptb pet [N]` |
+| Pray | Home | `ptb pray` |
+| Flip or spin the egg | Home | `ptb turn GESTURE` |
+| Keep waiting on a stuck Pokémon | Home | `ptb keep waiting` |
+| Dismiss the idle token hint | Home | `ptb hint dismiss` |
+| Hatch a prize egg | Home | `ptb prize hatch KEY` |
+| Buy an egg | Shop | `ptb egg buy [TIER] [N]` |
+| Draw a scout | Scout | `ptb scout draw [TICKET] [N]` |
+| Pick a scout offer | Scout | `ptb scout pick ROW=SPECIES...` |
+| Pick offers for several scout tickets at once | Bag | `ptb scout auto [TICKET] [N]` |
+| Dismiss the hatched-while-away card | Home | `ptb hatched dismiss` |
 | Undo a purchase | Shop | `ptb undo KEY --yes` |
 | Dismiss the receipt | Shop | `ptb receipt dismiss KEY` |
 | Use a Rare Candy | Bag | `ptb candy ID [N]` |
