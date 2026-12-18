@@ -67,5 +67,14 @@ public enum ControlReason {
         "file_error": "The app could not read or write that file.",
         "invalid_save": "That file is not a PokeTokenBar save.",
         "no_snapshot": "No snapshot has that id. Run `ptb snapshot list`.",
+        "no_receipt": "No purchase of that item can be undone now; the shop screen's receipt is gone.",
+        "party_full": "The party has no free slot.",
+        "pinned": "The main Pokémon, a parked line and eggs stay in their party slots.",
+        "hatching": "An egg is hatching or a Ditto is changing. Try again in a moment.",
+        "too_many": "That is more than this Pokémon can use now. `ptb pokemon ID` shows `candy_max`.",
+        "auto_evolve": "Auto-evolve is on, so the app evolves it by itself.",
+        "not_owned": "Your Pokédex does not have that species or form.",
+        "no_moves": "This Pokémon uses the server's default moves. Set its moves first with `ptb moves set`.",
+        "last_move": "A Pokémon keeps at least one move.",
     ]
 }

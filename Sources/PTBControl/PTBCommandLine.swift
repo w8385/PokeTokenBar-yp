@@ -32,6 +32,9 @@ public struct PTBCommandLine {
       call KIND JSON|-           send any action payload (- reads stdin)
     \(settingsUsage)
 
+    box and Pokémon care:
+    \(boxUsage)
+
     exit codes: 0 ok, 1 refused, 2 app not reachable, 64 bad usage
     """
 
@@ -116,6 +119,8 @@ public struct PTBCommandLine {
 
     private mutating func dispatch(_ command: String, _ args: [String]) throws {
         switch command {
+        case "pokemon", "raise", "representative", "item", "candy", "stone", "evolve", "graduate", "moves", "forget",
+             "ball", "undo", "receipt", "party" where !args.isEmpty: try boxCommand(command, args)
         case "status": try show(get("/v1/status"), Self.statusText)
         case "party": try show(get("/v1/party"), Self.partyText)
         case "box": try box(args)

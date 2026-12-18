@@ -96,6 +96,9 @@ final class ControlRouterTests: XCTestCase {
         let rig = try await rig()
         let object = try await read(rig, "/v1/kinds")
         let kinds = try XCTUnwrap(object["kinds"] as? [[String: Any]])
+        let names = kinds.compactMap { $0["kind"] as? String }
+        XCTAssertEqual(names, names.sorted())
+        XCTAssertEqual(Set(names), Set(rig.actions.registry.keys))
         let slack = kinds.filter { $0["slack"] as? Bool == true }
         XCTAssertEqual(slack.compactMap { $0["kind"] as? String }, ["buy", "lineup", "train"])
         XCTAssertTrue(slack.allSatisfy { $0["destructive"] as? Bool == false })
