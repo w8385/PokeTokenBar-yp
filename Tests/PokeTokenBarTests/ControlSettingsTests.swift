@@ -31,8 +31,8 @@ final class ControlSettingsTests: XCTestCase {
             TrainingFixture.graduate("onix", speciesID: 95),
         ]))
         let directory = fixture.url.deletingLastPathComponent()
-        let usage = UsageStore(providers: [ControlSettingsStubProvider(id: "stub_a", displayName: "Stub A")],
-                               statusProvider: NoProviderStatus(), autoRefresh: false, defaults: fixture.defaults)
+        let usage = UsageStore.offline(providers: [ControlSettingsStubProvider(id: "stub_a", displayName: "Stub A")],
+                                       defaults: fixture.defaults)
         let uploader = PartyUploader(tokenStore: PartyTokenStore(fileURL: directory.appendingPathComponent("token")),
                                      defaults: fixture.defaults, appVersion: "test", send: { _ in 200 }, partySource: { [] })
         let settings = withSettings ? ControlSettings(usage: usage, uploader: { uploader }, appVersion: "9.9.9", deviceName: "Test Mac") : nil
