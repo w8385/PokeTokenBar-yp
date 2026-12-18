@@ -314,10 +314,12 @@ Pi는 모델 여러 개를 세션 로그 하나로 흘려보낼 수 있습니다
 <td width="45%" align="center"><img src="assets/screenshot-egg-moves-ko.png" width="300" alt="잠긴 알 기술 두 개와 흉내허브 필요, 흉내허브 쓰기 버튼이 보이는 리자몽의 기술 선택"></td>
 </tr>
 <tr>
-<td width="45%" align="center"><img src="assets/screenshot-battle-ko.png" width="300" alt="대결 탭 엔트리 — 나갈 순서대로 선 최대 여섯 마리"><br><br><img src="assets/screenshot-gyms-ko.png" width="300" alt="체육관 관장·아지트·사천왕과 배지 케이스"></td>
+<td width="45%" align="center"><img src="assets/screenshot-battle-ko.png" width="300" alt="대결 탭 엔트리 — 나갈 순서대로 선 최대 여섯 마리"><br><br><img src="assets/screenshot-battle-held-item-ko.png" width="300" alt="도구를 가진 포켓몬만 보여 주는 엔트리 선택 화면의 가방 필터"><br><br><img src="assets/screenshot-gyms-ko.png" width="300" alt="체육관 관장·아지트·사천왕과 배지 케이스"></td>
 <td width="55%" valign="middle">
 <h3>⚔️ 체육관, 사천왕, 배지 케이스</h3>
 <a href="bot/README.md">YPoke</a> 연결을 마치면 <b>대결</b> 탭은 하위 탭 셋으로 나뉘어요. <b>엔트리</b>에는 나갈 포켓몬을 최대 여섯 마리까지 순서대로 세우고, <b>배틀</b>에는 체육관이, <b>기록</b>에는 최근 대결이 있어요. 쓰러지면 다음 포켓몬이 나오고, 중간에 바꿀 수는 없어요. 같은 포켓몬은 한 마리만 세울 수 있고(폼과 메가진화도 같은 포켓몬으로 쳐요), 같은 도구도 한 마리만 들 수 있어요. 봇도 모든 대결에 이 두 규칙을 적용해요. <b>자동</b>이면 지금 키우는 포켓몬이 나가요. 줄마다 대결 레벨에서 실제로 싸우는 능력치를 보여 주고, 성격이 올리는 능력치에는 ↑, 내리는 능력치에는 ↓가 붙어요. 능력치와 타입은 그 개체의 폼을 따라요.
+<br><br>
+엔트리 슬롯을 열면 뜨는 선택 화면에서 가방 버튼으로 도구를 가진 포켓몬만 모아 볼 수 있습니다.
 <br><br>
 슬랙에서 동료와 겨루면(<code>/대결</code>) 결과 카드는 채널에, 턴 로그는 그 카드의 스레드에 올라가요. 맞붙는 포켓몬이 바뀔 때마다 로그에 두 포켓몬의 큰 그림이 나오고, 도전한 쪽이 왼쪽이에요.
 <br><br>

@@ -313,10 +313,12 @@ The move picker now lists a Pokémon's attacking <b>egg moves</b> after its TMs.
 <td width="45%" align="center"><img src="assets/screenshot-egg-moves.png" width="300" alt="Charizard's move picker with two locked egg moves, Needs a Mirror Herb and the Use Mirror Herb button"></td>
 </tr>
 <tr>
-<td width="45%" align="center"><img src="assets/screenshot-battle.png" width="300" alt="Battle tab, Lineup sub-tab — up to six Pokémon in fighting order"><br><br><img src="assets/screenshot-gyms.png" width="300" alt="Gym leaders, hideout, Elite Four and the badge case"></td>
+<td width="45%" align="center"><img src="assets/screenshot-battle.png" width="300" alt="Battle tab, Lineup sub-tab — up to six Pokémon in fighting order"><br><br><img src="assets/screenshot-battle-held-item.png" width="300" alt="Fighter picker with the bag filter on, showing only Pokémon that hold an item"><br><br><img src="assets/screenshot-gyms.png" width="300" alt="Gym leaders, hideout, Elite Four and the badge case"></td>
 <td width="55%" valign="middle">
 <h3>⚔️ Gyms, the Elite Four, and a badge case</h3>
 With the <a href="bot/README.md">YPoke</a> link set up, the <b>Battle</b> tab has three sub-tabs. <b>Lineup</b> holds up to six Pokémon that fight in order, <b>Battle</b> holds the gyms, and <b>History</b> lists your recent battles. When one faints the next comes in; nothing switches mid-battle. A lineup takes one Pokémon per species (forms and Megas count as their species), and no two of them hold the same item; the bot applies both rules to every battle. <b>Auto</b> sends the Pokémon you're raising. Each row shows the stats it fights with at its battle level, with ↑ and ↓ on the stats its nature raises and lowers, and follows the Pokémon's form.
+<br><br>
+Each lineup slot opens a picker; the bag button there filters it to Pokémon that hold an item.
 <br><br>
 A battle with a coworker in Slack (<code>/대결</code>) posts its result card in the channel and the turn log in the card's thread. Each time the matchup changes, the log shows a large picture of both Pokémon, the challenger's on the left.
 <br><br>
