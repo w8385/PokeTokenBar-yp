@@ -481,6 +481,10 @@ ptb status                     # wallet, BP, the Pokémon you're raising, the eg
 ptb buy rare-candy 3           # buy from the shop at today's price
 ```
 
+Every action in the app has a command: settings and saves, Box care, eggs and scouting, and battles and trades.
+
+<p align="center"><img src="assets/screenshot-terminal-commands.png" width="560" alt="A terminal session — ptb status, ptb eggs, ptb scout auto kanto 3, ptb tower fight -n 3 and ptb settings get language with their output"></p>
+
 Every command, the raw `curl` API and which actions are covered so far: [docs/CONTROL.md](docs/CONTROL.md).
 
 ## Works with

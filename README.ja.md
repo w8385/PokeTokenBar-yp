@@ -482,6 +482,10 @@ ptb status                     # ウォレット、BP、育成中のポケモン
 ptb buy rare-candy 3           # 今日の値段でショップから購入
 ```
 
+アプリのすべての操作にコマンドがあります。設定とセーブ、ボックスの管理、タマゴとスカウト、バトルと交換まで。
+
+<p align="center"><img src="assets/screenshot-terminal-commands-ja.png" width="560" alt="ターミナルのセッション — ptb status、ptb eggs、ptb scout auto kanto 3、ptb tower fight -n 3、ptb settings get language とその出力"></p>
+
 すべてのコマンド、`curl` API、対応済みの操作は [docs/CONTROL.md](docs/CONTROL.md) にあります。
 
 ## 対応ツール
