@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic YPoke token in ControlSettingsTests"
+condition = "AND"
+paths = ['''^Tests/PokeTokenBarTests/ControlSettingsTests\.swift$''']
+regexes = ['''^tok-secret-9f3a7c1d$''']
