@@ -139,6 +139,8 @@ private let lines: [Int: EvoLine] = [
                  rarity: .uncommon, names: [:]),
     550: EvoLine(baseID: 550, tree: EvoNode(speciesID: 550, children: [EvoNode(speciesID: 902, children: [])]),
                  rarity: .uncommon, names: [:]),
+    891: EvoLine(baseID: 891, tree: EvoNode(speciesID: 891, children: [EvoNode(speciesID: 892, children: [])]),
+                 rarity: .uncommon, names: [:]),
     1012: EvoLine(baseID: 1012, tree: EvoNode(speciesID: 1012, children: [EvoNode(speciesID: 1013, children: [], methods: [
         EvoMethod(trigger: "use-item", item: "unremarkable-teacup"),
         EvoMethod(trigger: "use-item", item: "masterpiece-teacup"),
@@ -231,6 +233,29 @@ final class EvolutionFormPickStoreTests: XCTestCase {
             XCTAssertEqual(s.currentSpeciesID, 849, "\(nature)")
             XCTAssertEqual(s.state.active?.form, form, "\(nature)")
             XCTAssertEqual(uploaded(s), pokemonID, "\(nature)")
+        }
+    }
+
+    func testTheHomeLineDrawsTheNextFormTheEvolutionGives() async throws {
+        let raised: [(base: Int, form: PokemonForm?, nature: PokemonNature, minute: Int, tower: String?)] = [
+            (848, nil, .modest, 3, nil), (848, nil, .adamant, 3, nil),
+            (744, normal, .hardy, 15, nil), (744, ownTempo, .hardy, 3, nil),
+            (891, nil, .hardy, 3, "waters"), (891, nil, .hardy, 3, "darkness"),
+        ]
+        for mon in raised {
+            let child = mon.base + 1
+            let clock = Clock()
+            clock.now = at(minute: mon.minute)
+            let s = try await raising(mon.base, plan: [mon.base, child], form: mon.form, nature: mon.nature,
+                                      clock: clock)
+            s.state.active?.evolution.tower = mon.tower
+            let shown = try XCTUnwrap(s.lineNodes.last)
+            XCTAssertEqual(shown.content, .species(child))
+            let drawn = PokemonForm.resolved(speciesID: child, form: shown.form ?? s.currentForm)
+            if mon.form == ownTempo { clock.now = at(minute: 9) }
+            s.applyUsage(s.tokensToNext)
+            XCTAssertEqual(s.currentSpeciesID, child, "\(mon)")
+            XCTAssertEqual(drawn, PokemonForm.resolved(speciesID: child, form: s.state.active?.form), "\(mon)")
         }
     }
 
