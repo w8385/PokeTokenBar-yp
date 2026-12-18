@@ -26,6 +26,11 @@ README_IMAGE_RE = re.compile(r"^assets/(screenshot-[^/]+\.(png|gif)|settings[^/]
 LANGUAGE_SUFFIX_RE = re.compile(r"-(ko|ja)$")
 FEAT_RE = re.compile(r"^feat(ure)?(\([^)]*\))?!?:", re.I)
 REMOVED_TOOLS = ("ccusage",)
+ACCESS_MODIFIER_RE = re.compile(
+    r"\b(?:private|fileprivate|internal|public|package|open)(?:\(set\))?\s+"
+    r"(?=(?:private|fileprivate|internal|public|package|open|static|final|lazy|weak|unowned|override|mutating|"
+    r"nonmutating|nonisolated|convenience|required|dynamic|indirect|class|struct|enum|actor|protocol|extension|"
+    r"var|let|func|init|subscript|typealias|associatedtype|case|import)\b)")
 
 # UI file glob (relative to UI_ROOT) -> README image families that draw that screen. A screen is fresh when
 # every family with PNG variants had every language variant changed in range or matches the fresh render.
@@ -222,7 +227,8 @@ def family_of(image_path):
 
 def missing_new_image(base, head):
     """A UI feat needs a README image that did not exist at base and that every README shows."""
-    feats = [s for s in git_lines("log", "--format=%s", f"{base}..{head}", "--", UI_ROOT) if FEAT_RE.match(s)]
+    commits = [line.split("\t", 1) for line in git_lines("log", "--format=%H%x09%s", f"{base}..{head}", "--", UI_ROOT)]
+    feats = [subject for sha, subject in commits if FEAT_RE.match(subject) and not access_only_change(sha)]
     if not feats:
         return []
     added = [p for p in git_lines("diff", "--name-only", "--diff-filter=A", f"{base}..{head}", "--", "assets/")
@@ -233,6 +239,45 @@ def missing_new_image(base, head):
     return ([f"UI feats since {base} and no new README image (assets/screenshot-*) shown in all three READMEs:"]
             + [f"    {s}" for s in feats]
             + ["    Draw the new screen, add it to README.md, README.ko.md and README.ja.md, and commit it."])
+
+
+def access_only_change(commit):
+    """True when every changed line under UI_ROOT differs from its counterpart only by access-control keywords."""
+    diff = subprocess.run(["git", "diff", "-U0", "--no-renames", "--no-color", "--no-ext-diff", f"{commit}^", commit,
+                           "--", UI_ROOT], capture_output=True, text=True)
+    if diff.returncode != 0:
+        return False
+    hunks_per_file = []
+    removed, added = [], []
+    for line in diff.stdout.splitlines() + ["diff --git"]:
+        if line.startswith(("diff --git", "@@")):
+            if hunks_per_file and hunks_per_file[-1] and not is_access_only_hunk(removed, added):
+                return False
+            removed, added = [], []
+            if line.startswith("diff --git"):
+                hunks_per_file.append(0)
+            else:
+                hunks_per_file[-1] += 1
+        elif hunks_per_file[-1:] != [0] and line.startswith("-"):
+            removed.append(line[1:])
+        elif hunks_per_file[-1:] != [0] and line.startswith("+"):
+            added.append(line[1:])
+    return len(hunks_per_file) > 1 and all(hunks_per_file[:-1])
+
+
+def is_access_only_hunk(removed, added):
+    return ([squash(l) for l in removed] != [squash(l) for l in added]
+            and [strip_access(l) for l in removed] == [strip_access(l) for l in added])
+
+
+def squash(line):
+    return " ".join(line.split())
+
+
+def strip_access(line):
+    """Drops access modifiers that precede a declaration keyword, before the first string literal."""
+    head, quote, rest = line.partition('"')
+    return squash(ACCESS_MODIFIER_RE.sub("", head) + quote + rest)
 
 
 def shows_family(readme_text, family):
