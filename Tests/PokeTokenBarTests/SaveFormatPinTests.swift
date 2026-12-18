@@ -123,7 +123,8 @@ final class SaveFormatPinTests: XCTestCase {
         state.coworkerTrophies = ["coworker-a"]
         state.language = .ko
         state.inventory = ["rareCandy": 3, "mint": 1, "ball.master": 1, "ball.poke": 1]
-        state.scoutDraws = ["kanto": [1, 4, 7]]
+        state.scoutDraws = ["kanto": [1, 4, 7, 37]]
+        state.scoutDrawForms = ["kanto": ["37": PokemonForm("alola")]]
         state.scoutedEgg = true
         state.shinyEgg = true
         state.heldItems = ["grad-1": "leftovers"]

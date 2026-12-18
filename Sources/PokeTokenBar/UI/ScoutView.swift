@@ -151,7 +151,7 @@ struct ScoutPickerView: View {
         } else if let ids, store.speciesIndex != nil {
             ScrollView {
                 LazyVGrid(columns: Self.columns, spacing: 4) {
-                    ForEach(store.scoutPicks(ids)) { pick in
+                    ForEach(store.scoutPicks(pool, ids)) { pick in
                         VStack(spacing: 2) {
                             DexSpeciesCell(store: store, species: pick.species,
                                            isSelected: selectedID == pick.id, isRepresentative: false,
@@ -184,7 +184,7 @@ struct ScoutPickerView: View {
 
     @ViewBuilder
     private func confirmBar(_ l: L) -> some View {
-        if let id = selectedID, let pick = store.scoutPicks(ids ?? []).first(where: { $0.id == id }) {
+        if let id = selectedID, let pick = store.scoutPicks(pool, ids ?? []).first(where: { $0.id == id }) {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(l.scoutPickConfirm(store.displayName, pick.species.name))

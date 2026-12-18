@@ -1355,6 +1355,8 @@ struct CompanionState: Codable, Sendable, Equatable {
     var inventory: [String: Int] = [:]
     // 스카우트 티켓으로 뽑아 둔 후보(ScoutPool.key → 종 id). 고르기 전에 닫아도 같은 후보를 다시 보이려고 영속.
     var scoutDraws: [String: [Int]] = [:]
+    /// The form each drawn candidate shows and hatches as (ScoutPool.key → species id → form), for lines with forms.
+    var scoutDrawForms: [String: [String: PokemonForm]] = [:]
     // 지금 품은 알이 스카우트로 고른 종인가 — 메타몽 위장 롤을 건너뛰어 고른 종이 그대로 부화하게 한다.
     var scoutedEgg = false
     /// The egg being incubated is a hidden boss prize and hatches shiny.
@@ -1470,6 +1472,7 @@ struct CompanionState: Codable, Sendable, Equatable {
         }
         partyVersion = Self.currentPartyVersion
         scoutDraws         = c.lenient([String: [Int]].self, forKey: .scoutDraws, default: [:])
+        scoutDrawForms     = c.lenient([String: [String: PokemonForm]].self, forKey: .scoutDrawForms, default: [:])
         scoutedEgg         = c.lenient(Bool.self, forKey: .scoutedEgg, default: false)
         shinyEgg           = c.lenient(Bool.self, forKey: .shinyEgg, default: false)
         heldItems          = c.lenient([String: String].self, forKey: .heldItems, default: [:])

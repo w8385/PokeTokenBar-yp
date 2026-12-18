@@ -166,6 +166,13 @@ enum SaveTransfer {
                 .prefix(ScoutTicket.drawSize)
             if !ids.isEmpty { result[entry.key] = Array(ids) }
         }
+        s.scoutDrawForms = s.scoutDrawForms.reduce(into: [:]) { result, entry in
+            let drawn = Set(s.scoutDraws[entry.key] ?? [])
+            let forms = entry.value.filter { key, form in
+                Int(key).map { drawn.contains($0) && PokemonForm.hatchForms(baseID: $0).contains(form) } == true
+            }
+            if !forms.isEmpty { result[entry.key] = forms }
+        }
         if var prayers = s.eggPrayers {   // pray() increments it, so an absurd saved count must not trap
             prayers.count = clampToken(prayers.count)
             s.eggPrayers = prayers
