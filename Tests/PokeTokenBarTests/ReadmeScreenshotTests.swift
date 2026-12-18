@@ -280,6 +280,10 @@ final class ReadmeScreenshotTests: XCTestCase {
             try await waitUntil("the battle store's line to load") { battleStore.currentLine != nil }
             try await shot(popover(store: battleStore, entry: battleEntry) { $0.tab = .battle; $0.battleSubTab = .entry },
                            "screenshot-battle\(suffix)", in: dir, height: 482)
+            try await shot(BattleFighterPicker(store: battleStore, current: nil, allowsAuto: false, initialHasItemOnly: true,
+                                               onPick: { _ in }, onBack: {})
+                .environment(battleStore).padding(PopoverMetrics.padding),
+                           "screenshot-battle-held-item\(suffix)", in: dir, height: 200)
             let chipsNav = PopoverNavigation(boxFilters: BoxFilterStore(defaults: battleDefaults), defaults: battleDefaults)
             try await shot(popover(store: battleStore, entry: battleEntry, nav: chipsNav) {
                 $0.tab = .box
