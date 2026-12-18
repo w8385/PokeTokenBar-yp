@@ -293,11 +293,17 @@ enum SaveFormatFixture {
   "rewardedDexRegions" : [
     "kanto"
   ],
+  "scoutDrawForms" : {
+    "kanto" : {
+      "37" : "alola"
+    }
+  },
   "scoutDraws" : {
     "kanto" : [
       1,
       4,
-      7
+      7,
+      37
     ]
   },
   "scoutedEgg" : true,
@@ -676,11 +682,17 @@ enum SaveFormatFixture {
   "rewardedDexRegions" : [
     "kanto"
   ],
+  "scoutDrawForms" : {
+    "kanto" : {
+      "37" : "alola"
+    }
+  },
   "scoutDraws" : {
     "kanto" : [
       1,
       4,
-      7
+      7,
+      37
     ]
   },
   "scoutedEgg" : false,

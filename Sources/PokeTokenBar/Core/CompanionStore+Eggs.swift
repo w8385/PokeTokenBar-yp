@@ -47,8 +47,10 @@ extension CompanionStore {
     }
 
     /// 활성 포켓몬을 박스로 보내고 처음부터 인큐베이션하는 새 알로 — 상점 알과 스카우트가 같이 쓴다.
-    /// `pendingHatchID` 가 있으면(스카우트) 그 종으로 미리 정해 두고 메타몽 위장도 끈다.
-    func storeActiveForNewEgg(tier: Rarity?, pendingHatchID: Int?, shiny: Bool = false, sending: String? = nil) {
+    /// `pendingHatchID` 가 있으면(스카우트) 그 종으로 미리 정해 두고 메타몽 위장도 끈다. Its form is `form`, else the
+    /// line's first form: the egg hatches as the card showed it.
+    func storeActiveForNewEgg(tier: Rarity?, pendingHatchID: Int?, form: PokemonForm? = nil, shiny: Bool = false,
+                              sending: String? = nil) {
         storeActiveInBox()
         state.seatMain(sending: sending)
         state.reconcileRepresentativeSelection()
@@ -59,7 +61,7 @@ extension CompanionStore {
         isHatchRetryDelayed = false
         state.eggTier = tier          // 등급 보증(nil = 보증 없음)
         state.pendingHatchID = pendingHatchID   // nil 이면 새 보증으로 처음부터 롤(활성 포켓몬이 있는 동안엔 원래 비어 있다)
-        state.pendingForm = pendingHatchID.flatMap { shiny ? PokemonForm.hatchForms(baseID: $0).first : rollLineForm(baseID: $0) }
+        state.pendingForm = pendingHatchID.flatMap { form ?? PokemonForm.hatchForms(baseID: $0).first }
         state.scoutedEgg = pendingHatchID != nil
         state.shinyEgg = shiny
         prefetchedLineID = nil
@@ -118,6 +120,9 @@ extension CompanionStore {
                                              isCollected: { state.hasCollectedFinal(forBaseID: $0) }, rng: &rng)
         guard !drawn.isEmpty else { return nil }
         state.scoutDraws[pool.key] = drawn
+        state.scoutDrawForms[pool.key] = drawn.reduce(into: [:]) { forms, id in
+            forms[String(id)] = rollLineForm(baseID: id)
+        }
         save()
         return drawn
     }
@@ -130,9 +135,11 @@ extension CompanionStore {
     func pickScout(_ pool: ScoutPool, speciesID: Int, sending: String? = nil) -> Bool {
         guard canPickScout, eggHasSlot(sending: sending), scoutTicketCount(pool) > 0,
               scoutDraw(for: pool)?.contains(speciesID) == true else { return false }
+        let form = scoutForm(pool, speciesID: speciesID)
         state.inventory[pool.inventoryKey] = scoutTicketCount(pool) - 1
         state.scoutDraws[pool.key] = nil
-        storeActiveForNewEgg(tier: nil, pendingHatchID: speciesID, sending: sending)
+        state.scoutDrawForms[pool.key] = nil
+        storeActiveForNewEgg(tier: nil, pendingHatchID: speciesID, form: form, sending: sending)
         return true
     }
 
@@ -168,14 +175,21 @@ extension CompanionStore {
         var id: Int { species.id }
     }
 
-    func scoutPicks(_ ids: [Int]) -> [ScoutPick] {
+    /// Each candidate in the form its egg hatches as (`scoutForm`), with that form's name and types.
+    func scoutPicks(_ pool: ScoutPool, _ ids: [Int]) -> [ScoutPick] {
         guard let speciesIndex else { return [] }
         return ids.compactMap { id in
             guard let entry = speciesIndex.entry(id), let rarity = speciesIndex.rarity(of: id) else { return nil }
-            let species = DexSpecies(id: id, name: state.language.resolveName(entry.names) ?? "#\(id)",
-                                     rarity: rarity, isShiny: false, isRaising: false,
-                                     names: entry.names, isOwned: state.ownsSpecies(id))
-            return ScoutPick(species: species, types: entry.types)
+            let form = scoutForm(pool, speciesID: id)
+            let name = formDisplayName(state.language.resolveName(entry.names) ?? "#\(id)", speciesID: id, form: form)
+            let species = DexSpecies(id: id, name: name, rarity: rarity, isShiny: false, isRaising: false,
+                                     form: form, names: entry.names, isOwned: state.ownsSpecies(id))
+            return ScoutPick(species: species, types: types(speciesID: id, form: form, gender: nil))
         }
+    }
+
+    /// The form a drawn candidate shows and hatches as: the one rolled with the draw, else the line's first form.
+    func scoutForm(_ pool: ScoutPool, speciesID: Int) -> PokemonForm? {
+        state.scoutDrawForms[pool.key]?[String(speciesID)] ?? PokemonForm.hatchForms(baseID: speciesID).first
     }
 }
