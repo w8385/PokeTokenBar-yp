@@ -266,7 +266,7 @@ extension CompanionStore {
         stoneTarget(kind) != nil
     }
 
-    private func stoneTarget(_ kind: ItemKind) -> EvoNode? {
+    func stoneTarget(_ kind: ItemKind) -> EvoNode? {
         guard let item = kind.evolutionItemName, let a = state.active, !isLineParked,
               let node = currentLine?.tree.node(withID: a.currentID) else { return nil }
         return node.children(for: a.profile?.gender).first {
@@ -278,21 +278,31 @@ extension CompanionStore {
     /// 돌 1개로 그 돌의 갈래로 바로 진화 — 현재 단계 XP는 그대로 이어진다. 안 맞는 돌이면 소모 없이 wrongStone.
     @discardableResult
     func useEvolutionStone(_ kind: ItemKind) -> StoneUseResult {
-        guard canUseStone(kind), let line = currentLine, let a = state.active,
-              let node = line.tree.node(withID: a.currentID) else { return .unavailable }
-        guard let next = stoneTarget(kind) else { return .wrongStone }
-        if holdsEverstone(a.profile?.instanceID) { return .everstone }
-        var rest: [EvolutionRequirement] = []
-        if let path = EvolutionRules.rule(for: next.speciesID)?.path(usingBag: kind) {
-            rest = path.filter { $0 != .bag(kind) }
-            let context = evolutionContext(for: a)
-            guard rest.allSatisfy({ $0.isMet(in: context) }) else { return .notReady }
-        }
+        if let refusal = stoneUseRefusal(kind) { return refusal }
+        guard let line = currentLine, let a = state.active, let node = line.tree.node(withID: a.currentID),
+              let next = stoneTarget(kind) else { return .unavailable }
+        let rest = stoneRequirements(kind, into: next)
         spendEvolutionRequirements(of: rest, into: next.speciesID, instanceID: a.profile?.instanceID, form: a.form)
         state.inventory[kind.rawValue] = itemCount(kind) - 1
         replanEvolution(from: node, to: next, base: a)
         completeEvolution(of: a, to: next, through: rest + [.bag(kind)], in: line, usedAtStage: a.usedAtStage)
         applyUsage(0)   // 이어받은 XP가 다음 임계를 넘었으면 이어서 진화하고, 저장한다.
         return .evolved
+    }
+
+    /// `useEvolutionStone(kind)` 가 지금 진화시키지 못하는 이유 — 진화시키면 nil.
+    func stoneUseRefusal(_ kind: ItemKind) -> StoneUseResult? {
+        guard canUseStone(kind), let a = state.active, currentLine?.tree.node(withID: a.currentID) != nil else {
+            return .unavailable
+        }
+        guard let next = stoneTarget(kind) else { return .wrongStone }
+        if holdsEverstone(a.profile?.instanceID) { return .everstone }
+        let context = evolutionContext(for: a)
+        return stoneRequirements(kind, into: next).allSatisfy { $0.isMet(in: context) } ? nil : .notReady
+    }
+
+    /// 돌 갈래에서 돌 말고 함께 채워야 하는 조건.
+    private func stoneRequirements(_ kind: ItemKind, into next: EvoNode) -> [EvolutionRequirement] {
+        EvolutionRules.rule(for: next.speciesID)?.path(usingBag: kind)?.filter { $0 != .bag(kind) } ?? []
     }
 }
