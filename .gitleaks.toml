@@ -1,8 +1,7 @@
 [extend]
 useDefault = true
 
-[[allowlists]]
+[allowlist]
 description = "Synthetic YPoke token in ControlSettingsTests"
-condition = "AND"
-paths = ['''^Tests/PokeTokenBarTests/ControlSettingsTests\.swift$''']
-regexes = ['''^tok-secret-9f3a7c1d$''']
+regexTarget = "line"
+regexes = ['''private static let secret = "tok-secret-9f3a7c1d"''']
