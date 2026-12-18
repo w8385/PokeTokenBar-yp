@@ -31,6 +31,7 @@ final class ControlRouter {
         }
         let reads: [String: (ControlRequest) -> [String: Any]] = [
             "/v1/status": { _ in self.status() },
+            "/v1/eggs": { _ in EggControl.read(self.store) },
             "/v1/party": { _ in self.party() },
             "/v1/box": { self.box($0.query) },
             "/v1/bag": { _ in self.bag() },

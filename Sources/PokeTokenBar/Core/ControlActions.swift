@@ -11,6 +11,8 @@ struct ControlAction {
     var slack = false
     /// `ptb` asks for `--yes` before it sends one.
     var destructive = false
+    /// False leaves the write to the action itself, as a pet leaves it to the click save debounce.
+    var saves = true
     let apply: RemoteOpApplier
     /// A payload that has to wait, such as an evolution, runs through `applyWaiting` instead of `apply`.
     var waits: (@MainActor @Sendable (Data) -> Bool)? = nil
@@ -59,8 +61,8 @@ enum RemoteOpAppliers {
                               return ["id": train?.id ?? "", "action": train?.action ?? ""]
                           }),
         ]
-        return Dictionary(uniqueKeysWithValues: (actions + settingsActions(settings) + boxActions(battleEntry: battleEntry))
-            .map { ($0.kind, $0) })
+        let all = actions + eggActions() + settingsActions(settings) + boxActions(battleEntry: battleEntry)
+        return Dictionary(uniqueKeysWithValues: all.map { ($0.kind, $0) })
     }
 
     /// The Slack ops' appliers.
@@ -125,7 +127,7 @@ final class ControlActions {
             reason = action.apply(store, payload)
         }
         guard reason == nil else { return ControlOutcome(reason: reason) }
-        store.save()
+        if action.saves { store.save() }
         return ControlOutcome(reason: nil, result: action.result?(store, payload) ?? [:])
     }
 }
