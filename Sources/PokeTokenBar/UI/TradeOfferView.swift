@@ -184,9 +184,10 @@ struct TradeArrivalBanner: View {
     var body: some View {
         if let arrival = store.tradeArrival {
             let l = store.l
+            let sprite = arrival.sprite
             HStack(spacing: 10) {
-                SpriteView(speciesID: arrival.evolvedID ?? arrival.receivedID, size: 44, animated: true,
-                           shiny: arrival.isShiny, female: arrival.isFemale)
+                SpriteView(speciesID: sprite.speciesID, size: 44, animated: true, shiny: sprite.shiny,
+                           form: sprite.form, female: sprite.female)
                     .frame(width: 44, height: 44)
                 VStack(alignment: .leading, spacing: 2) {
                     if let sender = arrival.fromName {
