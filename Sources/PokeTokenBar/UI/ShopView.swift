@@ -302,7 +302,6 @@ private struct EggCard: View {
     let nav: PopoverNavigation
     let tier: Rarity?
     @State private var stage: Stage = .idle
-    @State private var sending: String?
     private enum Stage { case idle, confirm }
 
     private var price: Int { store.price(of: .egg(tier)) }
@@ -330,11 +329,9 @@ private struct EggCard: View {
                         Text(l.eggBoxNote)
                             .font(.caption2).foregroundStyle(.tertiary)
                             .fixedSize(horizontal: false, vertical: true)
-                        if !store.eggNeedsSendToBox {
-                            Text(l.friendJoinsWithEggSwap)
-                                .font(.caption2).foregroundStyle(.tertiary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
+                        Text(store.newEggSendsActiveToBox ? l.partyFullEggSendsActiveToBox : l.friendJoinsWithEggSwap)
+                            .font(.caption2).foregroundStyle(.tertiary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 Spacer()
@@ -374,18 +371,14 @@ private struct EggCard: View {
                 }
             }
         case .confirm:
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                if store.eggNeedsSendToBox { EggSendPicker(store: store, selection: $sending) }
-                HStack(spacing: 8) {
-                    Text(l.eggConfirm(store.displayName, l.eggName(tier)))
-                        .font(.caption2).foregroundStyle(.secondary).lineLimit(2)
-                    Spacer()
-                    Button(l.buy) { commit() }
-                        .buttonStyle(.borderedProminent).controlSize(.small)
-                        .disabled(!store.eggHasSlot(sending: sending))
-                    Button(l.cancel) { stage = .idle; sending = nil }
-                        .buttonStyle(.borderless).controlSize(.small)
-                }
+            HStack(spacing: 8) {
+                Text(l.eggConfirm(store.displayName, l.eggName(tier)))
+                    .font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                Spacer()
+                Button(l.buy) { commit() }
+                    .buttonStyle(.borderedProminent).controlSize(.small)
+                Button(l.cancel) { stage = .idle }
+                    .buttonStyle(.borderless).controlSize(.small)
             }
         }
     }
@@ -393,7 +386,6 @@ private struct EggCard: View {
     /// 리롤 실행 → 새 알을 볼 수 있게 Home 으로 전환(가방 사용과 동일 패턴).
     private func commit() {
         stage = .idle
-        defer { sending = nil }
-        if store.buyEgg(tier, sending: sending) { nav.tab = .home }
+        if store.buyEgg(tier) { nav.tab = .home }
     }
 }

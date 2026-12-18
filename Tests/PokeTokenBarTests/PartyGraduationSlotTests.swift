@@ -228,10 +228,11 @@ final class PartyGraduationSlotTests: XCTestCase {
         XCTAssertNotNil(store.state.storedLines[Self.lineID])
     }
 
-    func testAnEggSentInPlaceOfAMemberTakesSlotOneAndTheLineTakesThatMembersSlot() throws {
+    func testABoughtEggInAFullPartySendsTheLineToTheBoxAndKeepsEveryOtherSlot() throws {
         let store = try makeStore(Self.state())
-        XCTAssertTrue(store.buyEgg(nil, sending: "g3"))
+        XCTAssertTrue(store.buyEgg(nil))
         let egg = try XCTUnwrap(store.state.eggID)
-        XCTAssertEqual(store.state.party, [egg, "g1", "g2", Self.lineID, "g4", "g5"])
+        XCTAssertEqual(store.state.party, [egg] + Self.boxFive)
+        XCTAssertNotNil(store.state.storedLines[Self.lineID])
     }
 }

@@ -259,33 +259,76 @@ final class PartySlotsTests: XCTestCase {
 
     // MARK: Eggs
 
-    func testAnEggWithAFreeSlotBecomesMainAndTheLineMovesToTheFreeBall() throws {
+    func testAnEggWithAFreeSlotBecomesMainAndTheLineMovesToTheFreeBall() async throws {
         var state = Self.lineState(graduates: ["g1"])
         state.party = [Self.lineID, "g1"]
         let store = try makeStore(state)
-        XCTAssertFalse(store.eggNeedsSendToBox)
+        XCTAssertFalse(store.newEggSendsActiveToBox)
+        await store.loadCurrentLine()
+        let line = try XCTUnwrap(store.state.active)
+        let name = store.displayName
         XCTAssertTrue(store.buyEgg(nil))
         let egg = try XCTUnwrap(store.state.eggID)
         XCTAssertEqual(store.state.party, [egg, "g1", Self.lineID])
-        XCTAssertNotNil(store.state.storedLines[Self.lineID])
+        XCTAssertEqual(store.state.storedLines[Self.lineID],
+                       StoredLine(mon: line, spentAtStore: store.state.spentTokens))
+        XCTAssertEqual(store.latestEvent?.text, store.l.newEggMovedReplaced(name, toBox: false))
     }
 
-    func testAnEggWithAFullPartyNeedsAMemberSentToTheBox() throws {
+    func testAnEggWithAFullPartySendsTheReplacedPokemonToTheBoxWithItsProgress() async throws {
         var state = Self.lineState(graduates: ["g1", "g2", "g3", "g4", "g5"])
         state.party = [Self.lineID, "g1", "g2", "g3", "g4", "g5"]
         let store = try makeStore(state)
+        XCTAssertTrue(store.newEggSendsActiveToBox)
+        await store.loadCurrentLine()
+        let line = try XCTUnwrap(store.state.active)
+        let name = store.displayName
         let wallet = store.availableTokens
-        XCTAssertTrue(store.eggNeedsSendToBox)
-        XCTAssertEqual(store.eggSendCandidates, [Self.lineID, "g1", "g2", "g3", "g4", "g5"])
-        XCTAssertFalse(store.buyEgg(nil))
-        XCTAssertFalse(store.buyEgg(nil, sending: "nobody"))
-        XCTAssertEqual(store.availableTokens, wallet)
-        XCTAssertEqual(store.state.party.count, 6)
 
-        XCTAssertTrue(store.buyEgg(nil, sending: "g3"))
+        XCTAssertTrue(store.buyEgg(nil))
         let egg = try XCTUnwrap(store.state.eggID)
-        XCTAssertEqual(store.state.party, [egg, "g1", "g2", Self.lineID, "g4", "g5"])
-        XCTAssertTrue(store.state.dex.contains { $0.id == "g3" && !$0.isReleased })
+        XCTAssertEqual(store.state.party, [egg, "g1", "g2", "g3", "g4", "g5"])
+        XCTAssertEqual(store.state.storedLines[Self.lineID],
+                       StoredLine(mon: line, spentAtStore: store.state.spentTokens))
+        XCTAssertEqual(store.state.partnerBoxIDs, ["g1", "g2", "g3", "g4", "g5"])
+        XCTAssertEqual(store.availableTokens, wallet - store.price(of: .egg(nil)))
+        XCTAssertEqual(store.latestEvent?.text, store.l.newEggMovedReplaced(name, toBox: true))
+        XCTAssertNotEqual(store.l.newEggMovedReplaced(name, toBox: true),
+                          store.l.newEggMovedReplaced(name, toBox: false))
+    }
+
+    func testTheBoxedLineResumesWithTheProgressItHadWhenTheEggReplacedIt() throws {
+        var state = Self.lineState(graduates: ["g1", "g2", "g3", "g4", "g5"])
+        state.party = [Self.lineID, "g1", "g2", "g3", "g4", "g5"]
+        let store = try makeStore(state)
+        let line = try XCTUnwrap(store.state.active)
+        XCTAssertTrue(store.buyEgg(nil))
+        let reopened = try reloaded(store)
+        XCTAssertEqual(reopened.state.storedLines[Self.lineID]?.mon, line)
+    }
+
+    func testNoEggSwapWithoutAnActivePokemon() throws {
+        let prize = try XCTUnwrap(HiddenBossPrize.all.first).eggSpeciesID
+        let kanto = ScoutPool.region(.kanto)
+        var state = Self.lineState(graduates: ["g1", "g2"])
+        state.active = nil
+        state.eggID = "egg-now"
+        state.party = ["egg-now", "g1", "g2"]
+        state.inventory[kanto.inventoryKey] = 1
+        state.scoutDraws[kanto.key] = [1]
+        state.inventory[HiddenBossPrize.eggKey(prize)] = 1
+        let store = try makeStore(state)
+        let before = store.state
+        let wallet = store.availableTokens
+
+        XCTAssertFalse(store.buyEgg(nil))
+        XCTAssertFalse(store.pickScout(kanto, speciesID: 1))
+        XCTAssertFalse(store.hatchPrizeEgg(speciesID: prize))
+        XCTAssertEqual(store.state.party, before.party)
+        XCTAssertEqual(store.state.inventory, before.inventory)
+        XCTAssertEqual(store.state.eggID, before.eggID)
+        XCTAssertEqual(store.availableTokens, wallet)
+        XCTAssertNil(store.latestEvent)
     }
 
     func testANewEggBesideAWaitingEggGetsItsOwnBall() throws {
@@ -300,39 +343,56 @@ final class PartySlotsTests: XCTestCase {
         XCTAssertEqual(store.state.storedEggs, ["egg-a": StoredEgg(usage: 700)])
     }
 
-    func testAFullPartyCanSendTheReplacedPokemonItself() throws {
+    func testAScoutPickSwapsInItsEggWithoutAPicker() async throws {
+        for graduates in [["g1"], ["g1", "g2", "g3", "g4", "g5"]] {
+            var state = Self.lineState(graduates: graduates)
+            state.party = [Self.lineID] + graduates
+            let kanto = ScoutPool.region(.kanto)
+            state.inventory[kanto.inventoryKey] = 1
+            state.scoutDraws[kanto.key] = [1]
+            let store = try makeStore(state)
+            await store.loadCurrentLine()
+            let line = try XCTUnwrap(store.state.active)
+            XCTAssertTrue(store.pickScout(kanto, speciesID: 1))
+            let egg = try XCTUnwrap(store.state.eggID)
+            let full = graduates.count == 5
+            XCTAssertEqual(store.state.party, [egg] + graduates + (full ? [] : [Self.lineID]))
+            XCTAssertEqual(store.state.storedLines[Self.lineID]?.mon, line)
+            XCTAssertEqual(store.state.pendingHatchID, 1)
+            XCTAssertEqual(store.scoutTicketCount(kanto), 0)
+            XCTAssertEqual(store.latestEvent?.text, store.l.newEggMovedReplaced("Charizard", toBox: full))
+        }
+    }
+
+    func testAPrizeEggSwapsInWithoutAPicker() async throws {
+        let prize = try XCTUnwrap(HiddenBossPrize.all.first).eggSpeciesID
+        for graduates in [["g1"], ["g1", "g2", "g3", "g4", "g5"]] {
+            var state = Self.lineState(graduates: graduates)
+            state.party = [Self.lineID] + graduates
+            state.inventory[HiddenBossPrize.eggKey(prize)] = 1
+            let store = try makeStore(state)
+            await store.loadCurrentLine()
+            let line = try XCTUnwrap(store.state.active)
+            XCTAssertTrue(store.hatchPrizeEgg(speciesID: prize))
+            let egg = try XCTUnwrap(store.state.eggID)
+            let full = graduates.count == 5
+            XCTAssertEqual(store.state.party, [egg] + graduates + (full ? [] : [Self.lineID]))
+            XCTAssertEqual(store.state.storedLines[Self.lineID]?.mon, line)
+            XCTAssertEqual(store.prizeEggCount(speciesID: prize), 0)
+            XCTAssertEqual(store.latestEvent?.text, store.l.newEggMovedReplaced("Charizard", toBox: full))
+        }
+    }
+
+    func testAnEggSwappedInWithAFullPartyHatchesInSlotOneAndKeepsTheOtherFive() async throws {
         var state = Self.lineState(graduates: ["g1", "g2", "g3", "g4", "g5"])
         state.party = [Self.lineID, "g1", "g2", "g3", "g4", "g5"]
         let store = try makeStore(state)
-        XCTAssertTrue(store.buyEgg(nil, sending: Self.lineID))
+        XCTAssertTrue(store.buyEgg(nil))
         let egg = try XCTUnwrap(store.state.eggID)
+        await store.hatch(baseID: 4)
+        XCTAssertEqual(store.state.active?.profile?.instanceID, egg)
         XCTAssertEqual(store.state.party, [egg, "g1", "g2", "g3", "g4", "g5"])
         XCTAssertNotNil(store.state.storedLines[Self.lineID])
-    }
-
-    func testAScoutPickWithAFullPartyNeedsAMemberSentToTheBox() throws {
-        var state = Self.lineState(graduates: ["g1", "g2", "g3", "g4", "g5"])
-        state.party = [Self.lineID, "g1", "g2", "g3", "g4", "g5"]
-        let kanto = ScoutPool.region(.kanto)
-        state.inventory[kanto.inventoryKey] = 1
-        state.scoutDraws[kanto.key] = [1]
-        let store = try makeStore(state)
-        XCTAssertFalse(store.pickScout(kanto, speciesID: 1))
-        XCTAssertEqual(store.scoutTicketCount(kanto), 1)
-        XCTAssertTrue(store.pickScout(kanto, speciesID: 1, sending: "g5"))
-        XCTAssertFalse(store.state.party.contains("g5"))
-    }
-
-    func testAPrizeEggWithAFullPartyNeedsAMemberSentToTheBox() throws {
-        let prize = try XCTUnwrap(HiddenBossPrize.all.first).eggSpeciesID
-        var state = Self.lineState(graduates: ["g1", "g2", "g3", "g4", "g5"])
-        state.party = [Self.lineID, "g1", "g2", "g3", "g4", "g5"]
-        state.inventory[HiddenBossPrize.eggKey(prize)] = 1
-        let store = try makeStore(state)
-        XCTAssertFalse(store.hatchPrizeEgg(speciesID: prize))
-        XCTAssertEqual(store.prizeEggCount(speciesID: prize), 1)
-        XCTAssertTrue(store.hatchPrizeEgg(speciesID: prize, sending: "g1"))
-        XCTAssertFalse(store.state.party.contains("g1"))
     }
 
     func testTheHatchedPokemonKeepsTheEggsBall() async throws {

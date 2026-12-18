@@ -264,37 +264,6 @@ struct PartySkinBadge: View {
     }
 }
 
-/// A new egg needs a slot: with a full party the player taps the member that goes to the Box.
-@MainActor
-struct EggSendPicker: View {
-    let store: CompanionStore
-    @Binding var selection: String?
-    var spriteStore: SpriteStore = .shared
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            Text(store.l.partyFullPickForEgg).font(.caption2).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: Spacing.xs) {
-                ForEach(store.eggSendCandidates, id: \.self) { id in
-                    if let member = store.partySubject(id: id) {
-                        Button { selection = id } label: {
-                            PartyBall(isMain: selection == id) {
-                                FriendSprite(friend: member, size: PartyBallRow.ballSize - 4, animated: false,
-                                             spriteStore: spriteStore)
-                            }
-                            .frame(width: PartyBallRow.ballSize, height: PartyBallRow.ballSize)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(store.l.friendRemove)
-                    }
-                }
-            }
-        }
-    }
-}
-
 /// What a party member other than the main can do: take slot 1, move, go to the Box, or join or leave the
 /// battle lineup.
 @MainActor

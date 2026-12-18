@@ -31,12 +31,12 @@ REMOVED_TOOLS = ("ccusage",)
 # every family with PNG variants had every language variant changed in range or matches the fresh render.
 # Unlisted files fall back to "some README image changed". An empty tuple marks a screen no README image draws.
 SCREENS = (
-    ("ShopView.swift", ("screenshot-shop", "screenshot-held-items", "screenshot-shop-search")),
+    ("ShopView.swift", ("screenshot-shop", "screenshot-held-items", "screenshot-shop-search", "screenshot-egg-swap")),
     ("BattleGroupChips.swift", ("screenshot-held-items",)),
-    ("ScoutView.swift", ("screenshot-shop",)),
+    ("ScoutView.swift", ("screenshot-shop", "screenshot-egg-swap")),
     ("MachineShopSection.swift", ("screenshot-shop",)),
     ("ItemCategoryChips.swift", ("screenshot-shop", "screenshot-bag")),
-    ("BagView.swift", ("screenshot-bag", "screenshot-held-items")),
+    ("BagView.swift", ("screenshot-bag", "screenshot-held-items", "screenshot-egg-swap")),
     ("BallSkinViews.swift", ("screenshot-ball-shop", "screenshot-ball-skins", "screenshot-party", "screenshot-home",
                             "screenshot-move-on", "screenshot-ready-to-evolve", "screenshot-stored-friends",
                             "screenshot-nature-picker", "screenshot-form-items", "screenshot-cosmetic-forms",
