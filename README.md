@@ -467,6 +467,8 @@ Then add the hooks to `~/.claude/settings.json`. The `Notification` matcher skip
 
 While the app runs, the `ptb` command reads your game and runs shop, lineup and training actions, so a script or an agent can play without clicking. It talks to the app over a socket only your user can open; there is no network port. Settings → Advanced shows the line that puts `ptb` on your PATH.
 
+<p align="center"><img src="assets/screenshot-terminal-control.png" width="300" alt="Settings, Advanced tab — the ptb command's path and a Copy button for the ln -s line"></p>
+
 ```sh
 ptb status                     # wallet, BP, the Pokémon you're raising, the egg
 ptb buy rare-candy 3           # buy from the shop at today's price

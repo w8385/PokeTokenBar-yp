@@ -468,6 +468,8 @@ exit 0
 
 앱이 켜져 있으면 `ptb` 명령으로 게임 상태를 보고 상점·출전 멤버·트레이닝을 실행할 수 있어요. 스크립트나 에이전트가 클릭 없이 플레이할 수 있습니다. 내 사용자만 여는 소켓으로 앱과 이야기하고, 네트워크 포트는 없어요. 설정 → 고급에 `ptb` 를 PATH 에 거는 줄이 있습니다.
 
+<p align="center"><img src="assets/screenshot-terminal-control-ko.png" width="300" alt="설정 고급 탭 — ptb 명령 위치와 ln -s 줄을 복사하는 버튼"></p>
+
 ```sh
 ptb status                     # 지갑, BP, 키우는 포켓몬, 알
 ptb buy rare-candy 3           # 오늘 가격으로 상점에서 구매
