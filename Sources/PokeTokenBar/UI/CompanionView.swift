@@ -895,7 +895,7 @@ struct CompanionHeader: View {
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 1_200_000_000)
             petTurn = 0
-            if gesture == .flip { store.recordFlip() } else { store.recordSpin() }
+            store.recordGesture(gesture)
         }
     }
 
