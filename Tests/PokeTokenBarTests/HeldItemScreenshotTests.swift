@@ -58,7 +58,7 @@ final class HeldItemScreenshotTests: XCTestCase {
         let store = CompanionStore(provider: HeldShotProvider(), fileURL: file)
         await store.loadPokemonDetails(speciesID: 25)
 
-        let defaults = UserDefaults(suiteName: "held-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("held-shot")
         let battle = BattleEntryStore(defaults: defaults)
         _ = battle.add("pikachu")
         let uploader = PartyUploader(

@@ -36,7 +36,7 @@ final class DexNextEvolutionTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "dex-next-\(UUID())"
+        let suite = TestScratch.suiteName("dex-next")
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         return CompanionStore(provider: LineProvider(tree: tree, indexed: indexed), clock: { clock.now },
                               fileURL: file, rng: SeededRNG(seed: 1), dittoDisguiseRollingEnabled: false,

@@ -14,8 +14,7 @@ final class CredentialSwitchCacheTests: XCTestCase {
     private var tempDir: URL!
 
     override func setUpWithError() throws {
-        tempDir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-cred-switch-\(UUID().uuidString)", isDirectory: true)
+        tempDir = TestScratch.directory("ptb-cred-switch")
         try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
         KeychainReader.resetQueryCountForTesting()
     }

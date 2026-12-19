@@ -42,7 +42,7 @@ struct TrainingFixture {
             .appendingPathComponent("training-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         url = directory.appendingPathComponent("companion-state.json")
-        let suite = "training-tests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("training-tests")
         defaults = UserDefaults(suiteName: suite)!
         test.addTeardownBlock {
             try? FileManager.default.removeItem(at: directory)

@@ -110,8 +110,7 @@ final class SessionKeyLimitsTests: XCTestCase {
 
     override func setUpWithError() throws {
         try super.setUpWithError()
-        tempDir = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("ptb-sk-\(UUID().uuidString)", isDirectory: true)
+        tempDir = TestScratch.directory("ptb-sk")
         try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
         store = SessionKeyStore(fileURL: tempDir.appendingPathComponent("session-key.json"))
     }
@@ -528,8 +527,7 @@ final class SessionKeyLimitsTests: XCTestCase {
 /// (환경변수를 바꾸므로 별도 클래스: XCTest 는 클래스 단위로 직렬 실행한다.)
 final class SessionKeyStoreLocationTests: XCTestCase {
     func testDefaultPathHonorsStateDirOverride() throws {
-        let dir = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("ptb-statedir-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("ptb-statedir")
         setenv("PTB_STATE_DIR", dir.path, 1)
         defer { unsetenv("PTB_STATE_DIR") }
 

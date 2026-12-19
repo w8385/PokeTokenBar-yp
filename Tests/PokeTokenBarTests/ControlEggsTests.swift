@@ -19,7 +19,7 @@ private struct EggsProvider: PokeProviding {
 @MainActor
 func postControlAction(_ store: CompanionStore, _ kind: String, _ payload: [String: Any] = [:]) async throws
     -> ControlResponse {
-    let suite = "control-post-\(UUID().uuidString)"
+    let suite = TestScratch.suiteName("control-post")
     defer { UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite) }
     let battle = BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))
     let router = ControlRouter(store: store, battleEntry: battle,
@@ -57,7 +57,7 @@ final class ControlEggsTests: XCTestCase {
         if withIndex {
             store.speciesIndex = SpeciesIndex(entries: try EggsProvider.ids.map { try SpeciesFacts.indexEntry($0) })
         }
-        let suite = "ControlEggsTests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("ControlEggsTests")
         addTeardownBlock { UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite) }
         let battle = BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))
         let actions = ControlActions(registry: RemoteOpAppliers.registry(battleEntry: battle))

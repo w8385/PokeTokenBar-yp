@@ -172,7 +172,7 @@ final class EvolutionFormPickStoreTests: XCTestCase {
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "form-pick-\(UUID())"
+        let suite = TestScratch.suiteName("form-pick")
         suites.append(suite)
         return CompanionStore(provider: FormPickProvider(), clock: { clock.now }, fileURL: file, rng: SeededRNG(seed: 1),
                               dittoDisguiseRollingEnabled: false,

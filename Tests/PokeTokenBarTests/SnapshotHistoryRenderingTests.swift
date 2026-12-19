@@ -61,7 +61,7 @@ final class SnapshotHistoryRenderingTests: XCTestCase {
     }
 
     private func makeStores(snapshotCount: Int) throws -> (CompanionStore, UsageStore) {
-        let suite = "SnapshotHistoryRendering-\(UUID())"
+        let suite = TestScratch.suiteName("SnapshotHistoryRendering")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(suite, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

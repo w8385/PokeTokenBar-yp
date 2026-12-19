@@ -82,7 +82,7 @@ final class PetInteractionsBoardTests: XCTestCase {
     }
 
     private func pet(_ cell: Cell, language: AppLanguage, sprites: SpriteStore, scratch: URL) async throws -> AnyView {
-        let suite = "pet-board-\(UUID())"
+        let suite = TestScratch.suiteName("pet-board")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         var state = CompanionState()

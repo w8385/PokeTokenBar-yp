@@ -147,7 +147,7 @@ final class FriendsTests: XCTestCase {
     // MARK: Click
 
     func testFriendClickGivesNoGrowthAndLeavesTheMainPetClickAlone() throws {
-        let suite = "FriendsTests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("FriendsTests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let clock = Clock()
         let url = tempURL()
@@ -182,7 +182,7 @@ final class FriendsTests: XCTestCase {
     }
 
     func testFriendClickOutOfRangeIsIgnored() throws {
-        let suite = "FriendsTests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("FriendsTests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let url = tempURL()
         let companion = CompanionStore(provider: StubProvider(value: line), fileURL: url, defaults: defaults)

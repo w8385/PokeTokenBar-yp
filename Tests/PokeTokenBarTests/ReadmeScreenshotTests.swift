@@ -20,7 +20,7 @@ final class ReadmeScreenshotTests: XCTestCase {
     static let lastRefresh = pinnedNow.addingTimeInterval(-60)
 
     func testHomeShotIgnoresTheWallClock() async throws {
-        let suite = "readme-home-clock-\(UUID())"
+        let suite = TestScratch.suiteName("readme-home-clock")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-home-clock-\(UUID())")
@@ -61,7 +61,7 @@ final class ReadmeScreenshotTests: XCTestCase {
     }
 
     func testReadmeShotIgnoresTheHostsScreens() async throws {
-        let suite = "readme-home-screens-\(UUID())"
+        let suite = TestScratch.suiteName("readme-home-screens")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-home-screens-\(UUID())")
@@ -93,7 +93,7 @@ final class ReadmeScreenshotTests: XCTestCase {
     }
 
     func testStoredFriendsShotPreloadsEverySprite() async throws {
-        let suite = "readme-stored-friends-\(UUID())"
+        let suite = TestScratch.suiteName("readme-stored-friends")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-stored-friends-\(UUID())")
@@ -152,7 +152,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "readme-shots-\(UUID())"
+        let suite = TestScratch.suiteName("readme-shots")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-shots-\(UUID())")
@@ -189,7 +189,7 @@ final class ReadmeScreenshotTests: XCTestCase {
             entry.chooseMove(move, at: index, for: BoxDexFixture.charizardID, pokemonID: 6, current: chosen)
             chosen = entry.chosenMoves(for: BoxDexFixture.charizardID, pokemonID: 6)
         }
-        let forgetSuite = "readme-forget-\(UUID())"
+        let forgetSuite = TestScratch.suiteName("readme-forget")
         let forgetDefaults = try XCTUnwrap(UserDefaults(suiteName: forgetSuite))
         defer { forgetDefaults.removePersistentDomain(forName: forgetSuite) }
         let forgetEntry = BattleEntryStore(defaults: forgetDefaults)
@@ -200,7 +200,7 @@ final class ReadmeScreenshotTests: XCTestCase {
             kept = forgetEntry.chosenMoves(for: BoxDexFixture.charizardID, pokemonID: 6)
         }
         forgetEntry.forgetMove(at: 3, for: BoxDexFixture.charizardID, pokemonID: 6, current: kept)
-        let battleSuite = "readme-battle-\(UUID())"
+        let battleSuite = TestScratch.suiteName("readme-battle")
         let battleDefaults = try XCTUnwrap(UserDefaults(suiteName: battleSuite))
         defer { battleDefaults.removePersistentDomain(forName: battleSuite) }
         let battleEntry = BattleEntryStore(defaults: battleDefaults)
@@ -352,7 +352,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         store.update(todayTokensByProvider: ["claude_code": 0], todayDate: "d1", monthTotal: 0, burnTier: .idle,
                      limitWarning: false, hasUsageData: true)
         try await waitUntil("the lineup store's line to load") { store.currentLine != nil }
-        let suite = "readme-lineup-actions-\(UUID())"
+        let suite = TestScratch.suiteName("readme-lineup-actions")
         let lineupDefaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { @MainActor in lineupDefaults.removePersistentDomain(forName: suite) }
         let lineup = BattleEntryStore(defaults: lineupDefaults)
@@ -427,7 +427,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         state.active = mon
         let file = scratch.appendingPathComponent("move-on-\(language.rawValue).json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "readme-move-on-\(UUID())"
+        let suite = TestScratch.suiteName("readme-move-on")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         let clock = ReadmeClock()
@@ -469,7 +469,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         state.active = mon
         let file = scratch.appendingPathComponent("ready-to-evolve-\(language.rawValue).json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "readme-ready-to-evolve-\(UUID())"
+        let suite = TestScratch.suiteName("readme-ready-to-evolve")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         let store = CompanionStore(provider: ReadyLineProvider(), clock: { Self.pinnedNow }, fileURL: file,
@@ -507,7 +507,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         state.installBaselineSet = true
         let file = scratch.appendingPathComponent("next-evolution-\(language.rawValue).json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "readme-next-evolution-\(UUID())"
+        let suite = TestScratch.suiteName("readme-next-evolution")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         let clock = ReadmeClock()
@@ -1042,7 +1042,7 @@ final class ReadmeScreenshotTests: XCTestCase {
             bot.replies["/v1/tower/record"] = [(TowerFixtures.record(
                 entry: TowerFixtures.run(streak: 23, best: 31, trophies: ["silver"]),
                 rental: TowerFixtures.run("rental", streak: 0, best: 12)), 200)]
-            let defaults = try XCTUnwrap(UserDefaults(suiteName: "readme-tower-\(UUID())"))
+            let defaults = TestScratch.defaults("readme-tower")
             let service = TowerService(link: { GymService.Link(server: Self.server, token: "synthetic") },
                                        exchange: bot.exchange, defaults: defaults,
                                        apply: { run, gain in store.applyTower(run, gain: gain) })
@@ -1093,7 +1093,7 @@ final class ReadmeScreenshotTests: XCTestCase {
                 entry: TowerFixtures.run(streak: 24, best: 31, trophies: ["silver"]),
                 rental: TowerFixtures.run("rental", streak: 0, best: 12)), 200)]
             bot.replies["/v1/tower/battle"] = [(TowerFixtures.battle(won: true, battle: 24, best: 31, bp: 3), 200)]
-            let defaults = try XCTUnwrap(UserDefaults(suiteName: "readme-tower-auto-\(UUID())"))
+            let defaults = TestScratch.defaults("readme-tower-auto")
             let sleeper = TowerTestSleeper()
             let service = TowerService(link: { GymService.Link(server: Self.server, token: "synthetic") },
                                        exchange: bot.exchange, defaults: defaults, sleep: sleeper.sleep,
@@ -1143,7 +1143,7 @@ final class ReadmeScreenshotTests: XCTestCase {
             let file = scratch.appendingPathComponent("state-\(UUID()).json")
             try JSONEncoder().encode(state).write(to: file)
             let store = CompanionStore(provider: ReadmeTowerProvider(), fileURL: file)
-            let defaults = try XCTUnwrap(UserDefaults(suiteName: "readme-named-\(UUID())"))
+            let defaults = TestScratch.defaults("readme-named")
             let entry = BattleEntryStore(defaults: defaults)
             for id in ["a", "b", "c"] { entry.add(id) }
             let service = GymService(link: { nil }, badges: { GymBadges() }, ownedTMs: { [] },
@@ -1167,7 +1167,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "readme-form-items-\(UUID())"
+        let suite = TestScratch.suiteName("readme-form-items")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         _ = await SpriteLoader.image(speciesID: 479, form: PokemonForm("wash"))
@@ -1199,7 +1199,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "readme-nectar-form-\(UUID())"
+        let suite = TestScratch.suiteName("readme-nectar-form")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         _ = await SpriteLoader.image(speciesID: 741, form: PokemonForm("sensu"))
@@ -1231,7 +1231,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "readme-regional-form-\(UUID())"
+        let suite = TestScratch.suiteName("readme-regional-form")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         _ = await SpriteLoader.image(speciesID: 26, form: PokemonForm("alola"))
@@ -1261,7 +1261,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "readme-held-item-form-\(UUID())"
+        let suite = TestScratch.suiteName("readme-held-item-form")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         _ = await SpriteLoader.image(speciesID: 382, form: PokemonForm("primal"))
@@ -1292,7 +1292,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "readme-cosmetic-form-\(UUID())"
+        let suite = TestScratch.suiteName("readme-cosmetic-form")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let form = PokemonForm("super")
@@ -1323,7 +1323,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "readme-recap-\(UUID())"
+        let suite = TestScratch.suiteName("readme-recap")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("readme-recap-\(UUID()).json")

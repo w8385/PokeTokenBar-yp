@@ -5,7 +5,7 @@ import XCTest
 final class LocalUsageReaderTests: XCTestCase {
 
     private func tempDir() -> URL {
-        let d = FileManager.default.temporaryDirectory.appendingPathComponent("ptb-local-\(UUID().uuidString)")
+        let d = TestScratch.directory("ptb-local")
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         return d
     }

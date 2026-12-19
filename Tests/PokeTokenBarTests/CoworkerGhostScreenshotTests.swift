@@ -40,7 +40,7 @@ final class CoworkerGhostScreenshotTests: XCTestCase {
             let file = scratch.appendingPathComponent("state-\(language.rawValue).json")
             try JSONEncoder().encode(state).write(to: file)
             let store = CompanionStore(fileURL: file)
-            let entry = BattleEntryStore(defaults: UserDefaults(suiteName: "ghost-shot-\(UUID())")!)
+            let entry = BattleEntryStore(defaults: TestScratch.defaults("ghost-shot"))
             entry.add("pikachu")
             let info = try XCTUnwrap(BattleInfo.decode(Data(syntheticCoworkers.utf8)))
             let suffix = language == .ko ? "-ko" : ""

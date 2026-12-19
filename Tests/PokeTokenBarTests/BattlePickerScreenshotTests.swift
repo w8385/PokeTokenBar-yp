@@ -71,7 +71,7 @@ final class BattlePickerScreenshotTests: XCTestCase {
         let store = CompanionStore(provider: ShotProvider(), fileURL: file)
         await store.loadPokemonDetails(speciesID: 25)
 
-        let defaults = UserDefaults(suiteName: "battlepicker-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("battlepicker-shot")
         let battle = BattleEntryStore(defaults: defaults)
         battle.add("pikachu")
         battle.add("gengar")

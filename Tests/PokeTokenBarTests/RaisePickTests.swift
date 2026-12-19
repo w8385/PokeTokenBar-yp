@@ -62,7 +62,7 @@ final class RaisePickTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "raise-pick-\(UUID())"
+        let suite = TestScratch.suiteName("raise-pick")
         suites.append(suite)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return CompanionStore(provider: LineProvider(), fileURL: url, rng: SeededRNG(seed: 3),

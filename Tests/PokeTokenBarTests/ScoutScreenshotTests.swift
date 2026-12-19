@@ -51,7 +51,7 @@ final class ScoutScreenshotTests: XCTestCase {
         }
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let defaults = UserDefaults(suiteName: "scout-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("scout-shot")
         let store = CompanionStore(provider: ScoutShotProvider(), fileURL: file, defaults: defaults)
         await store.loadSpeciesIndexIfNeeded()
         let nav = PopoverNavigation()
@@ -94,7 +94,7 @@ final class ScoutScreenshotTests: XCTestCase {
             }
             let file = scratch.appendingPathComponent("state-\(language.rawValue).json")
             try JSONEncoder().encode(state).write(to: file)
-            let defaults = try XCTUnwrap(UserDefaults(suiteName: "scout-batch-shot-\(UUID())"))
+            let defaults = TestScratch.defaults("scout-batch-shot")
             let store = CompanionStore(provider: ScoutShotProvider(), fileURL: file, defaults: defaults)
             await store.loadSpeciesIndexIfNeeded()
             try await capture(ScoutBatchView(store: store, pool: .region(.kanto), count: 3, onPicked: {}, onBack: {}),

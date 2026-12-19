@@ -54,7 +54,7 @@ final class EvolutionBranchTests: XCTestCase {
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "evo-branch-\(UUID())"
+        let suite = TestScratch.suiteName("evo-branch")
         suites.append(suite)
         return CompanionStore(provider: BranchProvider(tree: tree), clock: { clock.now }, fileURL: file,
                               rng: SeededRNG(seed: seed), dittoDisguiseRollingEnabled: false,

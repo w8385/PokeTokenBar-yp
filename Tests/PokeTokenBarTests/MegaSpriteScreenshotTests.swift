@@ -88,7 +88,7 @@ final class MegaSpriteScreenshotTests: XCTestCase {
         let store = try await MegaSurfaceFixture.makeStore(activeIsLucario: false, scratch: scratch)
         try await capture(ShopView(store: store, nav: PopoverNavigation(), initialCategory: ItemCategory.megaStone)
             .environment(store), to: file("shop-stone-hint"), height: 420)
-        let defaults = UserDefaults(suiteName: "mega-surface-\(UUID())")!
+        let defaults = TestScratch.defaults("mega-surface")
         let battle = BattleEntryStore(defaults: defaults)
         _ = battle.add("raised")
         _ = battle.add("lucario")

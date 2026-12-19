@@ -232,7 +232,7 @@ final class DevinUsageTests: XCTestCase, @unchecked Sendable {
         let provider = LocalDevinProvider()
         XCTAssertEqual(provider.id, "devin")
         XCTAssertEqual(provider.displayName, "Devin")
-        let suite = "DevinRegistration-\(UUID())"
+        let suite = TestScratch.suiteName("DevinRegistration")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let ids = UsageStore(statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults).registeredProviderIDs

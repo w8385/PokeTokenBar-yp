@@ -42,7 +42,7 @@ final class ItemClauseTests: XCTestCase {
     }
 
     private func battle(_ ids: [String]) -> BattleEntryStore {
-        let battle = BattleEntryStore(defaults: UserDefaults(suiteName: "clause-\(UUID())")!)
+        let battle = BattleEntryStore(defaults: TestScratch.defaults("clause"))
         ids.forEach { battle.add($0) }
         return battle
     }

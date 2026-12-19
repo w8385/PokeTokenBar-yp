@@ -32,7 +32,7 @@ final class PartySlotsScreenshotTests: XCTestCase {
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("party-shot-\(UUID())")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
-        let suite = "party-shot-\(UUID())"
+        let suite = TestScratch.suiteName("party-shot")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 

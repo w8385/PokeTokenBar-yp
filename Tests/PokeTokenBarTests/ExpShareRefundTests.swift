@@ -75,7 +75,7 @@ final class ExpShareRefundTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("companion-state.json")
         try JSONSerialization.data(withJSONObject: save).write(to: url)
-        let suite = "exp-share-refund-\(UUID())"
+        let suite = TestScratch.suiteName("exp-share-refund")
         suites.append(suite)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return (open(url, defaults), url, defaults)

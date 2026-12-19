@@ -44,7 +44,7 @@ final class EntrySlotsScreenshotTests: XCTestCase {
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: EntrySlotsShotProvider(), fileURL: file)
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: "entry-slots-\(UUID())"))
+        let defaults = TestScratch.defaults("entry-slots")
         let battle = BattleEntryStore(defaults: defaults)
         lineup.forEach { battle.add($0.1) }
         let uploader = PartyUploader(

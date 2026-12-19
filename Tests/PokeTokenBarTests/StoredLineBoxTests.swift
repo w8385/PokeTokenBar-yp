@@ -99,7 +99,7 @@ class StoredLineHarness: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "stored-line-\(UUID())"
+        let suite = TestScratch.suiteName("stored-line")
         suites.append(suite)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return CompanionStore(provider: BoxLineProvider(), clock: { self.now }, fileURL: url, rng: SeededRNG(seed: 3),

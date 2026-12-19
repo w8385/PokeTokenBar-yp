@@ -12,7 +12,7 @@ private struct OfflineProvider: PokeProviding {
 @MainActor
 final class BattleSubTabsTests: XCTestCase {
     private func defaults() throws -> UserDefaults {
-        let suite = "BattleSubTabs-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("BattleSubTabs")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         return defaults

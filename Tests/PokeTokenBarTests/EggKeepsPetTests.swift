@@ -56,7 +56,7 @@ final class EggKeepsPetTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "egg-keeps-pet-\(UUID())"
+        let suite = TestScratch.suiteName("egg-keeps-pet")
         suites.append(suite)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return CompanionStore(provider: StoredLineProvider(), clock: { self.now }, fileURL: url, rng: SeededRNG(seed: 3),

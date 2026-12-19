@@ -24,7 +24,7 @@ final class UsageCacheWriteCostTests: XCTestCase {
         guard ProcessInfo.processInfo.environment["PTB_PERF_USAGE_CACHE"] != nil else {
             throw XCTSkip("opt-in: set PTB_PERF_USAGE_CACHE")
         }
-        dir = FileManager.default.temporaryDirectory.appendingPathComponent("ptb-cache-cost-\(UUID().uuidString)")
+        dir = TestScratch.directory("ptb-cache-cost")
         try FileManager.default.createDirectory(at: dir.appendingPathComponent("projects"),
                                                 withIntermediateDirectories: true)
     }

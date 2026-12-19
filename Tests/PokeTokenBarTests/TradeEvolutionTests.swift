@@ -63,7 +63,7 @@ final class TradeEvolutionTests: XCTestCase {
             url = dir.appendingPathComponent("state.json")
             try JSONEncoder().encode(state).write(to: url)
         }
-        let suite = "trade-evo-\(UUID())"
+        let suite = TestScratch.suiteName("trade-evo")
         suites.append(suite)
         return CompanionStore(provider: provider, fileURL: url, rng: SeededRNG(seed: 3),
                               dittoDisguiseRollingEnabled: false,
@@ -573,7 +573,7 @@ final class TradeUploaderTests: XCTestCase {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-up-\(UUID())")
         let tokenStore = PartyTokenStore(fileURL: dir.appendingPathComponent("token"))
         try tokenStore.save("secret-token")
-        let suite = "trade-up-\(UUID())"
+        let suite = TestScratch.suiteName("trade-up")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defaults.set("http://127.0.0.1:1", forKey: PartyUploader.serverURLDefaultsKey)
         let trades = TradeSync(pool: { [] }, apply: { deliveries in
@@ -629,7 +629,7 @@ final class TradeUploaderTests: XCTestCase {
         let tokenStore = PartyTokenStore(fileURL: dir.appendingPathComponent("token"))
         try tokenStore.save("secret-token")
         let calls = Calls()
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: "trade-up-\(UUID())"))
+        let defaults = TestScratch.defaults("trade-up")
         defaults.set("http://127.0.0.1:1", forKey: PartyUploader.serverURLDefaultsKey)
         let up = PartyUploader(tokenStore: tokenStore, defaults: defaults, appVersion: "t",
                                send: { request in calls.add(request.url?.path ?? ""); return 200 },

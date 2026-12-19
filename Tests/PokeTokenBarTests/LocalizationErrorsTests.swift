@@ -41,7 +41,7 @@ final class LocalizationErrorsTests: XCTestCase {
     }
 
     @MainActor func testStoredErrorsFollowLanguageChangesAndKeepDiagnostics() async {
-        let suite = "localization-errors-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("localization-errors")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set(0, forKey: "refreshInterval")

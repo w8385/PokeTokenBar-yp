@@ -35,7 +35,7 @@ final class ProfileGrowthIntegrationTests: XCTestCase {
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "profile-integration-\(UUID())"
+        let suite = TestScratch.suiteName("profile-integration")
         suites.append(suite)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return (CompanionStore(provider: GrowthProfileProvider(forms: forms), fileURL: file,

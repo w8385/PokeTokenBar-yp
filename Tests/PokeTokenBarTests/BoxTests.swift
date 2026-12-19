@@ -33,7 +33,7 @@ final class BoxTests: XCTestCase {
 
     private func link(connected: Bool = true) async throws -> Link {
         let store = try store()
-        let suite = "box-tests-\(UUID())"
+        let suite = TestScratch.suiteName("box-tests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("box-tests-\(UUID())")

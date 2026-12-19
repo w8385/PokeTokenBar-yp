@@ -57,7 +57,7 @@ final class BattleRowStatsScreenshotTests: XCTestCase {
         let store = CompanionStore(provider: RowStatsShotProvider(), fileURL: stateFile)
         for entry in lineup { await store.loadPokemonDetails(speciesID: entry.finalID) }
 
-        let defaults = UserDefaults(suiteName: "row-stats-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("row-stats-shot")
         let battle = BattleEntryStore(defaults: defaults)
         lineup.forEach { battle.add($0.id) }
         let uploader = PartyUploader(

@@ -51,7 +51,7 @@ final class TeraItemsScreenshotTests: XCTestCase {
         let store = CompanionStore(provider: TeraShotProvider(), fileURL: file)
         for species in [1017, 1024, 25] { await store.loadPokemonDetails(speciesID: species) }
 
-        let defaults = UserDefaults(suiteName: "tera-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("tera-shot")
         let uploader = PartyUploader(
             tokenStore: PartyTokenStore(fileURL: scratch.appendingPathComponent("token")), defaults: defaults,
             appVersion: "shot", send: { _ in 200 }, fetch: { _ in (Data(), 404) }, partySource: { [] })
@@ -100,7 +100,7 @@ final class TeraItemsScreenshotTests: XCTestCase {
         try JSONEncoder().encode(lineupState).write(to: file)
         let store = CompanionStore(provider: TeraShotProvider(), fileURL: file)
         for species in [1017, 1024, 6] { await store.loadPokemonDetails(speciesID: species) }
-        let defaults = UserDefaults(suiteName: "tera-entry-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("tera-entry-shot")
         let battle = BattleEntryStore(defaults: defaults)
         ["zard", "terapagos", "ogerpon"].forEach { battle.add($0) }
         let uploader = PartyUploader(

@@ -45,7 +45,7 @@ final class TradeArrivalSpriteTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "arrival-sprite-\(UUID())"
+        let suite = TestScratch.suiteName("arrival-sprite")
         suites.append(suite)
         return CompanionStore(provider: ArrivalLines(), fileURL: url, rng: SeededRNG(seed: 3),
                               dittoDisguiseRollingEnabled: false,

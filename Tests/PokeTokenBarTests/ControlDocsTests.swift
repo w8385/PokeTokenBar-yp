@@ -26,7 +26,7 @@ final class ControlDocsTests: XCTestCase {
     }
 
     private func registryKinds() throws -> [String] {
-        let suite = "ControlDocsTests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("ControlDocsTests")
         defer { UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite) }
         let battle = BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))
         return RemoteOpAppliers.registry(battleEntry: battle).keys.sorted()

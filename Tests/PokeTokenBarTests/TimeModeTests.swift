@@ -29,7 +29,7 @@ final class TimeModeTests: XCTestCase {
     private func store(_ json: String, clock: Clock, url: URL? = nil) -> CompanionStore {
         let url = url ?? tempURL()
         try? json.data(using: .utf8)!.write(to: url)
-        let suite = "time-mode-\(UUID())"
+        let suite = TestScratch.suiteName("time-mode")
         suites.append(suite)
         return CompanionStore(provider: StubProvider(value: line), clock: { clock.now }, fileURL: url,
                               rng: SeededRNG(seed: 7), defaults: UserDefaults(suiteName: suite)!)

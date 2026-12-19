@@ -51,7 +51,7 @@ final class TradeOnlyGrowthTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "trade-only-\(UUID())"
+        let suite = TestScratch.suiteName("trade-only")
         suites.append(suite)
         return CompanionStore(provider: LiveShapeProvider(), fileURL: url, rng: SeededRNG(seed: 3),
                               dittoDisguiseRollingEnabled: false,

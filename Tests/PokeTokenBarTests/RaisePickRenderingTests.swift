@@ -41,7 +41,7 @@ final class RaisePickRenderingTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "raise-pick-shots-\(UUID())"
+        let suite = TestScratch.suiteName("raise-pick-shots")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let usage = UsageStore.offline(providers: [], defaults: defaults)

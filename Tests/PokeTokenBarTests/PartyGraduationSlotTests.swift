@@ -73,7 +73,7 @@ final class PartyGraduationSlotTests: XCTestCase {
     }
 
     private func defaults() throws -> UserDefaults {
-        let suite = "party-grad-slot-\(UUID())"
+        let suite = TestScratch.suiteName("party-grad-slot")
         suites.append(suite)
         return try XCTUnwrap(UserDefaults(suiteName: suite))
     }

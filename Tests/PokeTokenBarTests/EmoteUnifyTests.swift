@@ -79,7 +79,7 @@ final class EmoteUnifyTests: XCTestCase {
     }
 
     private func makeFixture(hatched: Bool = true) throws -> Fixture {
-        let suite = "EmoteUnifyTests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("EmoteUnifyTests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
         let store = UsageStore(providers: [], statusProvider: NoStatus(), autoRefresh: false, defaults: defaults)

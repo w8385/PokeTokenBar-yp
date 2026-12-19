@@ -51,7 +51,7 @@ final class BattleInfoScreenshotTests: XCTestCase {
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(fileURL: file)
 
-        let defaults = UserDefaults(suiteName: "battleinfo-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("battleinfo-shot")
         let battle = BattleEntryStore(defaults: defaults)
         battle.add("pikachu")
         let reply = ReplyHolder(syntheticReply)

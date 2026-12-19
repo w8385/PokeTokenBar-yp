@@ -37,7 +37,7 @@ final class SpeciesClauseTests: XCTestCase {
     }
 
     private func battle(_ ids: [String]) -> BattleEntryStore {
-        let battle = BattleEntryStore(defaults: UserDefaults(suiteName: "species-\(UUID())")!)
+        let battle = BattleEntryStore(defaults: TestScratch.defaults("species"))
         ids.forEach { battle.add($0) }
         return battle
     }

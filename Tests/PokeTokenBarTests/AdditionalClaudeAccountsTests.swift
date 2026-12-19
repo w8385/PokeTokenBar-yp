@@ -126,8 +126,7 @@ final class ClaudeAccountRootsTests: XCTestCase {
     private var home: URL!
 
     override func setUpWithError() throws {
-        home = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-accounts-\(UUID().uuidString)", isDirectory: true)
+        home = TestScratch.directory("ptb-accounts")
         for folder in [".claude", ".config/claude", ".claude-work", ".claude-personal"] {
             try FileManager.default.createDirectory(
                 at: home.appendingPathComponent(folder), withIntermediateDirectories: true)
@@ -240,7 +239,7 @@ final class ClaudeAccountRootsTests: XCTestCase {
     }
 
     func testInstalledAccountRootsReadTheSettingOutsideTheApp() throws {
-        let suite = "ptb-account-roots-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("ptb-account-roots")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         XCTAssertEqual(ClaudeAccountRoots.installedAccountRoots(defaults: defaults), [])
@@ -269,8 +268,7 @@ final class ClaudeConfigDiscoveryTests: XCTestCase {
     private let loggedIn = #"{"oauthAccount":{"emailAddress":"me@example.com"},"projects":{}}"#
 
     override func setUpWithError() throws {
-        home = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-discovery-\(UUID().uuidString)", isDirectory: true)
+        home = TestScratch.directory("ptb-discovery")
         try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
     }
 
@@ -365,8 +363,7 @@ final class ConfigRootTokenCacheTests: XCTestCase {
     private var root: URL!
 
     override func setUpWithError() throws {
-        root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-root-\(UUID().uuidString)", isDirectory: true)
+        root = TestScratch.directory("ptb-root")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         KeychainReader.resetQueryCountForTesting()
     }
@@ -475,11 +472,10 @@ final class AdditionalClaudeAccountsStoreTests: XCTestCase {
     nonisolated(unsafe) private var base: URL!
 
     override func setUpWithError() throws {
-        suiteName = "ptb-accounts-\(UUID().uuidString)"
+        suiteName = TestScratch.suiteName("ptb-accounts")
         testDefaults = UserDefaults(suiteName: suiteName)
         KeychainAccessGate.isDisabled = false
-        base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-accounts-store-\(UUID().uuidString)", isDirectory: true)
+        base = TestScratch.directory("ptb-accounts-store")
         for folder in ["work", "personal"] {
             try FileManager.default.createDirectory(
                 at: base.appendingPathComponent(folder), withIntermediateDirectories: true)
@@ -1289,8 +1285,7 @@ final class ClaudeTrackedAccountModeTests: XCTestCase {
     }
 
     func testLastPromptDateIsTheHistoryFileDate() throws {
-        let folder = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-history-\(UUID().uuidString)", isDirectory: true)
+        let folder = TestScratch.directory("ptb-history")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         XCTAssertNil(ClaudeAccountRoots.lastPromptDate(configDir: folder))
@@ -1326,11 +1321,10 @@ final class ClaudeTrackedAccountStoreTests: XCTestCase {
     nonisolated(unsafe) private var base: URL!
 
     override func setUpWithError() throws {
-        suiteName = "ptb-tracked-\(UUID().uuidString)"
+        suiteName = TestScratch.suiteName("ptb-tracked")
         testDefaults = UserDefaults(suiteName: suiteName)
         KeychainAccessGate.isDisabled = false
-        base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-tracked-\(UUID().uuidString)", isDirectory: true)
+        base = TestScratch.directory("ptb-tracked")
         try FileManager.default.createDirectory(at: base.appendingPathComponent("personal"), withIntermediateDirectories: true)
     }
 
@@ -1606,8 +1600,7 @@ final class ClaudeSessionIDTests: XCTestCase {
     }
 
     func testParsedAndCachedEntriesCarryTheirSession() async throws {
-        let root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-session-\(UUID().uuidString)", isDirectory: true)
+        let root = TestScratch.directory("ptb-session")
         let project = root.appendingPathComponent("-Users-example-app", isDirectory: true)
         try FileManager.default.createDirectory(at: project, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -1667,8 +1660,7 @@ final class ClaudePromptHistoryTests: XCTestCase {
     }
 
     func testTheHistoryIsReadAgainOnlyForItsNewLines() throws {
-        let folder = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-prompts-\(UUID().uuidString)", isDirectory: true)
+        let folder = TestScratch.directory("ptb-prompts")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let file = folder.appendingPathComponent("history.jsonl")
@@ -1709,8 +1701,7 @@ final class ClaudePromptHistoryTests: XCTestCase {
     }
 
     func testNoHistoryIsReadOutsideTheApp() throws {
-        let folder = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-prompts-\(UUID().uuidString)", isDirectory: true)
+        let folder = TestScratch.directory("ptb-prompts")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         try Data(#"{"timestamp":1790000000000,"sessionId":"s1"}"#.utf8 + [0x0A])
@@ -1882,11 +1873,10 @@ final class ClaudeAccountUsageStoreTests: XCTestCase {
     nonisolated(unsafe) private var base: URL!
 
     override func setUpWithError() throws {
-        suiteName = "ptb-account-usage-\(UUID().uuidString)"
+        suiteName = TestScratch.suiteName("ptb-account-usage")
         testDefaults = UserDefaults(suiteName: suiteName)
         KeychainAccessGate.isDisabled = false
-        base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-account-usage-\(UUID().uuidString)", isDirectory: true)
+        base = TestScratch.directory("ptb-account-usage")
         try FileManager.default.createDirectory(at: base.appendingPathComponent("personal"), withIntermediateDirectories: true)
     }
 
@@ -2038,8 +2028,7 @@ final class SecureStorageSlotDiscoveryTests: XCTestCase {
     private var home: URL!
 
     override func setUpWithError() throws {
-        home = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-slots-\(UUID().uuidString)", isDirectory: true)
+        home = TestScratch.directory("ptb-slots")
         try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
         KeychainReader.resetQueryCountForTesting()
     }
@@ -2110,12 +2099,11 @@ final class SecureStorageSlotStoreTests: XCTestCase {
     nonisolated(unsafe) private var home: URL!
 
     override func setUpWithError() throws {
-        suiteName = "ptb-slots-store-\(UUID().uuidString)"
+        suiteName = TestScratch.suiteName("ptb-slots-store")
         testDefaults = UserDefaults(suiteName: suiteName)
         KeychainAccessGate.isDisabled = false
         KeychainReader.resetQueryCountForTesting()
-        home = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-slots-store-\(UUID().uuidString)", isDirectory: true)
+        home = TestScratch.directory("ptb-slots-store")
         try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
     }
 

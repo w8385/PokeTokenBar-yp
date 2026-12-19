@@ -186,7 +186,7 @@ final class FloatingPetLayoutTests: XCTestCase {
     // MARK: - Saved prefs
 
     private func scratchDefaults() throws -> (UserDefaults, () -> Void) {
-        let suite = "FloatingPetLayoutTests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("FloatingPetLayoutTests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return (defaults, { defaults.removePersistentDomain(forName: suite) })
     }

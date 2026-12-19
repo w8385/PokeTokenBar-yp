@@ -127,7 +127,7 @@ final class ScreenshotGenTests: XCTestCase {
     @MainActor
     private func renderPaceMarker(language: AppLanguage) throws -> Data {
         let l = L(language)
-        let suite = "PaceShot-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("PaceShot")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)

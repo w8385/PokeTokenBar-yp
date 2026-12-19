@@ -37,7 +37,7 @@ final class EntryBalanceScreenshotTests: XCTestCase {
                                 profile: PokemonProfile.generate(seed: 5, instanceID: "raised"))
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = try XCTUnwrap(UserDefaults(suiteName: "balance-shot-\(UUID())"))
+        let suite = TestScratch.defaults("balance-shot")
         let store = CompanionStore(provider: BalanceShotProvider(), fileURL: file, defaults: suite)
         let sprites = SpriteStore(directory: scratch.appendingPathComponent("sprites"))
 

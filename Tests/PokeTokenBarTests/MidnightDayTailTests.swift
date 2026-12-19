@@ -162,7 +162,7 @@ final class UsageStoreDayTotalsTests: XCTestCase {
     private func storeAfterA9thRefresh(_ provider: PausableProvider) async -> UsageStore {
         provider.set(daily: usage("2026-11-09", 100), series: [usage("2026-11-08", 7), usage("2026-11-09", 100)])
         let store = UsageStore.offline(providers: [provider],
-                                       defaults: UserDefaults(suiteName: "day-totals-\(UUID().uuidString)")!,
+                                       defaults: TestScratch.defaults("day-totals"),
                                        pinnedNow: noon9th)
         await store.refresh(scheduleEmptyRetry: false)
         XCTAssertEqual(store.dayTotalsByProvider, ["claude_code": ["2026-11-08": 7, "2026-11-09": 100]])

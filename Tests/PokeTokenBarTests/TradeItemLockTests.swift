@@ -41,7 +41,7 @@ final class TradeItemLockTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "trade-lock-\(UUID())"
+        let suite = TestScratch.suiteName("trade-lock")
         suites.append(suite)
         return CompanionStore(provider: OneLineProvider(), clock: clock, fileURL: url, rng: SeededRNG(seed: 3),
                               dittoDisguiseRollingEnabled: false,
@@ -248,7 +248,7 @@ final class TradeItemLockTests: XCTestCase {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-lock-up-\(UUID())")
         let tokenStore = PartyTokenStore(fileURL: dir.appendingPathComponent("token"))
         try tokenStore.save("secret-token")
-        let suite = "trade-lock-up-\(UUID())"
+        let suite = TestScratch.suiteName("trade-lock-up")
         suites.append(suite)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defaults.set("http://127.0.0.1:1", forKey: PartyUploader.serverURLDefaultsKey)

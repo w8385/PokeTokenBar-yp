@@ -28,7 +28,7 @@ final class EverstoneTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "everstone-\(UUID())"
+        let suite = TestScratch.suiteName("everstone")
         addTeardownBlock { UserDefaults().removePersistentDomain(forName: suite) }
         return CompanionStore(provider: LineProvider(tree: tree), clock: { Date(timeIntervalSince1970: 1_700_000_000) },
                               fileURL: file, rng: SeededRNG(seed: 1), dittoDisguiseRollingEnabled: false,

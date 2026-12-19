@@ -91,7 +91,7 @@ final class BoxFilterAndUndoTests: XCTestCase {
     // MARK: Persistence
 
     private func defaults() throws -> UserDefaults {
-        let suite = "box-filter-tests-\(UUID())"
+        let suite = TestScratch.suiteName("box-filter-tests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         return defaults

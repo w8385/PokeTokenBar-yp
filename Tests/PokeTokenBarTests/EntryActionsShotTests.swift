@@ -16,7 +16,7 @@ final class EntryActionsShotTests: XCTestCase {
         _ = await SpriteLoader.image(speciesID: 25, shiny: true)
         for language in [AppLanguage.ko, .en, .ja] {
             for full in [false, true] {
-                let suite = "entry-actions-pr-\(UUID())"
+                let suite = TestScratch.suiteName("entry-actions-pr")
                 let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
                 defer { defaults.removePersistentDomain(forName: suite) }
                 let (store, cleanup) = try BoxDexFixture.makeStore(language: language, mutate: { state in

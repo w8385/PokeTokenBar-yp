@@ -71,7 +71,7 @@ final class EvolutionShotTests: XCTestCase {
             await store.loadPokemonDetails(speciesID: 106)
             await store.loadPokemonDetails(speciesID: 95)
 
-            let defaults = UserDefaults(suiteName: "evo-shot-\(UUID())")!
+            let defaults = TestScratch.defaults("evo-shot")
             let battle = BattleEntryStore(defaults: defaults)
             let uploader = PartyUploader(
                 tokenStore: PartyTokenStore(fileURL: scratch.appendingPathComponent("token")), defaults: defaults,

@@ -75,7 +75,7 @@ final class UpdateCheckerTests: XCTestCase {
 
     @MainActor
     private func isolatedDefaults() -> UserDefaults {
-        let suite = "UpdateCheckerTests.check.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("UpdateCheckerTests.check")
         addTeardownBlock { UserDefaults().removePersistentDomain(forName: suite) }
         return UserDefaults(suiteName: suite)!
     }
@@ -220,7 +220,7 @@ final class UpdateCheckerTests: XCTestCase {
     /// the release exists. Settings must not treat that as "already latest".
     @MainActor
     func testSkippedReleaseStaysVisibleAndANewerOneReturnsToTheBanner() {
-        let suite = "UpdateCheckerTests.skip.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("UpdateCheckerTests.skip")
         let box = UserDefaults(suiteName: suite)!
         defer { box.removePersistentDomain(forName: suite) }
         let checker = UpdateChecker(currentVersion: "2.5.3", defaults: box)
@@ -251,7 +251,7 @@ final class UpdateCheckerTests: XCTestCase {
 
     @MainActor
     func testShowAgainRestoresTheBannerAndUpdateUsesTheSkippedRelease() {
-        let suite = "UpdateCheckerTests.restore.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("UpdateCheckerTests.restore")
         let box = UserDefaults(suiteName: suite)!
         defer { box.removePersistentDomain(forName: suite) }
         let checker = UpdateChecker(currentVersion: "2.5.3", defaults: box)

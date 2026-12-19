@@ -20,7 +20,7 @@ final class EggPrayerRenderTests: XCTestCase {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("prayer-render-\(UUID())")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
-        let suite = "PrayerRender-\(UUID())"
+        let suite = TestScratch.suiteName("PrayerRender")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         var state = CompanionState()

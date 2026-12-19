@@ -8,8 +8,7 @@ final class KimiCodeUsageTests: XCTestCase {
     private var cacheFile: URL!
 
     override func setUpWithError() throws {
-        base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-kimi-\(UUID().uuidString)")
+        base = TestScratch.directory("ptb-kimi")
         root = base.appendingPathComponent("sessions")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         cacheFile = base.appendingPathComponent("usage-cache.json")

@@ -43,7 +43,7 @@ final class BallConsumableShotTests: XCTestCase {
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: ShotLineProvider(), fileURL: file,
-                                   defaults: try XCTUnwrap(UserDefaults(suiteName: "ball-consumable-shot-\(UUID())")))
+                                   defaults: TestScratch.defaults("ball-consumable-shot"))
         store.setBallSkin(.quick, for: "g3")
         return store
     }

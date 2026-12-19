@@ -58,7 +58,7 @@ final class FloatingFriendsLayoutShotTests: XCTestCase {
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("friend-row-\(UUID())")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
-        let suite = "friend-row-\(UUID())"
+        let suite = TestScratch.suiteName("friend-row")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 

@@ -51,7 +51,7 @@ final class GenderShotTests: XCTestCase {
             let individual = try XCTUnwrap(store.boxIndividual(id: subject.id))
             let page = BoxDetailView(store: store, individual: individual, navigation: PopoverNavigation(), onBack: {},
                                      initialMiracle: nil)
-                .environment(BattleEntryStore(defaults: UserDefaults(suiteName: "gender-shot-\(UUID())")!))
+                .environment(BattleEntryStore(defaults: TestScratch.defaults("gender-shot")))
                 .environment(store)
                 .padding(PopoverMetrics.padding)
             try await write(page, size: CGSize(width: PopoverMetrics.width, height: 700),

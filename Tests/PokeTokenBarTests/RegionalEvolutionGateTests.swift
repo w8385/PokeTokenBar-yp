@@ -159,7 +159,7 @@ final class RegionalEvolutionGateTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let file = directory.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "regional-gate-\(UUID())"
+        let suite = TestScratch.suiteName("regional-gate")
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         let store = CompanionStore(provider: GateLineProvider(tree: tree), fileURL: file,
                                    rng: SeededRNG(seed: 1), dittoDisguiseRollingEnabled: false,

@@ -20,7 +20,7 @@ final class UsageCacheJournalTests: XCTestCase {
     private var clock: Clock!
 
     override func setUpWithError() throws {
-        let base = FileManager.default.temporaryDirectory.appendingPathComponent("ptb-journal-\(UUID().uuidString)")
+        let base = TestScratch.directory("ptb-journal")
         root = base.appendingPathComponent("projects")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         cacheFile = base.appendingPathComponent("usage-cache.json")

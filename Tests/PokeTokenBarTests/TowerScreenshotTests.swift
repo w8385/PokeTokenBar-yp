@@ -55,7 +55,7 @@ final class TowerScreenshotTests: XCTestCase {
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: OfflineProvider(), fileURL: file)
         let bot = TowerFakeBot()
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: "tower-shot-\(UUID())"))
+        let defaults = TestScratch.defaults("tower-shot")
         let sleeper = TowerTestSleeper()
         let service = TowerService(link: { GymService.Link(server: "http://bot-host:8790", token: "synthetic") },
                                    exchange: bot.exchange, defaults: defaults, sleep: sleeper.sleep,

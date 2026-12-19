@@ -207,7 +207,7 @@ final class PartyUploaderTests: XCTestCase {
 
     override func setUp() async throws {
         directory = FileManager.default.temporaryDirectory.appendingPathComponent("PartyUpload-\(UUID().uuidString)")
-        suite = "PartyUpload-\(UUID().uuidString)"
+        suite = TestScratch.suiteName("PartyUpload")
         defaults = UserDefaults(suiteName: suite)
     }
 

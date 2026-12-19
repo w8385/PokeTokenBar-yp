@@ -65,7 +65,7 @@ final class HomeHeaderScreenshotTests: XCTestCase {
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("header-shot-\(UUID())")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
-        let suite = "header-shot-\(UUID())"
+        let suite = TestScratch.suiteName("header-shot")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let usage = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)

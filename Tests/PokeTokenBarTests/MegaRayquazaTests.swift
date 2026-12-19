@@ -44,7 +44,7 @@ final class MegaRayquazaTests: XCTestCase {
         state.heldItems = held
         state.raisedEntryID = raised
         state.party = friends
-        let suite = "mega-rayquaza-\(UUID())"
+        let suite = TestScratch.suiteName("mega-rayquaza")
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
         try JSONEncoder().encode(state).write(to: url)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))

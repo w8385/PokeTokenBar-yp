@@ -117,7 +117,7 @@ final class MiracleTradeTests: XCTestCase {
         defer { cleanup() }
         let bot = MiracleBotStub()
         let uploader = uploader(bot)
-        let suite = "miracle-battle-\(UUID())"
+        let suite = TestScratch.suiteName("miracle-battle")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let battle = BattleEntryStore(defaults: defaults)
@@ -163,7 +163,7 @@ final class MiracleTradeTests: XCTestCase {
     }
 
     private func uploader(_ bot: MiracleBotStub) -> PartyUploader {
-        let suite = "miracle-\(UUID())"
+        let suite = TestScratch.suiteName("miracle")
         let defaults = UserDefaults(suiteName: suite)!
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
         try? FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
@@ -194,7 +194,7 @@ final class MiracleTradeShotTests: XCTestCase {
         for language in [AppLanguage.ko, .en] {
             let (store, cleanup) = try BoxDexFixture.makeStore(language: language)
             defer { cleanup() }
-            let suite = "miracle-shot-\(UUID())"
+            let suite = TestScratch.suiteName("miracle-shot")
             let defaults = UserDefaults(suiteName: suite)!
             defer { defaults.removePersistentDomain(forName: suite) }
             let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)

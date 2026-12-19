@@ -54,7 +54,7 @@ final class ItemClauseScreenshotTests: XCTestCase {
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: ClauseShotProvider(), fileURL: file)
 
-        let defaults = UserDefaults(suiteName: "clause-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("clause-shot")
         let battle = BattleEntryStore(defaults: defaults)
         battle.add("raised")
         battle.add("gengar")

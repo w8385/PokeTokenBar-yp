@@ -37,7 +37,7 @@ final class TimeModeScreenshotTests: XCTestCase {
             edit(&state)
             let file = scratch.appendingPathComponent("\(name).json")
             try JSONEncoder().encode(state).write(to: file)
-            let suite = try XCTUnwrap(UserDefaults(suiteName: "time-shot-\(UUID())"))
+            let suite = TestScratch.defaults("time-shot")
             return (CompanionStore(provider: TimeShotProvider(), fileURL: file, defaults: suite), suite)
         }
 

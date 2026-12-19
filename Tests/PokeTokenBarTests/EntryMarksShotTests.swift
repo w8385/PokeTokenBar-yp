@@ -40,7 +40,7 @@ final class EntryMarksShotTests: XCTestCase {
         }
 
         for language in [AppLanguage.ko, .en, .ja, .de] {
-            let suite = "entry-marks-shot-\(UUID())"
+            let suite = TestScratch.suiteName("entry-marks-shot")
             let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
             defer { defaults.removePersistentDomain(forName: suite) }
             var state = CompanionState()
@@ -123,7 +123,7 @@ final class EntryMarksRenderCostTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: scratch) }
         let file = scratch.appendingPathComponent("state.json")
         try FileManager.default.copyItem(at: URL(fileURLWithPath: path), to: file)
-        let suite = "entry-marks-render-\(UUID())"
+        let suite = TestScratch.suiteName("entry-marks-render")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set(try Data(contentsOf: URL(fileURLWithPath: slots)), forKey: BattleEntryStore.defaultsKey)

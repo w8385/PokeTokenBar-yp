@@ -113,7 +113,7 @@ final class BoxRegionRarityChipsTests: XCTestCase {
     }
 
     func testRegionSurvivesARelaunchAndAnOldSavedFilterDecodes() throws {
-        let suite = "box-chips-decode-\(UUID())"
+        let suite = TestScratch.suiteName("box-chips-decode")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
 

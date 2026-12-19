@@ -45,7 +45,7 @@ final class EvolutionCardTests: XCTestCase {
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "evo-card-\(UUID())"
+        let suite = TestScratch.suiteName("evo-card")
         suites.append(suite)
         return CompanionStore(provider: provider ?? CardProvider(tree: tree), clock: { Date() }, fileURL: file,
                               rng: SeededRNG(seed: 1), dittoDisguiseRollingEnabled: false,

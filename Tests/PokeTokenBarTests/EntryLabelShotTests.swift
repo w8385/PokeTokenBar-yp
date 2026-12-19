@@ -36,7 +36,7 @@ final class EntryLabelShotTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: scratch) }
 
         for language in [AppLanguage.ko, .en, .ja, .de] {
-            let suite = "entry-label-shot-\(UUID())"
+            let suite = TestScratch.suiteName("entry-label-shot")
             let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
             defer { defaults.removePersistentDomain(forName: suite) }
             var state = CompanionState()
@@ -113,7 +113,7 @@ final class EntryLabelRenderCostTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: scratch) }
         let file = scratch.appendingPathComponent("state.json")
         try FileManager.default.copyItem(at: URL(fileURLWithPath: path), to: file)
-        let suite = "entry-label-render-\(UUID())"
+        let suite = TestScratch.suiteName("entry-label-render")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = CompanionStore(provider: EntryLabelRenderProvider(), fileURL: file, defaults: defaults)

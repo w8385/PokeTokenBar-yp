@@ -7,7 +7,7 @@ import XCTest
 final class CustomScanRootsTests: XCTestCase {
 
     private func tempDir() -> URL {
-        let d = FileManager.default.temporaryDirectory.appendingPathComponent("ptb-scan-\(UUID().uuidString)")
+        let d = TestScratch.directory("ptb-scan")
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         return d
     }
@@ -135,17 +135,17 @@ final class CustomScanRootsTests: XCTestCase {
     }
 
     func testStoredValueDoesNotLeakAcrossProviders() {
-        let suite = "ptb.scan.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("ptb.scan")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set("~/claude-extra", forKey: CustomScanRoots.defaultsKey(for: "claude_code"))
         XCTAssertEqual(CustomScanRoots.storedValue(for: "claude_code", defaults: defaults), "~/claude-extra")
         XCTAssertNil(CustomScanRoots.storedValue(for: "codex", defaults: defaults))
-        XCTAssertNil(CustomScanRoots.storedValue(for: "claude_code", defaults: UserDefaults(suiteName: "ptb.empty.\(UUID().uuidString)")!))
+        XCTAssertNil(CustomScanRoots.storedValue(for: "claude_code", defaults: TestScratch.defaults("ptb.empty")))
     }
 
     func testBlankStoredValueIsNil() {
-        let suite = "ptb.scan.blank.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("ptb.scan.blank")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set("  \n ", forKey: CustomScanRoots.defaultsKey(for: "gemini"))
@@ -156,7 +156,7 @@ final class CustomScanRootsTests: XCTestCase {
 
     @MainActor
     func testUsageStorePersistsPerProviderAndLeavesOthersAlone() {
-        let suite = "ptb.store.scan.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("ptb.store.scan")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = UsageStore(statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)
@@ -353,7 +353,7 @@ final class CustomScanRootsTests: XCTestCase {
     /// contamination hazard #177 forbids (Gemini `allowJSON` picking up Claude `.meta.json`).
     @MainActor
     func testEveryRegisteredProviderConsultsItsOwnCustomScanRootsKey() throws {
-        let suite = "ptb.scan.sweep.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("ptb.scan.sweep")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let ids = UsageStore(statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults).registeredProviderIDs

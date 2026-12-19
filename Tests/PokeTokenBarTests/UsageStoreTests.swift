@@ -187,7 +187,7 @@ final class UsageStoreTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        suiteName = "ptb-test-\(UUID().uuidString)"
+        suiteName = TestScratch.suiteName("ptb-test")
         testDefaults = UserDefaults(suiteName: suiteName)
         KeychainAccessGate.isDisabled = false
     }

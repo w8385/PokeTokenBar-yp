@@ -6,8 +6,7 @@ final class OmoUsageTests: XCTestCase {
     private var cacheFile: URL!
 
     override func setUpWithError() throws {
-        let base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-omo-\(UUID().uuidString)")
+        let base = TestScratch.directory("ptb-omo")
         root = base.appendingPathComponent("sessions")
         try FileManager.default.createDirectory(
             at: root.appendingPathComponent("-Users-x-Proj"), withIntermediateDirectories: true)

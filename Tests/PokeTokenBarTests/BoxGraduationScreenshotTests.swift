@@ -35,7 +35,7 @@ final class BoxGraduationScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "box-graduation-shots-\(UUID())"
+        let suite = TestScratch.suiteName("box-graduation-shots")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let usage = UsageStore.offline(providers: [], defaults: defaults)

@@ -7,7 +7,7 @@ import XCTest
 final class ClaudeReportedCostTests: XCTestCase {
 
     private func tempDir() -> URL {
-        let d = FileManager.default.temporaryDirectory.appendingPathComponent("ptb-cost-\(UUID().uuidString)")
+        let d = TestScratch.directory("ptb-cost")
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         return d
     }

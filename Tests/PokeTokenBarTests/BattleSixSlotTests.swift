@@ -28,7 +28,7 @@ final class BattleSixSlotTests: XCTestCase {
         BattleEntry.party(state: state, slots: slots(ids), moveChoices: [:], rentalSpeciesID: 4)
     }
 
-    private func suite() -> UserDefaults { UserDefaults(suiteName: "six-slot-\(UUID())")! }
+    private func suite() -> UserDefaults { TestScratch.defaults("six-slot") }
 
     func testTheLineupHoldsSixAndTheBotGetsAllSixInOrder() {
         let state = state()

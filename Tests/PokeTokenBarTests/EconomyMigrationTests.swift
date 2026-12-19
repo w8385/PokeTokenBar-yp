@@ -80,7 +80,7 @@ final class EconomyMigrationTests: XCTestCase {
             .appendingPathComponent("economy-\(UUID())").appendingPathComponent("companion-state.json")
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try JSONEncoder().encode(state).write(to: url)
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: "economy-\(UUID())"))
+        let defaults = TestScratch.defaults("economy")
         if let stored = slider.stored {
             defaults.set(stored, forKey: LegacyGrowthDifficulty.growthKey)
             defaults.set(stored, forKey: LegacyGrowthDifficulty.shopKey)

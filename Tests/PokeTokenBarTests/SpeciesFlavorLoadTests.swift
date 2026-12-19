@@ -17,7 +17,7 @@ private final class CountingFlavor: SpeciesFlavorProviding, @unchecked Sendable 
 @MainActor
 final class SpeciesFlavorLoadTests: XCTestCase {
     func testTheFlavorLoadsWithCriesTurnedOff() async throws {
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: "flavor-cry-off-\(UUID())"))
+        let defaults = TestScratch.defaults("flavor-cry-off")
         defaults.set(false, forKey: CryPlayer.enabledKey)
         let provider = CountingFlavor()
         let page = VStack { Text("Bulbasaur"); SpeciesFlavorCard(speciesID: 1, language: .en, provider: provider) }

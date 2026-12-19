@@ -31,7 +31,7 @@ final class ShopSearchTests: XCTestCase {
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         return CompanionStore(provider: SearchShopProvider(), fileURL: file,
-                              defaults: UserDefaults(suiteName: "shop-search-\(UUID())")!)
+                              defaults: TestScratch.defaults("shop-search"))
     }
 
     private func kinds(_ results: ShopSearchResults) -> [ItemKind] {

@@ -71,7 +71,7 @@ final class SulkRenderTests: XCTestCase {
         let clock = ClockBox()
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("sulk-render-\(UUID()).json")
         addTeardownBlock { try? FileManager.default.removeItem(at: file) }
-        let suite = "SulkRender-\(UUID())"
+        let suite = TestScratch.suiteName("SulkRender")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         let names = [Self.speciesID: ["en": "Pikachu", "ko": "피카츄"]]
@@ -131,7 +131,7 @@ final class SulkRenderTests: XCTestCase {
             var images: [Bool: Data] = [:]
             for sulking in [false, true] {
                 let companion = try await makeCompanion(language: language, sulking: sulking)
-                let suite = "SulkRenderUsage-\(UUID())"
+                let suite = TestScratch.suiteName("SulkRenderUsage")
                 let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
                 addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
                 let usage = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)

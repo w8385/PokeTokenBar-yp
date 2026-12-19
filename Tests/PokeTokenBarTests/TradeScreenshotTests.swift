@@ -62,7 +62,7 @@ final class TradeScreenshotTests: XCTestCase {
         let store = CompanionStore(provider: TradeShotProvider(), fileURL: file)
         await store.loadPokemonDetails(speciesID: 93)
 
-        let defaults = UserDefaults(suiteName: "trade-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("trade-shot")
         let battle = BattleEntryStore(defaults: defaults)
         battle.add("raichu")
         let uploader = PartyUploader(

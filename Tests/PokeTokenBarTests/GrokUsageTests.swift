@@ -38,8 +38,7 @@ final class GrokUsageTests: XCTestCase {
     private var cacheFile: URL!
 
     override func setUpWithError() throws {
-        base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-grok-\(UUID().uuidString)")
+        base = TestScratch.directory("ptb-grok")
         root = base.appendingPathComponent("sessions")
         cacheFile = base.appendingPathComponent("usage-cache.json")
     }
@@ -485,7 +484,7 @@ final class GrokUsageTests: XCTestCase {
     /// (과거 회귀: 특정 프로바이더에만 계산을 붙여 다른 프로바이더 전용 사용자가 idle 로 남았다).
     @MainActor
     func testGrokOnlyUserGetsAllAggregates() async throws {
-        let suite = "GrokUsageTests.parity.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("GrokUsageTests.parity")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let today = LocalUsageReader.todayKey()
@@ -518,7 +517,7 @@ final class GrokUsageTests: XCTestCase {
     /// 기본 레지스트리에 Grok 이 등록돼 있어야 팝오버 탭/집계에 나타난다.
     @MainActor
     func testDefaultRegistryIncludesGrok() {
-        let suite = "GrokUsageTests.registry.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("GrokUsageTests.registry")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = UsageStore(statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)

@@ -60,7 +60,7 @@ final class HiddenBossScreenshotTests: XCTestCase {
                 let file = scratch.appendingPathComponent("\(shot.name)-\(language.rawValue).json")
                 try JSONEncoder().encode(state).write(to: file)
                 let store = CompanionStore(provider: PrizeShotProvider(), fileURL: file)
-                let defaults = try XCTUnwrap(UserDefaults(suiteName: "hidden-boss-shot-\(UUID())"))
+                let defaults = TestScratch.defaults("hidden-boss-shot")
                 let uploader = PartyUploader(
                     tokenStore: PartyTokenStore(fileURL: scratch.appendingPathComponent("token")), defaults: defaults,
                     appVersion: "shot", send: { _ in 200 }, fetch: { _ in (Data(), 404) }, partySource: { [] })

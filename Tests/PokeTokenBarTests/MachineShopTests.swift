@@ -40,7 +40,7 @@ final class MachineShopTests: XCTestCase {
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         return CompanionStore(provider: ShopOnlyProvider(), fileURL: file,
-                              defaults: UserDefaults(suiteName: "machine-shop-\(UUID())")!)
+                              defaults: TestScratch.defaults("machine-shop"))
     }
 
     private func ids(_ moves: [MachineEntry]) -> [Int] { moves.map(\.id) }

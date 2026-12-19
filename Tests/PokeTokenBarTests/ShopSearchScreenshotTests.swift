@@ -54,7 +54,7 @@ final class ShopSearchScreenshotTests: XCTestCase {
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         return CompanionStore(provider: SearchShotProvider(), fileURL: file,
-                              defaults: UserDefaults(suiteName: "shop-search-shot-\(UUID())")!)
+                              defaults: TestScratch.defaults("shop-search-shot"))
     }
 
     private func capture<V: View>(_ view: V, _ language: AppLanguage, to file: URL) async throws {

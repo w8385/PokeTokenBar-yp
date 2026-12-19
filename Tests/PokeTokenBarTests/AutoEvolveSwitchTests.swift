@@ -67,7 +67,7 @@ final class AutoEvolveSwitchTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "auto-evolve-\(UUID())"
+        let suite = TestScratch.suiteName("auto-evolve")
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         return CompanionStore(provider: AutoEvolveProvider(), clock: { self.now }, fileURL: url,
                               rng: SeededRNG(seed: 3), dittoDisguiseRollingEnabled: false,
@@ -345,7 +345,7 @@ final class AutoEvolveExplicitTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "auto-evolve-explicit-\(UUID())"
+        let suite = TestScratch.suiteName("auto-evolve-explicit")
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         return CompanionStore(provider: TreeProvider(tree: tree, rarity: rarity),
                               clock: { Date(timeIntervalSince1970: 1_700_000_000) }, fileURL: file,

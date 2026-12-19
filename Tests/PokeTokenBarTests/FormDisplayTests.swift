@@ -165,7 +165,7 @@ final class FormDisplayTests: XCTestCase {
         state.language = .en
         state.installBaselineSet = true
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "FormDisplay-\(UUID())"
+        let suite = TestScratch.suiteName("FormDisplay")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         let store = CompanionStore(provider: FormDisplayProvider(), fileURL: file, dittoDisguiseRollingEnabled: false,

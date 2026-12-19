@@ -50,8 +50,7 @@ final class LocalUsageCacheTests: XCTestCase {
     private var cacheFile: URL!
 
     override func setUpWithError() throws {
-        let base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-cache-\(UUID().uuidString)")
+        let base = TestScratch.directory("ptb-cache")
         root = base.appendingPathComponent("projects")
         archivedRoot = base.appendingPathComponent("archived")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)

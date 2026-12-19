@@ -37,7 +37,7 @@ final class UrshifuFormTests: XCTestCase {
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try data.write(to: file)
-        let suite = "urshifu-\(UUID())"
+        let suite = TestScratch.suiteName("urshifu")
         suites.append(suite)
         return CompanionStore(provider: KubfuProvider(), fileURL: file, rng: SeededRNG(seed: 1),
                               dittoDisguiseRollingEnabled: false,

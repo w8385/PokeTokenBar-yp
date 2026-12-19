@@ -126,7 +126,7 @@ final class AntigravityRateLimitsProviderTests: XCTestCase {
         let data = Data(sampleJSON.utf8)
         let status = try JSONDecoder().decode(AntigravityRateLimitStatus.self, from: data)
 
-        let suite = "test.antigravity.limits.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("test.antigravity.limits")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
 
@@ -216,8 +216,7 @@ final class AntigravityRateLimitsProviderTests: XCTestCase {
     }
 
     func testHasTokenFileReflectsDiskPresence() throws {
-        let tempDir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-test-has-token-\(UUID().uuidString)", isDirectory: true)
+        let tempDir = TestScratch.directory("ptb-test-has-token")
         try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: tempDir) }
 
