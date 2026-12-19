@@ -2677,3 +2677,9 @@ What a card shows before an egg exists is what hatches: species and form are dec
 - Celebration cry: it played `currentSpeciesID` when the view caught up. One candy can evolve and then graduate, and then the live species is the next main or nil. `fireCelebration` now keeps `celebrated` (species and form) at fire time. Guard: `RareCandyStoreTests.testTheCelebrationCryIsTheEvolvedSpeciesEvenWhenItGraduatesAtOnce`.
 
 **Why the tests missed them:** each test checked the action's result (granted item, evolved species, hatched form) and never read what the preview showed for the same state.
+
+## Fixtures that look like secrets
+
+A test fixture shaped like a credential makes outside scanners report a leak, even when the value is fake. GitGuardian flagged a fake YPoke token held in a `secret` constant in `ControlSettingsTests`; train 107 only silenced CI's own gitleaks with an allowlist line, so every scanner without our config still alerted. Gitleaks' `generic-api-key` rule fires on a name containing `secret`, `token`, `key` or `credential` next to a long literal. A second hit was an assertion on a parsed credential's rate-limit tier in `PokeTokenBarTests`. Fixtures are now named `fixtureValue` or read through a neutral local, and `.gitleaks.toml` has no allowlist.
+
+**Why review missed it:** the literal was obviously fake to a reader, and CI's gitleaks job used our config, so it never ran with the rules outsiders use. The allowlist then hid the same signal from us. Sweep: `gitleaks dir` with stock rules over each of `Tests`, `Sources` and `bot` finds nothing else (`"accessToken":"tok"` is too short to match). Guard: `scripts/invariant-tests.sh` runs gitleaks with a temp stock config over those folders (skipped when gitleaks is not installed).

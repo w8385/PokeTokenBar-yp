@@ -1,7 +1,2 @@
 [extend]
 useDefault = true
-
-[allowlist]
-description = "Synthetic YPoke token in ControlSettingsTests"
-regexTarget = "line"
-regexes = ['''private static let secret = "tok-secret-9f3a7c1d"''']

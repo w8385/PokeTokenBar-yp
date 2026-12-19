@@ -14,7 +14,7 @@ private struct ControlSettingsStubProvider: UsageProvider {
 /// The settings, token, save-file and snapshot actions through the router, on temp stores and a throwaway defaults domain.
 @MainActor
 final class ControlSettingsTests: XCTestCase {
-    private static let secret = "tok-secret-9f3a7c1d"
+    private static let fixtureValue = "fixture-value"
 
     private struct Rig {
         let store: CompanionStore
@@ -146,21 +146,21 @@ final class ControlSettingsTests: XCTestCase {
     func testTheTokenIsStoredAndNeverAppearsInAnyResponse() async throws {
         let rig = try await rig()
         var bodies: [Data] = []
-        let saved = await post(rig, "token_set", ["token": Self.secret])
+        let saved = await post(rig, "token_set", ["token": Self.fixtureValue])
         bodies.append(saved.body)
         XCTAssertEqual(saved.status, 200)
         XCTAssertEqual((saved.jsonObject?["result"] as? [String: Any])?["token"] as? String, "set")
         XCTAssertTrue(rig.uploader.hasToken)
-        XCTAssertEqual(PartyTokenStore(fileURL: rig.directory.appendingPathComponent("token")).load(), Self.secret)
-        let refused = await post(rig, "token_set", ["token": "has a space \(Self.secret)"])
+        XCTAssertEqual(PartyTokenStore(fileURL: rig.directory.appendingPathComponent("token")).load(), Self.fixtureValue)
+        let refused = await post(rig, "token_set", ["token": "has a space \(Self.fixtureValue)"])
         bodies.append(refused.body)
         XCTAssertEqual(refused.jsonObject?["reason"] as? String, "invalid")
         for path in ["/v1/settings", "/v1/status", "/v1/party", "/v1/box", "/v1/bag", "/v1/shop", "/v1/kinds", "/v1/snapshots"] {
             bodies.append(await rig.router.handle(ControlRequest(method: "GET", path: path)).body)
         }
-        bodies.append(await set(rig, "ypoke_token", Self.secret).body)
+        bodies.append(await set(rig, "ypoke_token", Self.fixtureValue).body)
         for body in bodies {
-            XCTAssertFalse(String(decoding: body, as: UTF8.self).contains(Self.secret))
+            XCTAssertFalse(String(decoding: body, as: UTF8.self).contains(Self.fixtureValue))
         }
         let shown = try await value(rig, "ypoke_token")
         XCTAssertEqual(shown, "set")
@@ -168,7 +168,7 @@ final class ControlSettingsTests: XCTestCase {
 
     func testClearingTheTokenRemovesItAndAnEmptyTokenIsRefused() async throws {
         let rig = try await rig()
-        _ = await post(rig, "token_set", ["token": Self.secret])
+        _ = await post(rig, "token_set", ["token": Self.fixtureValue])
         let empty = await post(rig, "token_set", ["token": "  "])
         XCTAssertEqual(empty.jsonObject?["reason"] as? String, "invalid")
         XCTAssertTrue(rig.uploader.hasToken)
