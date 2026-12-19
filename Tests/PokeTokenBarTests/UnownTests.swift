@@ -100,7 +100,7 @@ final class UnownTests: XCTestCase {
     private func reload(at url: URL, seed: UInt64 = 7, rng: (any RandomNumberGenerator)? = nil,
                         provider: any PokeProviding = UnownTestProvider()) -> CompanionStore {
         let date = now
-        let suite = "unown-tests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("unown-tests")
         let defaults = UserDefaults(suiteName: suite)!
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         return CompanionStore(provider: provider, clock: { date },

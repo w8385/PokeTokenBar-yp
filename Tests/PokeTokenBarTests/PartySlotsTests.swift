@@ -64,7 +64,7 @@ final class PartySlotsTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "party-slots-\(UUID())"
+        let suite = TestScratch.suiteName("party-slots")
         suites.append(suite)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return CompanionStore(provider: PartyLineProvider(), clock: { Date(timeIntervalSince1970: 1_800_000_000) },
@@ -74,7 +74,7 @@ final class PartySlotsTests: XCTestCase {
 
     private func reloaded(_ store: CompanionStore) throws -> CompanionStore {
         store.save()
-        let suite = "party-slots-\(UUID())"
+        let suite = TestScratch.suiteName("party-slots")
         suites.append(suite)
         return CompanionStore(provider: PartyLineProvider(), clock: { Date(timeIntervalSince1970: 1_800_000_000) },
                               fileURL: store.fileURL, rng: SeededRNG(seed: 3), dittoDisguiseRollingEnabled: false,
@@ -463,7 +463,7 @@ final class PartySlotsTests: XCTestCase {
     func testTheFloatingRowTakesExactlyThePanelWidthForEveryPartySize() throws {
         let state = Self.lineState(graduates: ["g1", "g2", "g3", "g4", "g5"])
         let store = try makeStore(state)
-        let suite = "party-slots-\(UUID())"
+        let suite = TestScratch.suiteName("party-slots")
         suites.append(suite)
         let usage = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false,
                                defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))

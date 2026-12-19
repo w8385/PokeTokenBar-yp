@@ -150,7 +150,7 @@ final class RemoteOpsTests: XCTestCase {
 
     func testTheShippedRegistryAppliesLineupAndSendsOnlyTheKindsItKnows() async throws {
         let store = try makeStore(at: saveURL())
-        let suite = "remote-ops-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("remote-ops")
         suites.append(suite)
         let sync = RemoteOpsSync(store: store, battleEntry: BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite))))
         XCTAssertEqual(sync.kinds, [RemoteBuy.kind, RemoteLineup.kind, RemoteTrain.kind])
@@ -416,7 +416,7 @@ final class RemoteOpsTests: XCTestCase {
     }
 
     private func openStore(at url: URL) throws -> CompanionStore {
-        let suite = "remote-ops-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("remote-ops")
         suites.append(suite)
         return CompanionStore(provider: NoLines(), fileURL: url, rng: SeededRNG(seed: 3),
                               dittoDisguiseRollingEnabled: false,
@@ -427,9 +427,9 @@ final class RemoteOpsTests: XCTestCase {
                           party: [PartyMember] = [PartyMember(pokemonID: 25, level: 5, shiny: false, ivs: nil)],
                           trades: TradeSync? = nil)
         throws -> PartyUploader {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("remote-ops-\(UUID().uuidString)")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(TestScratch.suiteName("remote-ops"))
         paths.append(directory)
-        let suite = "remote-ops-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("remote-ops")
         suites.append(suite)
         let tokenStore = PartyTokenStore(fileURL: directory.appendingPathComponent("token"))
         try tokenStore.save("tok")

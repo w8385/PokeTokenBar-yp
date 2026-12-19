@@ -220,7 +220,7 @@ final class UsageCostTests: XCTestCase {
 
     @MainActor
     func testStoreCarriesCoverageToMenuAndDailyTrend() async throws {
-        let suite = "CostStore-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("CostStore")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set(true, forKey: "disableKeychainAccess")

@@ -40,7 +40,7 @@ final class TradeItemLockShotTests: XCTestCase {
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: ShotProvider(), fileURL: file)
 
-        let defaults = UserDefaults(suiteName: "trade-lock-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("trade-lock-shot")
         let battle = BattleEntryStore(defaults: defaults)
         battle.add("onix")
         let uploader = PartyUploader(

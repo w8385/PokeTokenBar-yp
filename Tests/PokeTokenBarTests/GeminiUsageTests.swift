@@ -7,8 +7,7 @@ final class GeminiUsageTests: XCTestCase {
     private var cacheFile: URL!
 
     override func setUpWithError() throws {
-        let base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-gemini-\(UUID().uuidString)")
+        let base = TestScratch.directory("ptb-gemini")
         root = base.appendingPathComponent("tmp")
         try FileManager.default.createDirectory(
             at: root.appendingPathComponent("hash1/chats"), withIntermediateDirectories: true)

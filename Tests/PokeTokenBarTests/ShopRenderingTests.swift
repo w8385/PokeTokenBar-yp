@@ -43,7 +43,7 @@ final class ShopRenderingTests: XCTestCase {
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         return CompanionStore(provider: OfflineShopProvider(), fileURL: file,
-                              defaults: UserDefaults(suiteName: "shop-render-\(UUID())")!)
+                              defaults: TestScratch.defaults("shop-render"))
     }
 
     private func host<V: View>(_ view: V, store: CompanionStore) -> NSHostingView<AnyView> {

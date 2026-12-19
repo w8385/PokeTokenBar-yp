@@ -36,7 +36,7 @@ final class BoxSlotPlacementTests: XCTestCase {
         try XCTUnwrap(store.dexEntries.first { $0.id == id } ?? store.state.dex.first { $0.id == id })
     }
 
-    private func suite() -> UserDefaults { UserDefaults(suiteName: "box-slot-\(UUID())")! }
+    private func suite() -> UserDefaults { TestScratch.defaults("box-slot") }
 
     func testPlacingIntoAnEmptySlotAppendsAndPinsTheAutoFighterInSlotOne() throws {
         let store = store()

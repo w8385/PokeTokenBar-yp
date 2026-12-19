@@ -41,7 +41,7 @@ final class ConvenienceScreenshotTests: XCTestCase {
         try await capture(ShopView(store: store, nav: PopoverNavigation(), initialCategory: .megaStone),
                           to: directory.appendingPathComponent("convenience-shop-megastone-after-buy.png"))
 
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: "convenience-shot-\(UUID())"))
+        let defaults = TestScratch.defaults("convenience-shot")
         let navigation = PopoverNavigation(boxFilters: BoxFilterStore(defaults: defaults))
         navigation.tab = .box
         var filter = BoxFilter()

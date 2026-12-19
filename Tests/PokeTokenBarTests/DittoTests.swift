@@ -170,7 +170,7 @@ final class DittoRevealTests: XCTestCase {
     }
 
     func testBoostedEasyDittoRetainsLevelAndIdentityAcrossReveal() async throws {
-        let suite = "ditto-profile-\(UUID())"
+        let suite = TestScratch.suiteName("ditto-profile")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let s = seedDisguise(boosted: true, defaults: defaults)
@@ -369,7 +369,7 @@ final class DittoRevealTests: XCTestCase {
     func testApparentGraduationBatchPreservesUnusedCandiesAtDittoReveal() async throws {
         do {
             for boosted in [false, true] {
-                let suiteName = "ditto-candy-\(UUID())"
+                let suiteName = TestScratch.suiteName("ditto-candy")
                 let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
                 defer { defaults.removePersistentDomain(forName: suiteName) }
                 let s = seedDisguise(boosted: boosted, defaults: defaults)

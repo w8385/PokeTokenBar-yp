@@ -19,9 +19,9 @@ final class MenuGrowthTests: XCTestCase {
 
     private func fixture(rarity: Rarity = .common,
                          _ body: (UsageStore, CompanionStore) async throws -> Void) async throws {
-        let name = "ptb-menu-growth-\(UUID().uuidString)"
+        let name = TestScratch.suiteName("menu-growth")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        let directory = TestScratch.directory("menu-growth")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer {
             defaults.removePersistentDomain(forName: name)

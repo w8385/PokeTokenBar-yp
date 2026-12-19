@@ -38,7 +38,7 @@ final class TradeBoxPickerTests: XCTestCase {
     }
 
     private func uploader(_ bot: BotStub) -> PartyUploader {
-        let suite = "trade-box-\(UUID())"
+        let suite = TestScratch.suiteName("trade-box")
         let defaults = UserDefaults(suiteName: suite)!
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
         try? FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
@@ -100,7 +100,7 @@ final class TradeBoxPickerTests: XCTestCase {
         let down = PartyUploader(
             tokenStore: PartyTokenStore(fileURL: FileManager.default.temporaryDirectory
                 .appendingPathComponent("trade-box-\(UUID())")),
-            defaults: UserDefaults(suiteName: "trade-box-\(UUID())")!, appVersion: "test", send: { _ in 200 },
+            defaults: TestScratch.defaults("trade-box"), appVersion: "test", send: { _ in 200 },
             fetch: { _ in (Data(), 404) }, partySource: { [] })
         down.saveToken("synthetic-token")
         down.serverURL = "http://bot-host:8790"

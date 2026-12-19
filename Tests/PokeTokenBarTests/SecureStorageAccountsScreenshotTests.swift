@@ -47,7 +47,7 @@ final class SecureStorageAccountsScreenshotTests: XCTestCase {
 
         for language in [AppLanguage.ko, .en] {
             for (stage, detected) in [("before", [URL]()), ("after", slots)] {
-                let defaults = UserDefaults(suiteName: "slot-accounts-shot-\(UUID())")!
+                let defaults = TestScratch.defaults("slot-accounts-shot")
                 var state = CompanionState()
                 state.language = language
                 let file = scratch.appendingPathComponent("state-\(language.rawValue)-\(stage).json")
@@ -137,7 +137,7 @@ final class SecureStorageAccountsScreenshotTests: XCTestCase {
 
         for language in [AppLanguage.ko, .en] {
             for (stage, detected) in [("before", [URL]()), ("after", [slot])] {
-                let defaults = UserDefaults(suiteName: "slot-paused-shot-\(UUID())")!
+                let defaults = TestScratch.defaults("slot-paused-shot")
                 let usage = UsageStore(
                     providers: [ClaudeUsage()], claudeLimitsProvider: Scripted(result: .success(main)),
                     additionalClaudeLimitsProvider: { _ in Scripted(result: .failure(.rateLimited(retryAfter: 3600))) },

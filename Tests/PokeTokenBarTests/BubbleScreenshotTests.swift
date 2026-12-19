@@ -34,7 +34,7 @@ final class BubbleScreenshotTests: XCTestCase {
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("bubble-family-\(UUID())")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
-        let suite = "bubble-family-\(UUID())"
+        let suite = TestScratch.suiteName("bubble-family")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 

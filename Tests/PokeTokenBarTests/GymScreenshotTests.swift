@@ -63,7 +63,7 @@ final class GymScreenshotTests: XCTestCase {
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: OfflineProvider(), fileURL: file)
-        let defaults = UserDefaults(suiteName: "gym-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("gym-shot")
         let entryStore = BattleEntryStore(defaults: defaults)
         ["pikachu", "gengar", "zard", "gyarados", "dragonite", "venusaur"].forEach { entryStore.add($0) }
         let uploader = PartyUploader(

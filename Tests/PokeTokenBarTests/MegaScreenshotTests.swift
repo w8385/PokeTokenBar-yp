@@ -64,7 +64,7 @@ final class MegaScreenshotTests: XCTestCase {
                           to: directory.appendingPathComponent("shop-mega-stone.png"), height: 620)
 
         XCTAssertTrue(store.equip(stone, to: "zard"))
-        let defaults = UserDefaults(suiteName: "mega-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("mega-shot")
         let battle = BattleEntryStore(defaults: defaults)
         _ = battle.add("zard")
         let uploader = PartyUploader(

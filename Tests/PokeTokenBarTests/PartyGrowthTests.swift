@@ -81,7 +81,7 @@ final class PartyGrowthTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "party-growth-\(UUID())"
+        let suite = TestScratch.suiteName("party-growth")
         suites.append(suite)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return CompanionStore(provider: PartyGrowthProvider(), clock: { self.now }, fileURL: url,

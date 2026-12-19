@@ -137,7 +137,7 @@ final class ShopOpenProbeTests: XCTestCase {
         state.inventory = ["rareCandy": 2, "mint": 1, MachineMove.inventoryKey(85): 1]
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: ProbeOfflineProvider(), fileURL: file,
-                                   defaults: UserDefaults(suiteName: "shop-shot-\(UUID())")!)
+                                   defaults: TestScratch.defaults("shop-shot"))
         let size = CGSize(width: PopoverMetrics.contentWidth, height: 520)
         for language in [AppLanguage.ko, .en] {
             store.setLanguage(language)

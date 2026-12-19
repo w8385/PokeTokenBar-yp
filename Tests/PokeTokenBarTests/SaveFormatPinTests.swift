@@ -32,7 +32,7 @@ final class SaveFormatPinTests: XCTestCase {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("save-pin-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let suite = "save-pin-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("save-pin")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock {
             try? FileManager.default.removeItem(at: directory)

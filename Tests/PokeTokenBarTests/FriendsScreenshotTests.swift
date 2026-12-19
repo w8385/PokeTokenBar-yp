@@ -36,7 +36,7 @@ final class FriendsScreenshotTests: XCTestCase {
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("friends-shot-\(UUID())")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
-        let suite = "friends-shot-\(UUID())"
+        let suite = TestScratch.suiteName("friends-shot")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 

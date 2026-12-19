@@ -50,7 +50,7 @@ enum BoxChipsFixture {
 
     @MainActor
     static func navigation(test: XCTestCase) throws -> PopoverNavigation {
-        let suite = "box-chips-\(UUID())"
+        let suite = TestScratch.suiteName("box-chips")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         test.addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         let navigation = PopoverNavigation(boxFilters: BoxFilterStore(defaults: defaults), defaults: defaults)

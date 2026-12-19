@@ -17,7 +17,7 @@ final class SettingsTabsScreenshotTests: XCTestCase {
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("settingstabs-shot-\(UUID())")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
-        let defaults = UserDefaults(suiteName: "settingstabs-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("settingstabs-shot")
         var state = CompanionState()
         state.language = .ko
         let file = scratch.appendingPathComponent("state.json")

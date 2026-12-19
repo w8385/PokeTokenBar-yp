@@ -432,7 +432,7 @@ final class RareCandyStoreTests: XCTestCase {
         do {
             for boosted in [false, true] {
                 let url = FileManager.default.temporaryDirectory.appendingPathComponent("rc-batch-\(UUID().uuidString).json")
-                let suiteName = "rc-batch-\(UUID().uuidString)"
+                let suiteName = TestScratch.suiteName("rc-batch")
                 let defaults = UserDefaults(suiteName: suiteName)!
                 defer { defaults.removePersistentDomain(forName: suiteName) }
                 let s = CompanionStore(provider: StubProvider(value: rcLinear3), clock: { rcNow },
@@ -775,7 +775,7 @@ final class RareCandyGrantIntegrationTests: XCTestCase {
     nonisolated(unsafe) private var suiteName: String!
     override func setUp() {
         super.setUp()
-        suiteName = "rc-int-\(UUID().uuidString)"
+        suiteName = TestScratch.suiteName("rc-int")
         defaults = UserDefaults(suiteName: suiteName)
     }
     override func tearDown() {

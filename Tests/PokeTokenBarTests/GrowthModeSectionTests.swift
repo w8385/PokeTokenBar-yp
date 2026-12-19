@@ -19,7 +19,7 @@ final class GrowthModeSectionTests: XCTestCase {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("growth-mode-\(UUID()).json")
         try JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: GrowthModeProvider(), fileURL: url, dittoDisguiseRollingEnabled: false,
-                              defaults: try XCTUnwrap(UserDefaults(suiteName: "growth-mode-\(UUID())")))
+                              defaults: TestScratch.defaults("growth-mode"))
     }
 
     func testTheDraftDoesNotApplyUntilSave() throws {

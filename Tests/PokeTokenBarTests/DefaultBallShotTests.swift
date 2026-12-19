@@ -41,7 +41,7 @@ final class DefaultBallShotTests: XCTestCase {
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        return CompanionStore(provider: ShotLineProvider(), fileURL: file, defaults: try XCTUnwrap(UserDefaults(suiteName: "default-ball-shot-\(UUID())")))
+        return CompanionStore(provider: ShotLineProvider(), fileURL: file, defaults: TestScratch.defaults("default-ball-shot"))
     }
 
     func testWriteThePartyRowAndPickerShots() async throws {

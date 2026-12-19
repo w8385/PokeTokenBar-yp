@@ -6,7 +6,7 @@ import XCTest
 @MainActor
 final class LimitProgressRenderingTests: XCTestCase {
     func testRemainingModeReversesRenderedFillAndClampsExhaustedQuota() throws {
-        let suite = "LimitProgressRendering-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("LimitProgressRendering")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)
@@ -40,7 +40,7 @@ final class LimitProgressRenderingTests: XCTestCase {
     /// 위치 계산만 순수 함수로 검증하면 "뷰가 그 함수를 정말 `limitDisplayMode` 로 호출하는가"는
     /// 무검증으로 남고, 채움만 뒤집히고 눈금은 그대로였던 #286 부류가 그 틈으로 다시 들어온다.
     func testPaceMarkerRendersAtElapsedPositionAndMirrorsInRemainingMode() async throws {
-        let suite = "LimitPaceRendering-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("LimitPaceRendering")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)
@@ -101,7 +101,7 @@ final class LimitProgressRenderingTests: XCTestCase {
     /// 트랙보다 두 배 높아서, 칸을 기준으로 잡으면 6pt 막대에 16pt 눈금이 붙어 눈금이 막대보다
     /// 커 보였다. 위치 테스트는 어느 쪽이든 통과하므로(가장 어두운 *열*만 본다) 길이를 따로 잰다.
     func testPaceMarkerStaysCloseToPaintedTrackHeight() async throws {
-        let suite = "LimitPaceHeight-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("LimitPaceHeight")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)

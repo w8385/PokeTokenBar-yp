@@ -17,8 +17,7 @@ private struct OfflineProvider: PokeProviding {
 final class DexCompletionStoreTests: XCTestCase {
 
     private func tempURL() -> URL {
-        FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-dex-\(UUID().uuidString).json")
+        TestScratch.file("ptb-dex", extension: "json")
     }
 
     /// One DexEntry whose chainOrder spans a dex range registers every species in it.
@@ -116,11 +115,11 @@ final class DexCompletionStoreTests: XCTestCase {
     }
 
     private func assertLegacyImportTracksTheNextCompletion(existingKanto: Bool) async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ptb-dex-import-\(UUID())")
+        let directory = TestScratch.directory("ptb-dex-import")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let url = directory.appendingPathComponent("companion-state.json")
-        let suite = "ptb-dex-import-\(UUID())"
+        let suite = TestScratch.suiteName("ptb-dex-import")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 

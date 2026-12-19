@@ -41,7 +41,7 @@ final class EvolutionSkipScreenshotTests: XCTestCase {
             let file = scratch.appendingPathComponent("state.json")
             try JSONEncoder().encode(state).write(to: file)
             let clock = ShotClock()
-            let suite = "evoskip-shot-\(UUID())"
+            let suite = TestScratch.suiteName("evoskip-shot")
             defer { UserDefaults.standard.removePersistentDomain(forName: suite) }
             let store = CompanionStore(provider: SkipShotProvider(), clock: { clock.now }, fileURL: file,
                                        rng: SeededRNG(seed: 1), dittoDisguiseRollingEnabled: false,

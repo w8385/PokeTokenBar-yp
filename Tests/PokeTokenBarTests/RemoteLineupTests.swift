@@ -188,7 +188,7 @@ final class RemoteLineupTests: XCTestCase {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("lineup-\(UUID().uuidString).json")
         paths.append(url)
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "lineup-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("lineup")
         suites.append(suite)
         let battle = BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))
         battle.add("a")
@@ -196,7 +196,7 @@ final class RemoteLineupTests: XCTestCase {
     }
 
     private func openStore(at url: URL) throws -> CompanionStore {
-        let suite = "lineup-store-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("lineup-store")
         suites.append(suite)
         return CompanionStore(provider: LineupProvider(), fileURL: url, rng: SeededRNG(seed: 1),
                               dittoDisguiseRollingEnabled: false,

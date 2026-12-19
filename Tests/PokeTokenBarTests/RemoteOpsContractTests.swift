@@ -28,7 +28,7 @@ final class RemoteOpsContractTests: XCTestCase {
     }
 
     func testTheAppAppliesTheContractKinds() throws {
-        let suite = "RemoteOpsContractTests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("RemoteOpsContractTests")
         defer { UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite) }
         let battleEntry = BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))
         let expected = Set(try contract().ops.keys)

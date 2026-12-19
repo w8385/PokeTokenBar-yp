@@ -178,7 +178,7 @@ final class BattleEntryStoreTests: XCTestCase {
     private var suite: String!
 
     override func setUp() async throws {
-        suite = "BattleEntry-\(UUID().uuidString)"
+        suite = TestScratch.suiteName("BattleEntry")
         defaults = UserDefaults(suiteName: suite)
     }
 
@@ -371,7 +371,7 @@ final class LearnableMovesTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: directory) }
         let tokens = PartyTokenStore(fileURL: directory.appendingPathComponent("token"))
         try tokens.save("secret")
-        let suite = "Moves-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("Moves")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         func uploader(status: Int) -> PartyUploader {

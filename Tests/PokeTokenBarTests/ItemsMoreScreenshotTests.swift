@@ -45,7 +45,7 @@ final class ItemsMoreScreenshotTests: XCTestCase {
         let store = CompanionStore(provider: ItemsShotProvider(), fileURL: file)
         await store.loadPokemonDetails(speciesID: 25)
 
-        let defaults = UserDefaults(suiteName: "items-more-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("items-more-shot")
         let uploader = PartyUploader(
             tokenStore: PartyTokenStore(fileURL: scratch.appendingPathComponent("token")), defaults: defaults,
             appVersion: "shot", send: { _ in 200 }, fetch: { _ in (Data(), 404) }, partySource: { [] })

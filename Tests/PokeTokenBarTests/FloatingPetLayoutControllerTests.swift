@@ -29,7 +29,7 @@ final class FloatingPetLayoutControllerTests: XCTestCase {
     private static let friendSpecies = [25, 6, 13]
 
     private func makeFixture() throws -> Fixture {
-        let suite = "FloatingPetLayoutControllerTests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("FloatingPetLayoutControllerTests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
         var state = CompanionState()

@@ -15,7 +15,7 @@ final class TradeBoxShotTests: XCTestCase {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let (store, cleanup) = try BoxDexFixture.makeStore(language: .ko)
         defer { cleanup() }
-        let suite = "trade-box-shot-\(UUID())"
+        let suite = TestScratch.suiteName("trade-box-shot")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)

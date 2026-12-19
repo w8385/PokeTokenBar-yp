@@ -51,7 +51,7 @@ final class PetBubblePlacementTests: XCTestCase {
         try FileManager.default.createDirectory(at: sprites, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         for key in ["25-s", "25-f-s"] { try Self.spritePNG().write(to: sprites.appendingPathComponent("\(key).png")) }
-        let suite = "bubble-placement-\(UUID())"
+        let suite = TestScratch.suiteName("bubble-placement")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         var state = CompanionState()

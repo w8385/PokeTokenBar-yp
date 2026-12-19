@@ -120,7 +120,7 @@ final class RemoteTrainEvolveTests: XCTestCase {
             state.dex = [Self.boldore]
             state.inventory[ItemKind.linkingCord.rawValue] = 2
         }
-        let suite = "remote-evolve-control-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("remote-evolve-control")
         suites.append(suite)
         let battle = BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))
         let actions = ControlActions(registry: RemoteOpAppliers.registry(battleEntry: battle))
@@ -270,7 +270,7 @@ final class RemoteTrainEvolveTests: XCTestCase {
     }
 
     private func sync(_ store: CompanionStore) throws -> RemoteOpsSync {
-        let suite = "remote-evolve-battle-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("remote-evolve-battle")
         suites.append(suite)
         return RemoteOpsSync(store: store, battleEntry: BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite))))
     }
@@ -285,7 +285,7 @@ final class RemoteTrainEvolveTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "remote-evolve-\(UUID())"
+        let suite = TestScratch.suiteName("remote-evolve")
         suites.append(suite)
         return CompanionStore(provider: provider, fileURL: url, rng: SeededRNG(seed: 3),
                               dittoDisguiseRollingEnabled: false,

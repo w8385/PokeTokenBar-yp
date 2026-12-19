@@ -53,7 +53,7 @@ final class SpeciesClauseScreenshotTests: XCTestCase {
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: SpeciesClauseShotProvider(), fileURL: file)
 
-        let defaults = UserDefaults(suiteName: "species-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("species-shot")
         let battle = BattleEntryStore(defaults: defaults)
         ["e1", "e2", "pikachu", "e3", "rotom"].forEach { battle.add($0) }
         let uploader = PartyUploader(

@@ -52,7 +52,7 @@ final class EntrySixScreenshotTests: XCTestCase {
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: EntrySixShotProvider(), fileURL: file)
 
-        let defaults = UserDefaults(suiteName: "entry6-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("entry6-shot")
         let battle = BattleEntryStore(defaults: defaults)
         ["charmeleon", "pikachu", "gengar", "zard", "gyarados", "dragonite"].forEach { battle.add($0) }
         let uploader = PartyUploader(

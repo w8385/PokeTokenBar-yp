@@ -56,8 +56,7 @@ final class CodexLargeRolloutPerformanceTests: XCTestCase {
     }
 
     private func makeTempDirectory() throws -> URL {
-        let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-codex-large-\(UUID().uuidString)", isDirectory: true)
+        let url = TestScratch.directory("ptb-codex-large")
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }

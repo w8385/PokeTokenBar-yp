@@ -41,7 +41,7 @@ final class EvolutionItemSpendTests: XCTestCase {
     }
 
     private func store(tree: EvoNode, file: URL, clock: SpendClock = SpendClock()) throws -> CompanionStore {
-        let suite = "evo-spend-\(UUID())"
+        let suite = TestScratch.suiteName("evo-spend")
         suites.append(suite)
         return CompanionStore(provider: SpendProvider(tree: tree), clock: { clock.now }, fileURL: file,
                               rng: SeededRNG(seed: 1), dittoDisguiseRollingEnabled: false,

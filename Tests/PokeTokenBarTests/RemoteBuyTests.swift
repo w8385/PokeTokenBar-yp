@@ -164,14 +164,14 @@ final class RemoteBuyTests: XCTestCase {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("buy-\(UUID().uuidString).json")
         paths.append(url)
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "buy-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("buy")
         suites.append(suite)
         let battle = BattleEntryStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite)))
         return Rig(store: try openStore(at: url), battle: battle, url: url)
     }
 
     private func openStore(at url: URL) throws -> CompanionStore {
-        let suite = "buy-store-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("buy-store")
         suites.append(suite)
         return CompanionStore(provider: BuyProvider(), fileURL: url, rng: SeededRNG(seed: 1),
                               dittoDisguiseRollingEnabled: false,

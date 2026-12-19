@@ -6,7 +6,7 @@ import XCTest
 @MainActor
 final class SessionKeySettingsRenderingTests: XCTestCase {
     func testSessionKeyEntryOpensTheAdvancedTabInsideTheViewport() async throws {
-        let suite = "SessionKeySettingsRendering-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("SessionKeySettingsRendering")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
@@ -32,7 +32,7 @@ final class SessionKeySettingsRenderingTests: XCTestCase {
     }
 
     func testWarningSlidersSurviveOnTheirTab() async throws {
-        let suite = "SettingsTabSliders-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("SettingsTabSliders")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")

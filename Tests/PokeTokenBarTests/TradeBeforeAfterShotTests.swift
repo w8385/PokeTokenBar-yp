@@ -51,7 +51,7 @@ final class TradeBeforeAfterShotTests: XCTestCase {
         let store = CompanionStore(provider: GhostProvider(), fileURL: file, dittoDisguiseRollingEnabled: false)
         await store.loadPokemonDetails(speciesID: 93)
 
-        let defaults = UserDefaults(suiteName: "trade-base-\(UUID())")!
+        let defaults = TestScratch.defaults("trade-base")
         let battle = BattleEntryStore(defaults: defaults)
         let uploader = PartyUploader(
             tokenStore: PartyTokenStore(fileURL: scratch.appendingPathComponent("token")), defaults: defaults,

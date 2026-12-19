@@ -63,7 +63,7 @@ final class ZeroUsageHomeRenderingTests: XCTestCase {
     }
 
     private func render(history: Bool, language: AppLanguage = .ko, costs: CostCoverage? = nil) async throws {
-        let suite = "QuietHome-\(UUID())"
+        let suite = TestScratch.suiteName("QuietHome")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")

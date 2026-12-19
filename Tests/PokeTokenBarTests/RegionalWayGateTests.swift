@@ -366,7 +366,7 @@ final class RegionalWayGateStoreTests: XCTestCase {
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "way-gate-\(UUID())"
+        let suite = TestScratch.suiteName("way-gate")
         suites.append(suite)
         return CompanionStore(provider: WayLineProvider(), fileURL: file, rng: SeededRNG(seed: 1),
                               dittoDisguiseRollingEnabled: false,

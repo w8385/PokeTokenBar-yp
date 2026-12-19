@@ -90,7 +90,7 @@ final class BattleSubTabsShotTests: XCTestCase {
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: OfflineProvider(), fileURL: file)
-        let suite = "battle-subtabs-shot-\(UUID())"
+        let suite = TestScratch.suiteName("battle-subtabs-shot")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let entry = BattleEntryStore(defaults: defaults)
         ["pikachu", "gengar", "zard"].forEach { entry.add($0) }

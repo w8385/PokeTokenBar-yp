@@ -44,7 +44,7 @@ final class GymRunOrderTests: XCTestCase {
         let file = scratch.appendingPathComponent("state-\(language.rawValue).json")
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: RunOrderProvider(), fileURL: file)
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: "gym-run-order-\(UUID())"))
+        let defaults = TestScratch.defaults("gym-run-order")
         let uploader = PartyUploader(
             tokenStore: PartyTokenStore(fileURL: scratch.appendingPathComponent("token")), defaults: defaults,
             appVersion: "shot", send: { _ in 200 }, fetch: { _ in (Data(), 404) }, partySource: { [] })

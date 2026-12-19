@@ -244,7 +244,7 @@ final class SpriteSizeShotTests: XCTestCase {
         let store = CompanionStore(provider: SizeShotProvider(), fileURL: file)
         await store.loadPokemonDetails(speciesID: 6)
         let nav = PopoverNavigation()
-        let defaults = UserDefaults(suiteName: "size-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("size-shot")
         let battle = BattleEntryStore(defaults: defaults)
         for id in ids { _ = battle.add(id) }
         let uploader = PartyUploader(

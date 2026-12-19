@@ -51,7 +51,7 @@ final class AsideUsageTests: XCTestCase, @unchecked Sendable {
 
     @MainActor
     func testRegisteredAlongsideHermesWithCustomRootSupport() throws {
-        let suite = "AsideRegistration-\(UUID())"
+        let suite = TestScratch.suiteName("AsideRegistration")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let ids = UsageStore(statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults).registeredProviderIDs

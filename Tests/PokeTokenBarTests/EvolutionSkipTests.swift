@@ -39,13 +39,13 @@ final class EvolutionSkipTests: XCTestCase {
         var state = state
         state.installBaselineSet = true
         for (kind, count) in inventory { state.inventory[kind.rawValue] = count }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("evo-skip-\(UUID())")
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(TestScratch.suiteName("evo-skip"))
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
         lastFile = file
-        let suite = "evo-skip-\(UUID())"
+        let suite = TestScratch.suiteName("evo-skip")
         suites.append(suite)
         return CompanionStore(provider: SkipProvider(tree: tree, names: names), clock: { clock.now }, fileURL: file,
                               rng: SeededRNG(seed: 1), dittoDisguiseRollingEnabled: false,
@@ -266,7 +266,7 @@ final class EvolutionSkipTests: XCTestCase {
         let (first, id) = try await raisedSkippedMunchlax(clock, pets: 10)
         _ = first
         let file = try XCTUnwrap(lastFile)
-        let suite = "evo-skip-\(UUID())"
+        let suite = TestScratch.suiteName("evo-skip")
         suites.append(suite)
         let s = CompanionStore(provider: SkipProvider(tree: node(446, [node(143)])), clock: { clock.now }, fileURL: file,
                                rng: SeededRNG(seed: 2), dittoDisguiseRollingEnabled: false,

@@ -46,7 +46,7 @@ final class FormDisplayScreenshotTests: XCTestCase {
             let store = CompanionStore(provider: FormShotProvider(), fileURL: file, dittoDisguiseRollingEnabled: false)
             await store.loadPokemonDetails(speciesID: 892)
 
-            let defaults = try XCTUnwrap(UserDefaults(suiteName: "form-shot-\(UUID())"))
+            let defaults = TestScratch.defaults("form-shot")
             let battle = BattleEntryStore(defaults: defaults)
             let uploader = PartyUploader(
                 tokenStore: PartyTokenStore(fileURL: scratch.appendingPathComponent("token")), defaults: defaults,

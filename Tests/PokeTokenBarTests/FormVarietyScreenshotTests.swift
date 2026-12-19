@@ -45,7 +45,7 @@ final class FormVarietyScreenshotTests: XCTestCase {
         let store = CompanionStore(provider: FormVarietyShotProvider(), fileURL: file)
         await store.loadPokemonDetails(speciesID: 492)
 
-        let defaults = UserDefaults(suiteName: "form-variety-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("form-variety-shot")
         let battle = BattleEntryStore(defaults: defaults)
         ["land", "sky"].forEach { battle.add($0) }
         let uploader = PartyUploader(

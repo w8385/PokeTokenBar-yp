@@ -58,8 +58,7 @@ final class MonthDailyTrendTests: XCTestCase {
     private let dayFormatter = LocalUsageReader.localDayFormatter()
 
     override func setUpWithError() throws {
-        let base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-trend-\(UUID().uuidString)")
+        let base = TestScratch.directory("ptb-trend")
         root = base.appendingPathComponent("projects")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         cacheFile = base.appendingPathComponent("usage-cache.json")
@@ -286,7 +285,7 @@ final class MonthDailyTrendTests: XCTestCase {
             claudeLimitsProvider: NoClaudeLimits(), codexLimitsProvider: NoCodexLimits(),
             antigravityLimitsProvider: NoAntigravityLimits(), statusProvider: NoStatus(),
             autoRefresh: false,
-            defaults: UserDefaults(suiteName: "MonthDailyTrendTests.\(UUID().uuidString)")!)
+            defaults: TestScratch.defaults("MonthDailyTrendTests"))
         await store.refresh(scheduleEmptyRetry: false)
 
         let totals = store.monthDailyTotals

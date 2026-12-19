@@ -64,7 +64,7 @@ final class EggQueueTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "egg-queue-\(UUID())"
+        let suite = TestScratch.suiteName("egg-queue")
         suites.append(suite)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return CompanionStore(provider: CharmanderLineProvider(), clock: { Date(timeIntervalSince1970: 1_800_000_000) },

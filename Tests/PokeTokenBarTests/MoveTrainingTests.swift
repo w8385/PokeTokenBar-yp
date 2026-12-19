@@ -112,7 +112,7 @@ final class TrainingRig {
         }
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let defaults = UserDefaults(suiteName: "training-\(UUID())")!
+        let defaults = TestScratch.defaults("training")
         store = CompanionStore(provider: TrainingProvider(), fileURL: file, defaults: defaults)
         battle = BattleEntryStore(defaults: defaults)
         let posts = self.posts, fetches = self.fetches

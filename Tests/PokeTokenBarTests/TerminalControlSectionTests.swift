@@ -6,7 +6,7 @@ import XCTest
 @MainActor
 final class TerminalControlSectionTests: XCTestCase {
     private func bundle(withHelper: Bool) throws -> Bundle {
-        let app = FileManager.default.temporaryDirectory.appendingPathComponent("ptb-\(UUID().uuidString).app")
+        let app = TestScratch.directory("ptb-terminal-control").appendingPathComponent("Test.app")
         let helpers = app.appendingPathComponent("Contents/Helpers", isDirectory: true)
         try FileManager.default.createDirectory(at: helpers, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: app) }

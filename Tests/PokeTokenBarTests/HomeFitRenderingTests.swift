@@ -146,7 +146,7 @@ struct HeavyHome {
 @MainActor
 final class HomeFitRenderingTests: XCTestCase {
     private func heavy() async throws -> (HeavyHome, () -> Void) {
-        let suite = "HomeFit-\(UUID())"
+        let suite = TestScratch.suiteName("HomeFit")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let home = try await HeavyHome.make(defaults: defaults)
         return (home, { defaults.removePersistentDomain(forName: suite) })

@@ -701,7 +701,7 @@ final class AntigravityUsageTests: XCTestCase {
     /// rather than their spend labelled "Gemini". The two share `~/.gemini/` and nothing else.
     @MainActor
     func testDefaultRegistryIncludesAntigravity() {
-        let suite = "AntigravityUsageTests.registry.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("AntigravityUsageTests.registry")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = UsageStore(statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)

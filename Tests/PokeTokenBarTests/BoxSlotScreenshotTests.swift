@@ -49,7 +49,7 @@ final class BoxSlotScreenshotTests: XCTestCase {
         try JSONEncoder().encode(state).write(to: file)
         let store = CompanionStore(provider: ShotProvider(), fileURL: file)
 
-        let defaults = UserDefaults(suiteName: "boxslot-shot-\(UUID())")!
+        let defaults = TestScratch.defaults("boxslot-shot")
         let battle = BattleEntryStore(defaults: defaults)
         let uploader = PartyUploader(
             tokenStore: PartyTokenStore(fileURL: scratch.appendingPathComponent("token")), defaults: defaults,

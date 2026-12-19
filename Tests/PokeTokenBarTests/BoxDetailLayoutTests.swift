@@ -80,7 +80,7 @@ final class BoxDetailFixture {
                                       names: [1: ["ko": "이상해씨", "en": "Bulbasaur"]],
                                       releasedAt: Date(timeIntervalSince1970: 1_700_000_500)))
         })
-        let suite = "box-detail-\(UUID())"
+        let suite = TestScratch.suiteName("box-detail")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)

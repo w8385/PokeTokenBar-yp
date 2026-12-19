@@ -50,7 +50,7 @@ final class HeldItemSurfaceShotTests: XCTestCase {
         try await capture(TrainingTargetPicker(store: store, nav: PopoverNavigation(), kind: .mint, initiallyOpen: true)
             .padding(12), height: 160, to: directory.appendingPathComponent("bag-target.png"))
 
-        let suite = "held-surface-\(UUID())"
+        let suite = TestScratch.suiteName("held-surface")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let entry = BattleEntryStore(defaults: defaults)

@@ -20,7 +20,7 @@ final class BoxDexScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "box-dex-shots-\(UUID())"
+        let suite = TestScratch.suiteName("box-dex-shots")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let (store, cleanup) = try BoxDexFixture.makeStore(defaults: defaults)
@@ -76,7 +76,7 @@ final class BoxDexScreenshotTests: XCTestCase {
         let battleNav = PopoverNavigation(); battleNav.tab = .battle
         try await shot(popover(battleNav), "box-dex-battle", dir: dir, height: 700)
 
-        let soloSuite = "box-dex-solo-\(UUID())"
+        let soloSuite = TestScratch.suiteName("box-dex-solo")
         let soloDefaults = try XCTUnwrap(UserDefaults(suiteName: soloSuite))
         defer { soloDefaults.removePersistentDomain(forName: soloSuite) }
         let solo = BattleEntryStore(defaults: soloDefaults)

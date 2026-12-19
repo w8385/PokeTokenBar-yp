@@ -200,7 +200,7 @@ final class LocalAdditionalUsageTests: XCTestCase {
 
     @MainActor
     func testDefaultRegistryIncludesOnlyRequestedAdditionalProviders() {
-        let suite = "LocalAdditionalUsageTests.registry.\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("LocalAdditionalUsageTests.registry")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = UsageStore(statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)

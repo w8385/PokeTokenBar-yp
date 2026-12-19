@@ -40,7 +40,7 @@ final class BattlePickerTests: XCTestCase {
     }
 
     private func entryStore() -> BattleEntryStore {
-        BattleEntryStore(defaults: UserDefaults(suiteName: "battle-picker-\(UUID())")!)
+        BattleEntryStore(defaults: TestScratch.defaults("battle-picker"))
     }
 
     func testSearchFindsAnOwnedCandidateByKoreanName() {

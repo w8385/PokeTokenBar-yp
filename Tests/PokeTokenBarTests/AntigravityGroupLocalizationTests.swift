@@ -18,7 +18,7 @@ final class AntigravityGroupLocalizationTests: XCTestCase {
     }
 
     func testKoreanCandyAndAlertWindowsDropEnglishAPIGroupNames() async {
-        let suite = "agy-i18n-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("agy-i18n")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
 

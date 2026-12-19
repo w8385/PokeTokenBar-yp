@@ -6,7 +6,7 @@ import XCTest
 @MainActor
 final class SettingsTabsTests: XCTestCase {
     private func defaults() throws -> UserDefaults {
-        let suite = "SettingsTabs-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("SettingsTabs")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         return defaults

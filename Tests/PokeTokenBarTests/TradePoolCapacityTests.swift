@@ -134,7 +134,7 @@ final class TradePoolCapacityTests: XCTestCase {
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "trade-pool-\(UUID())"
+        let suite = TestScratch.suiteName("trade-pool")
         suites.append(suite)
         return CompanionStore(provider: NoLines(), fileURL: url, rng: SeededRNG(seed: 3),
                               dittoDisguiseRollingEnabled: false,

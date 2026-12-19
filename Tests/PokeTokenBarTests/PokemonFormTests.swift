@@ -57,7 +57,7 @@ final class PokemonFormTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let url = directory.appendingPathComponent("companion-state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "form-tests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("form-tests")
         let defaults = UserDefaults(suiteName: suite)!
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         let date = now
@@ -292,7 +292,7 @@ final class PokemonFormTests: XCTestCase {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("form-ditto-\(UUID().uuidString).json")
         try Data(json.utf8).write(to: url)
         addTeardownBlock { try? FileManager.default.removeItem(at: url) }
-        let suite = "form-ditto-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("form-ditto")
         let defaults = UserDefaults(suiteName: suite)!
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         let date = now

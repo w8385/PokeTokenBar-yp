@@ -19,8 +19,7 @@ final class SaveSnapshotTests: XCTestCase {
     private let baseNow = Date(timeIntervalSince1970: 1_700_000_000)
 
     private func tempURL(_ tag: String) -> URL {
-        let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-snapshot-\(tag)-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("ptb-snapshot-\(tag)")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("companion-state.json")
     }

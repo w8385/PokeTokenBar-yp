@@ -89,8 +89,7 @@ final class AccountSessionKeyChainTests: XCTestCase {
     private let root = URL(fileURLWithPath: "/Users/example/.claude-personal", isDirectory: true)
 
     override func setUpWithError() throws {
-        directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-account-keys-\(UUID().uuidString)", isDirectory: true)
+        directory = TestScratch.directory("ptb-account-keys")
     }
 
     override func tearDownWithError() throws {
@@ -173,11 +172,10 @@ final class AccountSessionKeyStoreTests: XCTestCase {
     nonisolated(unsafe) private var base: URL!
 
     override func setUpWithError() throws {
-        suiteName = "ptb-account-keys-\(UUID().uuidString)"
+        suiteName = TestScratch.suiteName("ptb-account-keys")
         testDefaults = UserDefaults(suiteName: suiteName)
         KeychainAccessGate.isDisabled = false
-        base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-account-keys-store-\(UUID().uuidString)", isDirectory: true)
+        base = TestScratch.directory("ptb-account-keys-store")
         for folder in ["work", "personal"] {
             try FileManager.default.createDirectory(
                 at: base.appendingPathComponent(folder), withIntermediateDirectories: true)

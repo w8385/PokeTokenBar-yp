@@ -171,7 +171,7 @@ final class EvolutionGateStoreTests: XCTestCase {
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "evo-gate-\(UUID())"
+        let suite = TestScratch.suiteName("evo-gate")
         suites.append(suite)
         return CompanionStore(provider: GateProvider(tree: tree), clock: { clock.now }, fileURL: file,
                               rng: SeededRNG(seed: seed), dittoDisguiseRollingEnabled: false,

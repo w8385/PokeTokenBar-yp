@@ -71,7 +71,7 @@ final class DexNextEvolutionScreenshotTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "dex-next-shot-\(UUID())"
+        let suite = TestScratch.suiteName("dex-next-shot")
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         let store = CompanionStore(provider: MunchlaxProvider(), clock: { clock.now }, fileURL: file,
                                    rng: SeededRNG(seed: 1), dittoDisguiseRollingEnabled: false,

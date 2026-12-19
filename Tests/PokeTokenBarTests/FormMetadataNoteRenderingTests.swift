@@ -28,7 +28,7 @@ final class FormMetadataNoteRenderingTests: XCTestCase {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let file = directory.appendingPathComponent("state.json")
-        let suite = "FormMetadataNote-\(UUID())"
+        let suite = TestScratch.suiteName("FormMetadataNote")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         var state = CompanionState()

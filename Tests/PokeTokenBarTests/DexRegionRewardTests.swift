@@ -12,7 +12,7 @@ private struct RewardProvider: PokeProviding {
 @MainActor
 final class DexRegionRewardTests: XCTestCase {
     private func tempURL() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("ptb-region-reward-\(UUID().uuidString).json")
+        TestScratch.file("ptb-region-reward", extension: "json")
     }
 
     private func write(owned range: ClosedRange<Int>, seeded: Bool = true, inventory: [String: Int] = [:],

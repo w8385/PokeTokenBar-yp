@@ -244,7 +244,7 @@ final class FloatingPetAgentWiringTests: XCTestCase {
     private func makeFixture(petEnabled: Bool = true, hatched: Bool = true, withFriend: Bool = false,
                              onOpenPopover: (() -> Void)? = nil) throws -> Fixture {
         // Motion pinned on: the bob must not depend on this Mac's Low Power or Reduce Motion.
-        let suite = "FloatingPetAgentWiringTests-\(UUID().uuidString)"
+        let suite = TestScratch.suiteName("FloatingPetAgentWiringTests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
         let store = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)

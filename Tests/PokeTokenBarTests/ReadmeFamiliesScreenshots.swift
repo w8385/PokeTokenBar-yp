@@ -211,7 +211,7 @@ extension ReadmeScreenshotTests {
     }
 
     private static func scratchDefaults(_ prefix: String) throws -> (UserDefaults, cleanup: () -> Void) {
-        let suite = "\(prefix)-\(UUID())"
+        let suite = TestScratch.suiteName(prefix)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         return (defaults, { defaults.removePersistentDomain(forName: suite) })
     }

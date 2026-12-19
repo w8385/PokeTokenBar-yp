@@ -596,7 +596,7 @@ final class OAuthCredentialDataTests: XCTestCase {
                 ("data(acct)", OAuthCredentialData.claudeKeychainDataQuery(account: "someone", allowKeychainPrompt: allowPrompt)),
             ] {
                 var probe = q
-                probe[kSecAttrService as String] = "PTB-NoSuchService-\(UUID().uuidString)"
+                probe[kSecAttrService as String] = "NoSuchKeychainService-\(UUID().uuidString)"
                 var item: CFTypeRef?
                 let status = SecItemCopyMatching(probe as CFDictionary, &item)
                 XCTAssertNotEqual(status, errSecParam,

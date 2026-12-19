@@ -548,7 +548,7 @@ final class ControlBoxTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let file = directory.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "control-box-\(UUID())"
+        let suite = TestScratch.suiteName("control-box")
         addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let store = CompanionStore(provider: TreeProvider(tree: tree), clock: { TrainingFixture.now }, fileURL: file,

@@ -30,7 +30,7 @@ final class BallConsumableTests: XCTestCase {
             file = dir.appendingPathComponent("state.json")
             try JSONEncoder().encode(state).write(to: file)
         }
-        let suite = "ball-consumable-\(UUID())"
+        let suite = TestScratch.suiteName("ball-consumable")
         suites.append(suite)
         return CompanionStore(provider: ConsumableLineProvider(), clock: { Date(timeIntervalSince1970: 1_800_000_000) },
                               fileURL: file, rng: SeededRNG(seed: 3), dittoDisguiseRollingEnabled: false,

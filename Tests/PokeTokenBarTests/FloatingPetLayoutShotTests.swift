@@ -35,7 +35,7 @@ final class FloatingPetLayoutShotTests: XCTestCase {
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("floating-layout-\(UUID())")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
-        let suite = "floating-layout-\(UUID())"
+        let suite = TestScratch.suiteName("floating-layout")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 

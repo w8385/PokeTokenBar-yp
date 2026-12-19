@@ -71,7 +71,7 @@ final class TowerAutoTests: XCTestCase {
     override func setUp() async throws {
         scratch = FileManager.default.temporaryDirectory.appendingPathComponent("tower-auto-\(UUID())")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
-        defaults = UserDefaults(suiteName: "tower-auto-\(UUID())")
+        defaults = TestScratch.defaults("tower-auto")
     }
 
     override func tearDown() async throws {

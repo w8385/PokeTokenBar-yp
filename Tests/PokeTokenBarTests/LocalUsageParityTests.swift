@@ -113,7 +113,7 @@ final class LocalUsageParityTests: XCTestCase {
         }
 
         let fm = FileManager.default
-        let tree = fm.temporaryDirectory.appendingPathComponent("ptb-orphan-\(UUID().uuidString)")
+        let tree = TestScratch.directory("ptb-orphan")
         try fm.copyItem(at: source, to: tree)
         defer { try? fm.removeItem(at: tree) }
         let cacheFile = tree.appendingPathComponent("usage-cache.json")

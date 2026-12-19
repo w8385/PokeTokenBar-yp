@@ -60,7 +60,7 @@ final class SaveSkipTests: XCTestCase {
         dirs.append(dir)
         let url = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: url)
-        let suite = "save-skip-\(UUID())"
+        let suite = TestScratch.suiteName("save-skip")
         suites.append(suite)
         let store = CompanionStore(provider: SaveSkipProvider(), clock: { self.now }, fileURL: url,
                                    rng: SeededRNG(seed: 3), dittoDisguiseRollingEnabled: false,
@@ -299,7 +299,7 @@ final class SavePathPerfTests: XCTestCase {
         try FileManager.default.copyItem(at: source, to: scratch)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         return CompanionStore(provider: Offline(), clock: { self.now }, fileURL: scratch,
-                              defaults: try XCTUnwrap(UserDefaults(suiteName: "save-perf-\(UUID())")))
+                              defaults: TestScratch.defaults("save-perf"))
     }
 
     func testSavePathTimings() throws {

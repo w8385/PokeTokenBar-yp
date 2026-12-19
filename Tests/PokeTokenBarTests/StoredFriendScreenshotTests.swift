@@ -28,7 +28,7 @@ final class StoredFriendScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let suite = "stored-friend-shots-\(UUID())"
+        let suite = TestScratch.suiteName("stored-friend-shots")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let usage = UsageStore.offline(providers: [], defaults: defaults)

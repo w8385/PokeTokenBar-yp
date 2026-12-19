@@ -88,7 +88,7 @@ final class CryPlayerTests: XCTestCase {
     }
 
     func test_settingDefaultsToOn() {
-        let defaults = UserDefaults(suiteName: "cry-\(UUID().uuidString)")!
+        let defaults = TestScratch.defaults("cry")
         XCTAssertTrue(CryPlayer.isEnabledInSettings(defaults))
         defaults.set(false, forKey: CryPlayer.enabledKey)
         XCTAssertFalse(CryPlayer.isEnabledInSettings(defaults))

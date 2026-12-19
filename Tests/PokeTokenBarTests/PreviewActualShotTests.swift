@@ -76,7 +76,7 @@ final class PreviewActualShotTests: XCTestCase {
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
-        let suite = "preview-shot-\(UUID())"
+        let suite = TestScratch.suiteName("preview-shot")
         suites.append(suite)
         return CompanionStore(provider: ShotLines(), clock: { shotNow }, fileURL: file, rng: SeededRNG(seed: 3),
                               dittoDisguiseRollingEnabled: false,
