@@ -2212,6 +2212,32 @@ read_when:
   Not covered: `ImageRenderer` without an explicit `scale`, and tests that read colors from an
   `NSAppearance` or font the host overrides.
 
+- **A test must leave nothing in the user's account behind: a UserDefaults suite named by a UUID string leaves a plist in `~/Library/Preferences` that no `removePersistentDomain` removes.**
+  A security check found 39,222 `ptb-<suite>-<UUID>.plist` files (905 MB) there (`ptb-test` 13,995,
+  `ptb-accounts` 12,054, `ptb-diff` 3,664, `ptb-tracked` 3,036, and more), one per suite of every
+  local run and every CI run on the self-hosted runner (same Mac user), and cfprefsd tracks all of
+  them. Whys: each suite is `UserDefaults(suiteName: "<label>-\(UUID())")`; the domain was never
+  removed, or was removed by `removePersistentDomain`, which leaves a 42-byte plist holding an empty
+  dictionary; and deleting that file right after does not help, because cfprefsd rewrites the empty
+  plist 2 to 6 seconds later. Why no test or review caught it: every test passed, nothing counted
+  files in the account, the leak is invisible in a diff (one more `UUID()` literal looks like the
+  last 290), and the tests that did call `removePersistentDomain` looked cleaned up.
+  The fix: `TestScratch.suiteName` names the suite by an absolute path in a per-process folder under
+  the temp dir (`UserDefaults(suiteName: "/…/ptb-test-suites-<pid>/<label>-<UUID>")` keeps its plist
+  there and nothing in `~/Library/Preferences`). `TestScratch` removes each case's domains and files
+  when the case finishes (`XCTestObservation`) and the folder when the bundle finishes; `ptb-` temp
+  folders and files come from `TestScratch.directory` / `TestScratch.file` and go the same way.
+  Before and after the 182 touched suites (2,067 tests): `ptb-*-<UUID>.plist` 39,835 to 39,835, `ptb-` temp
+  entries 6,273 to 6,273, no suite folder left. A control run that skipped the cleanup left 65 files.
+  Guard: `TestScratchGuardTests` (in `scripts/invariant-tests.sh`) fails on any Tests line that has
+  `UUID` and `suite`, or `UUID` and `"ptb-`, outside the helper (`.prefix(8)` socket folders are exempt: a unix
+  socket path has a length limit). With a `"x-\(UUID())"` suite line injected it failed on that line.
+  Class sweep: the 79,000 entries in `$TMPDIR` are mostly folders and `.json` files of other tests (`shop-<UUID>.json`
+  15,072, `box-dex-<UUID>.species-names.json` 7,361, ...) that no test removes; about 530 `temporaryDirectory` uses
+  are not on `TestScratch` yet, so the temp-folder part of the guard covers `ptb-` names only. No test
+  writes to Application Support (four files mention the path as a string) or adds keychain items (the
+  keychain tests only build queries). The leftovers on the dev Mac were deleted by exact name pattern.
+
 ## Waiting in tests
 
 - **A test waits for the condition it asserts, never for a duration.** Render and store suites went
