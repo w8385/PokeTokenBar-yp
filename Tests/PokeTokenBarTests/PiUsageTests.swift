@@ -7,8 +7,7 @@ final class PiUsageTests: XCTestCase {
     private var rootB: URL!
 
     override func setUpWithError() throws {
-        base = FileManager.default.temporaryDirectory
-            .appendingPathComponent("PokeTokenBar-PiUsageTests-\(UUID().uuidString)")
+        base = TestScratch.directory("PokeTokenBar-PiUsageTests")
         rootA = base.appendingPathComponent("a")
         rootB = base.appendingPathComponent("b")
         try FileManager.default.createDirectory(at: rootA, withIntermediateDirectories: true)

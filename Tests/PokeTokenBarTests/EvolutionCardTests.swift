@@ -40,7 +40,7 @@ final class EvolutionCardTests: XCTestCase {
                        provider: (any PokeProviding)? = nil) throws -> CompanionStore {
         var state = state
         state.installBaselineSet = true
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("evo-card-\(UUID())")
+        let dir = TestScratch.directory("evo-card")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

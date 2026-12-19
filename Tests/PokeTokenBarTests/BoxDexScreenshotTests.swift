@@ -31,7 +31,7 @@ final class BoxDexScreenshotTests: XCTestCase {
         for _ in 0..<100 where store.currentLine == nil { await Task.yield() }
         let usage = UsageStore.offline(providers: [], defaults: defaults)
         let updater = UpdateChecker(currentVersion: "2.5.7-yp1", defaults: defaults, fetchLatest: { nil })
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("box-dex-\(UUID())")
+        let scratch = TestScratch.directory("box-dex")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let battle = BattleEntryStore(defaults: defaults)

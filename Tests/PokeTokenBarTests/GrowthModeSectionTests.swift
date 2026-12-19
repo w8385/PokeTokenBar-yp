@@ -16,7 +16,7 @@ final class GrowthModeSectionTests: XCTestCase {
         var state = CompanionState()
         state.installBaselineSet = true
         state.growthMode = .token
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("growth-mode-\(UUID()).json")
+        let url = TestScratch.file("growth-mode", extension: "json")
         try JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: GrowthModeProvider(), fileURL: url, dittoDisguiseRollingEnabled: false,
                               defaults: TestScratch.defaults("growth-mode"))

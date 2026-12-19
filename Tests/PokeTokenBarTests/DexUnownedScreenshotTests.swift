@@ -25,7 +25,7 @@ final class DexUnownedScreenshotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("dexsearch-shot-\(UUID()).json")
+        let file = TestScratch.file("dexsearch-shot", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = .ko

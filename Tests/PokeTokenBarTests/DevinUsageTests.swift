@@ -9,8 +9,7 @@ final class DevinUsageTests: XCTestCase, @unchecked Sendable {
     private let turnTotal = 3 + 17 + 32_820 + 5_661
 
     override func setUpWithError() throws {
-        temporaryDirectory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("PokeTokenBar-DevinUsageTests-\(UUID())")
+        temporaryDirectory = TestScratch.directory("PokeTokenBar-DevinUsageTests")
         try FileManager.default.createDirectory(
             at: databaseURL.deletingLastPathComponent(), withIntermediateDirectories: true)
     }

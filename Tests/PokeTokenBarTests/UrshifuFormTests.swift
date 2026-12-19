@@ -32,7 +32,7 @@ final class UrshifuFormTests: XCTestCase {
     }
 
     private func store(data: Data) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("urshifu-\(UUID())")
+        let dir = TestScratch.directory("urshifu")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

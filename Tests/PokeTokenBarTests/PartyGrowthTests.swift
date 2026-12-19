@@ -76,7 +76,7 @@ final class PartyGrowthTests: XCTestCase {
     }
 
     private func makeStore(_ state: CompanionState) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("party-growth-\(UUID())")
+        let dir = TestScratch.directory("party-growth")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")

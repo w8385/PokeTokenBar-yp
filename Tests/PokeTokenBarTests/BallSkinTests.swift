@@ -53,7 +53,7 @@ final class BallSkinTests: XCTestCase {
         if let url {
             file = url
         } else {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("ball-skins-\(UUID())")
+            let dir = TestScratch.directory("ball-skins")
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             paths.append(dir)
             file = dir.appendingPathComponent("state.json")

@@ -79,7 +79,7 @@ final class MegaSpriteScreenshotTests: XCTestCase {
         let prefix = ProcessInfo.processInfo.environment["PTB_MEGA_SPRITE_SHOT_PREFIX"] ?? "mega-sprite"
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("mega-surface-\(UUID())")
+        let scratch = TestScratch.directory("mega-surface")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         func file(_ name: String) -> URL { directory.appendingPathComponent("\(prefix)-\(name).png") }

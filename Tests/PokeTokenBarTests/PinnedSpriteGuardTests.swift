@@ -30,7 +30,7 @@ final class PinnedSpriteGuardTests: XCTestCase {
     }
 
     @MainActor func testAPinnedSpriteSurvivesACacheEviction() throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("pin-\(UUID())")
+        let directory = TestScratch.directory("pin")
         let key = directory.appendingPathComponent(
             SpriteStore.cacheKey(speciesID: 25, animated: false, shiny: false) + ".png").path as NSString
         let image = NSImage(size: NSSize(width: 4, height: 4))

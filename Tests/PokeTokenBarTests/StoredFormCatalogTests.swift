@@ -140,7 +140,7 @@ final class StoredFormCatalogTests: XCTestCase {
         object["dex"] = dex
         object["representativeForm"] = "zen"
         object["pendingForm"] = "zen"
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("stored-forms-\(UUID()).json")
+        let url = TestScratch.file("stored-forms", extension: "json")
         defer { try? FileManager.default.removeItem(at: url) }
         try JSONSerialization.data(withJSONObject: object).write(to: url)
 

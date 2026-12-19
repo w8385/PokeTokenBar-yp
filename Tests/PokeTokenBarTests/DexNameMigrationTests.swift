@@ -49,7 +49,7 @@ final class DexNameMigrationTests: XCTestCase {
                 return row
             }
         }
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("dex-names-\(UUID())")
+        let directory = TestScratch.directory("dex-names")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let url = directory.appendingPathComponent("companion-state.json")

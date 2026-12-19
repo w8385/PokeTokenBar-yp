@@ -40,7 +40,7 @@ final class PokemonNameLocalizationTests: XCTestCase {
         try JSONSerialization.data(withJSONObject: ["names": values.map { ["name": $0.value, "language": ["name": $0.key]] }])
     }
     private func tempDirectory() throws -> URL {
-        let path = FileManager.default.temporaryDirectory.appendingPathComponent("PokemonNames-\(UUID().uuidString)")
+        let path = TestScratch.directory("PokemonNames")
         try FileManager.default.createDirectory(at: path, withIntermediateDirectories: true)
         return path
     }

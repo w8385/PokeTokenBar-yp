@@ -40,7 +40,7 @@ private struct SpriteFixture {
     let directory: URL
 
     static func make() throws -> SpriteFixture {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("mega-sprite-\(UUID())")
+        let directory = TestScratch.directory("mega-sprite")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         func pixels(_ red: CGFloat, _ green: CGFloat) throws -> CGImage {
             let context = try XCTUnwrap(CGContext(data: nil, width: 4, height: 4, bitsPerComponent: 8, bytesPerRow: 0,
@@ -78,7 +78,7 @@ final class MegaSpriteSurfaceTests: XCTestCase {
     // MARK: Where the Mega form is drawn
 
     func testTheHolderIsDrawnAsMegaOnlyWhereItAppears() async throws {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("mega-where-\(UUID())")
+        let scratch = TestScratch.directory("mega-where")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let store = try await MegaSurfaceFixture.makeStore(activeIsLucario: false, scratch: scratch)

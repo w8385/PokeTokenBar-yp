@@ -25,7 +25,7 @@ final class ScoutFormTests: XCTestCase {
     private let kanto = ScoutPool.region(.kanto)
 
     private func store(seed: UInt64, file: URL? = nil) -> CompanionStore {
-        let f = file ?? FileManager.default.temporaryDirectory.appendingPathComponent("scout-form-\(UUID()).json")
+        let f = file ?? TestScratch.file("scout-form", extension: "json")
         if file == nil {
             var state = CompanionState()
             state.installBaselineSet = true
@@ -81,7 +81,7 @@ final class ScoutFormTests: XCTestCase {
     }
 
     func testTheShownFormSurvivesARestart() async throws {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("scout-form-\(UUID()).json")
+        let file = TestScratch.file("scout-form", extension: "json")
         var state = CompanionState()
         state.installBaselineSet = true
         state.usedSinceInstall = 50_000_000_000

@@ -270,7 +270,7 @@ final class HeldItemFormTests: XCTestCase {
 
     private func store(_ members: [Member], held: [String: String] = [:], raised: String? = nil,
                        friends: [String] = []) async throws -> CompanionStore {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("held-form-\(UUID())")
+        let scratch = TestScratch.directory("held-form")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

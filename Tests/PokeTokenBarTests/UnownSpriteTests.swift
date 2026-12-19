@@ -82,8 +82,7 @@ final class UnownSpriteCacheTests: XCTestCase {
     }
 
     private func directory() throws -> URL {
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("unown-sprites-\(UUID())")
+        let directory = TestScratch.directory("unown-sprites")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         return directory
     }

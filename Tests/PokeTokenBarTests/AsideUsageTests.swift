@@ -6,7 +6,7 @@ import SQLite3
 final class AsideUsageTests: XCTestCase, @unchecked Sendable {
     private var home: URL!
     override func setUpWithError() throws {
-        home = FileManager.default.temporaryDirectory.appendingPathComponent("AsideTests-\(UUID())")
+        home = TestScratch.directory("AsideTests")
         try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
     }
     override func tearDownWithError() throws { try FileManager.default.removeItem(at: home) }

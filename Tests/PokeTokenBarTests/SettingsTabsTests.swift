@@ -13,7 +13,7 @@ final class SettingsTabsTests: XCTestCase {
     }
 
     private func uploader(status: Int, linked: Bool = true, server: String = "http://bot-host:8790") throws -> PartyUploader {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("settings-tabs-\(UUID())")
+        let directory = TestScratch.directory("settings-tabs")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let uploader = PartyUploader(

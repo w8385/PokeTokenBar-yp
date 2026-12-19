@@ -31,7 +31,7 @@ final class EntryMarksShotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("entry-marks-shot-\(UUID())")
+        let scratch = TestScratch.directory("entry-marks-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let sprites = SpriteStore(directory: scratch.appendingPathComponent("sprites"))
@@ -118,7 +118,7 @@ final class EntryMarksRenderCostTests: XCTestCase {
         guard let path = environment["PTB_AUDIT_SAVE"], let slots = environment["PTB_AUDIT_SLOTS"] else {
             throw XCTSkip("Set PTB_AUDIT_SAVE and PTB_AUDIT_SLOTS to time the Box tab")
         }
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("entry-marks-render-\(UUID())")
+        let scratch = TestScratch.directory("entry-marks-render")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let file = scratch.appendingPathComponent("state.json")

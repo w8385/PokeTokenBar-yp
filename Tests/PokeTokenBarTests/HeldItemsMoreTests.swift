@@ -23,7 +23,7 @@ final class EverstoneTests: XCTestCase {
         var state = state
         state.installBaselineSet = true
         for (kind, count) in inventory { state.inventory[kind.rawValue] = count }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("everstone-\(UUID())")
+        let dir = TestScratch.directory("everstone")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("state.json")

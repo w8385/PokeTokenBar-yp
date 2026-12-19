@@ -17,7 +17,7 @@ final class SulkStateTests: XCTestCase {
     private let clock = SulkClock()
 
     private func makeStore(expireHatchWindow: Bool = true) async -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("poke-sulk-\(UUID().uuidString).json")
+        let url = TestScratch.file("poke-sulk", extension: "json")
         let line = EvoLine(baseID: 1, tree: EvoNode(speciesID: 1, children: []), rarity: .common, names: [:])
         let store = CompanionStore(provider: StubProvider(value: line), clock: { self.clock.now },
                                    fileURL: url, rng: SeededRNG(seed: 5))
@@ -61,7 +61,7 @@ final class SulkStateTests: XCTestCase {
     }
 
     func testAlwaysFacesBackDoesNotAffectAnEgg() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("poke-sulk-\(UUID().uuidString).json")
+        let url = TestScratch.file("poke-sulk", extension: "json")
         let line = EvoLine(baseID: 1, tree: EvoNode(speciesID: 1, children: []), rarity: .common, names: [:])
         let store = CompanionStore(provider: StubProvider(value: line), clock: { sulkNow },
                                    fileURL: url, rng: SeededRNG(seed: 1))
@@ -162,7 +162,7 @@ final class SulkStateTests: XCTestCase {
     }
 
     func testEggNeverSulks() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("poke-sulk-\(UUID().uuidString).json")
+        let url = TestScratch.file("poke-sulk", extension: "json")
         let line = EvoLine(baseID: 1, tree: EvoNode(speciesID: 1, children: []), rarity: .common, names: [:])
         let store = CompanionStore(provider: StubProvider(value: line), clock: { sulkNow },
                                    fileURL: url, rng: SeededRNG(seed: 1))
@@ -236,7 +236,7 @@ final class BackSpriteTests: XCTestCase {
     }
 
     func testMissingBackFallsBackToFrontAndBackWinsWhenCached() throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("sulk-sprites-\(UUID().uuidString)")
+        let dir = TestScratch.directory("sulk-sprites")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         SpriteLoader.imageCache.removeAllObjects()

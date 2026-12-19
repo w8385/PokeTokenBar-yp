@@ -116,7 +116,7 @@ final class PlayerToolShotTests: XCTestCase {
     }
 
     private func makeStore(language: AppLanguage) async throws -> CompanionStore {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("player-tools-\(UUID()).json")
+        let file = TestScratch.file("player-tools", extension: "json")
         addTeardownBlock { try? FileManager.default.removeItem(at: file) }
         var state = BoxDexFixture.state(language: language)
         state.active?.nature = .adamant

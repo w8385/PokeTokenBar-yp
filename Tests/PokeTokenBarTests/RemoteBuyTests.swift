@@ -161,7 +161,7 @@ final class RemoteBuyTests: XCTestCase {
         entry.id = "b"
         state.dex = [entry]
         edit(&state)
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("buy-\(UUID().uuidString).json")
+        let url = TestScratch.file("buy", extension: "json")
         paths.append(url)
         try JSONEncoder().encode(state).write(to: url)
         let suite = TestScratch.suiteName("buy")

@@ -31,7 +31,7 @@ final class FloatingPetLayoutControllerTests: XCTestCase {
     private func makeFixture() throws -> Fixture {
         let suite = TestScratch.suiteName("FloatingPetLayoutControllerTests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
+        let file = URL(fileURLWithPath: suite + ".json")
         var state = CompanionState()
         state.language = .en
         state.installBaselineSet = true

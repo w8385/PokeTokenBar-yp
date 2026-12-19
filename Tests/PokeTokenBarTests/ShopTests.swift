@@ -24,7 +24,7 @@ final class ShopTests: XCTestCase {
     /// 세팅(update() 의 delta 적립 경로를 우회). testCannotUseWhileLineUnloaded 와 동일한 JSON 시드 패턴.
     private func store(used: Int, spent: Int = 0, rareCandy: Int = 0,
                        file: String = #filePath) -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("shop-\(UUID().uuidString).json")
+        let url = TestScratch.file("shop", extension: "json")
         let inv = rareCandy > 0 ? ",\"inventory\":{\"rareCandy\":\(rareCandy)}" : ""
         let json = "{\"economyVersion\":3,\"installBaselineSet\":true,\"usedSinceInstall\":\(used),\"spentTokens\":\(spent),"
             + "\"lastDate\":\"d\",\"dex\":[],\"collectedFinals\":[]\(inv)}"
@@ -115,7 +115,7 @@ final class ShopTests: XCTestCase {
 
     /// [영속] 재시작(같은 파일 재로드) 후 지출·재고가 유지된다.
     func testBuyPersistsAcrossRestart() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("shop-persist-\(UUID().uuidString).json")
+        let url = TestScratch.file("shop-persist", extension: "json")
         let json = "{\"economyVersion\":3,\"installBaselineSet\":true,\"usedSinceInstall\":200000000,\"spentTokens\":0,"
             + "\"lastDate\":\"d\",\"dex\":[],\"collectedFinals\":[]}"
         try? json.data(using: .utf8)!.write(to: url)
@@ -185,7 +185,7 @@ final class ShopTests: XCTestCase {
 
     /// [영속] 수량 구매도 재시작 후 지출·재고가 유지된다.
     func testBuyCountPersistsAcrossRestart() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("shop-bulk-\(UUID().uuidString).json")
+        let url = TestScratch.file("shop-bulk", extension: "json")
         let json = "{\"economyVersion\":3,\"installBaselineSet\":true,\"usedSinceInstall\":200000000,\"spentTokens\":0,"
             + "\"lastDate\":\"d\",\"dex\":[],\"collectedFinals\":[]}"
         try? json.data(using: .utf8)!.write(to: url)
@@ -256,7 +256,7 @@ final class ShopTests: XCTestCase {
     /// 구매 완료한 보유형(이로치 부적)은 맨 아래로. 재구매 불가라 상단에 둘 이유 없음.
     /// (현재 부적이 최고가라 가격순 결과와 일치하지만, 향후 저가 보유형이 생겨도 규칙이 유지되도록 게이트.)
     func testOwnedPassiveSinksToBottom() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("shop-sort-\(UUID().uuidString).json")
+        let url = TestScratch.file("shop-sort", extension: "json")
         let json = "{\"economyVersion\":3,\"installBaselineSet\":true,\"usedSinceInstall\":0,\"spentTokens\":0,"
             + "\"lastDate\":\"d\",\"dex\":[],\"collectedFinals\":[],\"inventory\":{\"shinyCharm\":1}}"
         try? json.data(using: .utf8)!.write(to: url)
@@ -270,7 +270,7 @@ final class ShopTests: XCTestCase {
     /// 활성 포켓몬이 있으면 알 3종이 각자의 가격 위치에 끼워져 전체가 가격 오름차순.
     /// 등급 알을 인접 그룹으로 묶지 않는다 — 티어 관계는 카드의 등급 배지로 읽힌다.
     func testShopEntriesInterleavesFreshEggByPrice() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("shop-entries-\(UUID().uuidString).json")
+        let url = TestScratch.file("shop-entries", extension: "json")
         let mon = "{\"baseID\":10,\"pathIDs\":[10],\"stageIndex\":0,\"usedAtStage\":200000000,"
             + "\"rarity\":\"common\",\"totalForms\":3,\"isShiny\":false}"
         let json = "{\"economyVersion\":3,\"installBaselineSet\":true,\"usedSinceInstall\":1000000000,\"spentTokens\":0,"

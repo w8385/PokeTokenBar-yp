@@ -18,7 +18,7 @@ final class TradeBoxShotTests: XCTestCase {
         let suite = TestScratch.suiteName("trade-box-shot")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        let scratch = URL(fileURLWithPath: suite)
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let reply = Data(#"{"coworkers":[{"id":"u1","name":"Alex Kim"},{"id":"u2","name":"Sam Lee"},{"id":"u3","name":"Jordan Park"}]}"#.utf8)

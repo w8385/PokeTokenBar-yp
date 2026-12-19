@@ -34,7 +34,7 @@ final class PetEventLineTests: XCTestCase {
     }
 
     private func store(clock: @escaping () -> Date) -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("event-line-\(UUID()).json")
+        let url = TestScratch.file("event-line", extension: "json")
         let store = CompanionStore(provider: EventLineProvider(value: line), clock: clock, fileURL: url,
                                    rng: SeededRNG(seed: 7))
         store.setLanguage(.en)
@@ -115,7 +115,7 @@ final class PetEventLineTests: XCTestCase {
     private static let shinyDisguisedDittoSeed: UInt64 = 2466
 
     private func dittoStore(seed: UInt64) -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("event-ditto-\(UUID()).json")
+        let url = TestScratch.file("event-ditto", extension: "json")
         let store = CompanionStore(provider: DittoEventProvider(), clock: { self.now }, fileURL: url,
                                    rng: SeededRNG(seed: seed), dittoDisguiseRollingEnabled: true)
         store.setLanguage(.en)

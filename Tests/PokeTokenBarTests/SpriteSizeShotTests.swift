@@ -218,7 +218,7 @@ final class SpriteSizeShotTests: XCTestCase {
     }
 
     private func shootHomeAndBattle(directory: URL, tag: String) async throws {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("size-shot-\(UUID())")
+        let scratch = TestScratch.directory("size-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

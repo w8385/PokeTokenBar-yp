@@ -40,7 +40,7 @@ final class SulkRenderTests: XCTestCase {
 
     /// A private sprite directory holding Pikachu front and back; reports which came from the network.
     private func spriteStore() async throws -> SpriteStore {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("sulk-render-\(UUID())")
+        let directory = TestScratch.directory("sulk-render")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let store = SpriteStore(directory: directory)
@@ -69,7 +69,7 @@ final class SulkRenderTests: XCTestCase {
     /// An active Pikachu whose state is driven through `update`, exactly as the app does it.
     private func makeCompanion(language: AppLanguage, sulking: Bool) async throws -> CompanionStore {
         let clock = ClockBox()
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("sulk-render-\(UUID()).json")
+        let file = TestScratch.file("sulk-render", extension: "json")
         addTeardownBlock { try? FileManager.default.removeItem(at: file) }
         let suite = TestScratch.suiteName("SulkRender")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))

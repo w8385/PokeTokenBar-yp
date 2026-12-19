@@ -361,7 +361,7 @@ final class RegionalWayGateStoreTests: XCTestCase {
         var state = CompanionState()
         state.installBaselineSet = true
         configure(&state)
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("way-gate-\(UUID())")
+        let dir = TestScratch.directory("way-gate")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

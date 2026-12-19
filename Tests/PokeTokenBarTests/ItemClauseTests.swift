@@ -32,7 +32,7 @@ final class ItemClauseTests: XCTestCase {
         state.dex = [entry(6, id: "a"), entry(25, id: "b"), entry(94, id: "c")]
         state.heldItems = held
         state.inventory = inventory
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("clause-\(UUID()).json")
+        let url = TestScratch.file("clause", extension: "json")
         try? JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: ClauseProvider(), fileURL: url, rng: SeededRNG(seed: 1))
     }

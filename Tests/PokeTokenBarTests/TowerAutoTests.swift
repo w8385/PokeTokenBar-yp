@@ -69,7 +69,7 @@ final class TowerAutoTests: XCTestCase {
     private let team = [PartyMember(pokemonID: 25, level: 30, shiny: false, ivs: nil)]
 
     override func setUp() async throws {
-        scratch = FileManager.default.temporaryDirectory.appendingPathComponent("tower-auto-\(UUID())")
+        scratch = TestScratch.directory("tower-auto")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defaults = TestScratch.defaults("tower-auto")
     }

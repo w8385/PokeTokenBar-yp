@@ -47,7 +47,7 @@ final class NPCHeldItemsTests: XCTestCase {
     }
 
     private func shopEntries() -> Set<ShopEntry> {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("npc-items-\(UUID()).json")
+        let file = TestScratch.file("npc-items", extension: "json")
         let store = CompanionStore(provider: NoProvider(), fileURL: file)
         return Set(store.shopEntries + store.megaStoneShopEntries + store.shopEvolutionItems.map(ShopEntry.item))
     }

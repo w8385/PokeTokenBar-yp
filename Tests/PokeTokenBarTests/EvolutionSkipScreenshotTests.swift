@@ -32,7 +32,7 @@ final class EvolutionSkipScreenshotTests: XCTestCase {
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         for language in [AppLanguage.ko, .en] {
-            let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("evoskip-shot-\(UUID())")
+            let scratch = TestScratch.directory("evoskip-shot")
             try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
             defer { try? FileManager.default.removeItem(at: scratch) }
             var state = CompanionState()

@@ -38,8 +38,7 @@ struct TrainingFixture {
     let defaults: UserDefaults
 
     init(_ test: XCTestCase) throws {
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("training-\(UUID().uuidString)", isDirectory: true)
+        let directory = TestScratch.directory("training")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         url = directory.appendingPathComponent("companion-state.json")
         let suite = TestScratch.suiteName("training-tests")

@@ -43,7 +43,7 @@ final class BattleRowStatsScreenshotTests: XCTestCase {
 
     private func captureLineup(_ lineup: [DexEntry], heldItems: [String: String], language: AppLanguage,
                                to file: URL) async throws {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("row-stats-shot-\(UUID())")
+        let scratch = TestScratch.directory("row-stats-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
 

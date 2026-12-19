@@ -51,8 +51,7 @@ final class PokemonFormTests: XCTestCase {
     private let sandy = PokemonForm("sandy"), plant = PokemonForm("plant")
 
     private func store(_ state: CompanionState, seed: UInt64 = 7) throws -> CompanionStore {
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("forms-\(UUID().uuidString)", isDirectory: true)
+        let directory = TestScratch.directory("forms")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let url = directory.appendingPathComponent("companion-state.json")
@@ -289,7 +288,7 @@ final class PokemonFormTests: XCTestCase {
          "active":{"baseID":412,"pathIDs":[412],"stageIndex":0,"usedAtStage":900000000,"rarity":"common",
                    "totalForms":2,"form":"sandy","dittoDisguise":412,"dittoRevealed":false}}
         """
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("form-ditto-\(UUID().uuidString).json")
+        let url = TestScratch.file("form-ditto", extension: "json")
         try Data(json.utf8).write(to: url)
         addTeardownBlock { try? FileManager.default.removeItem(at: url) }
         let suite = TestScratch.suiteName("form-ditto")

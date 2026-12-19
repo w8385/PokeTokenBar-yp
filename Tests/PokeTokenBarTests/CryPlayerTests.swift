@@ -11,7 +11,7 @@ final class CryPlayerTests: XCTestCase {
     }
 
     private func tempDir() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("cries-\(UUID().uuidString)", isDirectory: true)
+        TestScratch.directory("cries")
     }
 
     /// Serves PokéAPI species names and the Showdown files listed in `cries`; anything else is a 404.

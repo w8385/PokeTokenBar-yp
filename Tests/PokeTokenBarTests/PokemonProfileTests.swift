@@ -356,8 +356,7 @@ private actor SuspendedProfileProvider: PokeProviding, PokemonDetailProviding {
 @MainActor
 final class PokemonProfileMigrationTests: XCTestCase {
     func testCorruptProfileRegeneratesWithoutDroppingPokemon() throws {
-        let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("profile-recovery-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("profile-recovery")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("companion-state.json")
@@ -372,8 +371,7 @@ final class PokemonProfileMigrationTests: XCTestCase {
     }
 
     func testLegacyActiveAndDexProfilesMigrateOnceAndAreBackedUp() async throws {
-        let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("profile-migration-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("profile-migration")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("companion-state.json")
@@ -404,8 +402,7 @@ final class PokemonProfileMigrationTests: XCTestCase {
     }
 
     func testReleasedLegacyEntryUsesReachedChainAsGrowthUpperBound() throws {
-        let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("released-profile-migration-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("released-profile-migration")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("companion-state.json")
@@ -429,8 +426,7 @@ final class PokemonProfileMigrationTests: XCTestCase {
     }
 
     func testPokemonIndividualsIncludesSyntheticActiveAndMatchingStoredIndividuals() throws {
-        let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("profile-individuals-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("profile-individuals")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("companion-state.json")
@@ -459,8 +455,7 @@ final class PokemonProfileMigrationTests: XCTestCase {
     }
 
     func testDetailLoadEnrichesEveryMatchingStoredIndividual() async throws {
-        let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("profile-dex-enrichment-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("profile-dex-enrichment")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("companion-state.json")
@@ -485,8 +480,7 @@ final class PokemonProfileMigrationTests: XCTestCase {
     }
 
     func testDetailFetchFailureSetsRetryStateAndClearsLoadingState() async {
-        let file = FileManager.default.temporaryDirectory
-            .appendingPathComponent("profile-detail-error-\(UUID().uuidString).json")
+        let file = TestScratch.file("profile-detail-error", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         let store = CompanionStore(provider: ProfileLineProvider(),
                                    detailProvider: ThrowingProfileDetailProvider(), fileURL: file)
@@ -499,8 +493,7 @@ final class PokemonProfileMigrationTests: XCTestCase {
     }
 
     func testStartupWarmupLoadsOnlyTheActivePokemon() async throws {
-        let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("profile-warmup-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("profile-warmup")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("companion-state.json")
@@ -520,8 +513,7 @@ final class PokemonProfileMigrationTests: XCTestCase {
     }
 
     func testPathNormalizationLoadsDetailsForTheRecoveredCurrentSpecies() async throws {
-        let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("profile-normalization-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("profile-normalization")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("companion-state.json")
@@ -546,8 +538,7 @@ final class PokemonProfileMigrationTests: XCTestCase {
     }
 
     func testLineLoadReleasesHatchingLockBeforeDetailRequestCompletes() async throws {
-        let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("profile-lock-lifetime-\(UUID().uuidString)", isDirectory: true)
+        let dir = TestScratch.directory("profile-lock-lifetime")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("companion-state.json")

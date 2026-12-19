@@ -219,8 +219,7 @@ final class ControlRouterTests: XCTestCase {
 
     func testTheCLIReadsAndWritesThroughARealSocket() async throws {
         let rig = try await rig()
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-\(UUID().uuidString.prefix(8))", isDirectory: true)
+        let directory = TestScratch.directory("ptb", short: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let path = directory.appendingPathComponent(ControlProtocol.socketName).path

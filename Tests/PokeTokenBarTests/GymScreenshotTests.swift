@@ -51,7 +51,7 @@ final class GymScreenshotTests: XCTestCase {
 
     private func rig(badges: GymBadges, catalog: Data? = nil,
                      reply: @escaping @Sendable (URLRequest) -> (Data, Int)) throws -> Rig {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("gym-shot-\(UUID())")
+        let scratch = TestScratch.directory("gym-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         var state = CompanionState()
         state.language = .ko

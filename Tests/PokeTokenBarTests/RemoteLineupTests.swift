@@ -185,7 +185,7 @@ final class RemoteLineupTests: XCTestCase {
         state.dex = [entry(6, id: "a"), entry(25, id: "b"), entry(94, id: "c"), entry(25, id: "d")]
         state.heldItems = ["a": scarf]
         state.inventory = inventory ?? [leftovers: 1, thunderbolt: 1]
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("lineup-\(UUID().uuidString).json")
+        let url = TestScratch.file("lineup", extension: "json")
         paths.append(url)
         try JSONEncoder().encode(state).write(to: url)
         let suite = TestScratch.suiteName("lineup")

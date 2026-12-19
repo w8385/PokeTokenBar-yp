@@ -22,7 +22,7 @@ final class HiddenBossPrizeTests: XCTestCase {
         + "\"rarity\":\"common\",\"totalForms\":3,\"isShiny\":false}"
 
     private func url() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("hidden-boss-prize-\(UUID().uuidString).json")
+        TestScratch.file("hidden-boss-prize", extension: "json")
     }
 
     /// A save with a raised Pokémon; `extra` is spliced into the top-level JSON object.

@@ -14,8 +14,9 @@ enum TestScratch {
         UserDefaults(suiteName: suiteName(label))!
     }
 
-    static func directory(_ label: String) -> URL {
-        URL(fileURLWithPath: register(label, in: \.directories, under: FileManager.default.temporaryDirectory),
+    /// `short` keeps the path under a unix socket's length limit.
+    static func directory(_ label: String, short: Bool = false) -> URL {
+        URL(fileURLWithPath: register(label, short: short, in: \.directories, under: FileManager.default.temporaryDirectory),
             isDirectory: true)
     }
 
@@ -31,16 +32,19 @@ enum TestScratch {
         let (suites, directories) = registry.drain()
         for suite in suites {
             UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite)
-            try? FileManager.default.removeItem(atPath: suite + ".plist")
+            for sibling in ["", ".plist", ".json"] { try? FileManager.default.removeItem(atPath: suite + sibling) }
         }
-        for path in directories { try? FileManager.default.removeItem(atPath: path) }
+        for path in directories {
+            for sibling in ["", ".species-names.json"] { try? FileManager.default.removeItem(atPath: path + sibling) }
+        }
     }
 
-    private static func register(_ label: String, extension fileExtension: String? = nil,
+    private static func register(_ label: String, extension fileExtension: String? = nil, short: Bool = false,
                                  in names: ReferenceWritableKeyPath<Registry, [String]>, under parent: URL) -> String {
         _ = observer
         try? FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
-        var path = parent.appendingPathComponent("\(label)-\(UUID().uuidString)").path
+        let unique = short ? String(UUID().uuidString.prefix(8)) : UUID().uuidString
+        var path = parent.appendingPathComponent("\(label)-\(unique)").path
         registry.add(path, to: names)
         if let fileExtension {
             path += "." + fileExtension

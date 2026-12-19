@@ -66,7 +66,7 @@ final class DexNextEvolutionScreenshotTests: XCTestCase {
         var state = state
         state.language = language
         state.installBaselineSet = true
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("dex-next-shot-\(UUID())")
+        let scratch = TestScratch.directory("dex-next-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         let file = scratch.appendingPathComponent("state.json")

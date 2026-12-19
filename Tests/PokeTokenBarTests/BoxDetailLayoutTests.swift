@@ -82,7 +82,7 @@ final class BoxDetailFixture {
         })
         let suite = TestScratch.suiteName("box-detail")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        let scratch = URL(fileURLWithPath: suite)
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         let uploader = PartyUploader(
             tokenStore: PartyTokenStore(fileURL: scratch.appendingPathComponent("token")), defaults: defaults,

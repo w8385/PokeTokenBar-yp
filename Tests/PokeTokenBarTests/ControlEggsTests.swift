@@ -45,7 +45,7 @@ final class ControlEggsTests: XCTestCase {
     /// An incubating egg (or a raised Pokémon), a full wallet and `inventory`. Never the user's save.
     private func rig(active: Bool = false, used: Int = 50_000_000_000, inventory: [String: Int] = [:],
                      withIndex: Bool = true) throws -> Rig {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("control-eggs-\(UUID().uuidString).json")
+        let url = TestScratch.file("control-eggs", extension: "json")
         addTeardownBlock { try? FileManager.default.removeItem(at: url) }
         let mon = "{\"baseID\":10,\"pathIDs\":[10],\"stageIndex\":0,\"usedAtStage\":0,"
             + "\"rarity\":\"common\",\"totalForms\":1,\"isShiny\":false}"

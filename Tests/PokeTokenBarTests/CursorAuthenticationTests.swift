@@ -8,7 +8,7 @@ final class CursorAuthenticationTests: XCTestCase {
     private var root: URL!
 
     override func setUpWithError() throws {
-        directory = FileManager.default.temporaryDirectory.appendingPathComponent("CursorAuth-\(UUID().uuidString)")
+        directory = TestScratch.directory("CursorAuth")
         root = directory.appendingPathComponent("Stable")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         CursorAuthentication.configurationForTesting = .init(roots: [root])

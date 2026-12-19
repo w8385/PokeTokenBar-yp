@@ -49,7 +49,7 @@ final class EvolutionBranchTests: XCTestCase {
         state.installBaselineSet = true
         state.usedSinceInstall = tokens
         for (kind, count) in stones { state.inventory[kind.rawValue] = count }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("evo-branch-\(UUID())")
+        let dir = TestScratch.directory("evo-branch")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

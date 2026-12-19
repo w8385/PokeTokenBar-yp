@@ -31,7 +31,7 @@ final class DexNextEvolutionTests: XCTestCase {
                        clock: FakeClock = FakeClock()) throws -> CompanionStore {
         var state = CompanionState()
         state.installBaselineSet = true
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("dex-next-\(UUID())")
+        let dir = TestScratch.directory("dex-next")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("state.json")

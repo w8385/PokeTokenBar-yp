@@ -40,7 +40,7 @@ final class TradeBoxPickerTests: XCTestCase {
     private func uploader(_ bot: BotStub) -> PartyUploader {
         let suite = TestScratch.suiteName("trade-box")
         let defaults = UserDefaults(suiteName: suite)!
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        let scratch = URL(fileURLWithPath: suite)
         try? FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock {
             defaults.removePersistentDomain(forName: suite)
@@ -98,8 +98,7 @@ final class TradeBoxPickerTests: XCTestCase {
     func testAnUnreachableBotLeavesTheListUnavailable() async {
         let bot = BotStub()
         let down = PartyUploader(
-            tokenStore: PartyTokenStore(fileURL: FileManager.default.temporaryDirectory
-                .appendingPathComponent("trade-box-\(UUID())")),
+            tokenStore: PartyTokenStore(fileURL: TestScratch.directory("trade-box")),
             defaults: TestScratch.defaults("trade-box"), appVersion: "test", send: { _ in 200 },
             fetch: { _ in (Data(), 404) }, partySource: { [] })
         down.saveToken("synthetic-token")

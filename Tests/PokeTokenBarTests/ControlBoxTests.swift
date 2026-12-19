@@ -474,8 +474,7 @@ final class ControlBoxTests: XCTestCase {
     func testPtbRunsBoxCommandsAndDestructiveOnesNeedYes() async throws {
         let rig = try await boxRig()
         rig.battle.setMoves(MoveChoice(pokemonID: 95, moves: [33, 88]), for: "onix")
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-box-\(UUID().uuidString.prefix(8))", isDirectory: true)
+        let directory = TestScratch.directory("ptb-box", short: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let path = directory.appendingPathComponent(ControlProtocol.socketName).path
@@ -543,7 +542,7 @@ final class ControlBoxTests: XCTestCase {
         state.installBaselineSet = true
         for (kind, count) in inventory { state.inventory[kind.rawValue] = count }
         edit(&state)
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("control-box-\(UUID())")
+        let directory = TestScratch.directory("control-box")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let file = directory.appendingPathComponent("state.json")

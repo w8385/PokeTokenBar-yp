@@ -401,7 +401,7 @@ final class RemoteOpsTests: XCTestCase {
     // MARK: Helpers
 
     private func saveURL() -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("remote-ops-\(UUID().uuidString).json")
+        let url = TestScratch.file("remote-ops", extension: "json")
         paths.append(url)
         return url
     }
@@ -427,7 +427,7 @@ final class RemoteOpsTests: XCTestCase {
                           party: [PartyMember] = [PartyMember(pokemonID: 25, level: 5, shiny: false, ivs: nil)],
                           trades: TradeSync? = nil)
         throws -> PartyUploader {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(TestScratch.suiteName("remote-ops"))
+        let directory = TestScratch.directory("remote-ops")
         paths.append(directory)
         let suite = TestScratch.suiteName("remote-ops")
         suites.append(suite)

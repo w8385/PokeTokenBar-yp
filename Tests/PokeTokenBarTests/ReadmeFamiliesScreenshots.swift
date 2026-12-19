@@ -217,7 +217,7 @@ extension ReadmeScreenshotTests {
     }
 
     private static func scratchDirectory(_ prefix: String) throws -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(prefix)-\(UUID())")
+        let url = TestScratch.directory(prefix)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }

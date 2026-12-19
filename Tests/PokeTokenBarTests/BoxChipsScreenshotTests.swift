@@ -38,7 +38,7 @@ enum BoxChipsFixture {
     @MainActor
     static func makeStore(language: AppLanguage, test: XCTestCase,
                           mutate: (inout CompanionState) -> Void = { _ in }) async throws -> CompanionStore {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("box-chips-\(UUID()).json")
+        let file = TestScratch.file("box-chips", extension: "json")
         var state = state(language: language)
         mutate(&state)
         try JSONEncoder().encode(state).write(to: file)

@@ -226,7 +226,7 @@ final class FloatingPetPettingRenderingTests: XCTestCase {
             throw XCTSkip("PTB_PETTING_RENDER_DIR not set")
         }
         let output = URL(fileURLWithPath: directory)
-        let sprites = FileManager.default.temporaryDirectory.appendingPathComponent("petting-sprites-\(UUID())")
+        let sprites = TestScratch.directory("petting-sprites")
         try FileManager.default.createDirectory(at: sprites, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: sprites) }
         let store = SpriteStore(directory: sprites)

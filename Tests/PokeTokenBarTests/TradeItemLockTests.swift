@@ -36,7 +36,7 @@ final class TradeItemLockTests: XCTestCase {
         state.installBaselineSet = true
         state.language = .ko
         configure(&state)
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-lock-\(UUID())")
+        let dir = TestScratch.directory("trade-lock")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")
@@ -245,7 +245,7 @@ final class TradeItemLockTests: XCTestCase {
     // MARK: uploader
 
     private func uploader(counter: Counter, locked: Counter, body: String, offerStatus: Int = 200) throws -> PartyUploader {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-lock-up-\(UUID())")
+        let dir = TestScratch.directory("trade-lock-up")
         let tokenStore = PartyTokenStore(fileURL: dir.appendingPathComponent("token"))
         try tokenStore.save("secret-token")
         let suite = TestScratch.suiteName("trade-lock-up")

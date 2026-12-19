@@ -15,7 +15,7 @@ private struct PickerRenderProvider: PokeProviding, PokemonDetailProviding {
 final class IndividualPickerRenderingTests: XCTestCase {
     func testSpeciesPageHasNoIndividualPickerForOneOrManyOwned() async throws {
         for count in [1, 2] {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("individual-picker-\(UUID())")
+            let dir = TestScratch.directory("individual-picker")
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             defer { try? FileManager.default.removeItem(at: dir) }
             let file = dir.appendingPathComponent("state.json")

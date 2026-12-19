@@ -19,7 +19,7 @@ final class FriendsTests: XCTestCase {
     }
 
     private func tempURL() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("friends-\(UUID().uuidString).json")
+        TestScratch.file("friends", extension: "json")
     }
 
     private func makeStore(dex: [DexEntry], friends: [String] = [], clock: Clock = Clock(),

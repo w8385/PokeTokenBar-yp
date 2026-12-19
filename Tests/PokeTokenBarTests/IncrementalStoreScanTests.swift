@@ -10,8 +10,7 @@ final class IncrementalStoreScanTests: XCTestCase {
     private var temporaryDirectory: URL!
 
     override func setUpWithError() throws {
-        temporaryDirectory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("PokeTokenBar-IncrementalStoreScanTests-\(UUID().uuidString)")
+        temporaryDirectory = TestScratch.directory("PokeTokenBar-IncrementalStoreScanTests")
         try FileManager.default.createDirectory(at: temporaryDirectory, withIntermediateDirectories: true)
     }
 

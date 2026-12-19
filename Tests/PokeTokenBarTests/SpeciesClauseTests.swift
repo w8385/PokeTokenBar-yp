@@ -31,7 +31,7 @@ final class SpeciesClauseTests: XCTestCase {
                                 rarity: .common, totalForms: 3, profile: profile)
         state.dex = dex
         state.heldItems = held
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("species-\(UUID()).json")
+        let url = TestScratch.file("species", extension: "json")
         try? JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: SpeciesClauseProvider(), fileURL: url, rng: SeededRNG(seed: 1))
     }

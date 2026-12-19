@@ -101,7 +101,7 @@ final class DittoRevealTests: XCTestCase {
     private func seedDisguise(usedAtStage: Int = 0, shiny: Bool = false, revealed: Bool = false,
                               boosted: Bool = false, collectedFinals: [String] = [],
                               defaults: UserDefaults = .standard) -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("ditto-\(UUID().uuidString).json")
+        let url = TestScratch.file("ditto", extension: "json")
         let active = "{\"baseID\":1,\"pathIDs\":[1],\"stageIndex\":0,\"usedAtStage\":\(usedAtStage),"
             + "\"rarity\":\"common\",\"totalForms\":3,\"isShiny\":\(shiny),\"hasGrowthBoost\":\(boosted),"
             + "\"dittoDisguise\":1,\"dittoRevealed\":\(revealed)}"
@@ -245,7 +245,7 @@ final class DittoRevealTests: XCTestCase {
 
     /// [회귀] 에셋 정규화로 위장체가 leaf가 되어도, 위장체로 졸업하지 않고 현재 단일형태 임계에서 리빌한다.
     func testPrunedLeafDisguiseRevealsBeforeGraduation() async throws {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("ditto-pruned-\(UUID().uuidString).json")
+        let url = TestScratch.file("ditto-pruned", extension: "json")
         let threshold = PokemonBalance.phaseThreshold(rarity: .common, totalForms: 1, stageIndex: 0)
         XCTAssertEqual(threshold, 15_000_000)
         XCTAssertTrue(prunedDisguiseLine.tree.children.isEmpty, "#1026 제거 후 #206은 leaf여야 한다")
@@ -274,7 +274,7 @@ final class DittoRevealTests: XCTestCase {
     }
 
     func testDelayedRevealDoesNotConvertSameBaseReplacementDisguise() async throws {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("ditto-race-\(UUID().uuidString).json")
+        let url = TestScratch.file("ditto-race", extension: "json")
         let active = #"{"baseID":1,"pathIDs":[1],"plannedPathIDs":[1,2,3],"stageIndex":0,"usedAtStage":2500000,"rarity":"common","totalForms":3,"dittoDisguise":1}"#
         let json = "{\"economyVersion\":3,\"installBaselineSet\":true,\"usedSinceInstall\":2000000000,\"lastDate\":\"d1\",\"active\":\(active),\"dex\":[],\"collectedFinals\":[]}"
         try Data(json.utf8).write(to: url)
@@ -332,7 +332,7 @@ final class DittoRevealTests: XCTestCase {
     func testCandyPickerMatchesApparentPokemonButOnlySpendsEnoughToReveal() async throws {
         let s = seedDisguise(usedAtStage: 2_000_000)
         await drainReveal(s)
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("normal-candy-\(UUID()).json")
+        let url = TestScratch.file("normal-candy", extension: "json")
         let normal = CompanionStore(provider: DittoTestProvider(), clock: { dNow }, fileURL: url,
                                     dittoDisguiseRollingEnabled: false)
         await normal.hatch(baseID: 1)
@@ -435,7 +435,7 @@ final class DittoRevealTests: XCTestCase {
 
     /// 구버전 저장(ditto 필드 없음) → nil/false, 일반 포켓몬으로 동작(이로치는 그대로 표시).
     func testBackwardCompatDecodeNoDittoFields() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("ditto-bc-\(UUID().uuidString).json")
+        let url = TestScratch.file("ditto-bc", extension: "json")
         let active = "{\"baseID\":1,\"pathIDs\":[1],\"stageIndex\":0,\"usedAtStage\":0,"
             + "\"rarity\":\"common\",\"totalForms\":3,\"isShiny\":true}"   // ditto 필드 없음
         let json = "{\"economyVersion\":3,\"installBaselineSet\":true,\"usedSinceInstall\":0,\"spentTokens\":0,"

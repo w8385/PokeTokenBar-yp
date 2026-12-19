@@ -76,8 +76,7 @@ final class EconomyMigrationTests: XCTestCase {
     }
 
     private func fixture(_ state: CompanionState, _ slider: Slider) throws -> Fixture {
-        let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("economy-\(UUID())").appendingPathComponent("companion-state.json")
+        let url = TestScratch.directory("economy").appendingPathComponent("companion-state.json")
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try JSONEncoder().encode(state).write(to: url)
         let defaults = TestScratch.defaults("economy")

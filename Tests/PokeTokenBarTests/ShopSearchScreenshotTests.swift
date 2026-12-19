@@ -40,7 +40,7 @@ final class ShopSearchScreenshotTests: XCTestCase {
     }
 
     private func makeStore(_ language: AppLanguage) throws -> CompanionStore {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("shop-search-shot-\(UUID())")
+        let scratch = TestScratch.directory("shop-search-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

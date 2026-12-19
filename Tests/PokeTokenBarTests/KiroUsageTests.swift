@@ -6,8 +6,7 @@ final class KiroUsageTests: XCTestCase {
     private var temporaryDirectory: URL!
 
     override func setUpWithError() throws {
-        temporaryDirectory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("PokeTokenBar-KiroUsageTests-\(UUID().uuidString)")
+        temporaryDirectory = TestScratch.directory("PokeTokenBar-KiroUsageTests")
         try FileManager.default.createDirectory(at: temporaryDirectory, withIntermediateDirectories: true)
     }
 

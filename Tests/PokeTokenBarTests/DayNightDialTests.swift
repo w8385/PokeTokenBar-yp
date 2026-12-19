@@ -59,7 +59,7 @@ final class DayNightLabelTests: XCTestCase {
     }
 
     private func store(clock: @escaping () -> Date) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("daynight-\(UUID())")
+        let dir = TestScratch.directory("daynight")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         scratch = dir
         let file = dir.appendingPathComponent("state.json")
@@ -128,7 +128,7 @@ final class DayNightLabelTests: XCTestCase {
         state.installBaselineSet = true
         state.active = MonState(baseID: 4, pathIDs: [4, 5], stageIndex: 0, usedAtStage: 0, rarity: .common,
                                 totalForms: 2, profile: PokemonProfile.generate(seed: 5, instanceID: "raised"))
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("daynight-shot-\(UUID())")
+        let dir = TestScratch.directory("daynight-shot")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("state.json")

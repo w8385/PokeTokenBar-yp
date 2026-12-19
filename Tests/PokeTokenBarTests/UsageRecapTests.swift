@@ -333,8 +333,7 @@ final class UsageRecapTests: XCTestCase {
 
 @MainActor
 final class UsageRecapRenderingTests: XCTestCase {
-    private let url = FileManager.default.temporaryDirectory
-        .appendingPathComponent("recap-\(UUID().uuidString).json")
+    private let url = TestScratch.file("recap", extension: "json")
 
     override func tearDownWithError() throws {
         try? FileManager.default.removeItem(at: url)

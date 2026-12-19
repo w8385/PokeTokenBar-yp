@@ -11,7 +11,7 @@ private let twoStageLine = EvoLine(baseID: 1, tree: EvoNode(speciesID: 1, childr
 @MainActor
 final class MidnightDayTailTests: XCTestCase {
     private func store() -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("poke-\(UUID().uuidString).json")
+        let url = TestScratch.file("poke", extension: "json")
         return CompanionStore(provider: StubProvider(value: twoStageLine), clock: { Date(timeIntervalSince1970: 1_700_000_000) },
                               fileURL: url, rng: SeededRNG(seed: 7))
     }

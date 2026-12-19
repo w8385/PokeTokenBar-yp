@@ -23,7 +23,7 @@ final class BoxRenderingTests: XCTestCase {
     /// Sorting 1,000 entries does not exercise the SwiftUI grid. Render the production screen
     /// repeatedly with a large Box: an eager grid must fail this work-count bound.
     func testOpeningAndReopeningLargeBoxOnlyLaysOutViewportSprites() throws {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("box-\(UUID().uuidString).json")
+        let file = TestScratch.file("box", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = .en

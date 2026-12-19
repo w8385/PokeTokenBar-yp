@@ -34,7 +34,7 @@ final class BattlePickerTests: XCTestCase {
             entry(25, id: "pikachu", ko: "피카츄", en: "Pikachu", level: 60, rarity: .rare, shiny: true),
             entry(12, id: "gone", ko: "버터플", en: "Butterfree", released: true),
         ]
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("battle-picker-\(UUID()).json")
+        let url = TestScratch.file("battle-picker", extension: "json")
         try? JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: OfflineProvider(), fileURL: url, rng: SeededRNG(seed: 1))
     }

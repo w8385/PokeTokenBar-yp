@@ -214,7 +214,7 @@ final class BattleStatPreviewTests: XCTestCase {
     }
 
     private func store(state: CompanionState, species: Int) async throws -> CompanionStore {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("stat-preview-\(UUID())")
+        let scratch = TestScratch.directory("stat-preview")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         let file = scratch.appendingPathComponent("state.json")
@@ -225,7 +225,7 @@ final class BattleStatPreviewTests: XCTestCase {
     }
 
     private func storeLines(species: Int, heldItem: String?) async throws -> [BattleStatLine] {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("stat-preview-\(UUID())")
+        let scratch = TestScratch.directory("stat-preview")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         var profile = PokemonProfile.generate(seed: UInt64(species), instanceID: "fighter")

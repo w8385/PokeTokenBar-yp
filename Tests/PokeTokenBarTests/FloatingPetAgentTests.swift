@@ -246,7 +246,7 @@ final class FloatingPetAgentWiringTests: XCTestCase {
         // Motion pinned on: the bob must not depend on this Mac's Low Power or Reduce Motion.
         let suite = TestScratch.suiteName("FloatingPetAgentWiringTests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
+        let file = URL(fileURLWithPath: suite + ".json")
         let store = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)
         if hatched {
             var state = CompanionState()

@@ -17,7 +17,7 @@ final class MachineShopTests: XCTestCase {
     private var scratch: URL!
 
     override func setUp() async throws {
-        scratch = FileManager.default.temporaryDirectory.appendingPathComponent("machine-shop-\(UUID())")
+        scratch = TestScratch.directory("machine-shop")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
     }
 

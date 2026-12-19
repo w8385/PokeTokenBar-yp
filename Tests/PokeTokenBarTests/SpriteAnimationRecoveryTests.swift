@@ -63,7 +63,7 @@ final class SpriteAnimationRecoveryTests: XCTestCase {
     }
 
     private func fixture() throws -> (directory: URL, gif: Data) {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("animation-recovery-\(UUID())")
+        let directory = TestScratch.directory("animation-recovery")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         func pixels(_ red: CGFloat, _ green: CGFloat) throws -> CGImage {
             let context = try XCTUnwrap(CGContext(data: nil, width: 4, height: 4,

@@ -7,7 +7,7 @@ final class SelfUpdaterTests: XCTestCase {
     private let cdn = URL(string: "https://release-assets.githubusercontent.com/github-production-release-asset/1")!
 
     private func tempDir() throws -> URL {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("selfupdate-\(UUID().uuidString)")
+        let dir = TestScratch.directory("selfupdate")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         return dir

@@ -46,7 +46,7 @@ final class PetBubblePlacementTests: XCTestCase {
     }
 
     private func waitingPet(arrangement: FloatingPetArrangement? = nil) async throws -> (some View, CGFloat) {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("bubble-placement-\(UUID())")
+        let scratch = TestScratch.directory("bubble-placement")
         let sprites = scratch.appendingPathComponent("sprites")
         try FileManager.default.createDirectory(at: sprites, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }

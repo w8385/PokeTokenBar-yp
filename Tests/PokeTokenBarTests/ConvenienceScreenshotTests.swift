@@ -23,7 +23,7 @@ final class ConvenienceScreenshotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("convenience-shot-\(UUID()).json")
+        let file = TestScratch.file("convenience-shot", extension: "json")
         try JSONEncoder().encode(BoxDexFixture.state(language: .ko)).write(to: file)
         defer { try? FileManager.default.removeItem(at: file) }
         let store = CompanionStore(provider: Provider(), fileURL: file)

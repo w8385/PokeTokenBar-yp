@@ -74,8 +74,7 @@ struct TerminalShotSession {
         let router = ControlRouter(store: store, battleEntry: battleEntry, actions: ControlActions(registry: registry),
                                    appVersion: "9.9.9", settings: settings)
 
-        let socketDirectory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-\(UUID().uuidString.prefix(8))", isDirectory: true)
+        let socketDirectory = TestScratch.directory("ptb", short: true)
         try FileManager.default.createDirectory(at: socketDirectory, withIntermediateDirectories: true)
         test.addTeardownBlock { try? FileManager.default.removeItem(at: socketDirectory) }
         let socket = socketDirectory.appendingPathComponent(ControlProtocol.socketName).path

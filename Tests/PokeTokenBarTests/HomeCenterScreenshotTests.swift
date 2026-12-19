@@ -34,7 +34,7 @@ final class HomeCenterScreenshotTests: XCTestCase {
         let prefix = ProcessInfo.processInfo.environment["PTB_CENTER_SCREENSHOT_PREFIX"] ?? "home-center-after"
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("center-shot-\(UUID())")
+        let scratch = TestScratch.directory("center-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let suite = TestScratch.suiteName("center-shot")
@@ -81,7 +81,7 @@ final class HomeCenterScreenshotTests: XCTestCase {
             throw XCTSkip("Set PTB_CENTER_SCREENSHOT_DIR to write the PR screenshots")
         }
         let directory = URL(fileURLWithPath: output)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("bubble-shot-\(UUID())")
+        let scratch = TestScratch.directory("bubble-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let sprites = SpriteStore(directory: scratch)

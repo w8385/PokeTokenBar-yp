@@ -17,7 +17,7 @@ private struct PrayerRenderProvider: PokeProviding, PokemonDetailProviding {
 @MainActor
 final class EggPrayerRenderTests: XCTestCase {
     private func store(language: AppLanguage, prayers: PrayerRecord?, egg: Bool) async throws -> CompanionStore {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("prayer-render-\(UUID())")
+        let directory = TestScratch.directory("prayer-render")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let suite = TestScratch.suiteName("PrayerRender")
@@ -60,7 +60,7 @@ final class EggPrayerRenderTests: XCTestCase {
             for (record, name) in [(nil, "detail-no-prayers"), (prayed, "detail-37-prayers")] as [(PrayerRecord?, String)] {
                 let store = try await store(language: language, prayers: record, egg: false)
                 let species = try XCTUnwrap(store.dexSpecies.first { $0.id == 47 })
-                let spriteDirectory = FileManager.default.temporaryDirectory.appendingPathComponent("prayer-sprites-\(UUID())")
+                let spriteDirectory = TestScratch.directory("prayer-sprites")
                 try FileManager.default.createDirectory(at: spriteDirectory, withIntermediateDirectories: true)
                 addTeardownBlock { try? FileManager.default.removeItem(at: spriteDirectory) }
                 let view = PokemonDetailView(store: store, species: species, onBack: {},

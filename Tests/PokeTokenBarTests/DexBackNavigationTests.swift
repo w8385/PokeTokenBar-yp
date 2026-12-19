@@ -83,7 +83,7 @@ final class DexBackNavigationTests: XCTestCase {
 
     /// 20 species = 2 grid pages: species 1…16, then 17…20.
     private func makeStore(count: Int = 20) throws -> CompanionStore {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("dex-back-\(UUID()).json")
+        let file = TestScratch.file("dex-back", extension: "json")
         addTeardownBlock { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = .en
@@ -160,7 +160,7 @@ final class DexBackNavigationTests: XCTestCase {
 
     func testRegionChipFiltersMountedCollectionAndTogglesBack() async throws {
         paint([1: .red, 152: .blue])
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("dex-region-\(UUID()).json")
+        let file = TestScratch.file("dex-region", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = .en

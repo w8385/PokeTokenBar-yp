@@ -20,7 +20,7 @@ final class HeldItemGroupTests: XCTestCase {
     ]
 
     private func store(language: AppLanguage = .en, inventory: [ItemKind: Int] = [:]) throws -> CompanionStore {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("held-group-\(UUID())")
+        let scratch = TestScratch.directory("held-group")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

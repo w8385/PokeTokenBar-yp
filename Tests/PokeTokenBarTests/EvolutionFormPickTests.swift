@@ -167,7 +167,7 @@ final class EvolutionFormPickStoreTests: XCTestCase {
     }
 
     private func store(_ state: CompanionState, clock: Clock = Clock()) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("form-pick-\(UUID())")
+        let dir = TestScratch.directory("form-pick")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

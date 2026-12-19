@@ -28,7 +28,7 @@ final class HeldItemTests: XCTestCase {
     }
 
     private func store(_ state: CompanionState) throws -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("held-\(UUID().uuidString).json")
+        let url = TestScratch.file("held", extension: "json")
         try JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: HeldNoProvider(), clock: { Date(timeIntervalSince1970: 1_700_000_000) },
                               fileURL: url, rng: SeededRNG(seed: 1))

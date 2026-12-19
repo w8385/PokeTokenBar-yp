@@ -79,7 +79,7 @@ final class BattleSubTabsShotTests: XCTestCase {
     }
 
     private func rig(_ language: AppLanguage, linked: Bool = true) async throws -> Rig {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("battle-subtabs-shot-\(UUID())")
+        let scratch = TestScratch.directory("battle-subtabs-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         var state = CompanionState()
         state.language = language

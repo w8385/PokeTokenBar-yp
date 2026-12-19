@@ -17,7 +17,7 @@ private let thunderbolt = 85
 @MainActor
 final class ShopSearchTests: XCTestCase {
     private func store(language: AppLanguage = .ko, inventory: [String: Int] = [:]) throws -> CompanionStore {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("shop-search-\(UUID())")
+        let scratch = TestScratch.directory("shop-search")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

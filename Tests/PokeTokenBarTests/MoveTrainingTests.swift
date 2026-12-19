@@ -94,7 +94,7 @@ final class TrainingRig {
     init(movesJSON: String = trainingMovesJSON, eggMovesJSON: String? = nil, language: AppLanguage = .en,
          nameProvider: any PokemonNameProviding = StubMoveNames()) async throws {
         self.nameProvider = nameProvider
-        scratch = FileManager.default.temporaryDirectory.appendingPathComponent("training-\(UUID())")
+        scratch = TestScratch.directory("training")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         var state = CompanionState()
         state.language = language

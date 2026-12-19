@@ -109,7 +109,7 @@ final class ItemOrderTests: XCTestCase {
     }
 
     private func makeStore(inventory: [ItemKind: Int]) throws -> CompanionStore {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("item-order-\(UUID()).json")
+        let file = TestScratch.file("item-order", extension: "json")
         addTeardownBlock { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = .en

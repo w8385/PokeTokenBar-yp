@@ -113,7 +113,7 @@ final class BattleInfoUploaderTests: XCTestCase {
     private var suite: String!
 
     override func setUp() async throws {
-        directory = FileManager.default.temporaryDirectory.appendingPathComponent("BattleInfo-\(UUID().uuidString)")
+        directory = TestScratch.directory("BattleInfo")
         suite = TestScratch.suiteName("BattleInfo")
         defaults = UserDefaults(suiteName: suite)
     }

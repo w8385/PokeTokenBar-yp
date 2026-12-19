@@ -12,7 +12,7 @@ final class SpriteImageCacheTests: XCTestCase {
     }
 
     func testSynchronousLoadsReuseImagesAndKeepVariantsSeparate() throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("sprite-cache-\(UUID().uuidString)")
+        let dir = TestScratch.directory("sprite-cache")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let bitmap = try XCTUnwrap(NSBitmapImageRep(
@@ -47,7 +47,7 @@ final class SpriteImageCacheTests: XCTestCase {
     }
 
     func testMissingOrInvalidImageDoesNotPreventALaterLoad() throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("sprite-retry-\(UUID().uuidString)")
+        let dir = TestScratch.directory("sprite-retry")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("25-s.png")
@@ -66,7 +66,7 @@ final class SpriteImageCacheTests: XCTestCase {
     }
 
     func testNormalFallbackDoesNotMaskALaterShinyImage() throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("sprite-shiny-\(UUID().uuidString)")
+        let dir = TestScratch.directory("sprite-shiny")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let bitmap = try XCTUnwrap(NSBitmapImageRep(
@@ -86,7 +86,7 @@ final class SpriteImageCacheTests: XCTestCase {
     }
 
     func testAsyncLoadsPopulateTheSynchronousCacheAndReuseEachOther() async throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("sprite-async-\(UUID().uuidString)")
+        let dir = TestScratch.directory("sprite-async")
         let store = SpriteStore(directory: dir)
         defer { try? FileManager.default.removeItem(at: dir) }
         let bitmap = try XCTUnwrap(NSBitmapImageRep(
@@ -123,7 +123,7 @@ final class SpriteImageCacheTests: XCTestCase {
     }
 
     func testItemLoadsShareTheImageCacheInBothDirections() async throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("item-cache-\(UUID().uuidString)")
+        let dir = TestScratch.directory("item-cache")
         let store = SpriteStore(directory: dir)
         defer { try? FileManager.default.removeItem(at: dir) }
         let bitmap = try XCTUnwrap(NSBitmapImageRep(
@@ -164,7 +164,7 @@ final class SpriteImageCacheTests: XCTestCase {
     }
 
     func testAsyncFallbacksStillReachNormalStaticImages() async throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("sprite-fallback-\(UUID().uuidString)")
+        let dir = TestScratch.directory("sprite-fallback")
         let store = SpriteStore(directory: dir)
         defer { try? FileManager.default.removeItem(at: dir) }
         let bitmap = try XCTUnwrap(NSBitmapImageRep(
