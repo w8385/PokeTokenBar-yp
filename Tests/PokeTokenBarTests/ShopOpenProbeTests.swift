@@ -22,7 +22,7 @@ private final class ReadCountingImage: NSImage, @unchecked Sendable {
 final class ShopOpenProbeTests: XCTestCase {
     func testProbeShopOpenCost() throws {
         guard ProcessInfo.processInfo.environment["PTB_SHOP_PROBE"] != nil else { throw XCTSkip("probe") }
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("shop-probe-\(UUID()).json")
+        let file = TestScratch.file("shop-probe", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = .ko
@@ -125,7 +125,7 @@ final class ShopOpenProbeTests: XCTestCase {
         guard let output = ProcessInfo.processInfo.environment["PTB_SHOP_SHOT_DIR"] else { throw XCTSkip("shots") }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("shop-shot-\(UUID()).json")
+        let file = TestScratch.file("shop-shot", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.installBaselineSet = true

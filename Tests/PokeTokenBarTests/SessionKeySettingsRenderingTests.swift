@@ -9,7 +9,7 @@ final class SessionKeySettingsRenderingTests: XCTestCase {
         let suite = TestScratch.suiteName("SessionKeySettingsRendering")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
+        let file = URL(fileURLWithPath: suite + ".json")
         defer { try? FileManager.default.removeItem(at: file) }
         let usage = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)
         let companion = CompanionStore(fileURL: file, defaults: defaults)
@@ -35,7 +35,7 @@ final class SessionKeySettingsRenderingTests: XCTestCase {
         let suite = TestScratch.suiteName("SettingsTabSliders")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
+        let file = URL(fileURLWithPath: suite + ".json")
         defer { try? FileManager.default.removeItem(at: file) }
         let usage = UsageStore(providers: [], statusProvider: NoProviderStatus(), autoRefresh: false, defaults: defaults)
         let companion = CompanionStore(fileURL: file, defaults: defaults)

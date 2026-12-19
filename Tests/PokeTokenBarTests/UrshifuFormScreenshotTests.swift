@@ -21,7 +21,7 @@ final class UrshifuFormScreenshotTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
         let usage = UsageStore.offline(providers: [], defaults: defaults)
         let updater = UpdateChecker(currentVersion: "3.0.0", defaults: defaults, fetchLatest: { nil })
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("urshifu-shots-\(UUID())")
+        let scratch = TestScratch.directory("urshifu-shots")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let uploader = await BoxDexFixture.makeUploader(defaults: defaults, scratch: scratch, connected: false)

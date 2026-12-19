@@ -29,7 +29,7 @@ final class CollectionReadabilityRenderingTests: XCTestCase {
         })
         let requestedLanguage = ProcessInfo.processInfo.environment["PTB_COLLECTION_SCREENSHOT_LANGUAGE"]
         for language in AppLanguage.allCases where requestedLanguage == nil || language.rawValue == requestedLanguage {
-            let file = FileManager.default.temporaryDirectory.appendingPathComponent("collection-readability-\(UUID()).json")
+            let file = TestScratch.file("collection-readability", extension: "json")
             defer { try? FileManager.default.removeItem(at: file) }
             var state = CompanionState()
             state.language = language

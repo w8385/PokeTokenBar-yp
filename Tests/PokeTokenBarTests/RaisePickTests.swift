@@ -57,7 +57,7 @@ final class RaisePickTests: XCTestCase {
     }
 
     private func makeStore(_ state: CompanionState) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("raise-pick-\(UUID())")
+        let dir = TestScratch.directory("raise-pick")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")

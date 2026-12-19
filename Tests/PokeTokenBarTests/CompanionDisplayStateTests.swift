@@ -21,7 +21,7 @@ private final class ClockBox: @unchecked Sendable {
 final class CompanionDisplayStateTests: XCTestCase {
     private func hatchedStore(rarity: Rarity = .common) async -> (CompanionStore, ClockBox) {
         let clock = ClockBox(dNow)
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("poke-disp-\(UUID().uuidString).json")
+        let url = TestScratch.file("poke-disp", extension: "json")
         let s = CompanionStore(provider: StubProvider(value: dline(base: 1, rarity: rarity)),
                                clock: { clock.now }, fileURL: url, rng: SeededRNG(seed: 5))
         await s.hatch(baseID: 1)
@@ -29,7 +29,7 @@ final class CompanionDisplayStateTests: XCTestCase {
     }
 
     func testEggWhenNoUsageData() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("poke-disp-\(UUID().uuidString).json")
+        let url = TestScratch.file("poke-disp", extension: "json")
         let s = CompanionStore(provider: StubProvider(value: dline(base: 1)),
                                clock: { dNow }, fileURL: url, rng: SeededRNG(seed: 1))
         s.update(todayTokensByProvider: ["test": 0], todayDate: "d", monthTotal: 0, burnTier: .idle, limitWarning: false, hasUsageData: false)
@@ -98,7 +98,7 @@ final class CompanionDisplayStateTests: XCTestCase {
     // MARK: 알(egg) 인큐베이션 파생값
 
     func testEggProgressAndTokensToHatch() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("poke-disp-\(UUID().uuidString).json")
+        let url = TestScratch.file("poke-disp", extension: "json")
         let s = CompanionStore(provider: StubProvider(value: dline(base: 1)),
                                clock: { dNow }, fileURL: url, rng: SeededRNG(seed: 1))
         XCTAssertTrue(s.isEgg)

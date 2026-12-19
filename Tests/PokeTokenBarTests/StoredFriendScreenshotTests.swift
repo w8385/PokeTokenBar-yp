@@ -33,7 +33,7 @@ final class StoredFriendScreenshotTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
         let usage = UsageStore.offline(providers: [], defaults: defaults)
         let updater = UpdateChecker(currentVersion: "2.5.7-yp1", defaults: defaults, fetchLatest: { nil })
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("stored-friend-\(UUID())")
+        let scratch = TestScratch.directory("stored-friend")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let uploader = await BoxDexFixture.makeUploader(defaults: defaults, scratch: scratch, connected: false)

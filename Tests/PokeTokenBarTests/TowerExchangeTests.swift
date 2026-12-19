@@ -19,7 +19,7 @@ final class TowerExchangeTests: XCTestCase {
     private var scratch: URL!
 
     override func setUp() async throws {
-        scratch = FileManager.default.temporaryDirectory.appendingPathComponent("tower-exchange-\(UUID())")
+        scratch = TestScratch.directory("tower-exchange")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
     }
 

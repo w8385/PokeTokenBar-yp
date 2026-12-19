@@ -6,8 +6,7 @@ final class LocalAdditionalUsageTests: XCTestCase {
     private var temporaryDirectory: URL!
 
     override func setUpWithError() throws {
-        temporaryDirectory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("PokeTokenBar-LocalAdditionalUsageTests-\(UUID().uuidString)")
+        temporaryDirectory = TestScratch.directory("PokeTokenBar-LocalAdditionalUsageTests")
         try FileManager.default.createDirectory(at: temporaryDirectory, withIntermediateDirectories: true)
     }
 

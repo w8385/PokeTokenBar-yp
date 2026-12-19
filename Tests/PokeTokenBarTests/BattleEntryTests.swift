@@ -367,7 +367,7 @@ final class LearnableMovesTests: XCTestCase {
         {"ok": true, "default": [85], "moves": [{"id": 85, "name": "10만볼트", "type": "electric", "power": 90,
          "damage_class": "special", "accuracy": null, "level": 26}]}
         """.utf8)
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("Moves-\(UUID().uuidString)")
+        let directory = TestScratch.directory("Moves")
         defer { try? FileManager.default.removeItem(at: directory) }
         let tokens = PartyTokenStore(fileURL: directory.appendingPathComponent("token"))
         try tokens.save("secret")

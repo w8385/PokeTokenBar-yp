@@ -27,7 +27,7 @@ final class BattleSubTabsTests: XCTestCase {
     }
 
     private func rig(linked: Bool, uploadStatus: Int = 503) throws -> Rig {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("battle-subtabs-\(UUID())")
+        let scratch = TestScratch.directory("battle-subtabs")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

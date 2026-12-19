@@ -166,7 +166,7 @@ final class EvolutionGateStoreTests: XCTestCase {
         var state = state ?? CompanionState()
         state.installBaselineSet = true
         for (kind, count) in inventory { state.inventory[kind.rawValue] = count }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("evo-gate-\(UUID())")
+        let dir = TestScratch.directory("evo-gate")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

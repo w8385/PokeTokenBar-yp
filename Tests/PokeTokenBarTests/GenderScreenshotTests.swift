@@ -34,7 +34,7 @@ final class GenderScreenshotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("gender-shot-\(UUID()).json")
+        let file = TestScratch.file("gender-shot", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
 
         var state = CompanionState()

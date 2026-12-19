@@ -28,8 +28,7 @@ private struct UnownedIndexProvider: PokeProviding, SpeciesIndexProviding {
 @MainActor
 final class DexUnownedSearchTests: XCTestCase {
     private func store(provider: UnownedIndexProvider = UnownedIndexProvider()) -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("dex-unowned-\(UUID().uuidString).json")
+        let url = TestScratch.file("dex-unowned", extension: "json")
         var state = CompanionState()
         state.language = .ko
         state.dex = [DexEntry(id: "e1", baseID: 25, finalID: 26, chainOrder: [25, 26], rarity: .rare,
@@ -228,7 +227,7 @@ final class SpeciesIndexClientTests: XCTestCase {
     """
 
     private func fileURL() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("species-index-\(UUID().uuidString).json")
+        TestScratch.file("species-index", extension: "json")
     }
 
     private func client(file: URL, now: @escaping @Sendable () -> Date = Date.init, log: CallLog = CallLog(),

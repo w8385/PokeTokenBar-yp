@@ -57,7 +57,7 @@ final class TradeEvolutionTests: XCTestCase {
         if let file {
             url = file
         } else {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-evo-\(UUID())")
+            let dir = TestScratch.directory("trade-evo")
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             paths.append(dir)
             url = dir.appendingPathComponent("state.json")
@@ -117,7 +117,7 @@ final class TradeEvolutionTests: XCTestCase {
     }
 
     func testGateSurvivesARelaunchAndTheLineReload() async throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-evo-\(UUID())")
+        let dir = TestScratch.directory("trade-evo")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
@@ -228,7 +228,7 @@ final class TradeEvolutionTests: XCTestCase {
     }
 
     func testAppliedTradeSurvivesARestart() async throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-evo-\(UUID())")
+        let dir = TestScratch.directory("trade-evo")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")
@@ -570,7 +570,7 @@ private final class Calls: @unchecked Sendable {
 final class TradeUploaderTests: XCTestCase {
     private func uploader(calls: Calls, tradesStatus: Int = 200, body: String,
                           applied: Calls) throws -> PartyUploader {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-up-\(UUID())")
+        let dir = TestScratch.directory("trade-up")
         let tokenStore = PartyTokenStore(fileURL: dir.appendingPathComponent("token"))
         try tokenStore.save("secret-token")
         let suite = TestScratch.suiteName("trade-up")
@@ -625,7 +625,7 @@ final class TradeUploaderTests: XCTestCase {
     }
 
     func testNoTradesMeansNoTradeRequests() async throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-up-\(UUID())")
+        let dir = TestScratch.directory("trade-up")
         let tokenStore = PartyTokenStore(fileURL: dir.appendingPathComponent("token"))
         try tokenStore.save("secret-token")
         let calls = Calls()

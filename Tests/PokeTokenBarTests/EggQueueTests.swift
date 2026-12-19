@@ -59,7 +59,7 @@ final class EggQueueTests: XCTestCase {
     }
 
     private func makeStore(_ state: CompanionState) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("egg-queue-\(UUID())")
+        let dir = TestScratch.directory("egg-queue")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")

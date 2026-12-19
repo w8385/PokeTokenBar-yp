@@ -54,7 +54,7 @@ final class UnownSpriteViewTests: XCTestCase {
     }
 
     private func assertShinyLoaded(startingShiny: Bool) async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("unown-toggle-\(UUID())")
+        let directory = TestScratch.directory("unown-toggle")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         func png(_ color: NSColor) throws -> Data {

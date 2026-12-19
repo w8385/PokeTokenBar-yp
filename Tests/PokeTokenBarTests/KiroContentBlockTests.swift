@@ -9,7 +9,7 @@ final class KiroContentBlockTests: XCTestCase {
     private let timestamp = 1_770_983_426.0
 
     override func setUpWithError() throws {
-        root = FileManager.default.temporaryDirectory.appendingPathComponent("kiro-blocks-\(UUID().uuidString)")
+        root = TestScratch.directory("kiro-blocks")
         try FileManager.default.createDirectory(at: root.appendingPathComponent("cli"), withIntermediateDirectories: true)
     }
 

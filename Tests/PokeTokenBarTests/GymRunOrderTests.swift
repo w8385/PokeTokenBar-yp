@@ -23,7 +23,7 @@ final class GymRunOrderTests: XCTestCase {
         original = GymTrainerArt.directory
         GymTrainerArt.directory = GymRepo.trainerAssets
         GymTrainerArt.clearCache()
-        scratch = FileManager.default.temporaryDirectory.appendingPathComponent("gym-run-order-\(UUID())")
+        scratch = TestScratch.directory("gym-run-order")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
     }
 

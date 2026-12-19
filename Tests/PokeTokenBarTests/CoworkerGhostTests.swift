@@ -171,7 +171,7 @@ final class CoworkerGhostTests: XCTestCase {
     // MARK: The save
 
     func testTheTrophyIsSavedOnceAndSurvivesARelaunch() throws {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("ghost-\(UUID()).json")
+        let file = TestScratch.file("ghost", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         try JSONEncoder().encode(CompanionState()).write(to: file)
         let store = CompanionStore(provider: OfflineProvider(), fileURL: file)

@@ -36,7 +36,7 @@ final class DefaultBallShotTests: XCTestCase {
         }
         state.party = ["line"] + Self.members.map(\.id) + ["egg-a"]
         state.ballSkins = ["g2": "master"]
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("default-ball-shot-\(UUID())")
+        let dir = TestScratch.directory("default-ball-shot")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

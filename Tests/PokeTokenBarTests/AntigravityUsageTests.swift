@@ -10,8 +10,7 @@ final class AntigravityUsageTests: XCTestCase {
     private var temporaryDirectory: URL!
 
     override func setUpWithError() throws {
-        temporaryDirectory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("PokeTokenBar-AntigravityUsageTests-\(UUID().uuidString)")
+        temporaryDirectory = TestScratch.directory("PokeTokenBar-AntigravityUsageTests")
         try FileManager.default.createDirectory(at: temporaryDirectory, withIntermediateDirectories: true)
     }
 

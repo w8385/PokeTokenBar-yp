@@ -37,7 +37,7 @@ final class HeldItemFormShotTests: XCTestCase {
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let suite = TestScratch.suiteName("held-form-shot")
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        let scratch = URL(fileURLWithPath: suite)
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer {

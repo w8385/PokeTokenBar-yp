@@ -109,7 +109,7 @@ final class FormKeyItemsBatch3ShotTests: XCTestCase {
     }
 
     private func makeStore(language: AppLanguage, zygardite: MegaStone) async throws -> CompanionStore {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("form-tools3-\(UUID()).json")
+        let file = TestScratch.file("form-tools3", extension: "json")
         addTeardownBlock { try? FileManager.default.removeItem(at: file) }
         var state = BoxDexFixture.state(language: language)
         for kind in [ItemKind.nSolarizer, .zygardeCube, .ultranecroziumZ] { state.inventory[kind.rawValue] = 1 }

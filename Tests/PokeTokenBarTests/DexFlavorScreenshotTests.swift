@@ -44,7 +44,7 @@ final class DexFlavorScreenshotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("flavor-shot-\(UUID()).json")
+        let file = TestScratch.file("flavor-shot", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = .ko
@@ -72,7 +72,7 @@ final class DexFlavorScreenshotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("route-shot-\(UUID()).json")
+        let file = TestScratch.file("route-shot", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = .ko

@@ -35,7 +35,7 @@ final class DexColorRenderingTests: XCTestCase {
     }
 
     private func fixture(shinyLast: Bool) throws -> (CompanionStore, URL) {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("dex-color-\(UUID()).json")
+        let file = TestScratch.file("dex-color", extension: "json")
         var state = CompanionState()
         state.language = .en
         state.dex = [!shinyLast, shinyLast].enumerated().map { index, shiny in
@@ -48,7 +48,7 @@ final class DexColorRenderingTests: XCTestCase {
     }
 
     private func fixture(onlyShiny: Bool) throws -> (CompanionStore, URL) {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("dex-color-\(UUID()).json")
+        let file = TestScratch.file("dex-color", extension: "json")
         var state = CompanionState()
         state.language = .en
         state.dex = [
@@ -138,7 +138,7 @@ final class DexColorRenderingTests: XCTestCase {
     func testDetailSelectorChangesMountedPixelsAndReturnsToNormal() async throws {
         let (store, file) = try fixture(shinyLast: true)
         defer { try? FileManager.default.removeItem(at: file) }
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("detail-colors-\(UUID())")
+        let directory = TestScratch.directory("detail-colors")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         for (shiny, color) in zip([false, true], [NSColor.red, NSColor.blue]) {

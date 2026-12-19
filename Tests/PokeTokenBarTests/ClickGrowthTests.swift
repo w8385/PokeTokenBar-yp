@@ -12,7 +12,7 @@ final class ClickGrowthTests: XCTestCase {
         names: [1: ["en": "P1"], 2: ["en": "P2"], 3: ["en": "P3"]])
 
     private func tempURL() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("click-\(UUID().uuidString).json")
+        TestScratch.file("click", extension: "json")
     }
 
     private func freshEgg(clock: Clock, url: URL? = nil) -> CompanionStore {

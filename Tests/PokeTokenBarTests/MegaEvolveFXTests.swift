@@ -223,7 +223,7 @@ final class MegaEvolveEventTests: XCTestCase {
         state.dex = [entry(6, id: "zard"), entry(25, id: "pikachu")]
         state.inventory = inventory
         state.heldItems = held
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("mega-fx-\(UUID().uuidString).json")
+        let url = TestScratch.file("mega-fx", extension: "json")
         try JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: FXNoProvider(), clock: { Date(timeIntervalSince1970: 1_700_000_000) },
                               fileURL: url, rng: SeededRNG(seed: 1))

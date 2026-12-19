@@ -10,7 +10,7 @@ final class SpeciesFlavorTests: XCTestCase {
     }
 
     private func tempDir() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("flavor-\(UUID().uuidString)", isDirectory: true)
+        TestScratch.directory("flavor")
     }
 
     private func lang(_ name: String) -> NamedRef { NamedRef(name: name, url: nil) }

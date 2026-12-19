@@ -24,7 +24,7 @@ private struct FormMetadataProvider: PokeProviding, PokemonDetailProviding {
 final class FormMetadataNoteRenderingTests: XCTestCase {
     private func store(form: PokemonForm?, speciesID: Int = 422, egg: Bool = false,
                        detailsAvailable: Bool = true) async throws -> CompanionStore {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("form-note-\(UUID())")
+        let directory = TestScratch.directory("form-note")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let file = directory.appendingPathComponent("state.json")

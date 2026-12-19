@@ -70,7 +70,7 @@ final class ExpShareRefundTests: XCTestCase {
     }
 
     private func makeStore(_ save: [String: Any]) throws -> (store: CompanionStore, url: URL, defaults: UserDefaults) {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("exp-share-refund-\(UUID())")
+        let dir = TestScratch.directory("exp-share-refund")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("companion-state.json")

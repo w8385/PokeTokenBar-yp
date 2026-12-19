@@ -55,7 +55,7 @@ final class PetInteractionsBoardTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("pet-board-\(UUID())")
+        let scratch = TestScratch.directory("pet-board")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let sprites = SpriteStore(directory: scratch.appendingPathComponent("sprites"))

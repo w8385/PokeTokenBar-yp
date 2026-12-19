@@ -62,7 +62,7 @@ final class AutoEvolveSwitchTests: XCTestCase {
     }
 
     private func makeStore(_ state: CompanionState) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("auto-evolve-\(UUID())")
+        let dir = TestScratch.directory("auto-evolve")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         let url = dir.appendingPathComponent("state.json")
@@ -340,7 +340,7 @@ final class AutoEvolveExplicitTests: XCTestCase {
         state.installBaselineSet = true
         state.autoEvolve = false
         for (kind, count) in inventory { state.inventory[kind.rawValue] = count }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("auto-evolve-explicit-\(UUID())")
+        let dir = TestScratch.directory("auto-evolve-explicit")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("state.json")

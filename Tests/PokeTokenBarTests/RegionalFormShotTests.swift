@@ -130,7 +130,7 @@ final class RegionalFormShotTests: XCTestCase {
 
     private func scratchSpace() throws -> (URL, UserDefaults) {
         let suite = TestScratch.suiteName("regional-shot")
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        let scratch = URL(fileURLWithPath: suite)
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock {

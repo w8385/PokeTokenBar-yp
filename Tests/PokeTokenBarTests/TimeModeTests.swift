@@ -23,7 +23,7 @@ final class TimeModeTests: XCTestCase {
     }
 
     private func tempURL() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("time-mode-\(UUID().uuidString).json")
+        TestScratch.file("time-mode", extension: "json")
     }
 
     private func store(_ json: String, clock: Clock, url: URL? = nil) -> CompanionStore {

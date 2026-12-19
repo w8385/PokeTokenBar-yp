@@ -29,7 +29,7 @@ final class PartyGraduationShotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("party-grad-shot-\(UUID())")
+        let scratch = TestScratch.directory("party-grad-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let suite = TestScratch.suiteName("party-grad-shot")

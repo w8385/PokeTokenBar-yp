@@ -5,8 +5,7 @@ final class GrokLimitsTests: XCTestCase {
     private var root: URL!
 
     override func setUpWithError() throws {
-        root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("grok-limits-\(UUID().uuidString)", isDirectory: true)
+        root = TestScratch.directory("grok-limits")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
     }
 

@@ -21,6 +21,24 @@ final class TestScratchGuardTests: XCTestCase {
             """)
     }
 
+    func testNoTestReachesForTheSharedTempFolderOutsideTheHelper() throws {
+        let tests = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let enumerator = try XCTUnwrap(FileManager.default.enumerator(at: tests, includingPropertiesForKeys: nil))
+        let banned = ["." + "temporaryDirectory", "NSTemporary" + "Directory", "mkdtemp", "mkstemp"]
+        var offenders: [String] = []
+        for case let url as URL in enumerator where url.pathExtension == "swift" {
+            if ["TestScratch.swift", "TestScratchGuardTests.swift"].contains(url.lastPathComponent) { continue }
+            let lines = try String(contentsOf: url, encoding: .utf8).components(separatedBy: "\n")
+            for (index, line) in lines.enumerated() where banned.contains(where: line.contains) {
+                offenders.append("\(url.lastPathComponent):\(index + 1)")
+            }
+        }
+        XCTAssertTrue(offenders.isEmpty, """
+            Files written straight into $TMPDIR are never removed. Take the path from \
+            TestScratch.directory / TestScratch.file: \(offenders.joined(separator: ", "))
+            """)
+    }
+
     func testASuiteNeverTouchesThePreferencesFolderAndCleanUpRemovesItsFileAndFolders() throws {
         let suite = TestScratch.suiteName("scratch-self")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))

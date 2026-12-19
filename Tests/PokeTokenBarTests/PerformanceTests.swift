@@ -10,7 +10,7 @@ private func pline(base: Int, rarity: Rarity) -> EvoLine {
 }
 private let pNow = Date(timeIntervalSince1970: 1_700_000_000)
 private func tmpURL() -> URL {
-    FileManager.default.temporaryDirectory.appendingPathComponent("poke-perf-\(UUID().uuidString).json")
+    TestScratch.file("poke-perf", extension: "json")
 }
 
 // MARK: 순수 계산 핫패스

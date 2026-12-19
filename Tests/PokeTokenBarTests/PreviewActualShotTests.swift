@@ -71,7 +71,7 @@ final class PreviewActualShotTests: XCTestCase {
         state.installBaselineSet = true
         state.language = .en
         try configure(&state)
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("preview-shot-\(UUID())")
+        let dir = TestScratch.directory("preview-shot")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

@@ -82,8 +82,7 @@ final class UnownTests: XCTestCase {
     }
 
     private func stateURL() throws -> URL {
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("unown-\(UUID().uuidString)", isDirectory: true)
+        let directory = TestScratch.directory("unown")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         return directory.appendingPathComponent("companion-state.json")

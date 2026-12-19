@@ -6,8 +6,7 @@ final class OpenCodeGoLimitsTests: XCTestCase {
     private var root: URL!
 
     override func setUpWithError() throws {
-        root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("opencode-go-\(UUID().uuidString)", isDirectory: true)
+        root = TestScratch.directory("opencode-go")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
     }
 

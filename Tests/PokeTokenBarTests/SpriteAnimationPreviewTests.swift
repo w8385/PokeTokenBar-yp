@@ -16,7 +16,7 @@ final class SpriteAnimationPreviewTests: XCTestCase {
         return try XCTUnwrap(context.makeImage())
     }
     private func fixture() throws -> URL {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("animation-preview-\(UUID())")
+        let directory = TestScratch.directory("animation-preview")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let png = NSBitmapImageRep(cgImage: try pixels(.blue, canvas: 96, inset: 24))
         try XCTUnwrap(png.representation(using: .png, properties: [:])).write(to: directory.appendingPathComponent("25-s.png"))

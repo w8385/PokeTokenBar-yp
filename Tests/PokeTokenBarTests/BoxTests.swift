@@ -36,7 +36,7 @@ final class BoxTests: XCTestCase {
         let suite = TestScratch.suiteName("box-tests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("box-tests-\(UUID())")
+        let scratch = TestScratch.directory("box-tests")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         let uploader = await BoxDexFixture.makeUploader(defaults: defaults, scratch: scratch, connected: connected)
@@ -380,7 +380,7 @@ final class BoxTests: XCTestCase {
     // MARK: Old saves
 
     func testASaveWithoutAnyBoxFieldLoadsAndListsItsEntries() throws {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("old-save-\(UUID()).json")
+        let file = TestScratch.file("old-save", extension: "json")
         addTeardownBlock { try? FileManager.default.removeItem(at: file) }
         let old = """
         {"dex":[{"id":"old-1","baseID":25,"finalID":25,"chainOrder":[25],"rarity":"common","caughtAt":1700000000,

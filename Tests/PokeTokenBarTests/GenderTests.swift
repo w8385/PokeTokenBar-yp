@@ -142,7 +142,7 @@ final class FemaleSpriteTests: XCTestCase {
 @MainActor
 final class GenderStoreTests: XCTestCase {
     private func tempURL() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("poke-gender-\(UUID().uuidString).json")
+        TestScratch.file("poke-gender", extension: "json")
     }
 
     private func store(_ line: EvoLine, seed: UInt64, url: URL? = nil) -> CompanionStore {

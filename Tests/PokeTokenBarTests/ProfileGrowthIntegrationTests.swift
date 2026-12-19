@@ -30,7 +30,7 @@ final class ProfileGrowthIntegrationTests: XCTestCase {
     }
     private func fixture(_ state: CompanionState = CompanionState(),
                          forms: Int = 3) throws -> (CompanionStore, URL, UserDefaults) {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("profile-integration-\(UUID())")
+        let dir = TestScratch.directory("profile-integration")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

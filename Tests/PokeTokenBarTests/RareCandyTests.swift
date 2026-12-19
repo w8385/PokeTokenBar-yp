@@ -263,7 +263,7 @@ final class InventoryDecodeTests: XCTestCase {
 @MainActor
 final class RareCandyStoreTests: XCTestCase {
     private func store(_ line: EvoLine, seed: UInt64 = 7) -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("rc-\(UUID().uuidString).json")
+        let url = TestScratch.file("rc", extension: "json")
         return CompanionStore(provider: StubProvider(value: line), clock: { rcNow }, fileURL: url, rng: SeededRNG(seed: seed))
     }
 
@@ -333,7 +333,7 @@ final class RareCandyStoreTests: XCTestCase {
     /// [핵심 회귀] 지급 tier 는 영속 — 재시작(같은 파일 재로드) 후 같은 100% 창이 재지급되지 않는다.
     /// (notifiedTier 인메모리와 달리 candyGrantTier 는 파일에 저장돼야 함.)
     func testGrantTierPersistsAcrossRestartNoDoubleGrant() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("rc-persist-\(UUID().uuidString).json")
+        let url = TestScratch.file("rc-persist", extension: "json")
         let s1 = CompanionStore(provider: StubProvider(value: rcLinear3), clock: { rcNow }, fileURL: url, rng: SeededRNG(seed: 1))
         s1.grantCandies(from: [], limitsReady: true)                                        // 시드
         s1.grantCandies(from: [w("claude.fiveHour", .session, 100)], limitsReady: true)     // 지급 1
@@ -351,7 +351,7 @@ final class RareCandyStoreTests: XCTestCase {
     /// [회귀] 재무장(100%→아래로)으로 grantTier 에서 제거된 것이 영속돼야 재시작 후 지급 누락이 없다.
     /// 지급 없이 재무장만 발생한 경우에도 save() 돼야 한다(과거: grants 비면 save 스킵 → stale tier 잔존).
     func testRearmPersistsAcrossRestart() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("rc-rearm-\(UUID().uuidString).json")
+        let url = TestScratch.file("rc-rearm", extension: "json")
         let s1 = CompanionStore(provider: StubProvider(value: rcLinear3), clock: { rcNow }, fileURL: url, rng: SeededRNG(seed: 1))
         s1.grantCandies(from: [], limitsReady: true)                                      // 시드
         s1.grantCandies(from: [w("claude.fiveHour", .session, 100)], limitsReady: true)   // 지급 1 (tier=1)
@@ -431,7 +431,7 @@ final class RareCandyStoreTests: XCTestCase {
     func testBatchPreviewMatchesGrowthWithRepeatBonus() async throws {
         do {
             for boosted in [false, true] {
-                let url = FileManager.default.temporaryDirectory.appendingPathComponent("rc-batch-\(UUID().uuidString).json")
+                let url = TestScratch.file("rc-batch", extension: "json")
                 let suiteName = TestScratch.suiteName("rc-batch")
                 let defaults = UserDefaults(suiteName: suiteName)!
                 defer { defaults.removePersistentDomain(forName: suiteName) }
@@ -633,7 +633,7 @@ final class RareCandyStoreTests: XCTestCase {
     /// [회귀 가드] 활성 포켓몬이 있어도 라인 미로딩(재시작 직후·오프라인)이면 사용 불가 —
     /// 진화 없이 XP만 적립되는 것 방지. 재고가 있어도 소모되지 않는다.
     func testCannotUseWhileLineUnloaded() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("rc-unloaded-\(UUID().uuidString).json")
+        let url = TestScratch.file("rc-unloaded", extension: "json")
         // 활성 포켓몬 + 사탕 1 + 시드완료 상태를 저장 → RCLineThrows 로 로드하면 currentLine 이 nil.
         let json = #"{"economyVersion":3,"installBaselineSet":true,"lastDate":"d1","active":{"baseID":1,"pathIDs":[1],"stageIndex":0,"usedAtStage":0,"rarity":"common","totalForms":3},"inventory":{"rareCandy":1},"candyFeatureSeeded":true,"dex":[],"collectedFinals":[]}"#
         try? json.data(using: .utf8)!.write(to: url)
@@ -795,7 +795,7 @@ final class RareCandyGrantIntegrationTests: XCTestCase {
             autoRefresh: false, defaults: defaults)
     }
     private func companion(fileURL: URL? = nil) -> CompanionStore {
-        let url = fileURL ?? FileManager.default.temporaryDirectory.appendingPathComponent("rc-int-\(UUID().uuidString).json")
+        let url = fileURL ?? TestScratch.file("rc-int", extension: "json")
         return CompanionStore(provider: StubProvider(value: rcLinear3), clock: { rcNow }, fileURL: url,
                               rng: SeededRNG(seed: 7), defaults: defaults)
     }
@@ -852,7 +852,7 @@ final class RareCandyGrantIntegrationTests: XCTestCase {
     }
 
     func testCodexCreditsLedgerPersistsAcrossRestartAndMissingLimits() async throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("rc-credits-\(UUID().uuidString)")
+        let dir = TestScratch.directory("rc-credits")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let url = dir.appendingPathComponent("companion.json")

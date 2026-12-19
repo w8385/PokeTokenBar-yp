@@ -27,7 +27,7 @@ final class BoxSlotPlacementTests: XCTestCase {
         state.active = MonState(baseID: 4, pathIDs: [4, 5], stageIndex: 1, usedAtStage: 0,
                                 rarity: .common, totalForms: 3, profile: profile)
         state.dex = [entry(10, id: "a"), entry(25, id: "b"), entry(94, id: "c"), entry(12, id: "gone", released: true)]
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("box-slot-\(UUID()).json")
+        let url = TestScratch.file("box-slot", extension: "json")
         try? JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: OfflineProvider(), fileURL: url, rng: SeededRNG(seed: 1))
     }

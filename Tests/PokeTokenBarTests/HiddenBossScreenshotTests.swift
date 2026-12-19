@@ -41,7 +41,7 @@ final class HiddenBossScreenshotTests: XCTestCase {
 
     /// "before" is the catalog of a bot without the hidden boss.
     private func captureTheRegionList(to directory: URL) async throws {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("hidden-boss-list-\(UUID())")
+        let scratch = TestScratch.directory("hidden-boss-list")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let shots: [(name: String, hidden: Bool, hallOfFame: Bool, beaten: Bool, badgeCase: Bool)] = [
@@ -104,7 +104,7 @@ final class HiddenBossScreenshotTests: XCTestCase {
 
     private func captureTheBag(to directory: URL) async throws {
         _ = await SpriteLoader.image(speciesID: 150, shiny: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("hidden-boss-bag-\(UUID())")
+        let scratch = TestScratch.directory("hidden-boss-bag")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         for language in [AppLanguage.ko, .en] {

@@ -28,7 +28,7 @@ final class EvolutionStoneScreenshotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("evo-shot-\(UUID()).json")
+        let file = TestScratch.file("evo-shot", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = .ko

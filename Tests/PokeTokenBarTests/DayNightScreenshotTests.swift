@@ -23,7 +23,7 @@ final class DayNightScreenshotTests: XCTestCase {
         let suffix = ProcessInfo.processInfo.environment["PTB_DAYNIGHT_SHOT_SUFFIX"] ?? "after"
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("daynight-shot-\(UUID())")
+        let scratch = TestScratch.directory("daynight-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

@@ -165,7 +165,7 @@ final class MiracleTradeTests: XCTestCase {
     private func uploader(_ bot: MiracleBotStub) -> PartyUploader {
         let suite = TestScratch.suiteName("miracle")
         let defaults = UserDefaults(suiteName: suite)!
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        let scratch = URL(fileURLWithPath: suite)
         try? FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock {
             defaults.removePersistentDomain(forName: suite)
@@ -197,7 +197,7 @@ final class MiracleTradeShotTests: XCTestCase {
             let suite = TestScratch.suiteName("miracle-shot")
             let defaults = UserDefaults(suiteName: suite)!
             defer { defaults.removePersistentDomain(forName: suite) }
-            let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+            let scratch = URL(fileURLWithPath: suite)
             try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
             defer { try? FileManager.default.removeItem(at: scratch) }
             let uploader = PartyUploader(

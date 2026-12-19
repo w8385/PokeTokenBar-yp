@@ -59,7 +59,7 @@ final class PartySlotsTests: XCTestCase {
     }
 
     private func makeStore(_ state: CompanionState) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("party-slots-\(UUID())")
+        let dir = TestScratch.directory("party-slots")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")

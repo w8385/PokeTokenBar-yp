@@ -24,7 +24,7 @@ final class BallConsumableTests: XCTestCase {
         if let url {
             file = url
         } else {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("ball-consumable-\(UUID())")
+            let dir = TestScratch.directory("ball-consumable")
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             paths.append(dir)
             file = dir.appendingPathComponent("state.json")

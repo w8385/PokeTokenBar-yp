@@ -280,7 +280,7 @@ final class RemoteTrainEvolveTests: XCTestCase {
         state.installBaselineSet = true
         state.language = .ko
         configure(&state)
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("remote-evolve-\(UUID())")
+        let dir = TestScratch.directory("remote-evolve")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")

@@ -63,7 +63,7 @@ final class PartyGraduationSlotTests: XCTestCase {
     private func makeStore(_ state: CompanionState, clock: @escaping @Sendable () -> Date = {
         Date(timeIntervalSince1970: 1_800_000_000)
     }) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("party-grad-slot-\(UUID())")
+        let dir = TestScratch.directory("party-grad-slot")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")

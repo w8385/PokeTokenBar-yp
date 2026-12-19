@@ -66,7 +66,7 @@ final class ZeroUsageHomeRenderingTests: XCTestCase {
         let suite = TestScratch.suiteName("QuietHome")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
+        let file = URL(fileURLWithPath: suite + ".json")
         defer { try? FileManager.default.removeItem(at: file) }
         var state = CompanionState()
         state.language = language

@@ -39,7 +39,7 @@ final class SecureStorageAccountsScreenshotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("slot-accounts-shot-\(UUID())")
+        let scratch = TestScratch.directory("slot-accounts-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let slots = ["/Users/example/.claude-acct-personal-standby", "/Users/example/.claude-acct-team-standby"]
@@ -127,7 +127,7 @@ final class SecureStorageAccountsScreenshotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("slot-paused-shot-\(UUID())")
+        let scratch = TestScratch.directory("slot-paused-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let slot = URL(fileURLWithPath: "/Users/example/.claude-acct-team-standby", isDirectory: true)

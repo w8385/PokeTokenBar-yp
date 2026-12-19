@@ -11,7 +11,7 @@ private struct NoProvider: PokeProviding {
 @MainActor
 final class TeraItemsTests: XCTestCase {
     private func tempFile() throws -> URL {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("tera-items-\(UUID())")
+        let dir = TestScratch.directory("tera-items")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
         return dir.appendingPathComponent("state.json")

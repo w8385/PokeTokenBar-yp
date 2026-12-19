@@ -21,7 +21,7 @@ final class DexCompletionGateTests: XCTestCase {
     private let kanto = PokedexRegion.kanto.dexRange
 
     private func store(_ state: CompanionState) throws -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("dex-gate-\(UUID()).json")
+        let url = TestScratch.file("dex-gate", extension: "json")
         urls.append(url)
         try JSONEncoder().encode(state).write(to: url)
         return CompanionStore(provider: DexGateProvider(), fileURL: url, dittoDisguiseRollingEnabled: false)

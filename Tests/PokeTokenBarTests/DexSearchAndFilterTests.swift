@@ -56,7 +56,7 @@ final class DexSearchAndFilterTests: XCTestCase {
     }
 
     private func makeStore(dex: [DexEntry], active: MonState? = nil) -> CompanionStore {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("dex-search-\(UUID().uuidString).json")
+        let url = TestScratch.file("dex-search", extension: "json")
         var state = CompanionState()
         state.dex = dex
         state.active = active

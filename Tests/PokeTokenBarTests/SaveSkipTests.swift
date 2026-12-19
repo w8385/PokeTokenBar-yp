@@ -55,7 +55,7 @@ final class SaveSkipTests: XCTestCase {
     }
 
     private func makeStore(_ state: CompanionState) throws -> (CompanionStore, URL) {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("save-skip-\(UUID())")
+        let dir = TestScratch.directory("save-skip")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         dirs.append(dir)
         let url = dir.appendingPathComponent("state.json")
@@ -295,7 +295,7 @@ final class SavePathPerfTests: XCTestCase {
     nonisolated(unsafe) private var now = Date()
 
     private func makeStore(from source: URL) throws -> CompanionStore {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("save-perf-\(UUID()).json")
+        let scratch = TestScratch.file("save-perf", extension: "json")
         try FileManager.default.copyItem(at: source, to: scratch)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         return CompanionStore(provider: Offline(), clock: { self.now }, fileURL: scratch,

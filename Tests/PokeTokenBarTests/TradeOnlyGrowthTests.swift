@@ -46,7 +46,7 @@ final class TradeOnlyGrowthTests: XCTestCase {
         state.installBaselineSet = true
         state.language = .en
         configure(&state)
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("trade-only-\(UUID())")
+        let dir = TestScratch.directory("trade-only")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")

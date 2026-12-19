@@ -22,7 +22,7 @@ final class BoxFilterAndUndoTests: XCTestCase {
                        charizard: BoxDexFixture.charizardID, onix: BoxDexFixture.onixID, eevee: BoxDexFixture.eeveeID)
 
     private func makeStore(clock: TestClock = TestClock()) async throws -> CompanionStore {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("box-filter-\(UUID()).json")
+        let file = TestScratch.file("box-filter", extension: "json")
         try JSONEncoder().encode(BoxDexFixture.state(language: .en)).write(to: file)
         addTeardownBlock { try? FileManager.default.removeItem(at: file) }
         let store = CompanionStore(provider: TypedProvider(), clock: { clock.now }, fileURL: file)

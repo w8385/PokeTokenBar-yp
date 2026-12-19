@@ -62,7 +62,7 @@ final class HomeHeaderScreenshotTests: XCTestCase {
         let prefix = ProcessInfo.processInfo.environment["PTB_HEADER_SHOT_PREFIX"] ?? "home-header-v2-after"
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("header-shot-\(UUID())")
+        let scratch = TestScratch.directory("header-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let suite = TestScratch.suiteName("header-shot")

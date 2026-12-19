@@ -28,7 +28,7 @@ final class ShopRenderingTests: XCTestCase {
     private let size = CGSize(width: PopoverMetrics.contentWidth, height: 520)
 
     private func makeStore(owning species: ClosedRange<Int> = 1...200) throws -> CompanionStore {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("shop-render-\(UUID())")
+        let scratch = TestScratch.directory("shop-render")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

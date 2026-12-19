@@ -23,7 +23,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         let suite = TestScratch.suiteName("readme-home-clock")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-home-clock-\(UUID())")
+        let scratch = TestScratch.directory("readme-home-clock")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         try await preloadSprites()
@@ -64,7 +64,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         let suite = TestScratch.suiteName("readme-home-screens")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-home-screens-\(UUID())")
+        let scratch = TestScratch.directory("readme-home-screens")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         defer { OffscreenRender.pinWindowlessBackingScale() }
@@ -96,7 +96,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         let suite = TestScratch.suiteName("readme-stored-friends")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-stored-friends-\(UUID())")
+        let scratch = TestScratch.directory("readme-stored-friends")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let usage = try await sampleUsage(defaults: defaults)
@@ -155,7 +155,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         let suite = TestScratch.suiteName("readme-shots")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-shots-\(UUID())")
+        let scratch = TestScratch.directory("readme-shots")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let originalArt = GymTrainerArt.directory
@@ -1017,7 +1017,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-tower-\(UUID())")
+        let scratch = TestScratch.directory("readme-tower")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         for id in [448, 445, 373] {
@@ -1066,7 +1066,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-tower-auto-\(UUID())")
+        let scratch = TestScratch.directory("readme-tower-auto")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         let originalArt = GymTrainerArt.directory
         GymTrainerArt.directory = GymRepo.trainerAssets
@@ -1122,7 +1122,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         }
         let dir = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("readme-named-\(UUID())")
+        let scratch = TestScratch.directory("readme-named")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         for id in [448, 445, 373, 6, 94, 130] { _ = await SpriteLoader.image(speciesID: id) }
@@ -1326,7 +1326,7 @@ final class ReadmeScreenshotTests: XCTestCase {
         let suite = TestScratch.suiteName("readme-recap")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("readme-recap-\(UUID()).json")
+        let file = TestScratch.file("readme-recap", extension: "json")
         defer { try? FileManager.default.removeItem(at: file) }
         try await preloadSprites()
         moveNames = PokemonNameDisplayStore()

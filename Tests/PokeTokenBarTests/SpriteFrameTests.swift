@@ -37,7 +37,7 @@ final class SpriteFrameTests: XCTestCase {
     }
 
     private func fixtureDirectory() throws -> URL {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("sprite-frame-\(UUID())")
+        let directory = TestScratch.directory("sprite-frame")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         return directory
     }

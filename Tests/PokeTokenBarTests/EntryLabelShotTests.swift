@@ -31,7 +31,7 @@ final class EntryLabelShotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("entry-label-shot-\(UUID())")
+        let scratch = TestScratch.directory("entry-label-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
 
@@ -108,7 +108,7 @@ final class EntryLabelRenderCostTests: XCTestCase {
         guard let path = ProcessInfo.processInfo.environment["PTB_AUDIT_SAVE"] else {
             throw XCTSkip("Set PTB_AUDIT_SAVE to a copy of a save to time the Box page")
         }
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("entry-label-render-\(UUID())")
+        let scratch = TestScratch.directory("entry-label-render")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let file = scratch.appendingPathComponent("state.json")

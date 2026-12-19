@@ -32,7 +32,7 @@ final class EvolutionItemSpendTests: XCTestCase {
     private let feebas = node(349, [node(350)])
 
     private func saveFile(_ data: Data) throws -> URL {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("evo-spend-\(UUID())")
+        let dir = TestScratch.directory("evo-spend")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

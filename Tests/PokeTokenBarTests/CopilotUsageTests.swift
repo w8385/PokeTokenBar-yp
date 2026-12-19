@@ -6,8 +6,7 @@ final class CopilotUsageTests: XCTestCase {
     private var temporaryDirectory: URL!
 
     override func setUpWithError() throws {
-        temporaryDirectory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("PokeTokenBar-CopilotUsageTests-\(UUID().uuidString)")
+        temporaryDirectory = TestScratch.directory("PokeTokenBar-CopilotUsageTests")
         try FileManager.default.createDirectory(at: temporaryDirectory, withIntermediateDirectories: true)
     }
 

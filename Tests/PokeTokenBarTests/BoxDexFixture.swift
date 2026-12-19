@@ -66,7 +66,7 @@ enum BoxDexFixture {
                           defaults: UserDefaults? = nil,
                           provider: any PokeProviding = BoxDexProvider(),
                           clock: @escaping () -> Date = Date.init) throws -> (CompanionStore, cleanup: () -> Void) {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("box-dex-\(UUID()).json")
+        let file = TestScratch.file("box-dex", extension: "json")
         var state = state(language: language)
         mutate(&state)
         try JSONEncoder().encode(state).write(to: file)

@@ -33,7 +33,7 @@ final class FriendsScreenshotTests: XCTestCase {
         }
         let directory = URL(fileURLWithPath: output)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("friends-shot-\(UUID())")
+        let scratch = TestScratch.directory("friends-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let suite = TestScratch.suiteName("friends-shot")

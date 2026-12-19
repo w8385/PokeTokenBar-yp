@@ -139,7 +139,7 @@ final class UsageCostTests: XCTestCase {
 
     func testSonnet55ClaudeLogPricesColdWarmAndPersistedTokenCaches() async throws {
         let fm = FileManager.default
-        let root = fm.temporaryDirectory.appendingPathComponent("CostClaude-\(UUID().uuidString)")
+        let root = TestScratch.directory("CostClaude")
         let projects = root.appendingPathComponent("projects")
         try fm.createDirectory(at: projects, withIntermediateDirectories: true)
         defer { try? fm.removeItem(at: root) }
@@ -192,7 +192,7 @@ final class UsageCostTests: XCTestCase {
     }
 
     func testCodexProviderPricesColdAndWarmCacheAndMarksTotalOnlyUnknown() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("CostCodex-\(UUID().uuidString)")
+        let root = TestScratch.directory("CostCodex")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let stamp = ISO8601DateFormatter().string(from: Date())
@@ -244,7 +244,7 @@ final class UsageCostTests: XCTestCase {
         guard ProcessInfo.processInfo.environment["PTB_COST_AUDIT"] == "1" else {
             throw XCTSkip("Set PTB_COST_AUDIT=1 for a read-only local-log audit")
         }
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("CostAudit-\(UUID().uuidString)")
+        let root = TestScratch.directory("CostAudit")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let cache = LocalUsageCache(fileURL: root.appendingPathComponent("cache.json"))

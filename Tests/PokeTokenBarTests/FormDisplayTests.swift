@@ -157,7 +157,7 @@ final class FormDisplayTests: XCTestCase {
     }
 
     private func store(_ state: CompanionState, loading speciesIDs: [Int]) async throws -> CompanionStore {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("form-display-\(UUID())")
+        let directory = TestScratch.directory("form-display")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let file = directory.appendingPathComponent("state.json")

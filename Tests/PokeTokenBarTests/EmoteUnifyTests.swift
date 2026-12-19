@@ -81,7 +81,7 @@ final class EmoteUnifyTests: XCTestCase {
     private func makeFixture(hatched: Bool = true) throws -> Fixture {
         let suite = TestScratch.suiteName("EmoteUnifyTests")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(suite).json")
+        let file = URL(fileURLWithPath: suite + ".json")
         let store = UsageStore(providers: [], statusProvider: NoStatus(), autoRefresh: false, defaults: defaults)
         if hatched {
             var state = CompanionState()
@@ -221,7 +221,7 @@ final class EmoteUnifyTests: XCTestCase {
     }
 
     private func spriteDirectory() throws -> URL {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("emote-sprites-\(UUID().uuidString)")
+        let dir = TestScratch.directory("emote-sprites")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         for key in ["1-s", "1-f-s", "25-s", "25-f-s"] {
             try greenPNG().write(to: dir.appendingPathComponent("\(key).png"))

@@ -34,7 +34,7 @@ final class EntrySlotsScreenshotTests: XCTestCase {
     }
 
     private func capture(_ language: AppLanguage, to directory: URL) async throws {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("entry-slots-\(UUID())")
+        let scratch = TestScratch.directory("entry-slots")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

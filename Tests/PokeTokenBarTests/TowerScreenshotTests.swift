@@ -26,7 +26,7 @@ final class TowerScreenshotTests: XCTestCase {
         original = GymTrainerArt.directory
         GymTrainerArt.directory = GymRepo.trainerAssets
         GymTrainerArt.clearCache()
-        scratch = FileManager.default.temporaryDirectory.appendingPathComponent("tower-shot-\(UUID())")
+        scratch = TestScratch.directory("tower-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
     }
 

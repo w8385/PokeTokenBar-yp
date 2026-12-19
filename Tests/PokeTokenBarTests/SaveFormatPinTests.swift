@@ -29,8 +29,7 @@ final class SaveFormatPinTests: XCTestCase {
     /// Loading settles what the full state leaves inconsistent (egg fields beside an active line, profile growth),
     /// so the store writes `SaveFormatFixture.savedJSON`.
     func testTheStoreLoadsTheFixtureAndSavesTheSettledState() throws {
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("save-pin-\(UUID().uuidString)", isDirectory: true)
+        let directory = TestScratch.directory("save-pin")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let suite = TestScratch.suiteName("save-pin")
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))

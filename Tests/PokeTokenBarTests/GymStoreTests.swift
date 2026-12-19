@@ -32,7 +32,7 @@ final class GymStoreTests: XCTestCase {
     }
 
     private func tempFile() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("gym-store-\(UUID()).json")
+        TestScratch.file("gym-store", extension: "json")
     }
 
     private var gym: GymOpponent { GymFixtures.catalog().region("kanto")!.gyms[1] }

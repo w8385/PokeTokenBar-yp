@@ -50,7 +50,7 @@ struct HeavyHome {
 
     static func make(language: AppLanguage = .ko, withUpdate: Bool = true,
                      defaults: UserDefaults) async throws -> HeavyHome {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("HeavyHome-\(UUID()).json")
+        let file = TestScratch.file("HeavyHome", extension: "json")
         var state = CompanionState()
         state.language = language
         state.active = MonState(baseID: 129, pathIDs: [129, 130], stageIndex: 1,

@@ -53,7 +53,7 @@ final class ItemOrderShotTests: XCTestCase {
     }
 
     private func makeStore() throws -> CompanionStore {
-        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("item-order-shot-\(UUID())")
+        let scratch = TestScratch.directory("item-order-shot")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: scratch) }
         var state = CompanionState()

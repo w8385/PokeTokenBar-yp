@@ -94,7 +94,7 @@ class StoredLineHarness: XCTestCase {
     }
 
     func makeStore(_ state: CompanionState) throws -> CompanionStore {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("stored-line-\(UUID())")
+        let dir = TestScratch.directory("stored-line")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")

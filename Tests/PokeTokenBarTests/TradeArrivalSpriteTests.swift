@@ -40,7 +40,7 @@ final class TradeArrivalSpriteTests: XCTestCase {
         state.installBaselineSet = true
         state.language = .en
         configure(&state)
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("arrival-sprite-\(UUID())")
+        let dir = TestScratch.directory("arrival-sprite")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let url = dir.appendingPathComponent("state.json")

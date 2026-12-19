@@ -8,8 +8,7 @@ final class ControlSocketTests: XCTestCase {
     private var path: String { directory.appendingPathComponent(ControlProtocol.socketName).path }
 
     override func setUpWithError() throws {
-        directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ptb-\(UUID().uuidString.prefix(8))", isDirectory: true)
+        directory = TestScratch.directory("ptb", short: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     }
 

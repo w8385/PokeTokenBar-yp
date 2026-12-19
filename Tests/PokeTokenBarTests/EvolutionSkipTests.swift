@@ -39,7 +39,7 @@ final class EvolutionSkipTests: XCTestCase {
         var state = state
         state.installBaselineSet = true
         for (kind, count) in inventory { state.inventory[kind.rawValue] = count }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(TestScratch.suiteName("evo-skip"))
+        let dir = TestScratch.directory("evo-skip")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         paths.append(dir)
         let file = dir.appendingPathComponent("state.json")

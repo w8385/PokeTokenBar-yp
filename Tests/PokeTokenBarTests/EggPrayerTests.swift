@@ -19,7 +19,7 @@ final class EggPrayerTests: XCTestCase {
         names: [1: ["en": "P1"], 2: ["en": "P2"], 3: ["en": "P3"]])
 
     private func tempURL() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("prayer-\(UUID().uuidString).json")
+        TestScratch.file("prayer", extension: "json")
     }
 
     /// Egg at the hatch threshold; `pending` = species already rolled (the prefetched case).

@@ -154,7 +154,7 @@ final class RegionalEvolutionGateTests: XCTestCase {
         var state = CompanionState()
         state.installBaselineSet = true
         state.active = mon
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("regional-gate-\(UUID())")
+        let directory = TestScratch.directory("regional-gate")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let file = directory.appendingPathComponent("state.json")

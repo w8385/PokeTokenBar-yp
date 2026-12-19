@@ -35,7 +35,7 @@ final class ScoutTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_700_000_000)
 
     private func url() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("scout-\(UUID().uuidString).json")
+        TestScratch.file("scout", extension: "json")
     }
 
     private let activeMon = "{\"baseID\":10,\"pathIDs\":[10],\"stageIndex\":0,\"usedAtStage\":200000000,"
