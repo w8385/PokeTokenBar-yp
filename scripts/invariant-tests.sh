@@ -193,5 +193,18 @@ regex="$NAME_RULE"
 for c in "${CLASSES[@]}"; do regex+="|^PokeTokenBarTests\\.$c/"; done
 for m in "${METHODS[@]}"; do regex+="|^PokeTokenBarTests\\.${m%%/*}/${m##*/}\$"; done
 
+# Outside scanners run gitleaks with its stock rules, so a secret-shaped fixture must fail here too.
+# The config is a temp file on purpose: an allowlist in .gitleaks.toml cannot hide a fixture from it.
+if command -v gitleaks >/dev/null; then
+  stock_config=$(mktemp)
+  printf '[extend]\nuseDefault = true\n' > "$stock_config"
+  for dir in Tests Sources bot; do
+    gitleaks dir --no-banner -c "$stock_config" "$dir" || { rm -f "$stock_config"; echo "invariant-tests.sh: a fixture in $dir looks like a credential; rename it or build it at runtime" >&2; exit 2; }
+  done
+  rm -f "$stock_config"
+else
+  echo "invariant-tests.sh: gitleaks not installed, skipping the stock-rules scan" >&2
+fi
+
 echo "▶ swift test --filter (repo-wide invariants)"
 exec ./scripts/swift-test-filter.py --filter "$regex"
