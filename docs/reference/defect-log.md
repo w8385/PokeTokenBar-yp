@@ -2238,6 +2238,32 @@ read_when:
   writes to Application Support (four files mention the path as a string) or adds keychain items (the
   keychain tests only build queries). The leftovers on the dev Mac were deleted by exact name pattern.
 
+- **A test must leave nothing in `$TMPDIR` either: every temp file and folder comes from `TestScratch`, and the guard bans the temp-dir APIs, not one name prefix.**
+  After the `ptb-` fix, `$TMPDIR` still held about 79,000 entries (`shop-<UUID>.json`, `scout-<UUID>.json`,
+  `box-dex-<UUID>.json`, and 320 more labels) from about 530 `temporaryDirectory` uses in 234 test files.
+  Whys: the previous sweep took the names it had counted (`ptb-`) as the class, so the guard matched a
+  name prefix; a new test with any other prefix passed it. Why no test or review caught the rest: each
+  test passed, most had no cleanup at all and the leak is invisible in a diff, and `CompanionStore`
+  writes a `<name>.species-names.json` sibling that no test knew about.
+  The class is "a path under the shared temp folder", so the sweep is by API, not by name.
+  The fix: `TestScratch.directory` / `.file` (and `short: true` for unix socket folders, 8 hex
+  characters) are the only way to get a path; per-case cleanup also removes the species-names sibling
+  and a suite's own folder and `.json`. 530 uses moved. Sites that joined a suite name (already an
+  absolute path) onto the temp folder now use the suite path itself.
+  Guard: `TestScratchGuardTests.testNoTestReachesForTheSharedTempFolderOutsideTheHelper` fails on
+  `.temporaryDirectory`, `NSTemporaryDirectory`, `mkdtemp` and `mkstemp` in any Tests file but the helper.
+  With one `FileManager.default.temporaryDirectory` line injected into `ShopTests` it failed on that line.
+  Proof: the 293 touched suites (2,366 tests) run with `TMPDIR` pointed at an empty folder left only
+  SwiftPM's own lock files and `TemporaryDirectory.*` there, no test entries.
+  Count in the shared `$TMPDIR` before and after one run, by the 324 labels the migrated sources use:
+  65,625 to 67,079, so it grew, but parallel leaves were running the old tests in the same folder and
+  the 306 `.species-names.json` siblings were still missed by that run's helper. That is why the proof
+  uses a private `TMPDIR`; the shared folder cannot show a clean run on a Mac with other builds going.
+  Not covered: `Sources/` writes `poketokenbar-<UUID>.jsonl/.stderr` (`ProcessRunner`) and
+  `PokeTokenBar-update-<UUID>` (`UpdateChecker`) under the temp folder by design; no test needed a
+  path through a Sources default. Leftovers on the dev Mac (68,736 top-level entries with a test label or
+  `ptb-` prefix and a UUID, older than 10 minutes) were moved aside, not deleted.
+
 ## Waiting in tests
 
 - **A test waits for the condition it asserts, never for a duration.** Render and store suites went
