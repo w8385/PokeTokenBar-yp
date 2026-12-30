@@ -203,15 +203,35 @@ final class BattleSubTabsTests: XCTestCase {
 
     // MARK: Layout
 
-    func testSubTabControlFitsThePopoverWidthInEveryLanguage() {
+    private func subTabControl(_ language: AppLanguage, offered: CGFloat) async throws -> NSSegmentedControl {
+        let snapshot = try await NativeControls.snapshot(
+            of: BattleSubTabPicker(selection: .constant(.entry), l: L(language)), width: offered, height: 40)
+        return try XCTUnwrap(NativeControls.descendants(snapshot.host).compactMap { $0 as? NSSegmentedControl }.first)
+    }
+
+    func testSubTabControlFitsThePopoverWidthInEveryLanguage() async throws {
         for language in AppLanguage.allCases {
-            let l = L(language)
-            let picker = NSHostingView(rootView: Picker("", selection: .constant(BattleSubTab.entry)) {
-                ForEach(BattleSubTab.allCases, id: \.self) { Text(l.title(of: $0)).tag($0) }
-            }
-            .pickerStyle(.segmented).labelsHidden().fixedSize())
-            XCTAssertLessThanOrEqual(picker.fittingSize.width, PopoverMetrics.contentWidth,
+            let control = try await subTabControl(language, offered: PopoverMetrics.contentWidth)
+            XCTAssertLessThanOrEqual(control.fittingSize.width, PopoverMetrics.contentWidth - Spacing.md,
                                      "\(language): the battle sub-tabs need more than the popover width")
+            XCTAssertGreaterThanOrEqual(control.frame.width, control.fittingSize.width,
+                                        "\(language): the battle sub-tabs are squeezed")
+        }
+    }
+
+    func testCompactSubTabControlKeepsSpareWidthInEveryLanguage() async throws {
+        for language in AppLanguage.allCases {
+            let control = try await subTabControl(language, offered: 1)
+            XCTAssertEqual(control.controlSize, .small, "\(language)")
+            XCTAssertLessThanOrEqual(control.fittingSize.width, PopoverMetrics.contentWidth - Spacing.xl,
+                                     "\(language): no room left for the next metric change")
+        }
+    }
+
+    func testKoreanAndEnglishKeepTheRegularSubTabControl() async throws {
+        for language in [AppLanguage.ko, .en] {
+            let control = try await subTabControl(language, offered: PopoverMetrics.contentWidth)
+            XCTAssertEqual(control.controlSize, .regular, "\(language)")
         }
     }
 }

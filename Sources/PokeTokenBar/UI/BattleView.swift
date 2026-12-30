@@ -52,12 +52,8 @@ struct BattleView: View {
         } else {
             let layout = Self.layout(navigation.battleSubTab, uploader: uploader, hasEntry: entry != nil)
             VStack(spacing: 0) {
-                Picker(l.battle, selection: Bindable(navigation).battleSubTab) {
-                    ForEach(BattleSubTab.allCases, id: \.self) { Text(l.title(of: $0)).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .padding(.bottom, Spacing.md)
+                BattleSubTabPicker(selection: Bindable(navigation).battleSubTab, l: l)
+                    .padding(.bottom, Spacing.md)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
                         ForEach(layout.sections, id: \.self) { content(of: $0) }
