@@ -3,62 +3,42 @@ import XCTest
 
 // MARK: 등급 보증 알 (고급 이상 / 희귀 이상)
 //
-// 보증의 구현은 "capture_rate 상한 = 등급 하한"이라는 등식에 통째로 기대고 있다. 그 등식이 깨지는
-// 경로가 넷이라 각각을 트리거 브랜치로 재현한다:
-//   ① Rarity.captureRateCeiling 과 Rarity.from 의 임계가 갈림       → 전수 불변식 테스트
-//   ② 가중 선택(chooseBase)이 하한 미만을 뽑음                       → 대조군과 함께 반복 부화
-//   ③ REST 폴백(chooseBaseViaREST)만 필터를 안 탐                    → 인덱스를 죽이고 같은 검증
-//   ④ 인덱스가 stale 이라 뽑은 종의 실제 등급이 하한 미만            → 부화 직전 최종 관문
+// 후보 필터는 `SpeciesGrades` 의 등급을 본다. 보증이 깨지는 경로마다 트리거 브랜치로 재현한다:
+//   ① 가중 선택(chooseBase)이 하한 미만을 뽑음                       → 대조군과 함께 반복 부화
+//   ② REST 폴백(chooseBaseViaREST)만 필터를 안 탐                    → 인덱스를 죽이고 같은 검증
+//   ③ 후보의 등급과 라인의 등급이 어긋남                             → 부화 직전 최종 관문
 
-/// capture_rate 로 등급이 갈리는 다종 인덱스. 라인의 등급은 인덱스와 **같은 규칙**으로 계산한다.
+/// 등급마다 한 종씩인 인덱스: Caterpie(common) · Nidoran♀(uncommon) · Bulbasaur(rare) · Articuno(legendary).
 private struct TieredProvider: PokeProviding {
-    static let entries = [
-        BaseSpecies(id: 1, captureRate: 255),   // common
-        BaseSpecies(id: 2, captureRate: 100),   // uncommon
-        BaseSpecies(id: 3, captureRate: 30),    // rare
-        BaseSpecies(id: 4, captureRate: 3),     // legendary (아래 legendaryIDs)
-    ]
-    var legendaryIDs: Set<Int> = [4]
-    var indexThrows = false
+    static let entries = [10, 29, 1, 144].map { BaseSpecies(id: $0) }
 
-    func baseSpeciesIndex() async throws -> [BaseSpecies] {
-        if indexThrows { throw URLError(.badServerResponse) }
-        return Self.entries
-    }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { Self.entries }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { Self.entries.first { $0.id == id } }
     func line(baseSpeciesID: Int) async throws -> EvoLine {
-        guard let e = Self.entries.first(where: { $0.id == baseSpeciesID }) else { throw URLError(.badURL) }
-        return EvoLine(baseID: e.id, tree: EvoNode(speciesID: e.id, children: []),
-                       rarity: Rarity.from(captureRate: e.captureRate,
-                                           isLegendary: legendaryIDs.contains(e.id), isMythical: false),
-                       names: [e.id: ["en": "M\(e.id)"]])
+        EvoLine(baseID: baseSpeciesID, tree: EvoNode(speciesID: baseSpeciesID, children: []),
+                rarity: Rarity.ofLine(baseID: baseSpeciesID), names: [baseSpeciesID: ["en": "M\(baseSpeciesID)"]])
     }
 }
 
-/// GraphQL 인덱스는 죽고 REST 만 사는 상황. 모든 id 가 base 이고 capture_rate 는 id 로 결정된다
-/// (3의 배수 = rare 30 · 그 외 짝수 = uncommon 100 · 나머지 = common 255) → 폴백의 rejection sampling 이
-/// 실제로 여러 번 돌면서 필터를 밟는다.
+/// GraphQL 인덱스는 죽고 REST 만 사는 상황 — 폴백의 rejection sampling 이 여러 번 돌면서 필터를 밟는다.
 private struct RestOnlyTieredProvider: PokeProviding {
-    static func captureRate(_ id: Int) -> Int { id % 3 == 0 ? 30 : (id % 2 == 0 ? 100 : 255) }
     func baseSpeciesIndex() async throws -> [BaseSpecies] { throw URLError(.badServerResponse) }
     func baseSpecies(id: Int) async throws -> BaseSpecies? {
-        BaseSpecies(id: id, captureRate: Self.captureRate(id))
+        SpeciesGrades.grade(baseID: id).map { _ in BaseSpecies(id: id) }
     }
     func line(baseSpeciesID: Int) async throws -> EvoLine {
         EvoLine(baseID: baseSpeciesID, tree: EvoNode(speciesID: baseSpeciesID, children: []),
-                rarity: Rarity.from(captureRate: Self.captureRate(baseSpeciesID),
-                                    isLegendary: false, isMythical: false),
-                names: [baseSpeciesID: ["en": "M\(baseSpeciesID)"]])
+                rarity: Rarity.ofLine(baseID: baseSpeciesID), names: [baseSpeciesID: ["en": "M\(baseSpeciesID)"]])
     }
 }
 
-/// 인덱스는 "희귀(capture_rate 30)"라고 하는데 실제 라인은 common — stale 인덱스 시뮬.
+/// 후보는 희귀(Bulbasaur)인데 받아온 라인은 common.
 private struct LyingIndexProvider: PokeProviding {
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 7, captureRate: 30)] }
-    func baseSpecies(id: Int) async throws -> BaseSpecies? { BaseSpecies(id: 7, captureRate: 30) }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1)] }
+    func baseSpecies(id: Int) async throws -> BaseSpecies? { BaseSpecies(id: 1) }
     func line(baseSpeciesID: Int) async throws -> EvoLine {
-        EvoLine(baseID: 7, tree: EvoNode(speciesID: 7, children: []),
-                rarity: .common, names: [7: ["en": "Liar"]])
+        EvoLine(baseID: 1, tree: EvoNode(speciesID: 1, children: []),
+                rarity: .common, names: [1: ["en": "Liar"]])
     }
 }
 
@@ -93,34 +73,6 @@ final class PremiumEggTests: XCTestCase {
         return CompanionStore(provider: provider, clock: { self.now }, fileURL: f, rng: SeededRNG(seed: seed))
     }
 
-    // MARK: ① 임계 단일 소스 — 필터와 분류가 갈리면 보증이 조용히 깨진다
-
-    /// capture_rate 전 구간 × 등급 전수. `includes(captureRate:)` 가 참인 것과 `from` 이 그 등급 이상으로
-    /// 분류하는 것이 **정확히 일치**해야 한다. 한쪽 임계만 바꾸면 여기서 깨진다.
-    func testCaptureRateCeilingIsTheSameThresholdAsClassification() {
-        for cr in 0...255 {
-            let classified = Rarity.from(captureRate: cr, isLegendary: false, isMythical: false)
-            for tier in [Rarity.common, .uncommon, .rare] {
-                XCTAssertEqual(tier.includes(captureRate: cr),
-                               classified.sortRank >= tier.sortRank,
-                               "capture_rate \(cr) 이 \(tier) 이상인지 판정이 분류와 어긋남(분류=\(classified))")
-            }
-        }
-    }
-
-    /// 전설은 capture_rate 로 판정할 수 없다(인덱스에 is_legendary 가 없음) → 필터 대상 아님.
-    /// 동시에 전설은 전원 capture_rate ≤ 45 라 고급·희귀 필터에 **자연히 포함**된다("이상" 규칙 성립).
-    func testLegendaryHasNoCaptureRateCeilingButPassesLowerTierFilters() {
-        XCTAssertNil(Rarity.legendary.captureRateCeiling)
-        XCTAssertFalse(Rarity.legendary.includes(captureRate: 3))
-        // 실제 전설의 capture_rate 대역(3·30·45)은 고급/희귀 필터를 모두 통과한다.
-        for cr in [3, 30, 45] {
-            XCTAssertTrue(Rarity.rare.includes(captureRate: cr))
-            XCTAssertTrue(Rarity.uncommon.includes(captureRate: cr))
-        }
-        XCTAssertFalse(FreshEgg.shopTiers.contains(.legendary), "전설 전용 알은 팔지 않는다")
-    }
-
     // MARK: 가격 — 졸업 총량 배율(새 상수 금지)
 
     func testPricesFollowGraduationTotalRatio() {
@@ -136,20 +88,11 @@ final class PremiumEggTests: XCTestCase {
     /// 상위 티어가 하위 티어 반복 구매보다 싸야 존재 이유가 있다(희귀+ 1마리당 비용).
     ///
     /// 비율을 상수로 적어 두고 단언하면 가격 상수만 지키는 동어반복이 된다 — 실제 풀이 어떻든 통과한다.
-    /// 그래서 **측정한 풀 가중치에서 비율을 계산**해 손익분기와 비교한다. 가중은 `chooseBase` 와 같은 식
-    /// (capture_rate 합).
-    ///
-    /// 미수집 부스트(`chooseBase` 가 이미 수집한 base 의 가중을 절반으로)는 정가 계산에서 뺐다. 그 방향은
-    /// 중립이 아니라 **불리**하다 — 고급 밴드가 먼저 포화되면 그쪽 가중만 깎여 희귀+ 비중이 올라간다:
-    /// 고급 ×0.75 → 0.6037, ×0.70 → 0.6201, ×0.5 → 0.6956. 뒤집히는 지점은 **×0.6856**이고 그보다
-    /// 낮아지면 손익분기 0.625를 넘는다. 도감을 많이 채운 후반일수록 마진이 준다는 뜻이다.
-    /// 그 너머(고급 밴드 거의 수집 + 희귀 밴드 거의 미수집)는 뒤집히지만 재가격하지 않는다 — 1인 로컬·
-    /// 금전가치 없음이라 후반 코너에서 상위 알이 약간 손해인 것은 수용 범위다.
-    ///
-    /// 출처: PokéAPI GraphQL v1beta2, `evolves_from_species_id IS NULL` · id ≤ 1025 · 메타몽 제외,
-    /// 2026-11-12 측정(base 540종, flip ×0.6856). 풀이 크게 바뀌면 이 값을 다시 재고 결론을 재확인해야 한다.
-    func testRareEggIsNotDominatedAtMeasuredPoolComposition() {
-        let weight: [Rarity: Double] = [.common: 53_405, .uncommon: 5_870, .rare: 5_338, .legendary: 1_369]
+    /// 그래서 **실제 등급 표의 가중치에서 비율을 계산**해 손익분기와 비교한다.
+    /// 미수집 부스트는 고급 밴드가 먼저 포화될 때 불리하므로, 고급만 절반인 최악의 경우도 본다.
+    func testRareEggIsNotDominatedAtTheTablesPoolComposition() {
+        var weight: [Rarity: Double] = [:]
+        for grade in SpeciesGrades.byBaseID.values { weight[grade, default: 0] += Double(grade.drawWeight) }
         // 고급 알 = 고급 이상 풀(전설 포함). 그 안에서 희귀 이상이 나올 확률.
         let uncommonEggPool = weight[.uncommon]! + weight[.rare]! + weight[.legendary]!
         let rarePlusShare = (weight[.rare]! + weight[.legendary]!) / uncommonEggPool
@@ -163,15 +106,10 @@ final class PremiumEggTests: XCTestCase {
         XCTAssertLessThan(rarePlusShare, uncommonPrice / rarePrice,
                           "실측 희귀+ 비중 \(rarePlusShare) 가 손익분기 \(uncommonPrice / rarePrice) 를 넘었다 — 가격 재조정 필요")
 
-        // 후반 코너의 안전 경계 — 고급 밴드만 미수집 부스트로 30% 깎여도 아직 지배당하지 않는다.
-        // 계수는 flip 지점(×0.6856)이 아니라 **그보다 위**로 잡는다: 정확히 flip 에 걸면 재측정 때 고급
-        // 가중이 조금만 움직여도 설계와 무관하게 실패한다(오탐). ×0.70 은 여유 0.005 로, 1~9세대 풀에서는
-        // 1~5세대(0.018)보다 마진이 얇다.
-        let boostedUncommon = weight[.uncommon]! * 0.70
-        let boostedShare = (weight[.rare]! + weight[.legendary]!)
-            / (boostedUncommon + weight[.rare]! + weight[.legendary]!)
-        XCTAssertLessThan(boostedShare, uncommonPrice / rarePrice,
-                          "고급 밴드가 부분 포화된 구간에서 이미 희귀 알이 열등재가 된다")
+        let saturated = (weight[.rare]! + weight[.legendary]!)
+            / (weight[.uncommon]! / 2 + weight[.rare]! + weight[.legendary]!)
+        XCTAssertLessThan(saturated, uncommonPrice / rarePrice,
+                          "고급 밴드를 다 모은 구간에서 희귀 알이 열등재가 된다")
     }
 
     // MARK: 구매 — 게이트·차감·보증 기록
@@ -300,7 +238,7 @@ final class PremiumEggTests: XCTestCase {
             await s.hatchIfNeeded()
             guard let r = s.state.active?.rarity else { continue }   // 16회 소진(≈0.15%)은 알 유지가 정상
             hatched += 1
-            XCTAssertEqual(r, .rare, "REST 폴백이 보증을 무시하고 \(r) 를 뽑음")
+            XCTAssertGreaterThanOrEqual(r.sortRank, Rarity.rare.sortRank, "REST 폴백이 보증을 무시하고 \(r) 를 뽑음")
         }
         XCTAssertGreaterThan(hatched, 0, "폴백 경로가 한 번도 안 돌면 검증이 아니다")
     }
@@ -332,7 +270,7 @@ final class PremiumEggTests: XCTestCase {
 
     // MARK: ④ 최종 관문 — 인덱스가 거짓말해도 산 보증을 내주지 않는다
 
-    /// 인덱스는 capture_rate 30(희귀)이라 했는데 실제 라인이 common 인 경우: 부화시키지 말고 알을 유지한 채
+    /// 후보는 희귀였는데 받아온 라인이 common 인 경우: 부화시키지 말고 알을 유지한 채
     /// pre-roll 만 버려 다음 틱에 다시 뽑는다. 낮은 등급을 내주면 사용자는 산 것을 못 받는다.
     func testHatchDiscardsSpeciesBelowGuaranteeWhenIndexIsStale() async {
         let s = eggStore(tier: .rare, seed: 1, provider: LyingIndexProvider())
@@ -409,7 +347,7 @@ final class PremiumEggTests: XCTestCase {
 
     // MARK: 만족 불가능한 보증 — 알이 영구히 안 깨지는 벽돌 상태 방지
 
-    /// 전설은 capture_rate 로 표현할 수 없어(ceiling nil) 두 롤 경로 모두 후보가 0개가 된다. 부화가 없으니
+    /// 전설 보증 알은 팔지 않는다. 남겨 두면 부화 전까지 그 보증이 걸려 있다. 부화가 없으면
     /// 보증도 소비되지 않고, 새 알 구매는 `hasActive` 에 막혀 빠져나갈 수단이 없다 — 파일을 손으로 지우기
     /// 전엔 앱을 못 쓴다(디코드가 *성공*하므로 load() 의 .corrupt 복구도 안 걸린다).
     /// **디코드되는지가 아니라 실제로 부화하는지**를 검증한다 — 정규화가 빠지면 여기서 걸린다.

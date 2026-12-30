@@ -66,7 +66,8 @@ final class BattlePickerTests: XCTestCase {
     func testRarityAndShinyFiltersNarrowTheGrid() {
         let store = store()
 
-        XCTAssertEqual(store.filteredBattleCandidates(rarity: .rare).map(\.id), ["pikachu"])
+        XCTAssertEqual(store.filteredBattleCandidates(rarity: .rare).map(\.id), ["raised", "pikachu"],
+                       "the raised Charmeleon is stored common but its line is rare")
         XCTAssertEqual(store.filteredBattleCandidates(shinyOnly: true).map(\.id), ["pikachu"])
         XCTAssertEqual(store.filteredBattleCandidates(rarity: .common, shinyOnly: true).map(\.id), [])
     }

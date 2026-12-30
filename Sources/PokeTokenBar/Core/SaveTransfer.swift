@@ -192,7 +192,7 @@ enum SaveTransfer {
             var egg = queued.egg
             egg.usage = 0
             egg.prayers = nil
-            if egg.tier?.captureRateCeiling == nil { egg.tier = nil }
+            if egg.tier == .legendary { egg.tier = nil }
             if egg.pendingHatchID == nil { egg.scouted = false; egg.shiny = false }
             egg.pendingForm = PokemonForm.resolved(baseID: egg.pendingHatchID ?? 0, form: egg.pendingForm)
             return QueuedEgg(id: queued.id, egg: egg)
@@ -202,12 +202,8 @@ enum SaveTransfer {
             s.eggPrayers = prayers
         }
         s.pendingForm = PokemonForm.resolved(baseID: s.pendingHatchID ?? 0, form: s.pendingForm)
-        // 만족시킬 수 없는 보증은 알을 영구히 못 깨게 만든다 — 전설은 capture_rate 로 표현할 수 없어
-        // (captureRateCeiling == nil) 두 롤 경로 모두 후보를 0개로 만들고, 부화가 없으니 보증도 소비되지
-        // 않으며, 새 알 구매는 `hasActive` 게이트에 막혀 빠져나갈 수단이 없다. 디코드는 *성공*하므로
-        // load() 의 .corrupt 복구도 안 걸려 파일을 손으로 지우기 전엔 앱을 못 쓴다.
-        // 관대 디코딩은 모르는 rawValue 만 걸러낼 뿐 **아는데 만족 불가능한 값**은 그대로 통과시킨다.
-        if s.eggTier?.captureRateCeiling == nil { s.eggTier = nil }
+        // 전설 보증은 파는 상품이 아니다. 관대 디코딩은 모르는 rawValue 만 걸러내므로 여기서 버린다.
+        if s.eggTier == .legendary { s.eggTier = nil }
         // 진화 체인에 같은 종이 두 번 들어오면(손편집) 도감 이름 조회·놓아주기·졸업의
         // `Dictionary(uniqueKeysWithValues:)` 가 트랩한다. 첫 등장만 남긴다.
         func deduped(_ ids: [Int]) -> [Int] {

@@ -56,7 +56,7 @@ enum AppLanguage: String, Codable, Sendable, CaseIterable {
     }
 }
 
-/// 희귀도 — PokéAPI capture_rate / is_legendary 로 판정.
+/// 희귀도 — 계보별 등급은 `SpeciesGrades` 표가 정한다.
 enum Rarity: String, Codable, Sendable, CaseIterable {
     case common, uncommon, rare, legendary
     /// 등급 크기(높을수록 희귀) — 두 `Rarity` 를 비교하기 위한 순위.
@@ -71,33 +71,6 @@ enum Rarity: String, Codable, Sendable, CaseIterable {
         case .rare:      return 2
         case .legendary: return 3
         }
-    }
-    /// 이 등급의 capture_rate 상한 — 이 값 이하면 그 종은 이 등급 **이상**이다.
-    /// `from(captureRate:…)` 의 분류 임계이자, 프리미엄 알이 부화 후보를 미리 거르는 기준이다.
-    /// 두 곳에 임계를 따로 적으면 한쪽만 바뀌었을 때 등급 보증이 조용히 깨지므로 **여기가 단일 소스**다.
-    ///
-    /// nil = capture_rate 로 표현할 수 없는 등급. 전설은 `is_legendary`/`is_mythical` 로만 판정되는데
-    /// 부화 후보 인덱스(`BaseSpecies`)에는 그 플래그가 없다 → 전설 **전용** 알은 만들 수 없다(팔지도 않는다).
-    /// 반대로 전설은 전원 capture_rate ≤ 45 라 하한을 *위로만* 벗어나므로, 고급/희귀 알의 capture_rate
-    /// 필터에는 자연스럽게 포함된다("고급 이상"·"희귀 이상" 규칙이 그대로 성립).
-    var captureRateCeiling: Int? {
-        switch self {
-        case .rare:      return 45
-        case .uncommon:  return 120
-        case .common:    return 255
-        case .legendary: return nil
-        }
-    }
-    /// capture_rate 가 이 등급 이상을 뜻하는지 — 전설은 capture_rate 로 판정할 수 없어 항상 false.
-    func includes(captureRate: Int) -> Bool {
-        guard let ceiling = captureRateCeiling else { return false }
-        return captureRate <= ceiling
-    }
-    static func from(captureRate: Int, isLegendary: Bool, isMythical: Bool) -> Rarity {
-        if isLegendary || isMythical { return .legendary }
-        if Rarity.rare.includes(captureRate: captureRate) { return .rare }
-        if Rarity.uncommon.includes(captureRate: captureRate) { return .uncommon }
-        return .common
     }
 }
 
@@ -602,8 +575,8 @@ enum FreshEgg {
     static let price = PokemonBalance.Price.egg
 
     /// 상점에서 파는 알 — 보증 없음(기본) → 고급 이상 → 희귀 이상. `nil` = 등급 보증 없는 기존 알.
-    /// **전설 전용 알은 팔지 않는다**(등급 하한을 capture_rate 로 표현할 수 없고, 최고 등급을 확정
-    /// 상품으로 만들지 않는다). 전설은 고급/희귀 알에서 자연 가중대로 섞여 나온다 — 희귀 알 기준 약 10%.
+    /// **전설 전용 알은 팔지 않는다**(최고 등급을 확정 상품으로 만들지 않는다). 전설은 고급/희귀
+    /// 알에서 자연 가중대로 섞여 나온다 — 희귀 알 기준 약 11%.
     static let shopTiers: [Rarity?] = [nil, .uncommon, .rare]
 
     /// 등급 보증 알의 가격 = 기본 알 가격 × 졸업 총량 비율(그 등급 ÷ common).
@@ -1009,6 +982,8 @@ enum PokemonOdds {
     static let shinyDenominator: UInt64 = 64
     /// 메타몽 위장 확률 분모 — common·≥2형태 부화에 한해 1/128 (GO 변장 메타몽 추정 1/50~70보다 귀하게).
     static let dittoDisguiseDenominator: UInt64 = 128
+    /// The denominator once a Ditto is in the Pokédex.
+    static let dittoDisguiseDenominatorOwned: UInt64 = 256
     /// 메타몽 종 id — 위장 리빌 전용(일반 부화 풀에서 제외).
     static let dittoSpeciesID = 132
 }

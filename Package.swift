@@ -28,7 +28,7 @@ let package = Package(
             name: "PokeTokenBarTests",
             dependencies: ["PokeTokenBar", "PTBControl"],
             path: "Tests/PokeTokenBarTests",
-            exclude: ["Fixtures/evolution-steps.json", "Fixtures/kanto-gym-catalog.json"],
+            exclude: ["Fixtures/evolution-steps.json", "Fixtures/kanto-gym-catalog.json", "Fixtures/legendary-base-lines.json"],
             resources: [
                 .copy("Fixtures/CodexFork"),
                 .copy("Fixtures/CodexSubagent"),

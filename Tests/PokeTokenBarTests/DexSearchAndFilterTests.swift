@@ -184,8 +184,9 @@ final class DexSearchAndFilterTests: XCTestCase {
         XCTAssertEqual(legendaries.count, 1)
         XCTAssertEqual(legendaries.first?.id, 150)
 
-        let commons = store.filteredDexSpecies(rarity: .common)
-        XCTAssertEqual(commons.count, 3) // 1, 2, 3
+        // Bulbasaur's line is stored common here but is rare in the table.
+        XCTAssertEqual(store.filteredDexSpecies(rarity: .common).count, 0)
+        XCTAssertEqual(store.filteredDexSpecies(rarity: .rare).map(\.id), [1, 2, 3, 25, 26])
 
         // Combined shiny + rarity
         let shinyRare = store.filteredDexSpecies(rarity: .rare, shinyOnly: true)

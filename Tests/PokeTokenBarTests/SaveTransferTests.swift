@@ -44,7 +44,7 @@ private struct GatedIndexProvider: PokeProviding {
     func baseSpeciesIndex() async throws -> [BaseSpecies] {
         await entered.fire()
         await release.wait()
-        return [BaseSpecies(id: 1, captureRate: 255)]
+        return [BaseSpecies(id: 1)]
     }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
 }

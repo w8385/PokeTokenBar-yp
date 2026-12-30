@@ -186,9 +186,11 @@ extension CompanionStore {
 
     // MARK: 메타몽 위장/리빌
 
-    /// 메타몽 위장 롤 판정(순수) — common·≥2형태만, 미리 뽑은 roll 값으로 1/128. (부수효과 없이 xctest)
-    nonisolated static func dittoDisguiseHit(rarity: Rarity, totalForms: Int, roll: UInt64) -> Bool {
-        rarity == .common && totalForms >= 2 && roll % PokemonOdds.dittoDisguiseDenominator == 0
+    /// 메타몽 위장 롤 판정(순수) — common·≥2형태만, 미리 뽑은 roll 값으로 1/128(보유 시 1/256).
+    nonisolated static func dittoDisguiseHit(rarity: Rarity, totalForms: Int, roll: UInt64,
+                                             ownsDitto: Bool) -> Bool {
+        let denominator = ownsDitto ? PokemonOdds.dittoDisguiseDenominatorOwned : PokemonOdds.dittoDisguiseDenominator
+        return rarity == .common && totalForms >= 2 && roll % denominator == 0
     }
 
     /// 이로치 부화 분모 — 부적 보유 48, 없으면 64. 판정과 알림 문구가 같은 값을 쓰도록 여기가 단일 소스다.
@@ -222,8 +224,7 @@ extension CompanionStore {
             kickLineLoadIfNeeded()
             return
         }
-        // 산 보증을 지키는 마지막 관문 — 진짜 등급을 아는 건 여기뿐이다(후보 인덱스엔 capture_rate 만
-        // 있고 is_legendary 가 없다). 필터가 어긋났으면(인덱스 stale 등) 낮은 등급을 그냥 내주지 말고
+        // 산 보증을 지키는 마지막 관문. 후보 필터와 라인 등급이 어긋났으면 낮은 등급을 그냥 내주지 말고
         // 알을 유지한 채 pre-roll 만 버려 다음 틱에 다시 뽑는다 — 사용자는 산 보증을 계속 들고 있는다.
         if let tier = state.eggTier, line.rarity.sortRank < tier.sortRank {
             AppLog.write("hatch: rolled \(line.rarity) below guaranteed \(tier) — discarded, re-roll next tick")
@@ -255,11 +256,12 @@ extension CompanionStore {
         let shinyOdds = shinyDenominator
         let isShiny = Self.rollsShiny(roll: rng.next(), charmOwned: ownsShinyCharm) || prizeShiny
         let nature = PokemonNature.allCases[Int(rng.next() % UInt64(PokemonNature.allCases.count))]
-        // 메타몽 위장 롤 — common·≥2형태에 한해 1/128. .app 게이트(&& 단락 → 비앱에선 rng 미소비로
+        // 메타몽 위장 롤 — common·≥2형태에 한해 1/128, 메타몽이 도감에 있으면 1/256. .app 게이트(&& 단락 → 비앱에선 rng 미소비로
         // 기존 테스트 RNG 시퀀스 무영향). 위장/리빌 로직은 상태 기반으로 별도 테스트한다.
         var dittoDisguise: Int?
         if dittoDisguiseRollingEnabled, !scouted,   // 스카우트로 고른 종이 메타몽으로 바뀌면 산 걸 못 받는다
-           Self.dittoDisguiseHit(rarity: line.rarity, totalForms: line.totalForms, roll: rng.next()) {
+           Self.dittoDisguiseHit(rarity: line.rarity, totalForms: line.totalForms, roll: rng.next(),
+                                 ownsDitto: state.ownsSpecies(PokemonOdds.dittoSpeciesID)) {
             dittoDisguise = line.baseID
         }
         // Gender and form are rolled before the plan: they decide which evolutions the individual can take.
@@ -403,18 +405,17 @@ extension CompanionStore {
     }
 
     /// 부화 종 선정 — 하드코딩 풀 없이 PokéAPI 지원 범위 base 전체에서 가중 선택.
-    ///   ① base 인덱스(id + capture_rate)를 GraphQL 1쿼리로 취득(30일 디스크 캐시 → 보통 0콜)
-    ///   ② 가중치 = 공식 capture_rate 그대로(캐터피 255 vs 뮤츠 3 = 85:1, 전설군 ≈ 0.77%)
+    ///   ① base 인덱스(id)를 GraphQL 1쿼리로 취득(30일 디스크 캐시 → 보통 0콜)
+    ///   ② 가중치 = 계보 등급(`Rarity.drawWeight`). 수집이 없으면 일반 65.4 / 고급 23.9 / 희귀 9.5 / 전설 1.1%
     ///      단, 이미 수집한 base 는 가중치 ½(미수집 부스트 — 재부화/shiny 사냥은 열어둠)
     ///   ③ 누적 가중치에서 정확히 1롤 — 루프/재롤 없음, 시간 상한 확정적
     /// 인덱스 취득 실패(오프라인 + 캐시 없음) 시 nil → 알 유지, 다음 갱신 틱 재시도.
     private func chooseBase() async -> Int? {
         let tier = state.eggTier
         if let full = try? await provider.baseSpeciesIndex(), !full.isEmpty {
-            // 등급 보증 알은 후보를 먼저 좁힌다 — capture_rate 상한이 곧 등급 하한이므로
-            // (Rarity.captureRateCeiling) 전설도 자연히 포함된다("희귀 이상"에 전설이 들어가는 게 정상).
+            // 등급 보증 알은 후보를 먼저 좁힌다. "희귀 이상"에는 전설도 들어간다.
             // 좁힌 결과가 비면 보증을 못 지키므로 전체 풀로 폴백하지 말고 알을 유지한다(다음 틱 재시도).
-            let index = tier.map { t in full.filter { t.includes(captureRate: $0.captureRate) } } ?? full
+            let index = tier.map { t in full.filter { Self.meets(t, baseID: $0.id) } } ?? full
             guard !index.isEmpty else {
                 AppLog.write("hatch: no candidate for guaranteed \(tier?.rawValue ?? "none") — egg kept, retry next tick")
                 return nil
@@ -426,9 +427,13 @@ extension CompanionStore {
         return await chooseBaseViaREST()
     }
 
+    private static func meets(_ tier: Rarity, baseID: Int) -> Bool {
+        Rarity.ofLine(baseID: baseID).sortRank >= tier.sortRank
+    }
+
     /// REST 폴백 — animated 에셋 지원 범위에서 무작위 id 를 뽑아 base 인지 확인(rejection sampling).
-    /// GraphQL 인덱스가 죽어도 부화가 되게 한다. 가중치(capture_rate)는 생략 — 희귀도는 부화 후
-    /// line() 이 실제 capture_rate 로 계산하므로 결과 개체의 등급은 정확하다. 인덱스 복구 시 가중 선택 재개.
+    /// GraphQL 인덱스가 죽어도 부화가 되게 한다. 등급 가중치는 생략한다(균등 추첨). 인덱스 복구 시
+    /// 가중 선택 재개.
     private func chooseBaseViaREST() async -> Int? {
         let tier = state.eggTier
         for attempt in 1...16 {
@@ -438,8 +443,8 @@ extension CompanionStore {
                 if let bs = try await provider.baseSpecies(id: id) {
                     // 등급 보증은 가중 경로와 **같은 기준**으로 여기서도 걸러야 한다 — 이 폴백만 빠지면
                     // GraphQL 인덱스 장애 때 보증이 조용히 깨진다. 못 찾으면 알 유지(구매 소멸 금지).
-                    if let tier, !tier.includes(captureRate: bs.captureRate) { continue }
-                    AppLog.write("hatch: REST fallback picked base \(id) (cap \(bs.captureRate), \(attempt) tries)")
+                    if let tier, !Self.meets(tier, baseID: bs.id) { continue }
+                    AppLog.write("hatch: REST fallback picked base \(id) (\(attempt) tries)")
                     return id
                 }
                 // nil = base 아님(진화 중간체) → 다음 시도

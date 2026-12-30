@@ -473,6 +473,14 @@ read_when:
   **Sweep:** build test fixtures from `PokemonBalance` (`phaseThreshold`, `graduationTotal`, `Price.*`,
   `RareCandy.xp`), not from literals. When a test's claim depends on a ratio (candy vs stage), pin the ratio's case
   for each rarity, or name the rarity the test relies on.
+- **An official value is not a balance guarantee.** The draw weight was PokéAPI's `capture_rate`, on the assumption
+  that legendary lines have low ones. Necrozma, Eternatus and Terapagos have 255, so they hatched as often as
+  Caterpie. **Why the tests never noticed:** every draw test used rates it chose itself; none read the real value of
+  a single line. **Fix:** `SpeciesGrades` is our own table of all 540 base lines, the grade alone sets the weight, and
+  `capture_rate` is no longer fetched. **Rule:** a rule we assume about upstream data is checked against every row,
+  or the data is ours. Guard: `SpeciesGradeTests` (each line once, flagged legendaries are legendary, the plain-egg
+  shares). A saved Pokémon keeps its stored grade for growth; screens read `shownRarity`, so one species never
+  shows two grades.
 
 ## 외부 로그·사용량 소스
 

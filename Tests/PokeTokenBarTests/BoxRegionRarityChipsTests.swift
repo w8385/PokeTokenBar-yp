@@ -53,7 +53,7 @@ final class BoxRegionRarityChipsTests: XCTestCase {
         let filters = try filterStore()
 
         filters.filter.toggleRarity(.uncommon)
-        XCTAssertEqual(visible(store, filters), [ids.lucario])
+        XCTAssertEqual(visible(store, filters), [ids.lucario, ids.onix])
         XCTAssertEqual(filters.filter.rarity, .uncommon, "the panel's rarity section reads this value")
         XCTAssertEqual(BoxScopeChips.rarityChips(store.boxIndividuals, filter: filters.filter).filter(\.isSelected).map(\.value),
                        [.uncommon])
@@ -69,13 +69,14 @@ final class BoxRegionRarityChipsTests: XCTestCase {
         let filters = try filterStore()
         filters.filter.toggleRegion(.kanto)
         filters.filter.toggleRarity(.rare)
-        XCTAssertEqual(visible(store, filters), [ids.pikachu, ids.charizard, ids.onix, ids.eevee],
-                       "Xatu is rare but Johto; the raised Charmeleon is Kanto but common")
+        XCTAssertEqual(visible(store, filters), [ids.pikachu, ids.charizard, ids.eevee, "raised"],
+                       "Onix is Kanto but uncommon; Xatu is Johto")
         filters.filter.types = [.fire]
-        XCTAssertEqual(visible(store, filters), [ids.charizard])
+        XCTAssertEqual(visible(store, filters), [ids.charizard, "raised"])
         filters.filter.types = [.psychic]
         XCTAssertEqual(visible(store, filters), [], "Xatu is psychic but outside Kanto")
         filters.filter.region = .johto
+        filters.filter.toggleRarity(.common)
         XCTAssertEqual(visible(store, filters), [ids.xatu])
         filters.searchText = "Pika"
         XCTAssertEqual(visible(store, filters), [])
@@ -91,7 +92,7 @@ final class BoxRegionRarityChipsTests: XCTestCase {
 
         let rarities = BoxScopeChips.rarityChips(store.boxIndividuals, filter: BoxFilter())
         XCTAssertEqual(rarities.map(\.value), [.legendary, .rare, .uncommon, .common], "the Pokédex order")
-        XCTAssertEqual(rarities.map(\.count), [0, 5, 1, 1])
+        XCTAssertEqual(rarities.map(\.count), [0, 4, 2, 1])
         XCTAssertEqual(rarities.filter { !$0.isEnabled }.map(\.value), [.legendary])
 
         var stale = BoxFilter()

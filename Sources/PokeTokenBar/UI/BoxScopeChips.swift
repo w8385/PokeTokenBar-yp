@@ -21,7 +21,7 @@ struct BoxScopeChips: View {
     }
 
     static func rarityChips(_ all: [BoxIndividual], filter: BoxFilter) -> [Chip<Rarity>] {
-        let counts = Dictionary(grouping: all.map(\.entry.rarity), by: { $0 }).mapValues(\.count)
+        let counts = Dictionary(grouping: all.map(\.entry.shownRarity), by: { $0 }).mapValues(\.count)
         return rarityDisplayOrder.map { Chip(value: $0, count: counts[$0] ?? 0, isSelected: filter.rarity == $0) }
     }
 

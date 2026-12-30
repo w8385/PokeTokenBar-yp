@@ -20,7 +20,7 @@ private struct DittoTestProvider: PokeProviding, PokemonDetailProviding {
     func line(baseSpeciesID: Int) async throws -> EvoLine {
         baseSpeciesID == PokemonOdds.dittoSpeciesID ? dittoLine : disguiseLine
     }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1)] }
     func pokemonDetails(speciesID: Int) async throws -> PokemonDetails {
         // Ditto and Bulbasaur are the only species whose ability and level-1 move the tests assert.
         let known: [Int: (ability: String, move: String)] = [
@@ -39,7 +39,7 @@ private struct PrunedDittoTestProvider: PokeProviding {
     func line(baseSpeciesID: Int) async throws -> EvoLine {
         baseSpeciesID == PokemonOdds.dittoSpeciesID ? dittoLine : prunedDisguiseLine
     }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 206, captureRate: 190)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 206)] }
 }
 
 private actor DelayedDittoProvider: PokeProviding {
@@ -55,7 +55,7 @@ private actor DelayedDittoProvider: PokeProviding {
         }
     }
 
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1)] }
     func isSuspended() -> Bool { suspended }
     func resume() {
         let pending = continuation
@@ -69,24 +69,24 @@ private actor DelayedDittoProvider: PokeProviding {
 
 final class DittoDisguiseRollTests: XCTestCase {
     func testHitCommonMultiFormOnMultipleOfDenominator() {
-        XCTAssertTrue(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 2, roll: 0))
-        XCTAssertTrue(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 128))
-        XCTAssertTrue(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 256))
+        XCTAssertTrue(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 2, roll: 0, ownsDitto: false))
+        XCTAssertTrue(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 128, ownsDitto: false))
+        XCTAssertTrue(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 256, ownsDitto: false))
     }
     func testMissWhenRollNotMultipleOfDenominator() {
-        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 1))
-        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 127))
-        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 129))
+        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 1, ownsDitto: false))
+        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 127, ownsDitto: false))
+        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 3, roll: 129, ownsDitto: false))
     }
     /// 단일형태 제외 — 진화를 못 하면 리빌 트리거(첫 진화 순간)가 없다.
     func testExcludesSingleForm() {
-        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 1, roll: 0))
+        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .common, totalForms: 1, roll: 0, ownsDitto: false))
     }
     /// common 만 — uncommon/rare/legendary 위장 불가.
     func testExcludesNonCommon() {
-        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .uncommon, totalForms: 3, roll: 0))
-        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .rare, totalForms: 3, roll: 0))
-        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .legendary, totalForms: 3, roll: 0))
+        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .uncommon, totalForms: 3, roll: 0, ownsDitto: false))
+        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .rare, totalForms: 3, roll: 0, ownsDitto: false))
+        XCTAssertFalse(CompanionStore.dittoDisguiseHit(rarity: .legendary, totalForms: 3, roll: 0, ownsDitto: false))
     }
     func testDenominatorIs128() {
         XCTAssertEqual(PokemonOdds.dittoDisguiseDenominator, 128)

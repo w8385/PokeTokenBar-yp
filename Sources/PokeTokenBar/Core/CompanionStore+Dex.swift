@@ -136,7 +136,7 @@ extension CompanionStore {
         for entry in state.dex {
             for id in entry.chainOrder {
                 let key = DexKey(id, form: entry.form, groupForms: groupForms)
-                var a = acc[key] ?? DexAccumulator(rarity: entry.rarity)
+                var a = acc[key] ?? DexAccumulator(rarity: entry.shownRarity)
                 if a.names == nil { a.names = speciesNames(id, of: entry) }
                 if entry.isShiny { a.isShiny = true } else { a.hasNormal = true }
                 acc[key] = a
@@ -147,7 +147,7 @@ extension CompanionStore {
             // MonState.init(from:) 의 clamp, 그리고 SaveTransfer 의 가져오기 정규화.
             for id in active.pathIDs.prefix(active.stageIndex + 1) {
                 let key = DexKey(id, form: active.form, groupForms: groupForms)
-                var a = acc[key] ?? DexAccumulator(rarity: active.rarity)
+                var a = acc[key] ?? DexAccumulator(rarity: active.shownRarity)
                 if let n = currentLine?.names[id] ?? speciesNames(id) { a.names = n }
                 if active.displaysShiny { a.isShiny = true } else { a.hasNormal = true }   // 위장 중 숨김 규칙 재사용
                 acc[key] = a

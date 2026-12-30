@@ -6,7 +6,7 @@ private struct RegionalScoutProvider: PokeProviding, SpeciesIndexProviding {
     static let ids = [19, 27, 37, 50, 52]
 
     func baseSpeciesIndex() async throws -> [BaseSpecies] {
-        try Self.ids.map { BaseSpecies(id: $0, captureRate: try SpeciesFacts.fact($0).captureRate) }
+        try Self.ids.map { BaseSpecies(id: $0) }
     }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
     func line(baseSpeciesID: Int) async throws -> EvoLine {

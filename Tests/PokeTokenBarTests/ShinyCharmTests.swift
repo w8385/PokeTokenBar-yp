@@ -10,7 +10,7 @@ private func scLine(base: Int) -> EvoLine {
 }
 private struct CharmStubProvider: PokeProviding {
     func line(baseSpeciesID: Int) async throws -> EvoLine { scLine(base: baseSpeciesID) }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1)] }
 }
 
 @MainActor

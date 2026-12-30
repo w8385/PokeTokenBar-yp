@@ -28,7 +28,7 @@ extension CompanionStore {
     }
 
     private func sellsEgg(_ tier: Rarity?) -> Bool {
-        // 파는 티어인지 먼저 확인한다 — 만족 불가능한 보증(전설: capture_rate 로 표현 불가)을 사면
+        // 파는 티어인지 먼저 확인한다 — 만족 불가능한 보증(전설 알은 팔지 않는다)을 사면
         // 두 롤 경로 모두 후보가 0개라 알이 영영 안 깨지고, 부화가 없으니 보증도 안 풀리며, 그 뒤에 선
         // 대기열의 알도 같이 멈춘다. 판매 목록을 여기서 강제한다(호출부 하나가 실수하면 토큰이 통째로 사라진다).
         guard FreshEgg.shopTiers.contains(tier) else { return false }
@@ -151,7 +151,7 @@ extension CompanionStore {
         let wanted = min(count, scoutTicketCount(pool))
         guard wanted > 0 else { return nil }
         while scoutRows(pool).count < wanted {
-            let drawn = SpeciesRoll.drawDistinct(from: candidates, count: ScoutTicket.drawSize, weighting: .sqrtCaptureRate,
+            let drawn = SpeciesRoll.drawDistinct(from: candidates, count: ScoutTicket.drawSize, weighting: .sqrtGrade,
                                                  isCollected: { state.hasCollectedFinal(forBaseID: $0) }, rng: &rng)
             guard !drawn.isEmpty else { break }
             let forms: [String: PokemonForm] = drawn.reduce(into: [:]) { forms, id in

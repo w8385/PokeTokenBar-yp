@@ -6,7 +6,7 @@ private struct RewardProvider: PokeProviding {
         EvoLine(baseID: baseSpeciesID, tree: EvoNode(speciesID: baseSpeciesID, children: []),
                 rarity: .common, names: [baseSpeciesID: ["en": "Mon", "ko": "몬"]])
     }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 151, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 151)] }
 }
 
 @MainActor

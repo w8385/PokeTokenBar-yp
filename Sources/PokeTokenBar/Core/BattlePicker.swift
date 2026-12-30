@@ -18,7 +18,7 @@ extension CompanionStore {
         let matcher = DexSearchMatcher(query)
         return BattleEntry.candidates(in: state).compactMap { candidate -> (BattleCandidate, DexEntry)? in
             guard let entry = dexEntry(for: candidate) else { return nil }
-            if let rarity, entry.rarity != rarity { return nil }
+            if let rarity, entry.shownRarity != rarity { return nil }
             if shinyOnly, !entry.isShiny { return nil }
             if hasItemOnly, state.heldItems[candidate.id] == nil { return nil }
             if let matcher, !matcher.matches(entry, names: dexSearchNames(entry)) { return nil }
@@ -35,7 +35,7 @@ extension CompanionStore {
     /// A Pokédex grid cell for an individual, so the picker draws the same cell as the Pokédex.
     func battleSpecies(for candidate: BattleCandidate) -> DexSpecies? {
         guard let entry = dexEntry(for: candidate) else { return nil }
-        return DexSpecies(id: entry.finalID, name: dexEntryName(entry), rarity: entry.rarity,
+        return DexSpecies(id: entry.finalID, name: dexEntryName(entry), rarity: entry.shownRarity,
                           isShiny: entry.isShiny, isRaising: candidate.isRaised,
                           form: PokemonForm.resolved(speciesID: entry.finalID, form: entry.form),
                           names: speciesNames(entry.finalID, of: entry), hasNormal: !entry.isShiny,

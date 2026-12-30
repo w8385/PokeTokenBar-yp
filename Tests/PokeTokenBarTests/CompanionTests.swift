@@ -48,12 +48,6 @@ final class PokemonBalanceTests: XCTestCase {
         XCTAssertLessThan(PokemonBalance.graduationTotal(.uncommon), PokemonBalance.graduationTotal(.rare))
         XCTAssertLessThan(PokemonBalance.graduationTotal(.rare), PokemonBalance.graduationTotal(.legendary))
     }
-    func testRarityDerivation() {
-        XCTAssertEqual(Rarity.from(captureRate: 255, isLegendary: false, isMythical: false), .common)
-        XCTAssertEqual(Rarity.from(captureRate: 90, isLegendary: false, isMythical: false), .uncommon)
-        XCTAssertEqual(Rarity.from(captureRate: 45, isLegendary: false, isMythical: false), .rare)
-        XCTAssertEqual(Rarity.from(captureRate: 3, isLegendary: true, isMythical: false), .legendary)
-    }
 }
 
 // (부화 풀 하드코딩 제거 — 선정 로직 테스트는 CompanionIdentityTests 의 샘플러 테스트로 대체)
@@ -98,7 +92,7 @@ struct StubProvider: PokeProviding {
     let value: EvoLine
     func line(baseSpeciesID: Int) async throws -> EvoLine { value }
     // 인덱스 = 자기 라인 base 단일 항목 → 선택 롤 1회 소비 후 항상 그 base (테스트 rng 재생 단순화)
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: value.baseID, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: value.baseID)] }
 }
 
 private actor SuspendedLineProvider: PokeProviding {
@@ -117,7 +111,7 @@ private actor SuspendedLineProvider: PokeProviding {
     }
 
     func baseSpeciesIndex() async throws -> [BaseSpecies] {
-        [BaseSpecies(id: value.baseID, captureRate: 255)]
+        [BaseSpecies(id: value.baseID)]
     }
 
     func isSuspended() -> Bool { suspended }
@@ -175,7 +169,7 @@ private actor SuspendedFailingLineProvider: PokeProviding {
         }
     }
 
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 25, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 25)] }
     func isSuspended() -> Bool { continuation != nil }
 
     func resumeFailure() {
@@ -201,7 +195,7 @@ private enum PokeStubError: Error { case boom }
 private struct FallbackOnlyProvider: PokeProviding {
     func line(baseSpeciesID: Int) async throws -> EvoLine { makeLine(base: baseSpeciesID, tree: node(baseSpeciesID)) }
     func baseSpeciesIndex() async throws -> [BaseSpecies] { throw PokeStubError.boom }
-    func baseSpecies(id: Int) async throws -> BaseSpecies? { BaseSpecies(id: id, captureRate: 100) }
+    func baseSpecies(id: Int) async throws -> BaseSpecies? { BaseSpecies(id: id) }
 }
 
 /// line() 호출 횟수를 센다 — 이미 저장된 항목에 불필요한 조회가 붙는지 검증용.
@@ -210,7 +204,7 @@ private final class CountingLineProvider: PokeProviding, @unchecked Sendable {
     nonisolated(unsafe) private(set) var lineCalls = 0
     init(value: EvoLine) { self.value = value }
     func line(baseSpeciesID: Int) async throws -> EvoLine { lineCalls += 1; return value }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: value.baseID, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: value.baseID)] }
 }
 
 /// line() 자체가 실패(오프라인) — 도감 이름 조회 폴백 검증용.
@@ -399,7 +393,7 @@ final class CompanionStoreTests: XCTestCase {
         let folded = s.dexSpecies
         XCTAssertEqual(folded.map(\.id), [1, 2, 3], "6칸이 아니라 종별 1칸, 도감 번호 오름차순")
         XCTAssertEqual(folded.map(\.name), ["포1", "포2", "포3"], "저장된 이름을 현재 언어로")
-        XCTAssertEqual(folded.map(\.rarity), [.common, .common, .common])
+        XCTAssertEqual(folded.map(\.rarity), [.rare, .rare, .rare], "표의 등급 (저장값은 common)")
     }
 
     /// 현재 개체는 **도달분**만 보유로 잡힌다. 졸업분을 비워 두면 누수가 종 목록에 그대로 드러난다 —
@@ -1598,7 +1592,7 @@ final class DexSortingTests: XCTestCase {
 private final class MutableProvider: PokeProviding, @unchecked Sendable {
     nonisolated(unsafe) var line: EvoLine = makeLine(base: 1, tree: node(1))
     func line(baseSpeciesID: Int) async throws -> EvoLine { line }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: line.baseID, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: line.baseID)] }
 }
 
 // MARK: 개체 아이덴티티 (shiny / nature) — v2.2.0
@@ -1821,13 +1815,13 @@ final class CompanionIdentityTests: XCTestCase {
 
     /// 누적 가중 선택이 결정적이다 — 정확히 1롤, 롤 값이 가중 구간에 매핑.
     func testSamplerWeightedPickDeterministic() async {
-        let index = [BaseSpecies(id: 10, captureRate: 100),
-                     BaseSpecies(id: 20, captureRate: 100),
-                     BaseSpecies(id: 30, captureRate: 100)]
+        let index = [BaseSpecies(id: 10),
+                     BaseSpecies(id: 13),
+                     BaseSpecies(id: 16)]   // 셋 다 common
         for seed: UInt64 in [1, 7, 42, 999] {
             var r = SeededRNG(seed: seed)
             let roll = Int(r.next() % 300)
-            let expected = index[roll / 100].id      // 구간: [0,100)→10, [100,200)→20, [200,300)→30
+            let expected = index[roll / 100].id      // 구간: [0,100)→10, [100,200)→13, [200,300)→16
             let p = IndexProvider(); p.index = index
             let s = samplerStore(p, seed: seed, preloadState: eggReadyState())
             await s.hatchIfNeeded()
@@ -1835,19 +1829,19 @@ final class CompanionIdentityTests: XCTestCase {
         }
     }
 
-    /// capture_rate 가 곧 가중치 — cr 비율만큼 선택 구간이 좁아진다 (희귀種 낮은 확률).
-    func testSamplerCaptureRateIsWeight() async {
-        // [common 254, legendary 2] → roll 0..253 → common, 254..255 → legendary
-        let index = [BaseSpecies(id: 100, captureRate: 254), BaseSpecies(id: 200, captureRate: 2)]
+    /// 등급이 곧 가중치 — 전설 계보는 선택 구간이 좁다.
+    func testSamplerGradeIsWeight() async {
+        // [common 100, legendary 4] → roll 0..99 → Caterpie, 100..103 → Articuno
+        let index = [BaseSpecies(id: 10), BaseSpecies(id: 144)]
         var legendarySeed: UInt64?, commonSeed: UInt64?
         for seed: UInt64 in 0..<3000 {
             var r = SeededRNG(seed: seed)
-            let roll = Int(r.next() % 256)
-            if roll >= 254, legendarySeed == nil { legendarySeed = seed }
-            if roll < 254, commonSeed == nil { commonSeed = seed }
+            let roll = Int(r.next() % 104)
+            if roll >= 100, legendarySeed == nil { legendarySeed = seed }
+            if roll < 100, commonSeed == nil { commonSeed = seed }
             if legendarySeed != nil, commonSeed != nil { break }
         }
-        for (seed, expected) in [(commonSeed!, 100), (legendarySeed!, 200)] {
+        for (seed, expected) in [(commonSeed!, 10), (legendarySeed!, 144)] {
             let p = IndexProvider(); p.index = index
             let s = samplerStore(p, seed: seed, preloadState: eggReadyState())
             await s.hatchIfNeeded()
@@ -1857,34 +1851,30 @@ final class CompanionIdentityTests: XCTestCase {
 
     /// 이미 수집한 base 는 가중치 ½ — 경계 롤에서 선택 구간이 바뀌는 것으로 검증.
     func testSamplerHalvesCollectedWeight() async {
-        // 미수집: [200, 200] → 경계 200. id=1 수집 시: [100, 200] → 경계 100.
-        // roll ∈ [100, 200) 인 시드는 수집 전엔 id=1, 수집 후엔 id=2 를 뽑는다.
-        let index = [BaseSpecies(id: 1, captureRate: 200), BaseSpecies(id: 2, captureRate: 200)]
-        // 같은 시드 → 같은 원시 롤값 v. 미수집 총합 400 / 수집 후 총합 300 으로 모듈로만 달라진다.
-        // v%400 < 200 (미수집 → id=1) 이면서 v%300 ≥ 100 (수집 후 → id=2) 인 시드를 찾는다.
+        // 미수집: [100, 100] → 경계 100. 10 수집 시: [50, 100] → 경계 50.
+        let index = [BaseSpecies(id: 10), BaseSpecies(id: 13)]
+        // v%200 < 100 (미수집 → 10) 이면서 v%150 ≥ 50 (수집 후 → 13) 인 시드를 찾는다.
         var found: UInt64?
         for seed: UInt64 in 0..<5000 {
             var r = SeededRNG(seed: seed)
             let v = r.next()
-            if v % 400 < 200, v % 300 >= 100 { found = seed; break }
+            if v % 200 < 100, v % 150 >= 50 { found = seed; break }
         }
         guard let seed = found else { return XCTFail("시드 탐색 실패") }
-        // 수집 전: id=1 구간
         let p1 = IndexProvider(); p1.index = index
         let s1 = samplerStore(p1, seed: seed, preloadState: eggReadyState())
         await s1.hatchIfNeeded()
-        XCTAssertEqual(s1.state.active?.baseID, 1)
-        // id=1 수집 후: 같은 시드가 id=2 구간으로 밀림 (가중치 ½ 효과)
+        XCTAssertEqual(s1.state.active?.baseID, 10)
         let p2 = IndexProvider(); p2.index = index
-        let s2 = samplerStore(p2, seed: seed, preloadState: eggReadyState(collected: ["1:1"]))
+        let s2 = samplerStore(p2, seed: seed, preloadState: eggReadyState(collected: ["10:10"]))
         await s2.hatchIfNeeded()
-        XCTAssertEqual(s2.state.active?.baseID, 2, "수집済 가중치 ½ 로 선택 구간이 이동해야 한다")
+        XCTAssertEqual(s2.state.active?.baseID, 13, "수집済 가중치 ½ 로 선택 구간이 이동해야 한다")
     }
 
     /// 알 상태 프리패칭 — update 틱에 종이 pre-roll 되어 영속되고, 부화는 pending 을 그대로 사용.
     func testEggPrefetchStoresPendingAndHatchUsesIt() async {
         let p = IndexProvider()
-        p.index = [BaseSpecies(id: 77, captureRate: 255)]
+        p.index = [BaseSpecies(id: 77)]
         var st = CompanionState()
         st.installBaselineSet = true
         st.lastDate = "d1"
@@ -1904,7 +1894,7 @@ final class CompanionIdentityTests: XCTestCase {
     /// 요청 실패 뒤 provider 가 복구되면 다음 부화 시도가 성공하고 지연 안내가 사라진다.
     func testFailedHatchRetriesAfterProviderRecovers() async {
         let p = IndexProvider()
-        p.index = [BaseSpecies(id: 88, captureRate: 255)]
+        p.index = [BaseSpecies(id: 88)]
         p.failAll = true
         let s = samplerStore(p, seed: 9, preloadState: eggReadyState())
 

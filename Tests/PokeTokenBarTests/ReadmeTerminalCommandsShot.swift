@@ -9,7 +9,7 @@ private struct TerminalShotProvider: PokeProviding, PokemonDetailProviding {
     static let kanto = [1, 4, 7, 25, 133, 143]
     private static let japanese = [25: "ピカチュウ"]
 
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { Self.kanto.map { BaseSpecies(id: $0, captureRate: 45) } }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { Self.kanto.map { BaseSpecies(id: $0) } }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
     func line(baseSpeciesID: Int) async throws -> EvoLine {
         var names = SpeciesFacts.byID[baseSpeciesID].map { ["en": $0.en, "ko": $0.ko] } ?? [:]

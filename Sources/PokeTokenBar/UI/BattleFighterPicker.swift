@@ -97,7 +97,7 @@ struct BattleFighterPicker: View {
     }
 
     private func rarityChips(_ all: [BattleCandidate]) -> some View {
-        let counts = Dictionary(grouping: all.compactMap { store.dexEntry(for: $0)?.rarity }, by: { $0 })
+        let counts = Dictionary(grouping: all.compactMap { store.dexEntry(for: $0)?.shownRarity }, by: { $0 })
             .mapValues(\.count)
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 4) {
