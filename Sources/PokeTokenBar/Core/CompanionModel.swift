@@ -574,9 +574,9 @@ enum ExpShareRefund {
 enum FreshEgg {
     static let price = PokemonBalance.Price.egg
 
-    /// 상점에서 파는 알 — 보증 없음(기본) → 고급 이상 → 희귀 이상. `nil` = 등급 보증 없는 기존 알.
+    /// 상점에서 파는 알 — 보증 없음(기본) → 희귀 이상 → 고급 이상. `nil` = 등급 보증 없는 기존 알.
     /// **전설 전용 알은 팔지 않는다**(최고 등급을 확정 상품으로 만들지 않는다). 전설은 고급/희귀
-    /// 알에서 자연 가중대로 섞여 나온다 — 희귀 알 기준 약 11%.
+    /// 알에서 자연 가중대로 섞여 나온다 — 고급 알 기준 약 11%.
     static let shopTiers: [Rarity?] = [nil, .uncommon, .rare]
 
     /// 등급 보증 알의 가격 = 기본 알 가격 × 졸업 총량 비율(그 등급 ÷ common).

@@ -406,14 +406,14 @@ extension CompanionStore {
 
     /// 부화 종 선정 — 하드코딩 풀 없이 PokéAPI 지원 범위 base 전체에서 가중 선택.
     ///   ① base 인덱스(id)를 GraphQL 1쿼리로 취득(30일 디스크 캐시 → 보통 0콜)
-    ///   ② 가중치 = 계보 등급(`Rarity.drawWeight`). 수집이 없으면 일반 65.4 / 고급 23.9 / 희귀 9.5 / 전설 1.1%
+    ///   ② 가중치 = 계보 등급(`Rarity.drawWeight`). 수집이 없으면 기본 65.4 / 희귀 23.9 / 고급 9.5 / 전설 1.1%
     ///      단, 이미 수집한 base 는 가중치 ½(미수집 부스트 — 재부화/shiny 사냥은 열어둠)
     ///   ③ 누적 가중치에서 정확히 1롤 — 루프/재롤 없음, 시간 상한 확정적
     /// 인덱스 취득 실패(오프라인 + 캐시 없음) 시 nil → 알 유지, 다음 갱신 틱 재시도.
     private func chooseBase() async -> Int? {
         let tier = state.eggTier
         if let full = try? await provider.baseSpeciesIndex(), !full.isEmpty {
-            // 등급 보증 알은 후보를 먼저 좁힌다. "희귀 이상"에는 전설도 들어간다.
+            // 등급 보증 알은 후보를 먼저 좁힌다. "고급 이상"에도 전설은 들어간다.
             // 좁힌 결과가 비면 보증을 못 지키므로 전체 풀로 폴백하지 말고 알을 유지한다(다음 틱 재시도).
             let index = tier.map { t in full.filter { Self.meets(t, baseID: $0.id) } } ?? full
             guard !index.isEmpty else {
