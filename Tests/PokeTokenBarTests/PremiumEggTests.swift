@@ -1,7 +1,7 @@
 import XCTest
 @testable import PokeTokenBar
 
-// MARK: 등급 보증 알 (고급 이상 / 희귀 이상)
+// MARK: 등급 보증 알 (희귀 이상 / 고급 이상)
 //
 // 후보 필터는 `SpeciesGrades` 의 등급을 본다. 보증이 깨지는 경로마다 트리거 브랜치로 재현한다:
 //   ① 가중 선택(chooseBase)이 하한 미만을 뽑음                       → 대조군과 함께 반복 부화
@@ -32,7 +32,7 @@ private struct RestOnlyTieredProvider: PokeProviding {
     }
 }
 
-/// 후보는 희귀(Bulbasaur)인데 받아온 라인은 common.
+/// 후보는 고급(Bulbasaur)인데 받아온 라인은 common.
 private struct LyingIndexProvider: PokeProviding {
     func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1)] }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { BaseSpecies(id: 1) }
@@ -85,31 +85,31 @@ final class PremiumEggTests: XCTestCase {
         XCTAssertEqual(FreshEgg.shopTiers, [nil, .uncommon, .rare])
     }
 
-    /// 상위 티어가 하위 티어 반복 구매보다 싸야 존재 이유가 있다(희귀+ 1마리당 비용).
+    /// 상위 티어가 하위 티어 반복 구매보다 싸야 존재 이유가 있다(고급+ 1마리당 비용).
     ///
     /// 비율을 상수로 적어 두고 단언하면 가격 상수만 지키는 동어반복이 된다 — 실제 풀이 어떻든 통과한다.
     /// 그래서 **실제 등급 표의 가중치에서 비율을 계산**해 손익분기와 비교한다.
-    /// 미수집 부스트는 고급 밴드가 먼저 포화될 때 불리하므로, 고급만 절반인 최악의 경우도 본다.
+    /// 미수집 부스트는 희귀 밴드가 먼저 포화될 때 불리하므로, 희귀만 절반인 최악의 경우도 본다.
     func testRareEggIsNotDominatedAtTheTablesPoolComposition() {
         var weight: [Rarity: Double] = [:]
         for grade in SpeciesGrades.byBaseID.values { weight[grade, default: 0] += Double(grade.drawWeight) }
-        // 고급 알 = 고급 이상 풀(전설 포함). 그 안에서 희귀 이상이 나올 확률.
+        // 희귀 알 = 희귀 이상 풀(전설 포함). 그 안에서 고급 이상이 나올 확률.
         let uncommonEggPool = weight[.uncommon]! + weight[.rare]! + weight[.legendary]!
         let rarePlusShare = (weight[.rare]! + weight[.legendary]!) / uncommonEggPool
 
         let uncommonPrice = Double(FreshEgg.price(guaranteeing: .uncommon))
         let rarePrice = Double(FreshEgg.price(guaranteeing: .rare))
-        // 희귀+ 1마리당 비용: 고급 알 반복(확률적) vs 희귀 알 1개(확정).
+        // 고급+ 1마리당 비용: 희귀 알 반복(확률적) vs 고급 알 1개(확정).
         XCTAssertLessThan(rarePrice, uncommonPrice / rarePlusShare,
-                          "희귀 알이 고급 알 반복 구매보다 비싸면 상위 티어가 완전 열등재가 된다")
-        // 손익분기 = 고급가/희귀가. 실측 비율이 이 선을 넘으면 위 부등식이 뒤집힌다.
+                          "고급 알이 희귀 알 반복 구매보다 비싸면 상위 티어가 완전 열등재가 된다")
+        // 손익분기 = 희귀가/고급가. 실측 비율이 이 선을 넘으면 위 부등식이 뒤집힌다.
         XCTAssertLessThan(rarePlusShare, uncommonPrice / rarePrice,
-                          "실측 희귀+ 비중 \(rarePlusShare) 가 손익분기 \(uncommonPrice / rarePrice) 를 넘었다 — 가격 재조정 필요")
+                          "실측 고급+ 비중 \(rarePlusShare) 가 손익분기 \(uncommonPrice / rarePrice) 를 넘었다 — 가격 재조정 필요")
 
         let saturated = (weight[.rare]! + weight[.legendary]!)
             / (weight[.uncommon]! / 2 + weight[.rare]! + weight[.legendary]!)
         XCTAssertLessThan(saturated, uncommonPrice / rarePrice,
-                          "고급 밴드를 다 모은 구간에서 희귀 알이 열등재가 된다")
+                          "희귀 밴드를 다 모은 구간에서 고급 알이 열등재가 된다")
     }
 
     // MARK: 구매 — 게이트·차감·보증 기록
@@ -140,7 +140,7 @@ final class PremiumEggTests: XCTestCase {
         XCTAssertEqual(s.state.spentTokens, FreshEgg.price(guaranteeing: .uncommon))
     }
 
-    /// 잔액이 그 **티어의** 가격에 미달이면 불가 — 기본 알은 살 수 있어도 희귀 알은 못 산다.
+    /// 잔액이 그 **티어의** 가격에 미달이면 불가 — 기본 알은 살 수 있어도 고급 알은 못 산다.
     func testFundsAreCheckedAgainstTierPrice() {
         let s = activeStore(used: FreshEgg.price(guaranteeing: .rare) - 1)
         XCTAssertTrue(s.canBuyEgg(nil))
@@ -178,7 +178,7 @@ final class PremiumEggTests: XCTestCase {
 
     // MARK: ② 가중 선택이 하한 미만을 뽑지 않는다 (대조군 포함)
 
-    /// 희귀 알로 20회 부화 → 전부 희귀 이상. 같은 seed 집합의 **무보증 대조군**은 common 을 실제로 뽑아야
+    /// 고급 알로 20회 부화 → 전부 고급 이상. 같은 seed 집합의 **무보증 대조군**은 common 을 실제로 뽑아야
     /// 한다 — 대조군이 common 을 못 뽑으면 이 테스트는 필터를 밟지 않고 통과하는 셈이다.
     func testWeightedRollNeverGoesBelowGuarantee() async {
         var guaranteedRarities: [Rarity] = []
@@ -193,17 +193,17 @@ final class PremiumEggTests: XCTestCase {
         }
         XCTAssertEqual(guaranteedRarities.count, 20, "20회 모두 부화해야 필터가 실제로 검증된다")
         for r in guaranteedRarities {
-            XCTAssertGreaterThanOrEqual(r.sortRank, Rarity.rare.sortRank, "희귀 알에서 \(r) 부화")
+            XCTAssertGreaterThanOrEqual(r.sortRank, Rarity.rare.sortRank, "고급 알에서 \(r) 부화")
         }
         XCTAssertTrue(controlRarities.contains(.common),
                       "대조군이 common 을 한 번도 안 뽑으면 결함 조건이 살아있지 않은 것")
     }
 
-    /// 고급 알은 common **만** 배제한다 — 고급·희귀·전설은 모두 정상 결과다(전설 포함이 의도).
+    /// 희귀 알은 common **만** 배제한다 — 희귀·고급·전설은 모두 정상 결과다(전설 포함이 의도).
     ///
-    /// `r != .common` 만 보면 **과잉 필터**를 못 잡는다: 두 롤 경로가 `tier` 를 무시하고 늘 희귀로
-    /// 걸러도 이 단언은 통과하고, 그러면 2.5B 고급 알과 4B 희귀 알의 풀이 같아져 희귀 알이 완전
-    /// 열등재가 된다(가격 근거가 통째로 무너지는데 테스트는 초록). 그래서 **고급이 실제로 나오는지**를
+    /// `r != .common` 만 보면 **과잉 필터**를 못 잡는다: 두 롤 경로가 `tier` 를 무시하고 늘 고급으로
+    /// 걸러도 이 단언은 통과하고, 그러면 2.5B 희귀 알과 4B 고급 알의 풀이 같아져 고급 알이 완전
+    /// 열등재가 된다(가격 근거가 통째로 무너지는데 테스트는 초록). 그래서 **희귀가 실제로 나오는지**를
     /// 함께 못박는다 — 산 티어가 그대로 필터에 전달된다는 증거.
     func testUncommonEggHatchesUncommonAndExcludesOnlyCommon() async {
         var sawUncommon = false
@@ -215,10 +215,10 @@ final class PremiumEggTests: XCTestCase {
             if r == .uncommon { sawUncommon = true }
         }
         XCTAssertTrue(sawUncommon,
-                      "고급 알이 고급을 한 번도 안 뽑으면 산 티어가 아니라 더 좁은 등급으로 걸러지고 있는 것")
+                      "희귀 알이 희귀를 한 번도 안 뽑으면 산 티어가 아니라 더 좁은 등급으로 걸러지고 있는 것")
     }
 
-    /// 전설은 등급 알에서 배제되지 않는다 — "고급/희귀 이상"에 자연 가중으로 포함된다.
+    /// 전설은 등급 알에서 배제되지 않는다 — "희귀/고급 이상"에 자연 가중으로 포함된다.
     func testLegendaryStillReachableFromPremiumEgg() async {
         var sawLegendary = false
         for seed in UInt64(1)...60 {
@@ -226,7 +226,7 @@ final class PremiumEggTests: XCTestCase {
             await s.hatchIfNeeded()
             if s.state.active?.rarity == .legendary { sawLegendary = true; break }
         }
-        XCTAssertTrue(sawLegendary, "희귀 알 풀에 전설이 남아 있어야 한다(전설 전용 상품만 금지)")
+        XCTAssertTrue(sawLegendary, "고급 알 풀에 전설이 남아 있어야 한다(전설 전용 상품만 금지)")
     }
 
     // MARK: ③ REST 폴백 단독 — 가중 경로가 통과해도 이 경로가 통과하지는 않는다
@@ -243,18 +243,18 @@ final class PremiumEggTests: XCTestCase {
         XCTAssertGreaterThan(hatched, 0, "폴백 경로가 한 번도 안 돌면 검증이 아니다")
     }
 
-    /// 폴백 경로도 **산 티어 그대로** 걸러야 한다 — 여기서 tier 를 무시하고 늘 희귀로 좁히면 고급 알이
-    /// 희귀 알과 같은 풀이 된다. common 미출현 + 고급 실제 출현을 함께 못박아 과잉 필터를 잡는다.
+    /// 폴백 경로도 **산 티어 그대로** 걸러야 한다 — 여기서 tier 를 무시하고 늘 고급으로 좁히면 희귀 알이
+    /// 고급 알과 같은 풀이 된다. common 미출현 + 희귀 실제 출현을 함께 못박아 과잉 필터를 잡는다.
     func testRestFallbackHonoursUncommonTierWithoutOverFiltering() async {
         var sawUncommon = false
         for seed in UInt64(1)...20 {
             let s = eggStore(tier: .uncommon, seed: seed, provider: RestOnlyTieredProvider())
             await s.hatchIfNeeded()
             guard let r = s.state.active?.rarity else { continue }
-            XCTAssertNotEqual(r, .common, "REST 폴백이 고급 알에 common 을 내줌")
+            XCTAssertNotEqual(r, .common, "REST 폴백이 희귀 알에 common 을 내줌")
             if r == .uncommon { sawUncommon = true }
         }
-        XCTAssertTrue(sawUncommon, "폴백에서 고급이 한 번도 안 나오면 희귀로 과잉 필터되고 있는 것")
+        XCTAssertTrue(sawUncommon, "폴백에서 희귀가 한 번도 안 나오면 고급으로 과잉 필터되고 있는 것")
     }
 
     /// 대조군 — 같은 폴백 provider 에서 보증이 없으면 common 도 나온다(위 테스트가 필터를 밟는다는 증거).
@@ -270,7 +270,7 @@ final class PremiumEggTests: XCTestCase {
 
     // MARK: ④ 최종 관문 — 인덱스가 거짓말해도 산 보증을 내주지 않는다
 
-    /// 후보는 희귀였는데 받아온 라인이 common 인 경우: 부화시키지 말고 알을 유지한 채
+    /// 후보는 고급이었는데 받아온 라인이 common 인 경우: 부화시키지 말고 알을 유지한 채
     /// pre-roll 만 버려 다음 틱에 다시 뽑는다. 낮은 등급을 내주면 사용자는 산 것을 못 받는다.
     func testHatchDiscardsSpeciesBelowGuaranteeWhenIndexIsStale() async {
         let s = eggStore(tier: .rare, seed: 1, provider: LyingIndexProvider())
