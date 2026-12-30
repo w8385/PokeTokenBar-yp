@@ -36,6 +36,7 @@ CLASSES=(
   EvolutionMappingDocTests         # docs/reference/evolution-mapping.md matches the rule table
   WorkflowInvariantTests           # self-hosted runs-on guard, ci-ok/bot-ok allow-lists, .xcode-version
   OffscreenRenderGuardTests        # no test shows a window or activates the app
+  ControlLookupGuardTests          # no test looks for NSPopUpButton or NSSlider
   LiveStatusGuardTests             # no test UsageStore keeps the live status pages
   TestScratchGuardTests            # no test names a UUID defaults suite or ptb- folder outside TestScratch
   DesignTokenScanTests             # no raw Color(red:, numeric font size or corner radius outside UI/Design
