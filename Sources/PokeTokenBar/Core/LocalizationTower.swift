@@ -38,7 +38,7 @@ extension L {
 
     func towerModeName(_ mode: TowerMode) -> String {
         switch mode {
-        case .entry: t("내 엔트리", "My lineup", "マイエントリー", "Mi alineación", "Ma sélection", "Minha escalação",
+        case .entry: t("내 엔트리", "My lineup", "マイエントリー", "Mi alineación", "Ma sélection", "Escalação",
                        "Mein Kader", "Мой состав")
         case .rental: t("대여", "Rental", "レンタル", "Alquiler", "Location", "Aluguel", "Leihgabe", "Аренда")
         }

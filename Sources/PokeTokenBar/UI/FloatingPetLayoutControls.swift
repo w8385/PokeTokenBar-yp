@@ -97,36 +97,85 @@ struct FloatingPetLayoutSection: View {
                 .labelsHidden().controlSize(.small).fixedSize()
             }
             ForEach(Array(companion.partySubjects.enumerated()), id: \.element.id) { index, member in
-                memberRow(member, isMain: index == 0, slot: index + 1, prefs: prefs.member(member.id),
-                          mainOnly: prefs.preset == .mainOnly, l: l)
+                FloatingPetMemberRow(layout: layout, member: member, isMain: index == 0, slot: index + 1,
+                                     prefs: prefs.member(member.id), mainOnly: prefs.preset == .mainOnly,
+                                     l: l, spriteStore: spriteStore)
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 8)
     }
+}
 
-    private func memberRow(_ member: FriendSubject, isMain: Bool, slot: Int, prefs: FloatingPetMemberPrefs,
-                           mainOnly: Bool, l: L) -> some View {
-        let id = member.id
-        return HStack(spacing: Spacing.md) {
-            FriendSprite(friend: member, size: Self.spriteSize, animated: false, spriteStore: spriteStore)
-            Text(isMain ? l.partyMain : l.floatingLayoutSlot(slot)).font(.caption).foregroundStyle(.secondary)
-            Spacer()
-            Picker(l.floatingPetSizeLabel, selection: Binding(get: { prefs.size }, set: { layout.setSize(id, $0) })) {
-                ForEach(FloatingPetMemberSize.allCases, id: \.self) { Text(l.floatingLayoutSize($0)).tag($0) }
+@MainActor
+struct FloatingPetMemberRow: View {
+    let layout: FloatingPetLayoutStore
+    let member: FriendSubject
+    let isMain: Bool
+    let slot: Int
+    let prefs: FloatingPetMemberPrefs
+    let mainOnly: Bool
+    let l: L
+    var spriteStore: SpriteStore = .shared
+
+    /// One line, or the size picker on a second line in languages too wide for that.
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.md) {
+                identity
+                Spacer(minLength: 0)
+                sizePicker
+                trailingControls
             }
-            .labelsHidden().pickerStyle(.segmented).controlSize(.mini).fixedSize()
-            Button { layout.setPosition(id, nil) } label: { Image(systemName: "arrow.uturn.backward") }
-                .buttonStyle(.borderless).controlSize(.small)
-                .disabled(isMain || prefs.position == nil)
-                .help(l.floatingLayoutResetPosition)
-                .accessibilityLabel(l.floatingLayoutResetPosition)
-            Toggle(l.floatingLayoutShow, isOn: Binding(get: { isMain || !prefs.hidden },
-                                                       set: { layout.setHidden(id, !$0) }))
-                .labelsHidden().toggleStyle(.switch).controlSize(.mini)
-                .disabled(isMain || mainOnly)
-                .accessibilityLabel(l.floatingLayoutShow)
+            VStack(alignment: .trailing, spacing: Spacing.xs) {
+                HStack(spacing: Spacing.md) {
+                    identity
+                    Spacer(minLength: 0)
+                    trailingControls
+                }
+                sizePicker
+            }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(isMain ? l.partyMain : l.floatingLayoutSlot(slot))
+        .accessibilityLabel(title)
+    }
+
+    private var title: String { isMain ? l.partyMain : l.floatingLayoutSlot(slot) }
+
+    @ViewBuilder
+    private var identity: some View {
+        FriendSprite(friend: member, size: FloatingPetLayoutSection.spriteSize, animated: false,
+                     spriteStore: spriteStore)
+        Text(title).font(.caption).foregroundStyle(.secondary).fixedSize()
+    }
+
+    private var sizePicker: some View {
+        FloatingPetSizePicker(selection: Binding(get: { prefs.size }, set: { layout.setSize(member.id, $0) }), l: l)
+    }
+
+    @ViewBuilder
+    private var trailingControls: some View {
+        Button { layout.setPosition(member.id, nil) } label: { Image(systemName: "arrow.uturn.backward") }
+            .buttonStyle(.borderless).controlSize(.small)
+            .disabled(isMain || prefs.position == nil)
+            .help(l.floatingLayoutResetPosition)
+            .accessibilityLabel(l.floatingLayoutResetPosition)
+        Toggle(l.floatingLayoutShow, isOn: Binding(get: { isMain || !prefs.hidden },
+                                                   set: { layout.setHidden(member.id, !$0) }))
+            .labelsHidden().toggleStyle(.switch).controlSize(.mini)
+            .disabled(isMain || mainOnly)
+            .accessibilityLabel(l.floatingLayoutShow)
+    }
+}
+
+@MainActor
+struct FloatingPetSizePicker: View {
+    @Binding var selection: FloatingPetMemberSize
+    let l: L
+
+    var body: some View {
+        Picker(l.floatingPetSizeLabel, selection: $selection) {
+            ForEach(FloatingPetMemberSize.allCases, id: \.self) { Text(l.floatingLayoutSize($0)).tag($0) }
+        }
+        .labelsHidden().pickerStyle(.segmented).controlSize(.mini).fixedSize()
     }
 }

@@ -122,11 +122,8 @@ struct TowerSection: View {
 
     private var header: some View {
         HStack(spacing: Spacing.md) {
-            Picker("", selection: Binding(get: { service.mode }, set: { service.mode = $0 })) {
-                ForEach(TowerMode.allCases, id: \.self) { Text(l.towerModeName($0)).tag($0) }
-            }
-            .pickerStyle(.segmented).labelsHidden().fixedSize().controlSize(.small)
-            .disabled(service.busy)
+            TowerModePicker(selection: Binding(get: { service.mode }, set: { service.mode = $0 }), l: l)
+                .disabled(service.busy)
             Spacer()
             Button { showsExchange = true } label: {
                 Text(l.towerBP(tower.bp)).font(.callout.weight(.semibold)).monospacedDigit()
@@ -349,5 +346,18 @@ struct TowerSection: View {
                     .padding(.horizontal, Spacing.lg).padding(.bottom, Spacing.md)
             }
         }
+    }
+}
+
+@MainActor
+struct TowerModePicker: View {
+    @Binding var selection: TowerMode
+    let l: L
+
+    var body: some View {
+        Picker("", selection: $selection) {
+            ForEach(TowerMode.allCases, id: \.self) { Text(l.towerModeName($0)).tag($0) }
+        }
+        .pickerStyle(.segmented).labelsHidden().fixedSize().controlSize(.small)
     }
 }
