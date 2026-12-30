@@ -51,8 +51,9 @@ final class SessionKeySettingsRenderingTests: XCTestCase {
                                                         until: { $0.has(companion.l.notificationsSection) })
 
         XCTAssertEqual(screen.nodes(.slider).count, 2, "the warning and critical sliders: \(screen.nodes)")
-        for label in [companion.l.warning, companion.l.critical] {
-            XCTAssertTrue(screen.has(.slider, label), "\(label): \(screen.nodes(.slider))")
+        for (label, threshold) in [(companion.l.warning, usage.warnThreshold), (companion.l.critical, usage.critThreshold)] {
+            XCTAssertTrue(screen.nodes(.slider).contains { $0.texts.contains(label) && $0.texts.contains("\(Int(threshold))") },
+                          "\(label) at \(threshold): \(screen.nodes(.slider))")
         }
     }
 
