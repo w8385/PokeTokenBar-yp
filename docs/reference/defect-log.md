@@ -1349,6 +1349,12 @@ read_when:
   wide against the 332pt content width in every language but Korean, and it widened the whole popover. The tab bar
   is now icon buttons where only the selected tab spells its name; `testTabBarFitsThePopoverWidthForEveryLanguageAndSelectedTab`
   measures `fittingSize` for every language × selected tab. A new tab or a longer label fails that test before it ships.
+- **An OS update changes native controls.** macOS 27.3.1 pushed the Battle sub-tabs (es, pt) past the popover and cut
+  floating-pet slot labels with no code change; the width test measured its own copy of the picker and no test
+  measured the whole member row. **Rule:** width tests measure the production view and the whole row, in every
+  language. The same update stopped backing SwiftUI menu pickers, menus and sliders with NSPopUpButton/NSSlider, so
+  AppKit lookups failed or passed absence checks vacuously. **Rule:** find controls by accessibility role, and prove
+  the lookup on a present control before asserting absence.
 
 ## 에너지 (상시 표시 애니메이션)
 
