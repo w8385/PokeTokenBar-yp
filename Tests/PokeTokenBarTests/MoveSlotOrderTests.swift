@@ -95,6 +95,12 @@ final class MoveSlotOrderTests: XCTestCase {
         XCTAssertEqual(sent["moves"] as? [Int], [209, 84], rig.posts.all[0])
         XCTAssertTrue(rig.buttons(in: host).filter { rig.frame(of: $0, in: host).width > 250 }.isEmpty,
                       "the order buttons never open the picker")
+
+        // The same lookup finds the picker rows once the card itself is clicked.
+        let up = rig.frame(of: buttons[0], in: host)
+        try OffscreenRender.click(at: host.convert(NSPoint(x: 12 + 10 + 4, y: up.midY), to: nil),
+                                  in: try XCTUnwrap(host.window))
+        _ = try await rig.chooseRows(in: host, count: 2)
     }
 
     func testTheCardsLeftEdgeStillOpensThePicker() async throws {

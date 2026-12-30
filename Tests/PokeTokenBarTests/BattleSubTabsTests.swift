@@ -59,7 +59,7 @@ final class BattleSubTabsTests: XCTestCase {
                    defaults: defaults)
     }
 
-    /// The native controls of the rendered tab: the sub-tab control and the gyms' region menu.
+    /// The rendered tab: the sub-tab control and the gyms' region menu.
     @MainActor
     private struct Screen {
         let selectedSubTab: BattleSubTab?
@@ -68,16 +68,15 @@ final class BattleSubTabsTests: XCTestCase {
 
     private func screen(_ rig: Rig, nav: PopoverNavigation? = nil) async throws -> Screen {
         let nav = nav ?? rig.nav
-        let snapshot = try await NativeControls.snapshot(
+        let region = rig.store.l.gymRegionName(GymFixtures.catalog().regions[0])
+        let rendered = try await AccessibilityTree.screen(
             of: BattleView(store: rig.store, navigation: nav)
                 .environment(rig.uploader).environment(rig.entry).environment(rig.store).environment(nav),
-            height: 520)
-        let segments = NativeControls.descendants(snapshot.host).compactMap { $0 as? NSSegmentedControl }
+            height: 520, until: { !$0.nodes(.radioButton).isEmpty })
+        let segments = NativeControls.descendants(rendered.host).compactMap { $0 as? NSSegmentedControl }
         let selected = segments.count == 1 && segments[0].selectedSegment >= 0
             ? BattleSubTab.allCases[segments[0].selectedSegment] : nil
-        let region = rig.store.l.gymRegionName(GymFixtures.catalog().regions[0])
-        return Screen(selectedSubTab: selected,
-                      showsGyms: snapshot.buttons.contains { $0 is NSPopUpButton && $0.title == region })
+        return Screen(selectedSubTab: selected, showsGyms: rendered.has(.popUpButton, region))
     }
 
     // MARK: What each sub-tab holds
@@ -204,9 +203,12 @@ final class BattleSubTabsTests: XCTestCase {
     // MARK: Layout
 
     private func subTabControl(_ language: AppLanguage, offered: CGFloat) async throws -> NSSegmentedControl {
-        let snapshot = try await NativeControls.snapshot(
-            of: BattleSubTabPicker(selection: .constant(.entry), l: L(language)), width: offered, height: 40)
-        return try XCTUnwrap(NativeControls.descendants(snapshot.host).compactMap { $0 as? NSSegmentedControl }.first)
+        let host = OffscreenRender.host(
+            BattleSubTabPicker(selection: .constant(.entry), l: L(language))
+                .frame(width: offered).environment(\.colorScheme, .light),
+            size: CGSize(width: offered, height: 40), appearance: .aqua)
+        try await OffscreenRender.settle(host)
+        return try XCTUnwrap(NativeControls.descendants(host).compactMap { $0 as? NSSegmentedControl }.first)
     }
 
     func testSubTabControlFitsThePopoverWidthInEveryLanguage() async throws {

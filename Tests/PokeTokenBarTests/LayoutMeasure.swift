@@ -38,28 +38,67 @@ enum LayoutMeasure {
     }
 }
 
-/// The controls SwiftUI backs with native views, read from the AppKit tree: button titles, accessibility
-/// labels and tooltips. Plain `Text` has no native view, so it is checked at its string source instead.
 @MainActor
 enum NativeControls {
-    @MainActor
-    struct Snapshot {
-        let host: NSView
-        let buttons: [NSButton]
-        var labels: [String] {
-            buttons.flatMap { [$0.title, $0.accessibilityLabel() ?? "", $0.toolTip ?? ""] }.filter { !$0.isEmpty }
-        }
-        func has(_ text: String) -> Bool { labels.contains(text) }
+    static func descendants(_ view: NSView) -> [NSView] { [view] + view.subviews.flatMap(descendants) }
+}
+
+/// What each control is and reads, from SwiftUI's accessibility tree. Which controls get a native view differs
+/// between macOS versions, so menus, buttons and sliders are looked up here and not among the AppKit subviews.
+@MainActor
+enum AccessibilityTree {
+    struct Node: CustomStringConvertible {
+        let role: NSAccessibility.Role
+        /// Title, label and value, whichever of them the control fills.
+        let texts: [String]
+        var description: String { "\(role.rawValue) \(texts)" }
     }
 
-    static func descendants(_ view: NSView) -> [NSView] { [view] + view.subviews.flatMap(descendants) }
+    struct Screen {
+        let host: NSView
+        let nodes: [Node]
+        func nodes(_ role: NSAccessibility.Role) -> [Node] { nodes.filter { $0.role == role } }
+        func has(_ text: String) -> Bool { nodes.contains { $0.texts.contains(text) } }
+        func has(_ role: NSAccessibility.Role, _ text: String) -> Bool { nodes(role).contains { $0.texts.contains(text) } }
+    }
 
-    static func snapshot<V: View>(of view: V, width: CGFloat = PopoverMetrics.contentWidth,
-                                  height: CGFloat = 700) async throws -> Snapshot {
+    /// Renders `view` and reads it once `ready` accepts the tree. An absence check needs `ready` to name
+    /// something that is on the screen, or an unbuilt tree would pass it.
+    static func screen<V: View>(of view: V, width: CGFloat = PopoverMetrics.contentWidth, height: CGFloat = 700,
+                                until ready: (Screen) -> Bool, file: StaticString = #filePath,
+                                line: UInt = #line) async throws -> Screen {
         let host = OffscreenRender.host(
             view.frame(width: width).environment(\.colorScheme, .light),
             size: CGSize(width: width, height: height), appearance: .aqua)
         try await OffscreenRender.settle(host)
-        return Snapshot(host: host, buttons: descendants(host).compactMap { $0 as? NSButton })
+        // SwiftUI builds the tree only while an assistive client is announced. The switch is process-wide, and a
+        // view still laying out under it may never settle, so it is on only for the reads.
+        let client = NSAccessibility.Attribute(rawValue: "AXEnhancedUserInterface")
+        let app = NSApplication.shared
+        let before = app.accessibilityAttributeValue(client) as? Bool ?? false
+        app.accessibilitySetValue(true, forAttribute: client)
+        defer { app.accessibilitySetValue(before, forAttribute: client) }
+        var screen = Screen(host: host, nodes: [])
+        try await OffscreenRender.waitUntil("the accessibility tree to be ready: \(screen.nodes)",
+                                            in: host, file: file, line: line) {
+            screen = Screen(host: host, nodes: nodes(under: host, depth: 0))
+            return ready(screen)
+        }
+        return screen
+    }
+
+    private static func nodes(under element: Any, depth: Int) -> [Node] {
+        guard depth < 64, let object = element as? NSObject else { return [] }
+        func read(_ name: String) -> Any? {
+            let selector = NSSelectorFromString(name)
+            return object.responds(to: selector) ? object.perform(selector)?.takeUnretainedValue() : nil
+        }
+        let texts = ["accessibilityTitle", "accessibilityLabel", "accessibilityValue"].compactMap {
+            read($0).map { ($0 as? NSAttributedString)?.string ?? "\($0)" }
+        }
+        let role = (read("accessibilityRole") as? String).map(NSAccessibility.Role.init(rawValue:))
+        let children = read("accessibilityChildren") as? [Any] ?? []
+        return (role.map { [Node(role: $0, texts: texts)] } ?? [])
+            + children.flatMap { nodes(under: $0, depth: depth + 1) }
     }
 }
