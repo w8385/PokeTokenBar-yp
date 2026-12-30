@@ -72,7 +72,7 @@ final class BattleSubTabsTests: XCTestCase {
         let rendered = try await AccessibilityTree.screen(
             of: BattleView(store: rig.store, navigation: nav)
                 .environment(rig.uploader).environment(rig.entry).environment(rig.store).environment(nav),
-            height: 520, until: { !$0.nodes(.radioButton).isEmpty })
+            height: 520, until: { !$0.nodes(.radioButton).isEmpty && !$0.nodes(.staticText).isEmpty })
         let segments = NativeControls.descendants(rendered.host).compactMap { $0 as? NSSegmentedControl }
         let selected = segments.count == 1 && segments[0].selectedSegment >= 0
             ? BattleSubTab.allCases[segments[0].selectedSegment] : nil
