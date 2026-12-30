@@ -1,17 +1,15 @@
 import XCTest
 @testable import PokeTokenBar
 
-/// Every id is a two-stage common base so a hatched line has two forms (the Ditto disguise needs that).
-/// Capture rates vary with the id so the weights are not flat.
+/// Every id is a two-stage common line so a hatched line has two forms (the Ditto disguise needs that).
+/// Draw weights come from `SpeciesGrades`, not from this line.
 private struct ScoutProvider: PokeProviding {
     var ids: [Int] = Array(1...1025)
     var offline = false
 
-    static func captureRate(_ id: Int) -> Int { id % 7 == 0 ? 3 : (id % 3 == 0 ? 45 : 255) }
-
     func baseSpeciesIndex() async throws -> [BaseSpecies] {
         if offline { throw URLError(.notConnectedToInternet) }
-        return ids.map { BaseSpecies(id: $0, captureRate: Self.captureRate($0)) }
+        return ids.map { BaseSpecies(id: $0) }
     }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
     func line(baseSpeciesID: Int) async throws -> EvoLine {
@@ -106,12 +104,11 @@ final class ScoutTests: XCTestCase {
         XCTAssertNil(drawn)
     }
 
-    // MARK: 알은 잡기 쉬움 값 그대로, 스카우트는 제곱근
+    // MARK: 알은 등급 가중 그대로, 스카우트는 제곱근
 
-    /// An egg rolls with `SpeciesRoll.pick`'s default weighting; the first pick follows the capture-rate weights.
-    func testFirstPickFollowsCaptureRateWeights() {
-        let candidates = [BaseSpecies(id: 1, captureRate: 255), BaseSpecies(id: 2, captureRate: 100),
-                          BaseSpecies(id: 3, captureRate: 30)]
+    /// An egg rolls with `SpeciesRoll.pick`'s default weighting; the first pick follows the grade weights.
+    func testFirstPickFollowsGradeWeights() {
+        let candidates = spread
         var rng: any RandomNumberGenerator = SeededRNG(seed: 42)
         var counts: [Int: Int] = [:]
         let rolls = 40_000
@@ -119,15 +116,15 @@ final class ScoutTests: XCTestCase {
             let id = SpeciesRoll.pick(from: candidates, isCollected: { _ in false }, rng: &rng)!.id
             counts[id, default: 0] += 1
         }
-        let total = 385.0
         for c in candidates {
-            let expected = Double(c.captureRate) / total
+            let expected = Double(Rarity.ofLine(baseID: c.id).drawWeight) / 180
             XCTAssertEqual(Double(counts[c.id] ?? 0) / Double(rolls), expected, accuracy: 0.01, "id \(c.id)")
         }
     }
 
+    /// Caterpie (common, 100), Nidoran♀ (uncommon, 50), Bulbasaur (rare, 30).
     private var spread: [BaseSpecies] {
-        [BaseSpecies(id: 1, captureRate: 255), BaseSpecies(id: 2, captureRate: 45), BaseSpecies(id: 3, captureRate: 3)]
+        [BaseSpecies(id: 10), BaseSpecies(id: 29), BaseSpecies(id: 1)]
     }
 
     private func picked(_ weighting: SpeciesRoll.Weighting, _ value: UInt64, collected: Set<Int> = []) -> Int? {
@@ -135,18 +132,18 @@ final class ScoutTests: XCTestCase {
         return SpeciesRoll.pick(from: spread, weighting: weighting, isCollected: { collected.contains($0) }, rng: &rng)?.id
     }
 
-    func testEggWeightsStayLinearInCaptureRate() {
-        XCTAssertEqual(SpeciesRoll.Weighting.captureRate.base(255), 255)
-        XCTAssertEqual(SpeciesRoll.Weighting.captureRate.base(3), 3)
-        for (value, id) in [(0, 1), (254, 1), (255, 2), (299, 2), (300, 3), (302, 3)] as [(UInt64, Int)] {
-            XCTAssertEqual(picked(.captureRate, value), id, "roll \(value)")
+    func testEggWeightsStayLinearInTheGradeWeight() {
+        XCTAssertEqual(SpeciesRoll.Weighting.grade.base(100), 100)
+        XCTAssertEqual(SpeciesRoll.Weighting.grade.base(4), 4)
+        for (value, id) in [(0, 10), (99, 10), (100, 29), (149, 29), (150, 1), (179, 1)] as [(UInt64, Int)] {
+            XCTAssertEqual(picked(.grade, value), id, "roll \(value)")
         }
     }
 
-    func testScoutWeightsAreTheSquareRootOfCaptureRate() {
-        // sqrt(255), sqrt(45), sqrt(3) scaled by 1000: 15969, 6708, 1732.
-        for (value, id) in [(0, 1), (15_968, 1), (15_969, 2), (22_676, 2), (22_677, 3), (24_408, 3)] as [(UInt64, Int)] {
-            XCTAssertEqual(picked(.sqrtCaptureRate, value), id, "roll \(value)")
+    func testScoutWeightsAreTheSquareRootOfTheGradeWeight() {
+        // sqrt(100), sqrt(50), sqrt(30) scaled by 1000: 10000, 7071, 5477.
+        for (value, id) in [(0, 10), (9_999, 10), (10_000, 29), (17_070, 29), (17_071, 1), (22_547, 1)] as [(UInt64, Int)] {
+            XCTAssertEqual(picked(.sqrtGrade, value), id, "roll \(value)")
         }
     }
 
@@ -155,19 +152,19 @@ final class ScoutTests: XCTestCase {
         var counts: [Int: Int] = [:]
         let rolls = 40_000
         for _ in 0..<rolls {
-            let id = SpeciesRoll.pick(from: spread, weighting: .sqrtCaptureRate, isCollected: { _ in false }, rng: &rng)!.id
+            let id = SpeciesRoll.pick(from: spread, weighting: .sqrtGrade, isCollected: { _ in false }, rng: &rng)!.id
             counts[id, default: 0] += 1
         }
-        let roots = spread.map { Double($0.captureRate).squareRoot() }
+        let roots = spread.map { Double(Rarity.ofLine(baseID: $0.id).drawWeight).squareRoot() }
         for (c, root) in zip(spread, roots) {
             XCTAssertEqual(Double(counts[c.id] ?? 0) / Double(rolls), root / roots.reduce(0, +), accuracy: 0.01, "id \(c.id)")
         }
     }
 
     func testScoutStillHalvesCollectedLines() {
-        // Species 1 collected: 15969 / 2 = 7984, then species 2 holds 6708.
-        XCTAssertEqual(picked(.sqrtCaptureRate, 7_983, collected: [1]), 1)
-        XCTAssertEqual(picked(.sqrtCaptureRate, 7_984, collected: [1]), 2)
+        // Species 10 collected: 10000 / 2 = 5000, then species 29 holds 7071.
+        XCTAssertEqual(picked(.sqrtGrade, 4_999, collected: [10]), 10)
+        XCTAssertEqual(picked(.sqrtGrade, 5_000, collected: [10]), 29)
     }
 
     /// The scout draw is `drawDistinct` with the square-root weighting, not the egg weighting.
@@ -179,7 +176,7 @@ final class ScoutTests: XCTestCase {
             let s = store(seed: seed)
             let drawn = try XCTUnwrapAsync(await s.drawScout(.region(.kanto)))
             var rng: any RandomNumberGenerator = SeededRNG(seed: seed)
-            let root = SpeciesRoll.drawDistinct(from: kanto, count: 10, weighting: .sqrtCaptureRate,
+            let root = SpeciesRoll.drawDistinct(from: kanto, count: 10, weighting: .sqrtGrade,
                                                 isCollected: { _ in false }, rng: &rng)
             rng = SeededRNG(seed: seed)
             let egg = SpeciesRoll.drawDistinct(from: kanto, count: 10, isCollected: { _ in false }, rng: &rng)
@@ -190,11 +187,11 @@ final class ScoutTests: XCTestCase {
     }
 
     func testCollectedLinesWeighHalf() {
-        let candidates = [BaseSpecies(id: 1, captureRate: 100), BaseSpecies(id: 2, captureRate: 100)]
+        let candidates = [BaseSpecies(id: 10), BaseSpecies(id: 13)]   // both common
         var rng: any RandomNumberGenerator = SeededRNG(seed: 9)
         var first = 0
         let rolls = 30_000
-        for _ in 0..<rolls where SpeciesRoll.pick(from: candidates, isCollected: { $0 == 1 }, rng: &rng)!.id == 1 {
+        for _ in 0..<rolls where SpeciesRoll.pick(from: candidates, isCollected: { $0 == 10 }, rng: &rng)!.id == 10 {
             first += 1
         }
         XCTAssertEqual(Double(first) / Double(rolls), 1.0 / 3.0, accuracy: 0.01)

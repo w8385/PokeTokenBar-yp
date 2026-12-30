@@ -327,7 +327,7 @@ private struct TreeProvider: PokeProviding {
     func line(baseSpeciesID: Int) async throws -> EvoLine {
         EvoLine(baseID: tree.speciesID, tree: tree, rarity: rarity, names: [:])
     }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: tree.speciesID, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: tree.speciesID)] }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
 }
 

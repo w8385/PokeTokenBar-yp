@@ -7,7 +7,7 @@ private struct ExchangeProvider: PokeProviding, SpeciesIndexProviding {
     func line(baseSpeciesID: Int) async throws -> EvoLine { throw URLError(.notConnectedToInternet) }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
     func baseSpeciesIndex() async throws -> [BaseSpecies] {
-        try Self.ids.map { BaseSpecies(id: $0, captureRate: try SpeciesFacts.indexEntry($0).captureRate) }
+        try Self.ids.map { BaseSpecies(id: $0) }
     }
     func speciesIndex() async throws -> SpeciesIndex {
         SpeciesIndex(entries: try Self.ids.map { try SpeciesFacts.indexEntry($0) })

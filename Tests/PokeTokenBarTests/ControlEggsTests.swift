@@ -7,7 +7,7 @@ import XCTest
 private struct EggsProvider: PokeProviding {
     static let ids = [1, 10, 144, 145]
 
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { Self.ids.map { BaseSpecies(id: $0, captureRate: 45) } }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { Self.ids.map { BaseSpecies(id: $0) } }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
     func line(baseSpeciesID: Int) async throws -> EvoLine {
         EvoLine(baseID: baseSpeciesID, tree: EvoNode(speciesID: baseSpeciesID, children: []), rarity: .common,

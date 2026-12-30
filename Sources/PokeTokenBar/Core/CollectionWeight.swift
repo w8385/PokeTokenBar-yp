@@ -5,26 +5,28 @@ enum CollectionWeight {
     }
 }
 
-/// The weighted base-species roll. Eggs use `.captureRate`; the scout draw flattens it to `.sqrtCaptureRate`.
+/// The weighted base-species roll over `Rarity.drawWeight`. Eggs use `.grade`; the scout draw flattens it to
+/// `.sqrtGrade`.
 enum SpeciesRoll {
     enum Weighting {
-        case captureRate
-        /// sqrt(rate) scaled by 1000 so the roll stays integer.
-        case sqrtCaptureRate
+        case grade
+        /// sqrt(weight) scaled by 1000 so the roll stays integer.
+        case sqrtGrade
 
-        func base(_ captureRate: Int) -> Int {
+        func base(_ weight: Int) -> Int {
             switch self {
-            case .captureRate: return captureRate
-            case .sqrtCaptureRate: return Int((Double(max(0, captureRate)).squareRoot() * 1000).rounded())
+            case .grade: return weight
+            case .sqrtGrade: return Int((Double(max(0, weight)).squareRoot() * 1000).rounded())
             }
         }
     }
 
     /// One roll over the weights, halved for collected lines. Consumes exactly one `rng.next()`.
-    static func pick(from candidates: [BaseSpecies], weighting: Weighting = .captureRate,
+    static func pick(from candidates: [BaseSpecies], weighting: Weighting = .grade,
                      isCollected: (Int) -> Bool, rng: inout any RandomNumberGenerator) -> BaseSpecies? {
         let weights = candidates.map {
-            CollectionWeight.adjusted(weighting.base($0.captureRate), isCollected: isCollected($0.id))
+            CollectionWeight.adjusted(weighting.base(Rarity.ofLine(baseID: $0.id).drawWeight),
+                                      isCollected: isCollected($0.id))
         }
         let total = weights.reduce(0, +)
         guard total > 0 else { return nil }
@@ -38,7 +40,7 @@ enum SpeciesRoll {
 
     /// `count` distinct species by repeated rolls without replacement, in Pokédex order.
     /// A pool of `count` or fewer is returned whole.
-    static func drawDistinct(from candidates: [BaseSpecies], count: Int, weighting: Weighting = .captureRate,
+    static func drawDistinct(from candidates: [BaseSpecies], count: Int, weighting: Weighting = .grade,
                              isCollected: (Int) -> Bool, rng: inout any RandomNumberGenerator) -> [Int] {
         var pool = Dictionary(candidates.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             .values.sorted { $0.id < $1.id }

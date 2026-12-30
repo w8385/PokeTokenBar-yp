@@ -106,7 +106,7 @@ struct BoxDetailView: View {
                         + GenderGlyph.text(entry.profile?.gender, leadingSpace: true))
                         .font(.title3.weight(.bold))
                     Spacer(minLength: 8)
-                    Text(l.rarityLabel(entry.rarity)).font(.callout.weight(.semibold)).foregroundStyle(.secondary)
+                    Text(l.rarityLabel(entry.shownRarity)).font(.callout.weight(.semibold)).foregroundStyle(.secondary)
                 }
                 if let types = stone?.types ?? tera?.types ?? held?.types {
                     TypeBadges(types: types, language: store.language, size: 11,

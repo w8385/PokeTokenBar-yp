@@ -49,7 +49,8 @@ final class BoxFilterAndUndoTests: XCTestCase {
 
     func testRarityFilter() async throws {
         let store = try await makeStore()
-        XCTAssertEqual(result(store) { $0.rarity = .rare }, [ids.pikachu, ids.charizard, ids.onix, ids.eevee])
+        // Stored grades differ: Onix is uncommon and the raised Charmeleon's line is rare in the table.
+        XCTAssertEqual(result(store) { $0.rarity = .rare }, [ids.pikachu, ids.charizard, ids.eevee, "raised"])
         XCTAssertEqual(result(store) { $0.rarity = .legendary }, [])
         XCTAssertFalse(result(store) { $0.rarity = .common }.contains(ids.pikachu))
     }

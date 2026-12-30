@@ -123,7 +123,7 @@ struct TradeOfferView: View {
     }
 
     private func species(of entry: DexEntry) -> CompanionStore.DexSpecies {
-        CompanionStore.DexSpecies(id: entry.finalID, name: store.dexEntryName(entry), rarity: entry.rarity,
+        CompanionStore.DexSpecies(id: entry.finalID, name: store.dexEntryName(entry), rarity: entry.shownRarity,
                                   isShiny: entry.isShiny, isRaising: false,
                                   form: PokemonForm.resolved(speciesID: entry.finalID, form: entry.form),
                                   names: store.speciesNames(entry.finalID, of: entry), hasNormal: !entry.isShiny)

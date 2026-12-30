@@ -289,7 +289,7 @@ final class CompanionStore {
         guard isLineParked else { return nil }
         return activeDexEntry.map(dexEntryName) ?? l.parkedEggName
     }
-    var rarity: Rarity? { raisedGraduate?.rarity ?? state.active?.rarity }
+    var rarity: Rarity? { raisedGraduate?.shownRarity ?? state.active?.shownRarity }
     var currentIsShiny: Bool {   // 위장 중엔 이로치 숨김(리빌 때 공개)
         if let graduate = raisedGraduate { return graduate.isShiny }
         return state.active?.displaysShiny ?? false

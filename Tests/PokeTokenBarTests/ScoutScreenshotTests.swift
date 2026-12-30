@@ -6,7 +6,7 @@ import XCTest
 private struct ScoutShotProvider: PokeProviding, SpeciesIndexProviding {
     static let picks: [SpeciesFact] = [4, 7, 23, 37, 43, 74, 92, 129, 147, 150].map { try! SpeciesFacts.fact($0) }
     func line(baseSpeciesID: Int) async throws -> EvoLine { throw URLError(.notConnectedToInternet) }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { Self.picks.map { BaseSpecies(id: $0.id, captureRate: $0.captureRate) } }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { Self.picks.map { BaseSpecies(id: $0.id) } }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { nil }
     func speciesIndex() async throws -> SpeciesIndex {
         SpeciesIndex(entries: try Self.picks.map { try SpeciesFacts.indexEntry($0.id) })
@@ -47,7 +47,7 @@ final class ScoutScreenshotTests: XCTestCase {
                                 rarity: .common, totalForms: 3)
         // Everything but Dratini is already in the dex, so exactly one pick carries the "not owned" badge.
         state.dex = ScoutShotProvider.picks.filter { $0.id != 147 }.map {
-            owned($0.id, ko: $0.ko, en: $0.en, rarity: Rarity.from(captureRate: $0.captureRate, isLegendary: $0.isLegendary, isMythical: $0.isMythical))
+            owned($0.id, ko: $0.ko, en: $0.en, rarity: Rarity.ofLine(baseID: $0.id))
         }
         let file = scratch.appendingPathComponent("state.json")
         try JSONEncoder().encode(state).write(to: file)
@@ -88,9 +88,7 @@ final class ScoutScreenshotTests: XCTestCase {
             state.eggUsage = 1
             state.party = ["egg-main"]
             state.dex = ScoutShotProvider.picks.filter { ![147, 150, 92].contains($0.id) }.map {
-                owned($0.id, ko: $0.ko, en: $0.en, rarity: Rarity.from(captureRate: $0.captureRate,
-                                                                      isLegendary: $0.isLegendary,
-                                                                      isMythical: $0.isMythical))
+                owned($0.id, ko: $0.ko, en: $0.en, rarity: Rarity.ofLine(baseID: $0.id))
             }
             let file = scratch.appendingPathComponent("state-\(language.rawValue).json")
             try JSONEncoder().encode(state).write(to: file)

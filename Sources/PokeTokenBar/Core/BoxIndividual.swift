@@ -158,7 +158,7 @@ extension CompanionStore {
             if shinyOnly, !individual.entry.isShiny { return false }
             if hasItemOnly, state.heldItems[individual.id] == nil { return false }
             if let matcher, !matcher.matches(individual.entry, names: dexSearchNames(individual.entry)) { return false }
-            if let rarity, individual.entry.rarity != rarity { return false }
+            if let rarity, individual.entry.shownRarity != rarity { return false }
             if let region, !region.dexRange.contains(individual.speciesID) { return false }
             if !level.admits(individual.level) { return false }
             if inLineupOnly, !fightingIDs.contains(individual.id) { return false }

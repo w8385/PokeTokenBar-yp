@@ -303,7 +303,7 @@ struct BoxCell: View {
     private var levelTag: some View {
         Text("Lv\(individual.level)")
             .font(.ptb(.small, weight: .semibold))
-            .foregroundStyle(rarityColor(entry.rarity))
+            .foregroundStyle(rarityColor(entry.shownRarity))
             .padding(.horizontal, 2)
             .background(.regularMaterial, in: Capsule())
     }
@@ -331,7 +331,7 @@ struct BoxCell: View {
 
     var tooltip: String {
         let l = store.l
-        var parts = ["#\(individual.speciesID) \(displayName)", "Lv\(individual.level)", l.rarityLabel(entry.rarity)]
+        var parts = ["#\(individual.speciesID) \(displayName)", "Lv\(individual.level)", l.rarityLabel(entry.shownRarity)]
         if entry.isShiny { parts.append(l.dexShinyLabel) }
         if individual.role == .raising { parts.append(l.dexRaising) }
         if individual.role == .parked { parts.append(l.parkedBadge) }

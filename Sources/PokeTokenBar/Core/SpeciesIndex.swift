@@ -4,7 +4,6 @@ struct SpeciesIndexEntry: Codable, Sendable, Equatable {
     let id: Int
     let names: [String: String]
     let types: [String]
-    let captureRate: Int
     let isLegendary: Bool
     let isMythical: Bool
     let evolvesFromID: Int?
@@ -44,7 +43,7 @@ struct SpeciesIndex: Sendable {
     /// A line has the rarity of its base, like the hatched individual.
     func rarity(of id: Int) -> Rarity? {
         guard let base = baseID(of: id).flatMap({ entries[$0] }) else { return nil }
-        return Rarity.from(captureRate: base.captureRate, isLegendary: base.isLegendary, isMythical: base.isMythical)
+        return Rarity.ofLine(baseID: base.id)
     }
 
     func acquisition(of id: Int) -> Acquisition {
@@ -99,7 +98,6 @@ actor SpeciesIndexClient {
                 let pokemontypes: [Slot]
             }
             let id: Int
-            let capture_rate: Int
             let is_legendary: Bool
             let is_mythical: Bool
             let evolves_from_species_id: Int?
@@ -112,7 +110,6 @@ actor SpeciesIndexClient {
 
     private struct RESTSpecies: Decodable {
         let id: Int
-        let capture_rate: Int
         let is_legendary: Bool
         let is_mythical: Bool
         let names: [NameDTO]
@@ -194,14 +191,13 @@ actor SpeciesIndexClient {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        let query = "{ pokemonspecies(where: {id: {_lte: \(maxID)}}, order_by: {id: asc}) { id capture_rate is_legendary is_mythical evolves_from_species_id pokemonspeciesnames { name language { name } } pokemons(where: {is_default: {_eq: true}}) { pokemontypes(order_by: {slot: asc}) { type { name } } } } }"
+        let query = "{ pokemonspecies(where: {id: {_lte: \(maxID)}}, order_by: {id: asc}) { id is_legendary is_mythical evolves_from_species_id pokemonspeciesnames { name language { name } } pokemons(where: {is_default: {_eq: true}}) { pokemontypes(order_by: {slot: asc}) { type { name } } } } }"
         request.httpBody = try JSONSerialization.data(withJSONObject: ["query": query])
         let decoded = try JSONDecoder().decode(GraphQLResponse.self, from: try await fetch(request))
         return decoded.data.pokemonspecies.map { row in
             SpeciesIndexEntry(id: row.id,
                               names: PokemonNameLocalization.collect(row.pokemonspeciesnames),
                               types: row.pokemons.first?.pokemontypes.map(\.type.name) ?? [],
-                              captureRate: row.capture_rate,
                               isLegendary: row.is_legendary, isMythical: row.is_mythical,
                               evolvesFromID: row.evolves_from_species_id)
         }
@@ -235,7 +231,6 @@ actor SpeciesIndexClient {
                             id: dto.id,
                             names: PokemonNameLocalization.collect(dto.names),
                             types: typeNames[dto.id] ?? [],
-                            captureRate: dto.capture_rate,
                             isLegendary: dto.is_legendary, isMythical: dto.is_mythical,
                             evolvesFromID: dto.evolves_from_species?.url.map(PokeAPIClient.id(from:)))
                     }

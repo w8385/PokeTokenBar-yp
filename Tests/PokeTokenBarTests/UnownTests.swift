@@ -20,7 +20,7 @@ private struct UnownSelectionProvider: PokeProviding {
         try await UnownTestProvider().line(baseSpeciesID: baseSpeciesID)
     }
     func baseSpeciesIndex() async throws -> [BaseSpecies] {
-        [BaseSpecies(id: 25, captureRate: 255), BaseSpecies(id: 201, captureRate: 225)]
+        [BaseSpecies(id: 25), BaseSpecies(id: 201)]
     }
     func baseSpecies(id: Int) async throws -> BaseSpecies? { throw UnownTestError.offline }
 }
@@ -49,8 +49,8 @@ private struct UnownPrefetchProvider: PokeProviding {
         return try await UnownTestProvider().line(baseSpeciesID: baseSpeciesID)
     }
 
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 201, captureRate: 255)] }
-    func baseSpecies(id: Int) async throws -> BaseSpecies? { BaseSpecies(id: 201, captureRate: 255) }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 201)] }
+    func baseSpecies(id: Int) async throws -> BaseSpecies? { BaseSpecies(id: 201) }
 }
 
 private actor UnownRetryProvider: PokeProviding {
@@ -129,7 +129,7 @@ final class UnownTests: XCTestCase {
                        PokemonForm.unownLetters, "Completion returns selection to uniform weights")
     }
 
-    func testSharedCollectedAdjustmentPreservesCaptureRateRoundingAndMinimum() {
+    func testSharedCollectedAdjustmentPreservesRoundingAndMinimum() {
         for weight in 0...255 {
             XCTAssertEqual(CollectionWeight.adjusted(weight, isCollected: false), max(1, weight))
             XCTAssertEqual(CollectionWeight.adjusted(weight, isCollected: true), max(1, weight / 2))
@@ -207,8 +207,8 @@ final class UnownTests: XCTestCase {
                 original.dex = forms.map { entry($0) }
                 let s = try store(original, seed: seed, provider: UnownSelectionProvider())
                 var rng = SeededRNG(seed: seed)
-                // Existing species weights: Pikachu 255, collected Unown floor(225 / 2) = 112.
-                let expectedSpecies = rng.next() % 367 < 255 ? 25 : 201
+                // Pikachu is outside the table (rare, 30); collected Unown is common, 100 / 2 = 50.
+                let expectedSpecies = rng.next() % 80 < 30 ? 25 : 201
                 let expectedShiny = rng.next() % PokemonOdds.shinyDenominator == 0
                 let expectedNature = PokemonNature.allCases[Int(rng.next() % UInt64(PokemonNature.allCases.count))]
                 let expectedProfileSeed = rng.next()

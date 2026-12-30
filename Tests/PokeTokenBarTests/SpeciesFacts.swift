@@ -58,7 +58,7 @@ enum SpeciesFacts {
     static func indexEntry(_ id: Int, file: StaticString = #filePath, line: UInt = #line) throws -> SpeciesIndexEntry {
         let fact = try fact(id, file: file, line: line)
         return SpeciesIndexEntry(id: id, names: ["en": fact.en, "ko": fact.ko], types: fact.types,
-                                 captureRate: fact.captureRate, isLegendary: fact.isLegendary,
+                                 isLegendary: fact.isLegendary,
                                  isMythical: fact.isMythical, evolvesFromID: fact.evolvesFromID)
     }
 
@@ -83,10 +83,8 @@ enum SpeciesFacts {
 
     /// The index-entry counterpart of `counterfactual`: an id, graph shape or name no real species has.
     static func counterfactualIndexEntry(because reason: String, id: Int, names: [String: String],
-                                         types: [String] = ["normal"], captureRate: Int = 255,
-                                         isLegendary: Bool = false, evolvesFromID: Int? = nil) -> SpeciesIndexEntry {
+                                         types: [String] = ["normal"], isLegendary: Bool = false, evolvesFromID: Int? = nil) -> SpeciesIndexEntry {
         precondition(!reason.isEmpty, "a counterfactual species needs a reason")
-        return SpeciesIndexEntry(id: id, names: names, types: types, captureRate: captureRate,
-                                 isLegendary: isLegendary, isMythical: false, evolvesFromID: evolvesFromID)
+        return SpeciesIndexEntry(id: id, names: names, types: types, isLegendary: isLegendary, isMythical: false, evolvesFromID: evolvesFromID)
     }
 }

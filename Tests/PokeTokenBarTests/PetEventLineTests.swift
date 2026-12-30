@@ -4,7 +4,7 @@ import XCTest
 private struct EventLineProvider: PokeProviding {
     let value: EvoLine
     func line(baseSpeciesID: Int) async throws -> EvoLine { value }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: value.baseID, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: value.baseID)] }
 }
 
 /// Base 1 is a common three-stage line (the disguise); 132 is Ditto.
@@ -18,7 +18,7 @@ private struct DittoEventProvider: PokeProviding {
                        tree: EvoNode(speciesID: 1, children: [EvoNode(speciesID: 2, children: [EvoNode(speciesID: 3, children: [])])]),
                        rarity: .common, names: [1: ["en": "Bulb"], 2: ["en": "Ivy"], 3: ["en": "Venu"]])
     }
-    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1, captureRate: 255)] }
+    func baseSpeciesIndex() async throws -> [BaseSpecies] { [BaseSpecies(id: 1)] }
 }
 
 /// The floating pet pops its hover callout once with the latest hatch / evolution line.

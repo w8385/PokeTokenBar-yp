@@ -1,9 +1,8 @@
 import Foundation
 
-/// 부화 후보 — 진화라인 시작점(base) 종과 공식 희귀도.
+/// 부화 후보 — 진화라인 시작점(base) 종.
 struct BaseSpecies: Sendable, Codable {
     let id: Int
-    let captureRate: Int    // 3(뮤츠급)~255(캐터피급), 공식 희귀도 신호
 }
 
 /// 포켓몬 라인 데이터 제공(주입 가능 — 테스트는 스텁 사용).
@@ -106,9 +105,7 @@ actor PokeAPIClient: PokeProviding, PokemonDetailProviding {
         }
         let chainDTO: ChainDTO = try await get(chainURL)
         let tree = node(from: chainDTO.chain)
-        let rarity = Rarity.from(captureRate: baseSpecies.capture_rate,
-                                 isLegendary: baseSpecies.is_legendary,
-                                 isMythical: baseSpecies.is_mythical)
+        let rarity = Rarity.ofLine(baseID: baseSpeciesID)
         // Keep all API languages so later app-language additions can reuse persisted names.
         var names: [Int: [String: String]] = [:]
         for id in allIDs(tree) {
@@ -142,7 +139,7 @@ actor PokeAPIClient: PokeProviding, PokemonDetailProviding {
     }
     private struct GraphQLBaseResponse: Decodable {
         struct DataBox: Decodable { let pokemonspecies: [Row] }
-        struct Row: Decodable { let id: Int; let capture_rate: Int }
+        struct Row: Decodable { let id: Int }
         let data: DataBox
     }
 
@@ -227,12 +224,12 @@ actor PokeAPIClient: PokeProviding, PokemonDetailProviding {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         // 메타몽(#132)은 위장 리빌 전용 → 일반 부화 풀에서 제외(_neq).
         let maxID = PokemonAssets.supportedSpeciesIDs.upperBound
-        let query = "{ pokemonspecies(where: {evolves_from_species_id: {_is_null: true}, id: {_lte: \(maxID), _neq: \(PokemonOdds.dittoSpeciesID)}}, order_by: {id: asc}) { id capture_rate } }"
+        let query = "{ pokemonspecies(where: {evolves_from_species_id: {_is_null: true}, id: {_lte: \(maxID), _neq: \(PokemonOdds.dittoSpeciesID)}}, order_by: {id: asc}) { id } }"
         req.httpBody = try JSONSerialization.data(withJSONObject: ["query": query])
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
         let decoded = try JSONDecoder().decode(GraphQLBaseResponse.self, from: data)
-        let entries = decoded.data.pokemonspecies.map { BaseSpecies(id: $0.id, captureRate: $0.capture_rate) }
+        let entries = decoded.data.pokemonspecies.map { BaseSpecies(id: $0.id) }
         guard !entries.isEmpty else { throw URLError(.cannotParseResponse) }
         return entries
     }
@@ -244,13 +241,13 @@ actor PokeAPIClient: PokeProviding, PokemonDetailProviding {
         return dto
     }
 
-    /// REST 폴백 — 단일 종 상세(pokemon-species/{id})로 base 여부·capture_rate 판정.
+    /// REST 폴백 — 단일 종 상세(pokemon-species/{id})로 base 여부 판정.
     /// GraphQL base 인덱스가 죽어도 REST(pokeapi.co/api/v2)는 별개 엔드포인트라 동작한다.
     func baseSpecies(id: Int) async throws -> BaseSpecies? {
         guard id != PokemonOdds.dittoSpeciesID else { return nil }   // 메타몽은 위장 리빌 전용 — 일반 부화 제외
         let dto = try await species(id)
         guard dto.evolves_from_species == nil else { return nil }   // 진화 중간체는 부화 후보 아님
-        return BaseSpecies(id: id, captureRate: dto.capture_rate)
+        return BaseSpecies(id: id)
     }
 
     private func get<T: Decodable>(_ url: URL) async throws -> T {
@@ -302,7 +299,6 @@ actor PokeAPIClient: PokeProviding, PokemonDetailProviding {
 // MARK: - DTO (PokéAPI 응답 부분 디코드)
 
 struct SpeciesDTO: Decodable, Sendable {
-    let capture_rate: Int
     let is_legendary: Bool
     let is_mythical: Bool
     let names: [NameDTO]

@@ -124,22 +124,6 @@ final class EvoNodeTests: XCTestCase {
     }
 }
 
-// MARK: 희귀도 경계
-
-final class RarityBoundaryTests: XCTestCase {
-    func testCaptureRateBoundaries() {
-        XCTAssertEqual(Rarity.from(captureRate: 45, isLegendary: false, isMythical: false), .rare)      // <=45
-        XCTAssertEqual(Rarity.from(captureRate: 46, isLegendary: false, isMythical: false), .uncommon)
-        XCTAssertEqual(Rarity.from(captureRate: 120, isLegendary: false, isMythical: false), .uncommon) // <=120
-        XCTAssertEqual(Rarity.from(captureRate: 121, isLegendary: false, isMythical: false), .common)
-    }
-
-    func testLegendaryAndMythicalOverrideCaptureRate() {
-        XCTAssertEqual(Rarity.from(captureRate: 255, isLegendary: true, isMythical: false), .legendary)
-        XCTAssertEqual(Rarity.from(captureRate: 255, isLegendary: false, isMythical: true), .legendary)
-    }
-}
-
 // MARK: OAuth expiresAt 단위 휴리스틱 (초 vs 밀리초)
 
 final class OAuthExpiresAtTests: XCTestCase {
