@@ -14,6 +14,10 @@ private struct PickerRenderProvider: PokeProviding, PokemonDetailProviding {
 @MainActor
 final class IndividualPickerRenderingTests: XCTestCase {
     func testSpeciesPageHasNoIndividualPickerForOneOrManyOwned() async throws {
+        let picker = Picker("Individual", selection: .constant(0)) { Text("first").tag(0) }.pickerStyle(.menu)
+        let present = try await AccessibilityTree.screen(of: picker, height: 40, until: { !$0.nodes.isEmpty })
+        XCTAssertEqual(present.nodes(.popUpButton).count, 1, "the lookup finds a picker that is there: \(present.nodes)")
+
         for count in [1, 2] {
             let dir = TestScratch.directory("individual-picker")
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -33,15 +37,10 @@ final class IndividualPickerRenderingTests: XCTestCase {
             let species = try XCTUnwrap(store.dexSpecies.first { $0.id == 47 })
             let view = PokemonDetailView(store: store, species: species, onBack: {},
                 spriteStore: SpriteStore(directory: dir))
-                .frame(width: PopoverMetrics.contentWidth, height: 520)
-                .background(Color.white).environment(\.colorScheme, .light)
-            let host = OffscreenRender.host(view, size: CGSize(width: PopoverMetrics.contentWidth, height: 520),
-                                            appearance: .aqua)
-            func descendants(_ v: NSView) -> [NSView] { [v] + v.subviews.flatMap(descendants) }
-            try await OffscreenRender.settle(host) { descendants(host).count > 1 }
-            XCTAssertGreaterThan(descendants(host).count, 1, "the page mounted nothing")
-            let menus = descendants(host).compactMap { $0 as? NSPopUpButton }
-            XCTAssertEqual(menus.count, 0, "the species page never picks between individuals (\(count) owned)")
+            let screen = try await AccessibilityTree.screen(of: view, height: 520,
+                                                            until: { $0.has(species.name) })
+            XCTAssertTrue(screen.nodes(.popUpButton).isEmpty && screen.nodes(.menuButton).isEmpty,
+                          "the species page never picks between individuals (\(count) owned): \(screen.nodes)")
         }
     }
 }

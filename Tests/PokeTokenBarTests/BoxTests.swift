@@ -246,15 +246,18 @@ final class BoxTests: XCTestCase {
         let store = try store()
         let slot = HeldItemSlot(store: store, individualID: BoxDexFixture.pikachuID, speciesID: 25,
                                 speciesName: "Pikachu") {}
-        let free = try await NativeControls.snapshot(of: slot, height: 140)
-        XCTAssertTrue(free.has(store.l.heldItemSwap), "unlocked slot offers the Swap menu: \(free.labels)")
+        let held = store.l.heldItemLabel
+        let free = try await AccessibilityTree.screen(of: slot, height: 140, until: { $0.has(held) })
+        XCTAssertTrue(free.has(.menuButton, store.l.heldItemSwap), "unlocked slot offers the Swap menu: \(free.nodes)")
+        XCTAssertTrue(free.has(.button, store.l.heldItemRemove), "unlocked slot offers Remove: \(free.nodes)")
 
         store.setTradeLocked([BoxDexFixture.pikachuID])
         XCTAssertFalse(store.unequip(from: BoxDexFixture.pikachuID))
         XCTAssertFalse(store.equip(.item(.leftovers), to: BoxDexFixture.pikachuID))
         XCTAssertEqual(store.heldItemRef(of: BoxDexFixture.pikachuID), .item(.choiceScarf))
-        let locked = try await NativeControls.snapshot(of: slot, height: 140)
-        XCTAssertFalse(locked.has(store.l.heldItemSwap), "no Swap while listed: \(locked.labels)")
+        let locked = try await AccessibilityTree.screen(of: slot, height: 140, until: { $0.has(held) })
+        XCTAssertFalse(locked.has(store.l.heldItemSwap), "no Swap while listed: \(locked.nodes)")
+        XCTAssertFalse(locked.has(store.l.heldItemRemove), "no Remove while listed: \(locked.nodes)")
     }
 
     func testTheFirstBoxCellSitsInTheFirstColumn() async throws {
@@ -326,16 +329,26 @@ final class BoxTests: XCTestCase {
         let store = try store()
         let species = try XCTUnwrap(store.dexSpecies.first { $0.id == 25 })
         let nav = PopoverNavigation()
-        func render(_ store: CompanionStore, _ species: CompanionStore.DexSpecies) async throws -> NativeControls.Snapshot {
-            try await NativeControls.snapshot(of: PokemonDetailView(store: store, species: species, onBack: {})
-                .environment(nav), height: 700)
+        func render(_ store: CompanionStore, _ species: CompanionStore.DexSpecies,
+                    until ready: (AccessibilityTree.Screen) -> Bool) async throws -> AccessibilityTree.Screen {
+            try await AccessibilityTree.screen(of: PokemonDetailView(store: store, species: species, onBack: {})
+                .environment(nav), height: 700, until: ready)
         }
-        let screen = try await render(store, species)
+        // The same lookup finds each control where it does belong.
+        let bare = try XCTUnwrap(store.boxIndividuals.first { store.heldItemRef(of: $0.id) == nil })
+        for (id, speciesID, offered) in [(BoxDexFixture.pikachuID, 25, [store.l.heldItemSwap, store.l.heldItemRemove]),
+                                         (bare.id, bare.speciesID, [store.l.heldItemEquip])] {
+            let slot = try await AccessibilityTree.screen(
+                of: HeldItemSlot(store: store, individualID: id, speciesID: speciesID, speciesName: "") {},
+                height: 140, until: { $0.has(store.l.heldItemLabel) })
+            for control in offered { XCTAssertTrue(slot.has(control), "\(control): \(slot.nodes)") }
+        }
+        let screen = try await render(store, species, until: { $0.has(store.l.boxCount(1)) })
         XCTAssertEqual(store.boxCount(speciesID: 25), 1)
         let detailSource = try sourceFile("Sources/PokeTokenBar/UI/CompanionView.swift")
         XCTAssertTrue(detailSource.contains("Label(store.l.boxCount(count)"), "the detail offers the Box count")
         for forbidden in [store.l.heldItemEquip, store.l.heldItemRemove, store.l.heldItemSwap] {
-            XCTAssertFalse(screen.has(forbidden), "\(forbidden) belongs to the Box: \(screen.labels)")
+            XCTAssertFalse(screen.has(forbidden), "\(forbidden) belongs to the Box: \(screen.nodes)")
         }
         let detail = try sourceFile("Sources/PokeTokenBar/UI/CompanionView.swift")
         let body = try XCTUnwrap(detail.range(of: "struct PokemonDetailView"))
@@ -344,7 +357,7 @@ final class BoxTests: XCTestCase {
 
         let sparse = try self.store { $0.dex.removeAll { $0.finalID == 6 } }
         let none = try XCTUnwrap(store.dexSpecies.first { $0.id == 6 })
-        let empty = try await render(sparse, none)
+        let empty = try await render(sparse, none, until: { $0.has(none.name) })
         XCTAssertEqual(sparse.boxCount(speciesID: 6), 0, "no Box button for a species with none in the Box")
         XCTAssertFalse(empty.has(sparse.l.heldItemSwap))
     }
